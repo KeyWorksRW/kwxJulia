@@ -9,6 +9,55 @@ function wxRibbonButtonBar(parent::Union{wxWindow, Nothing}, id::Integer, x::Int
     return obj
 end
 
+function get_button_bitmap(obj::wxRibbonButtonBar, image_index::Integer, large::Bool)
+    return _wx_wrap(wxBitmap, KwxFFI.wxRibbonButtonBar_GetButtonBitmap(obj.ptr, Cint(image_index), Cint(large)); owned = true)
+end
+
+function get_button_enabled(obj::wxRibbonButtonBar, button_id::Integer)
+    return KwxFFI.wxRibbonButtonBar_GetButtonEnabled(obj.ptr, Cint(button_id)) != 0
+end
+
+function get_item_dropdown_rect!(obj::wxRibbonButtonBar, button_id::Integer, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    GC.@preserve x y width height KwxFFI.wxRibbonButtonBar_GetItemDropdownRect(obj.ptr, Cint(button_id), Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function set_button_text_min_width_label!(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractString)
+    label_ws = wxString(label)
+    try
+        KwxFFI.wxRibbonButtonBar_SetButtonTextMinWidthLabel(obj.ptr, Cint(button_id), label_ws.ptr)
+    finally
+        Base.delete!(label_ws)
+    end
+    nothing
+end
+
+function has_focusable_items(obj::wxRibbonButtonBar)
+    return KwxFFI.wxRibbonButtonBar_HasFocusableItems(obj.ptr) != 0
+end
+
+function focus_first_item(obj::wxRibbonButtonBar)
+    return KwxFFI.wxRibbonButtonBar_FocusFirstItem(obj.ptr) != 0
+end
+
+function focus_last_item(obj::wxRibbonButtonBar)
+    return KwxFFI.wxRibbonButtonBar_FocusLastItem(obj.ptr) != 0
+end
+
+function focus_next_item(obj::wxRibbonButtonBar, forward::Bool)
+    return KwxFFI.wxRibbonButtonBar_FocusNextItem(obj.ptr, Cint(forward)) != 0
+end
+
+function clear_focused_item!(obj::wxRibbonButtonBar)
+    KwxFFI.wxRibbonButtonBar_ClearFocusedItem(obj.ptr)
+    nothing
+end
+
+function activate_focused_item!(obj::wxRibbonButtonBar, dropdown::Bool)
+    KwxFFI.wxRibbonButtonBar_ActivateFocusedItem(obj.ptr, Cint(dropdown))
+    nothing
+end
+
 function set_button_text_min_width!(obj::wxRibbonButtonBar, button_id::Integer, min_width_medium::Integer, min_width_large::Integer)
     KwxFFI.wxRibbonButtonBar_SetButtonTextMinWidth(obj.ptr, Cint(button_id), Cint(min_width_medium), Cint(min_width_large))
     nothing
@@ -47,7 +96,7 @@ function add_button(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractS
     bitmap_disabled_ptr = isnothing(bitmap_disabled) ? C_NULL : bitmap_disabled.ptr
     bitmap_small_disabled_ptr = isnothing(bitmap_small_disabled) ? C_NULL : bitmap_small_disabled.ptr
     _result = try
-        KwxFFI.wxRibbonButtonBar_AddButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_small_ptr, bitmap_disabled_ptr, bitmap_small_disabled_ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_AddButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_small_ptr, bitmap_disabled_ptr, bitmap_small_disabled_ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -60,7 +109,7 @@ function add_dropdown_button(obj::wxRibbonButtonBar, button_id::Integer, label::
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_AddDropdownButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_AddDropdownButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -73,7 +122,7 @@ function add_hybrid_button(obj::wxRibbonButtonBar, button_id::Integer, label::Ab
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_AddHybridButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_AddHybridButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -86,7 +135,7 @@ function add_toggle_button(obj::wxRibbonButtonBar, button_id::Integer, label::Ab
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_AddToggleButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_AddToggleButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -102,7 +151,7 @@ function insert_button(obj::wxRibbonButtonBar, pos::Integer, button_id::Integer,
     bitmap_disabled_ptr = isnothing(bitmap_disabled) ? C_NULL : bitmap_disabled.ptr
     bitmap_small_disabled_ptr = isnothing(bitmap_small_disabled) ? C_NULL : bitmap_small_disabled.ptr
     _result = try
-        KwxFFI.wxRibbonButtonBar_InsertButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_small_ptr, bitmap_disabled_ptr, bitmap_small_disabled_ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_InsertButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_small_ptr, bitmap_disabled_ptr, bitmap_small_disabled_ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -115,7 +164,7 @@ function insert_dropdown_button(obj::wxRibbonButtonBar, pos::Integer, button_id:
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_InsertDropdownButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_InsertDropdownButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -128,7 +177,7 @@ function insert_hybrid_button(obj::wxRibbonButtonBar, pos::Integer, button_id::I
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_InsertHybridButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_InsertHybridButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -141,7 +190,7 @@ function insert_toggle_button(obj::wxRibbonButtonBar, pos::Integer, button_id::I
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_InsertToggleButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_InsertToggleButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -212,15 +261,16 @@ function get_button_count(obj::wxRibbonButtonBar)
 end
 
 function get_item(obj::wxRibbonButtonBar, index::Integer)
-    return KwxFFI.wxRibbonButtonBar_GetItem(obj.ptr, Csize_t(index))
+    return _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_GetItem(obj.ptr, Csize_t(index)))
 end
 
 function get_item_by_id(obj::wxRibbonButtonBar, button_id::Integer)
-    return KwxFFI.wxRibbonButtonBar_GetItemById(obj.ptr, Cint(button_id))
+    return _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_GetItemById(obj.ptr, Cint(button_id)))
 end
 
-function get_item_id(obj::wxRibbonButtonBar, button::Ptr{Cvoid})
-    return Int(KwxFFI.wxRibbonButtonBar_GetItemId(obj.ptr, button))
+function get_item_id(obj::wxRibbonButtonBar, button::Union{wxRibbonButtonBarButtonBase, Nothing})
+    button_ptr = isnothing(button) ? C_NULL : button.ptr
+    return Int(KwxFFI.wxRibbonButtonBar_GetItemId(obj.ptr, button_ptr))
 end
 
 function get_item_rect!(obj::wxRibbonButtonBar, button_id::Integer, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
@@ -229,20 +279,22 @@ function get_item_rect!(obj::wxRibbonButtonBar, button_id::Integer, x::Ref{Int32
 end
 
 function get_active_item(obj::wxRibbonButtonBar)
-    return KwxFFI.wxRibbonButtonBar_GetActiveItem(obj.ptr)
+    return _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_GetActiveItem(obj.ptr))
 end
 
 function get_hovered_item(obj::wxRibbonButtonBar)
-    return KwxFFI.wxRibbonButtonBar_GetHoveredItem(obj.ptr)
+    return _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_GetHoveredItem(obj.ptr))
 end
 
-function set_item_client_data!(obj::wxRibbonButtonBar, item::Ptr{Cvoid}, data::Ptr{Cvoid})
-    KwxFFI.wxRibbonButtonBar_SetItemClientData(obj.ptr, item, data)
+function set_item_client_data!(obj::wxRibbonButtonBar, item::Union{wxRibbonButtonBarButtonBase, Nothing}, data::Ptr{Cvoid})
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    KwxFFI.wxRibbonButtonBar_SetItemClientData(obj.ptr, item_ptr, data)
     nothing
 end
 
-function get_item_client_data(obj::wxRibbonButtonBar, item::Ptr{Cvoid})
-    return KwxFFI.wxRibbonButtonBar_GetItemClientData(obj.ptr, item)
+function get_item_client_data(obj::wxRibbonButtonBar, item::Union{wxRibbonButtonBarButtonBase, Nothing})
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    return KwxFFI.wxRibbonButtonBar_GetItemClientData(obj.ptr, item_ptr)
 end
 
 function set_show_tool_tips_for_disabled!(obj::wxRibbonButtonBar, show::Bool)
@@ -258,7 +310,7 @@ function realize(obj::wxRibbonButtonBar)
     return KwxFFI.wxRibbonButtonBar_Realize(obj.ptr) != 0
 end
 
-function set_art_provider!(obj::wxRibbonButtonBar, art::Union{wxRibbonArtProvider, Nothing})
+function set_art_provider!(obj::wxRibbonButtonBar, art::Union{wxRibbonArtProviderBase, Nothing})
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonButtonBar_SetArtProvider(obj.ptr, art_ptr)
     nothing

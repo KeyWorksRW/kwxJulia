@@ -113,3 +113,7 @@ function get_item_count(obj::wxSimpleHtmlListBox)
     return KwxFFI.wxSimpleHtmlListBox_GetItemCount(obj.ptr)
 end
 
+function get_strings(obj::wxSimpleHtmlListBox)
+    return _wx_wrap(wxArrayString, KwxFFI.wxSimpleHtmlListBox_GetStrings(obj.ptr); owned = true)
+end
+

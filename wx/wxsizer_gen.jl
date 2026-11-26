@@ -64,6 +64,22 @@ function set_containing_window!(obj::wxSizer, window::Union{wxWindow, Nothing})
     nothing
 end
 
+function detach_item(obj::wxSizer, index::Integer)
+    return _wx_wrap(wxSizerItem, KwxFFI.wxSizer_DetachItem(obj.ptr, Csize_t(index)); owned = true)
+end
+
+function get_client_object(obj::wxSizer)
+    return _wx_wrap(wxClientData, KwxFFI.wxSizer_GetClientObject(obj.ptr))
+end
+
+function get_client_data(obj::wxSizer)
+    return KwxFFI.wxSizer_GetClientData(obj.ptr)
+end
+
+function calc_min_size_from_known_direction(obj::wxSizer, direction::Integer, size::Integer, availableOtherDir::Integer)
+    return _wx_wrap(wxSize, KwxFFI.wxSizer_CalcMinSizeFromKnownDirection(obj.ptr, Cint(direction), Cint(size), Cint(availableOtherDir)); owned = true)
+end
+
 function add!(obj::wxSizer, width::Integer, height::Integer, option::Integer, flag::Integer, border::Integer, userData::Ptr{Cvoid})
     KwxFFI.wxSizer_Add(obj.ptr, Cint(width), Cint(height), Cint(option), Cint(flag), Cint(border), userData)
     nothing

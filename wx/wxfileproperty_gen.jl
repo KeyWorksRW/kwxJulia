@@ -22,6 +22,10 @@ function Base.delete!(obj::wxFilePropertyBase)
     nothing
 end
 
+function get_file_name(obj::wxFilePropertyBase)
+    return _wx_wrap(wxFileName, KwxFFI.wxFileProperty_GetFileName(obj.ptr); owned = true)
+end
+
 function wxFileProperty_GetClassValidator()
     return KwxFFI.wxFileProperty_GetClassValidator()
 end

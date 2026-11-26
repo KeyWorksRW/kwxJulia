@@ -9,6 +9,36 @@ function wxRibbonGallery(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
     return obj
 end
 
+function get_key_tip(obj::wxRibbonGallery)
+    return _wx_take_cstring(KwxFFI.wxRibbonGallery_GetKeyTip(obj.ptr))
+end
+
+function has_focusable_items(obj::wxRibbonGallery)
+    return KwxFFI.wxRibbonGallery_HasFocusableItems(obj.ptr) != 0
+end
+
+function focus_first_item(obj::wxRibbonGallery)
+    return KwxFFI.wxRibbonGallery_FocusFirstItem(obj.ptr) != 0
+end
+
+function focus_last_item(obj::wxRibbonGallery)
+    return KwxFFI.wxRibbonGallery_FocusLastItem(obj.ptr) != 0
+end
+
+function focus_next_item(obj::wxRibbonGallery, forward::Bool)
+    return KwxFFI.wxRibbonGallery_FocusNextItem(obj.ptr, Cint(forward)) != 0
+end
+
+function clear_focused_item!(obj::wxRibbonGallery)
+    KwxFFI.wxRibbonGallery_ClearFocusedItem(obj.ptr)
+    nothing
+end
+
+function activate_focused_item!(obj::wxRibbonGallery, dropdown::Bool)
+    KwxFFI.wxRibbonGallery_ActivateFocusedItem(obj.ptr, Cint(dropdown))
+    nothing
+end
+
 function get_item_client_object(obj::wxRibbonGallery, item::Ptr{Cvoid})
     return KwxFFI.wxRibbonGallery_GetItemClientObject(obj.ptr, item)
 end
@@ -30,12 +60,12 @@ end
 
 function append(obj::wxRibbonGallery, bitmap::Union{wxBitmapBase, Nothing}, id::Integer)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
-    return KwxFFI.wxRibbonGallery_Append(obj.ptr, bitmap_ptr, Cint(id))
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_Append(obj.ptr, bitmap_ptr, Cint(id)))
 end
 
 function append_with_client_data(obj::wxRibbonGallery, bitmap::Union{wxBitmapBase, Nothing}, id::Integer, clientData::Ptr{Cvoid})
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
-    return KwxFFI.wxRibbonGallery_Append_WithClientData(obj.ptr, bitmap_ptr, Cint(id), clientData)
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_Append_WithClientData(obj.ptr, bitmap_ptr, Cint(id), clientData))
 end
 
 function clear!(obj::wxRibbonGallery)
@@ -52,33 +82,36 @@ function get_count(obj::wxRibbonGallery)
 end
 
 function get_item(obj::wxRibbonGallery, index::Integer)
-    return KwxFFI.wxRibbonGallery_GetItem(obj.ptr, Cuint(index))
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_GetItem(obj.ptr, Cuint(index)))
 end
 
-function set_selection!(obj::wxRibbonGallery, item::Ptr{Cvoid})
-    KwxFFI.wxRibbonGallery_SetSelection(obj.ptr, item)
+function set_selection!(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing})
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    KwxFFI.wxRibbonGallery_SetSelection(obj.ptr, item_ptr)
     nothing
 end
 
 function get_selection(obj::wxRibbonGallery)
-    return KwxFFI.wxRibbonGallery_GetSelection(obj.ptr)
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_GetSelection(obj.ptr))
 end
 
 function get_hovered_item(obj::wxRibbonGallery)
-    return KwxFFI.wxRibbonGallery_GetHoveredItem(obj.ptr)
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_GetHoveredItem(obj.ptr))
 end
 
 function get_active_item(obj::wxRibbonGallery)
-    return KwxFFI.wxRibbonGallery_GetActiveItem(obj.ptr)
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_GetActiveItem(obj.ptr))
 end
 
-function set_item_client_data!(obj::wxRibbonGallery, item::Ptr{Cvoid}, data::Ptr{Cvoid})
-    KwxFFI.wxRibbonGallery_SetItemClientData(obj.ptr, item, data)
+function set_item_client_data!(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing}, data::Ptr{Cvoid})
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    KwxFFI.wxRibbonGallery_SetItemClientData(obj.ptr, item_ptr, data)
     nothing
 end
 
-function get_item_client_data(obj::wxRibbonGallery, item::Ptr{Cvoid})
-    return KwxFFI.wxRibbonGallery_GetItemClientData(obj.ptr, item)
+function get_item_client_data(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing})
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    return KwxFFI.wxRibbonGallery_GetItemClientData(obj.ptr, item_ptr)
 end
 
 function scroll_lines(obj::wxRibbonGallery, lines::Integer)
@@ -89,8 +122,9 @@ function scroll_pixels(obj::wxRibbonGallery, pixels::Integer)
     return KwxFFI.wxRibbonGallery_ScrollPixels(obj.ptr, Cint(pixels)) != 0
 end
 
-function ensure_visible!(obj::wxRibbonGallery, item::Ptr{Cvoid})
-    KwxFFI.wxRibbonGallery_EnsureVisible(obj.ptr, item)
+function ensure_visible!(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing})
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    KwxFFI.wxRibbonGallery_EnsureVisible(obj.ptr, item_ptr)
     nothing
 end
 
@@ -114,7 +148,7 @@ function is_sizing_continuous(obj::wxRibbonGallery)
     return KwxFFI.wxRibbonGallery_IsSizingContinuous(obj.ptr) != 0
 end
 
-function set_art_provider!(obj::wxRibbonGallery, art::Union{wxRibbonArtProvider, Nothing})
+function set_art_provider!(obj::wxRibbonGallery, art::Union{wxRibbonArtProviderBase, Nothing})
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonGallery_SetArtProvider(obj.ptr, art_ptr)
     nothing

@@ -4,3 +4,7 @@ function seek_o(obj::wxBufferedOutputStream, pos::Integer, mode::Integer)
     return Int(KwxFFI.wxBufferedOutputStream_SeekO(obj.ptr, Cint(pos), Cint(mode)))
 end
 
+function get_output_stream_buffer(obj::wxBufferedOutputStream)
+    return _wx_wrap(wxStreamBuffer, KwxFFI.wxBufferedOutputStream_GetOutputStreamBuffer(obj.ptr))
+end
+

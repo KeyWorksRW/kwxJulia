@@ -19,6 +19,36 @@ function get_validation_failure_behavior(obj::wxPropertyGridEvent)
     return Int(KwxFFI.wxPropertyGridEvent_GetValidationFailureBehavior(obj.ptr))
 end
 
+function get_main_parent(obj::wxPropertyGridEvent)
+    return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridEvent_GetMainParent(obj.ptr))
+end
+
+function get_property_name(obj::wxPropertyGridEvent)
+    return _wx_take_wxstring(KwxFFI.wxPropertyGridEvent_GetPropertyName(obj.ptr))
+end
+
+function get_property_value(obj::wxPropertyGridEvent)
+    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridEvent_GetPropertyValue(obj.ptr); owned = true)
+end
+
+function get_validation_info(obj::wxPropertyGridEvent)
+    return _wx_wrap(wxPGValidationInfo, KwxFFI.wxPropertyGridEvent_GetValidationInfo(obj.ptr))
+end
+
+function set_can_veto!(obj::wxPropertyGridEvent, can_veto::Bool)
+    KwxFFI.wxPropertyGridEvent_SetCanVeto(obj.ptr, Cint(can_veto))
+    nothing
+end
+
+function set_column!(obj::wxPropertyGridEvent, column::Integer)
+    KwxFFI.wxPropertyGridEvent_SetColumn(obj.ptr, Cuint(column))
+    nothing
+end
+
+function was_vetoed(obj::wxPropertyGridEvent)
+    return KwxFFI.wxPropertyGridEvent_WasVetoed(obj.ptr) != 0
+end
+
 function has_property(obj::wxPropertyGridEvent)
     return KwxFFI.wxPropertyGridEvent_HasProperty(obj.ptr) != 0
 end
@@ -32,7 +62,7 @@ function get_column(obj::wxPropertyGridEvent)
 end
 
 function get_value(obj::wxPropertyGridEvent)
-    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridEvent_GetValue(obj.ptr))
+    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridEvent_GetValue(obj.ptr); owned = true)
 end
 
 function veto!(obj::wxPropertyGridEvent, veto::Bool)

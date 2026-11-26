@@ -42,3 +42,17 @@ function set_value!(obj::wxTextEntryDialogBase, value::AbstractString)
     nothing
 end
 
+function force_upper!(obj::wxTextEntryDialogBase)
+    KwxFFI.wxTextEntryDialog_ForceUpper(obj.ptr)
+    nothing
+end
+
+function get_text_validator(obj::wxTextEntryDialogBase)
+    return _wx_wrap(wxTextValidator, KwxFFI.wxTextEntryDialog_GetTextValidator(obj.ptr))
+end
+
+function set_max_length!(obj::wxTextEntryDialogBase, len::Integer)
+    KwxFFI.wxTextEntryDialog_SetMaxLength(obj.ptr, Culong(len))
+    nothing
+end
+

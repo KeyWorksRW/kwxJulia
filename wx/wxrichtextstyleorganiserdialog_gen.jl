@@ -83,3 +83,12 @@ function apply_style(obj::wxRichTextStyleOrganiserDialog, ctrl::Union{wxRichText
     return KwxFFI.wxRichTextStyleOrganiserDialog_ApplyStyle(obj.ptr, ctrl_ptr) != 0
 end
 
+function wxRichTextStyleOrganiserDialog_SetShowToolTips(show::Bool)
+    KwxFFI.wxRichTextStyleOrganiserDialog_SetShowToolTips(Cint(show))
+    nothing
+end
+
+function wxRichTextStyleOrganiserDialog_ShowToolTips()
+    return KwxFFI.wxRichTextStyleOrganiserDialog_ShowToolTips() != 0
+end
+

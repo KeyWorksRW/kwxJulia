@@ -61,3 +61,11 @@ function tile!(obj::wxMDIParentFrameBase, orient::Integer)
     nothing
 end
 
+function msw_get_current_window_menu_label(obj::wxMDIParentFrameBase)
+    return _wx_take_cstring(KwxFFI.wxMDIParentFrame_MSWGetCurrentWindowMenuLabel(obj.ptr))
+end
+
+function wxMDIParentFrame_IsTDI()
+    return KwxFFI.wxMDIParentFrame_IsTDI() != 0
+end
+

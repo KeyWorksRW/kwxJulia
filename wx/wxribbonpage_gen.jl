@@ -15,6 +15,44 @@ function wxRibbonPage(parent::Union{wxRibbonBar, Nothing}, id::Integer, label::A
     return obj
 end
 
+function get_icon(obj::wxRibbonPage)
+    return _wx_wrap(wxBitmap, KwxFFI.wxRibbonPage_GetIcon(obj.ptr); owned = true)
+end
+
+function get_icon_bundle(obj::wxRibbonPage)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxRibbonPage_GetIconBundle(obj.ptr); owned = true)
+end
+
+function get_major_axis(obj::wxRibbonPage)
+    return Int(KwxFFI.wxRibbonPage_GetMajorAxis(obj.ptr))
+end
+
+function scroll_sections(obj::wxRibbonPage, sections::Integer)
+    return KwxFFI.wxRibbonPage_ScrollSections(obj.ptr, Cint(sections)) != 0
+end
+
+function hide_if_expanded!(obj::wxRibbonPage)
+    KwxFFI.wxRibbonPage_HideIfExpanded(obj.ptr)
+    nothing
+end
+
+function has_focusable_items(obj::wxRibbonPage)
+    return KwxFFI.wxRibbonPage_HasFocusableItems(obj.ptr) != 0
+end
+
+function focus_first_item(obj::wxRibbonPage)
+    return KwxFFI.wxRibbonPage_FocusFirstItem(obj.ptr) != 0
+end
+
+function focus_last_item(obj::wxRibbonPage)
+    return KwxFFI.wxRibbonPage_FocusLastItem(obj.ptr) != 0
+end
+
+function clear_focused_item!(obj::wxRibbonPage)
+    KwxFFI.wxRibbonPage_ClearFocusedItem(obj.ptr)
+    nothing
+end
+
 function get_panel(obj::wxRibbonPage, n::Integer)
     return KwxFFI.wxRibbonPage_GetPanel(obj.ptr, Cint(n))
 end
@@ -53,7 +91,7 @@ function get_min_size(obj::wxRibbonPage)
     return _wx_wrap(wxSize, KwxFFI.wxRibbonPage_GetMinSize(obj.ptr); owned = true)
 end
 
-function set_art_provider!(obj::wxRibbonPage, art::Union{wxRibbonArtProvider, Nothing})
+function set_art_provider!(obj::wxRibbonPage, art::Union{wxRibbonArtProviderBase, Nothing})
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonPage_SetArtProvider(obj.ptr, art_ptr)
     nothing

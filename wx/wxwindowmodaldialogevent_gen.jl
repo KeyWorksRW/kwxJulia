@@ -18,3 +18,7 @@ function Base.delete!(obj::wxWindowModalDialogEvent)
     nothing
 end
 
+function get_return_code(obj::wxWindowModalDialogEvent)
+    return Int(KwxFFI.wxWindowModalDialogEvent_GetReturnCode(obj.ptr))
+end
+

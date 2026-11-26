@@ -47,3 +47,11 @@ function set_type!(obj::wxDataFormat, typ::Integer)
     nothing
 end
 
+function get_format_id(obj::wxDataFormat)
+    return KwxFFI.wxDataFormat_GetFormatId(obj.ptr)
+end
+
+function is_standard(obj::wxDataFormat)
+    return KwxFFI.wxDataFormat_IsStandard(obj.ptr) != 0
+end
+

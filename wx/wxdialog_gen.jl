@@ -84,6 +84,19 @@ function get_content_window(obj::wxDialogBase)
     return _wx_ref(wxWindow, KwxFFI.wxDialog_GetContentWindow(obj.ptr))
 end
 
+function get_parent_for_modal_dialog(obj::wxDialogBase)
+    return _wx_ref(wxWindow, KwxFFI.wxDialog_GetParentForModalDialog(obj.ptr))
+end
+
+function set_focus_ignoring_children!(obj::wxDialogBase)
+    KwxFFI.wxDialog_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
+function get_main_button_ids(obj::wxDialogBase, ids::Ptr{Cvoid}, count::Integer)
+    return Int(KwxFFI.wxDialog_GetMainButtonIds(obj.ptr, ids, Cint(count)))
+end
+
 function end_modal!(obj::wxDialogBase, retCode::Integer)
     KwxFFI.wxDialog_EndModal(obj.ptr, Cint(retCode))
     nothing

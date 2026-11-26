@@ -5,7 +5,7 @@ function get_gallery(obj::wxRibbonGalleryEvent)
 end
 
 function get_gallery_item(obj::wxRibbonGalleryEvent)
-    return KwxFFI.wxRibbonGalleryEvent_GetGalleryItem(obj.ptr)
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGalleryEvent_GetGalleryItem(obj.ptr))
 end
 
 function set_gallery!(obj::wxRibbonGalleryEvent, gallery::Union{wxRibbonGallery, Nothing})
@@ -14,8 +14,9 @@ function set_gallery!(obj::wxRibbonGalleryEvent, gallery::Union{wxRibbonGallery,
     nothing
 end
 
-function set_gallery_item!(obj::wxRibbonGalleryEvent, item::Ptr{Cvoid})
-    KwxFFI.wxRibbonGalleryEvent_SetGalleryItem(obj.ptr, item)
+function set_gallery_item!(obj::wxRibbonGalleryEvent, item::Union{wxRibbonGalleryItem, Nothing})
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    KwxFFI.wxRibbonGalleryEvent_SetGalleryItem(obj.ptr, item_ptr)
     nothing
 end
 

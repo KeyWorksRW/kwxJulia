@@ -28,3 +28,27 @@ function get_mask(obj::wxLogRecordInfo)
     return _wx_take_wxstring(KwxFFI.wxLogRecordInfo_GetMask(obj.ptr))
 end
 
+function store_value!(obj::wxLogRecordInfo, key::AbstractString, value::AbstractString)
+    key_ws = wxString(key)
+    value_ws = wxString(value)
+    try
+        KwxFFI.wxLogRecordInfo_StoreValue(obj.ptr, key_ws.ptr, value_ws.ptr)
+    finally
+        Base.delete!(key_ws)
+        Base.delete!(value_ws)
+    end
+    nothing
+end
+
+function get_str_value(obj::wxLogRecordInfo, key::AbstractString, value::AbstractString)
+    key_ws = wxString(key)
+    value_ws = wxString(value)
+    _result = try
+        KwxFFI.wxLogRecordInfo_GetStrValue(obj.ptr, key_ws.ptr, value_ws.ptr) != 0
+    finally
+        Base.delete!(key_ws)
+        Base.delete!(value_ws)
+    end
+    return _result
+end
+

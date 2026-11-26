@@ -5,3 +5,70 @@ function set_on_on_get_column_width!(obj::wxVarHScrollHelperBase, pFunction::Ptr
     nothing
 end
 
+function set_on_on_get_column_width_with_data!(obj::wxVarHScrollHelperBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    KwxFFI.wxVarHScrollHelper_SetOnOnGetColumnWidthWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
+function set_on_get_column_width_result!(obj::wxVarHScrollHelperBase, result::Integer)
+    KwxFFI.wxVarHScrollHelper_SetOnGetColumnWidthResult(obj.ptr, Cint(result))
+    nothing
+end
+
+function get_pending_column(obj::wxVarHScrollHelperBase)
+    return KwxFFI.wxVarHScrollHelper_GetPendingColumn(obj.ptr)
+end
+
+function set_column_count!(obj::wxVarHScrollHelperBase, columnCount::Integer)
+    KwxFFI.wxVarHScrollHelper_SetColumnCount(obj.ptr, Csize_t(columnCount))
+    nothing
+end
+
+function get_column_count(obj::wxVarHScrollHelperBase)
+    return KwxFFI.wxVarHScrollHelper_GetColumnCount(obj.ptr)
+end
+
+function get_visible_begin(obj::wxVarHScrollHelperBase)
+    return KwxFFI.wxVarHScrollHelper_GetVisibleBegin(obj.ptr)
+end
+
+function get_visible_end(obj::wxVarHScrollHelperBase)
+    return KwxFFI.wxVarHScrollHelper_GetVisibleEnd(obj.ptr)
+end
+
+function is_column_visible(obj::wxVarHScrollHelperBase, column::Integer)
+    return KwxFFI.wxVarHScrollHelper_IsColumnVisible(obj.ptr, Csize_t(column)) != 0
+end
+
+function refresh_column!(obj::wxVarHScrollHelperBase, column::Integer)
+    KwxFFI.wxVarHScrollHelper_RefreshColumn(obj.ptr, Csize_t(column))
+    nothing
+end
+
+function refresh_columns!(obj::wxVarHScrollHelperBase, from::Integer, to::Integer)
+    KwxFFI.wxVarHScrollHelper_RefreshColumns(obj.ptr, Csize_t(from), Csize_t(to))
+    nothing
+end
+
+function scroll_columns(obj::wxVarHScrollHelperBase, columns::Integer)
+    return KwxFFI.wxVarHScrollHelper_ScrollColumns(obj.ptr, Cint(columns)) != 0
+end
+
+function scroll_column_pages(obj::wxVarHScrollHelperBase, pages::Integer)
+    return KwxFFI.wxVarHScrollHelper_ScrollColumnPages(obj.ptr, Cint(pages)) != 0
+end
+
+function scroll_to_column(obj::wxVarHScrollHelperBase, column::Integer)
+    return KwxFFI.wxVarHScrollHelper_ScrollToColumn(obj.ptr, Csize_t(column)) != 0
+end
+
+function refresh_all!(obj::wxVarHScrollHelperBase)
+    KwxFFI.wxVarHScrollHelper_RefreshAll(obj.ptr)
+    nothing
+end
+
+function enable_physical_scrolling!(obj::wxVarHScrollHelperBase, scrolling::Bool)
+    KwxFFI.wxVarHScrollHelper_EnablePhysicalScrolling(obj.ptr, Cint(scrolling))
+    nothing
+end
+

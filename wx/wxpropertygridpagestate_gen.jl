@@ -76,3 +76,8 @@ function virtual_height_changed!(obj::wxPropertyGridPageState)
     nothing
 end
 
+function ensure_virtual_height!(obj::wxPropertyGridPageState)
+    KwxFFI.wxPropertyGridPageState_EnsureVirtualHeight(obj.ptr)
+    nothing
+end
+

@@ -40,3 +40,7 @@ function Base.delete!(obj::wxCursor)
     nothing
 end
 
+function get_hot_spot(obj::wxCursor)
+    return _wx_wrap(wxPoint, KwxFFI.wxCursor_GetHotSpot(obj.ptr); owned = true)
+end
+

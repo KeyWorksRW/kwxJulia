@@ -19,3 +19,7 @@ function wrap!(obj::wxGenericStaticText, width::Integer)
     nothing
 end
 
+function is_ellipsized(obj::wxGenericStaticText)
+    return KwxFFI.wxGenericStaticText_IsEllipsized(obj.ptr) != 0
+end
+

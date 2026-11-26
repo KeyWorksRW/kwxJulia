@@ -8,6 +8,14 @@ function wxTimer(parent::Union{wxWindow, Nothing}, id::Integer)
     return obj
 end
 
+function get_id(obj::wxTimerBaseBase)
+    return Int(KwxFFI.wxTimer_GetId(obj.ptr))
+end
+
+function get_owner(obj::wxTimerBaseBase)
+    return _wx_ref(wxEvtHandler, KwxFFI.wxTimer_GetOwner(obj.ptr))
+end
+
 function set_owner!(obj::wxTimerBaseBase, owner::Ptr{Cvoid}, timerid::Integer)
     KwxFFI.wxTimer_SetOwner(obj.ptr, owner, Cint(timerid))
     nothing

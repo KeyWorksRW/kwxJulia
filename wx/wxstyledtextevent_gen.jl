@@ -196,3 +196,48 @@ function wxStyledTextEvent_SetY(pObject::Ptr{Cvoid}, val::Integer)
     nothing
 end
 
+function get_annotations_lines_added(obj::wxStyledTextEvent)
+    return Int(KwxFFI.wxStyledTextEvent_GetAnnotationsLinesAdded(obj.ptr))
+end
+
+function get_drag_flags(obj::wxStyledTextEvent)
+    return Int(KwxFFI.wxStyledTextEvent_GetDragFlags(obj.ptr))
+end
+
+function get_list_completion_method(obj::wxStyledTextEvent)
+    return Int(KwxFFI.wxStyledTextEvent_GetListCompletionMethod(obj.ptr))
+end
+
+function get_token(obj::wxStyledTextEvent)
+    return Int(KwxFFI.wxStyledTextEvent_GetToken(obj.ptr))
+end
+
+function get_updated(obj::wxStyledTextEvent)
+    return Int(KwxFFI.wxStyledTextEvent_GetUpdated(obj.ptr))
+end
+
+function set_annotation_lines_added!(obj::wxStyledTextEvent, val::Integer)
+    KwxFFI.wxStyledTextEvent_SetAnnotationLinesAdded(obj.ptr, Cint(val))
+    nothing
+end
+
+function set_drag_flags!(obj::wxStyledTextEvent, flags::Integer)
+    KwxFFI.wxStyledTextEvent_SetDragFlags(obj.ptr, Cint(flags))
+    nothing
+end
+
+function set_list_completion_method!(obj::wxStyledTextEvent, val::Integer)
+    KwxFFI.wxStyledTextEvent_SetListCompletionMethod(obj.ptr, Cint(val))
+    nothing
+end
+
+function set_token!(obj::wxStyledTextEvent, val::Integer)
+    KwxFFI.wxStyledTextEvent_SetToken(obj.ptr, Cint(val))
+    nothing
+end
+
+function set_updated!(obj::wxStyledTextEvent, val::Integer)
+    KwxFFI.wxStyledTextEvent_SetUpdated(obj.ptr, Cint(val))
+    nothing
+end
+

@@ -3,7 +3,7 @@
 function wxMenuBar(style::Integer)
     ptr = KwxFFI.wxMenuBar_Create(Cint(style))
     ptr == C_NULL && error("Failed to create wxMenuBar")
-    obj = wxMenuBar(ptr)
+    obj = wxMenuBar(ptr, Any[], Any[])
     return obj
 end
 
@@ -23,6 +23,15 @@ end
 
 function detach!(obj::wxMenuBar)
     KwxFFI.wxMenuBar_Detach(obj.ptr)
+    nothing
+end
+
+function get_h_menu(obj::wxMenuBar)
+    return KwxFFI.wxMenuBar_GetHMenu(obj.ptr)
+end
+
+function rebuild_accel_table!(obj::wxMenuBar)
+    KwxFFI.wxMenuBar_RebuildAccelTable(obj.ptr)
     nothing
 end
 
@@ -48,7 +57,7 @@ function delete_pointer!(obj::wxMenuBar)
 end
 
 function enable(obj::wxMenuBar, enable::Bool)
-    return Int(KwxFFI.wxMenuBar_Enable(obj.ptr, Cint(enable)))
+    return KwxFFI.wxMenuBar_Enable(obj.ptr, Cint(enable)) != 0
 end
 
 function enable_item!(obj::wxMenuBar, id::Integer, enable::Bool)

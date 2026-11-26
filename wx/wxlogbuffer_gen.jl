@@ -16,6 +16,11 @@ function flush!(obj::wxLogBuffer)
     nothing
 end
 
+function clear!(obj::wxLogBuffer)
+    KwxFFI.wxLogBuffer_Clear(obj.ptr)
+    nothing
+end
+
 function Base.delete!(obj::wxLogBuffer)
     KwxFFI.wxLogBuffer_Delete(obj.ptr)
     obj.ptr = C_NULL

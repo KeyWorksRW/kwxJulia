@@ -11,3 +11,13 @@ function get_drag_source(obj::wxAuiNotebookEvent)
     return _wx_wrap(wxAuiNotebook, KwxFFI.wxAuiNotebookEvent_GetDragSource(obj.ptr))
 end
 
+function set_old_selection!(obj::wxAuiNotebookEvent, nOldSel::Integer)
+    KwxFFI.wxAuiNotebookEvent_SetOldSelection(obj.ptr, Cint(nOldSel))
+    nothing
+end
+
+function set_selection!(obj::wxAuiNotebookEvent, nSel::Integer)
+    KwxFFI.wxAuiNotebookEvent_SetSelection(obj.ptr, Cint(nSel))
+    nothing
+end
+

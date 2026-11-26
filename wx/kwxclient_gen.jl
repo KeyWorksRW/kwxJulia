@@ -13,11 +13,12 @@ function Base.delete!(obj::kwxClient)
     nothing
 end
 
-function make_connection!(obj::kwxClient, host::AbstractString, server::Ptr{Cvoid}, topic::AbstractString)
+function make_connection!(obj::kwxClient, host::AbstractString, server::Union{wxServerBaseBase, Nothing}, topic::AbstractString)
     host_ws = wxString(host)
+    server_ptr = isnothing(server) ? C_NULL : server.ptr
     topic_ws = wxString(topic)
     try
-        KwxFFI.kwxClient_MakeConnection(obj.ptr, host_ws.ptr, server, topic_ws.ptr)
+        KwxFFI.kwxClient_MakeConnection(obj.ptr, host_ws.ptr, server_ptr, topic_ws.ptr)
     finally
         Base.delete!(host_ws)
         Base.delete!(topic_ws)

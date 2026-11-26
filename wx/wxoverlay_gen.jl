@@ -23,3 +23,7 @@ function set_opacity!(obj::wxOverlay, alpha::Integer)
     nothing
 end
 
+function is_native(obj::wxOverlay)
+    return KwxFFI.wxOverlay_IsNative(obj.ptr) != 0
+end
+

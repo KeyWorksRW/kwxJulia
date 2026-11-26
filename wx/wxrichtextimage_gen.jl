@@ -68,3 +68,8 @@ function set_image_state!(obj::wxRichTextImage, state::Integer)
     nothing
 end
 
+function reset_image_cache!(obj::wxRichTextImage)
+    KwxFFI.wxRichTextImage_ResetImageCache(obj.ptr)
+    nothing
+end
+

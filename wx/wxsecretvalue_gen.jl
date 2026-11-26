@@ -47,3 +47,8 @@ function get_as_string(obj::wxSecretValue)
     return _wx_take_wxstring(KwxFFI.wxSecretValue_GetAsString(obj.ptr))
 end
 
+function wxSecretValue_Wipe(size::Integer, data::Ptr{Cvoid})
+    KwxFFI.wxSecretValue_Wipe(Csize_t(size), data)
+    nothing
+end
+

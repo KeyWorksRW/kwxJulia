@@ -26,7 +26,7 @@ function get_filename(obj::wxFileCtrl)
     return _wx_take_wxstring(KwxFFI.wxFileCtrl_GetFilename(obj.ptr))
 end
 
-function get_filenames!(obj::wxFileCtrl, filenames::Union{wxArrayString, Nothing})
+function get_filenames!(obj::wxFileCtrl, filenames::Union{wxArrayStringBase, Nothing})
     filenames_ptr = isnothing(filenames) ? C_NULL : filenames.ptr
     KwxFFI.wxFileCtrl_GetFilenames(obj.ptr, filenames_ptr)
     nothing
@@ -40,7 +40,7 @@ function get_path(obj::wxFileCtrl)
     return _wx_take_wxstring(KwxFFI.wxFileCtrl_GetPath(obj.ptr))
 end
 
-function get_paths!(obj::wxFileCtrl, paths::Union{wxArrayString, Nothing})
+function get_paths!(obj::wxFileCtrl, paths::Union{wxArrayStringBase, Nothing})
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     KwxFFI.wxFileCtrl_GetPaths(obj.ptr, paths_ptr)
     nothing

@@ -45,7 +45,7 @@ function set_type!(obj::wxColourPropertyValue, type_::Integer)
 end
 
 function get_colour(obj::wxColourPropertyValue)
-    return _wx_wrap(wxColour, KwxFFI.wxColourPropertyValue_GetColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxColourPropertyValue_GetColour(obj.ptr); owned = true)
 end
 
 function set_colour!(obj::wxColourPropertyValue, colour::Union{wxColour, Nothing})

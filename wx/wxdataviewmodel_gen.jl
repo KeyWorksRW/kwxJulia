@@ -273,3 +273,15 @@ function dec_ref!(obj::wxDataViewModelBase)
     nothing
 end
 
+function get_ref_count(obj::wxDataViewModelBase)
+    return Int(KwxFFI.wxDataViewModel_GetRefCount(obj.ptr))
+end
+
+function is_list_model(obj::wxDataViewModelBase)
+    return KwxFFI.wxDataViewModel_IsListModel(obj.ptr) != 0
+end
+
+function is_virtual_list_model(obj::wxDataViewModelBase)
+    return KwxFFI.wxDataViewModel_IsVirtualListModel(obj.ptr) != 0
+end
+

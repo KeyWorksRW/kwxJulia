@@ -54,3 +54,42 @@ function get_accessible_description(obj::wxDataViewRendererBase)
     return _wx_take_wxstring(KwxFFI.wxDataViewRenderer_GetAccessibleDescription(obj.ptr))
 end
 
+function get_attr(obj::wxDataViewRendererBase)
+    return _wx_wrap(wxDataViewItemAttr, KwxFFI.wxDataViewRenderer_GetAttr(obj.ptr))
+end
+
+function get_enabled(obj::wxDataViewRendererBase)
+    return KwxFFI.wxDataViewRenderer_GetEnabled(obj.ptr) != 0
+end
+
+function set_state!(obj::wxDataViewRendererBase, state::Integer)
+    KwxFFI.wxDataViewRenderer_SetState(obj.ptr, Cint(state))
+    nothing
+end
+
+function is_custom_renderer(obj::wxDataViewRendererBase)
+    return KwxFFI.wxDataViewRenderer_IsCustomRenderer(obj.ptr) != 0
+end
+
+function is_compatible_variant_type(obj::wxDataViewRendererBase, variantType::AbstractString)
+    variantType_ws = wxString(variantType)
+    _result = try
+        KwxFFI.wxDataViewRenderer_IsCompatibleVariantType(obj.ptr, variantType_ws.ptr) != 0
+    finally
+        Base.delete!(variantType_ws)
+    end
+    return _result
+end
+
+function has_editor_ctrl(obj::wxDataViewRendererBase)
+    return KwxFFI.wxDataViewRenderer_HasEditorCtrl(obj.ptr) != 0
+end
+
+function get_size(obj::wxDataViewRendererBase)
+    return _wx_wrap(wxSize, KwxFFI.wxDataViewRenderer_GetSize(obj.ptr); owned = true)
+end
+
+function get_dc(obj::wxDataViewRendererBase)
+    return _wx_wrap(wxDC, KwxFFI.wxDataViewRenderer_GetDC(obj.ptr))
+end
+

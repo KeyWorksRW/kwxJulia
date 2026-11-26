@@ -83,18 +83,18 @@ function get_text(obj::wxPGCellBase)
 end
 
 function get_bitmap(obj::wxPGCellBase)
-    return _wx_wrap(wxBitmapBundle, KwxFFI.wxPGCell_GetBitmap(obj.ptr))
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxPGCell_GetBitmap(obj.ptr); owned = true)
 end
 
 function get_fg_col(obj::wxPGCellBase)
-    return _wx_wrap(wxColour, KwxFFI.wxPGCell_GetFgCol(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPGCell_GetFgCol(obj.ptr); owned = true)
 end
 
 function get_bg_col(obj::wxPGCellBase)
-    return _wx_wrap(wxColour, KwxFFI.wxPGCell_GetBgCol(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPGCell_GetBgCol(obj.ptr); owned = true)
 end
 
 function get_font(obj::wxPGCellBase)
-    return _wx_wrap(wxFont, KwxFFI.wxPGCell_GetFont(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxPGCell_GetFont(obj.ptr); owned = true)
 end
 

@@ -8,3 +8,11 @@ function get_new_dpi(obj::wxDPIChangedEvent)
     return _wx_wrap(wxSize, KwxFFI.wxDPIChangedEvent_GetNewDPI(obj.ptr); owned = true)
 end
 
+function scale_x(obj::wxDPIChangedEvent, x::Integer)
+    return Int(KwxFFI.wxDPIChangedEvent_ScaleX(obj.ptr, Cint(x)))
+end
+
+function scale_y(obj::wxDPIChangedEvent, y::Integer)
+    return Int(KwxFFI.wxDPIChangedEvent_ScaleY(obj.ptr, Cint(y)))
+end
+

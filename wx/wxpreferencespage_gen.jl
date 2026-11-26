@@ -38,3 +38,11 @@ function set_on_get_icon_result!(obj::wxPreferencesPageBase, bundle::Union{wxBit
     nothing
 end
 
+function get_icon(obj::wxPreferencesPageBase)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxPreferencesPage_GetIcon(obj.ptr); owned = true)
+end
+
+function get_large_icon(obj::wxPreferencesPageBase)
+    return _wx_wrap(wxBitmap, KwxFFI.wxPreferencesPage_GetLargeIcon(obj.ptr); owned = true)
+end
+

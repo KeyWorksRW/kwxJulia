@@ -10,3 +10,27 @@ function set_on_open_file!(obj::wxFileSystemHandlerBase, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function wxFileSystemHandler_GetMimeTypeFromExt(location::AbstractString)
+    location_ws = wxString(location)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxFileSystemHandler_GetMimeTypeFromExt(location_ws.ptr))
+    finally
+        Base.delete!(location_ws)
+    end
+    return _result
+end
+
+function find_first(obj::wxFileSystemHandlerBase, spec::AbstractString, flags::Integer)
+    spec_ws = wxString(spec)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxFileSystemHandler_FindFirst(obj.ptr, spec_ws.ptr, Cint(flags)))
+    finally
+        Base.delete!(spec_ws)
+    end
+    return _result
+end
+
+function find_next(obj::wxFileSystemHandlerBase)
+    return _wx_take_wxstring(KwxFFI.wxFileSystemHandler_FindNext(obj.ptr))
+end
+

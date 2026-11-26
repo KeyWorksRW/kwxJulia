@@ -35,3 +35,11 @@ function Base.delete!(obj::wxFlagsProperty)
     nothing
 end
 
+function get_item_count(obj::wxFlagsProperty)
+    return KwxFFI.wxFlagsProperty_GetItemCount(obj.ptr)
+end
+
+function get_label(obj::wxFlagsProperty, index::Integer)
+    return _wx_take_wxstring(KwxFFI.wxFlagsProperty_GetLabel(obj.ptr, Csize_t(index)))
+end
+

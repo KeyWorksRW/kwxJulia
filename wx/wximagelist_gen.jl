@@ -7,6 +7,13 @@ function wxImageList(width::Integer, height::Integer, mask::Bool, initialCount::
     return obj
 end
 
+function wxImageList()
+    ptr = KwxFFI.wxImageList_CreateDefault()
+    ptr == C_NULL && error("Failed to create wxImageList")
+    obj = wxImageList(ptr)
+    return obj
+end
+
 function add_bitmap(obj::wxImageList, bitmap::Union{wxBitmapBase, Nothing}, mask::Union{wxBitmapBase, Nothing})
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     mask_ptr = isnothing(mask) ? C_NULL : mask.ptr
@@ -67,5 +74,13 @@ end
 function replace_icon(obj::wxImageList, index::Integer, icon::Union{wxIcon, Nothing})
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     return KwxFFI.wxImageList_ReplaceIcon(obj.ptr, Cint(index), icon_ptr) != 0
+end
+
+function get_bitmap(obj::wxImageList, index::Integer)
+    return _wx_wrap(wxBitmap, KwxFFI.wxImageList_GetBitmap(obj.ptr, Cint(index)); owned = true)
+end
+
+function get_icon(obj::wxImageList, index::Integer)
+    return _wx_wrap(wxIcon, KwxFFI.wxImageList_GetIcon(obj.ptr, Cint(index)); owned = true)
 end
 

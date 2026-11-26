@@ -43,3 +43,7 @@ function is_ok(obj::wxPalette)
     return KwxFFI.wxPalette_IsOk(obj.ptr) != 0
 end
 
+function get_colours_count(obj::wxPalette)
+    return Int(KwxFFI.wxPalette_GetColoursCount(obj.ptr))
+end
+

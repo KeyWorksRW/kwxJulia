@@ -20,3 +20,20 @@ function Base.delete!(obj::wxRichTextXMLHandler)
     nothing
 end
 
+function wxRichTextXMLHandler_ClearNodeToClassMap()
+    KwxFFI.wxRichTextXMLHandler_ClearNodeToClassMap()
+    nothing
+end
+
+function wxRichTextXMLHandler_RegisterNodeName(nodeName::AbstractString, className::AbstractString)
+    nodeName_ws = wxString(nodeName)
+    className_ws = wxString(className)
+    try
+        KwxFFI.wxRichTextXMLHandler_RegisterNodeName(nodeName_ws.ptr, className_ws.ptr)
+    finally
+        Base.delete!(nodeName_ws)
+        Base.delete!(className_ws)
+    end
+    nothing
+end
+

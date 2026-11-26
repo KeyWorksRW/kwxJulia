@@ -30,7 +30,7 @@ function wxXmlResource_GetStyledTextCtrl(win::Union{wxWindow, Nothing}, strId::A
     return _result
 end
 
-function add_handler!(obj::wxXmlResource, handler::Union{wxEvtHandler, Nothing})
+function add_handler!(obj::wxXmlResource, handler::Union{wxXmlResourceHandlerBase, Nothing})
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     KwxFFI.wxXmlResource_AddHandler(obj.ptr, handler_ptr)
     nothing
@@ -63,10 +63,16 @@ function add_subclass_factory!(obj::wxXmlResource, factory::Ptr{Cvoid})
     nothing
 end
 
-function attach_unknown_control(obj::wxXmlResource, control::Union{wxControl, Nothing}, parent::Union{wxWindow, Nothing})
+function attach_unknown_control(obj::wxXmlResource, name::AbstractString, control::Union{wxWindow, Nothing}, parent::Union{wxWindow, Nothing})
+    name_ws = wxString(name)
     control_ptr = isnothing(control) ? C_NULL : control.ptr
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
-    return Int(KwxFFI.wxXmlResource_AttachUnknownControl(obj.ptr, control_ptr, parent_ptr))
+    _result = try
+        KwxFFI.wxXmlResource_AttachUnknownControl(obj.ptr, name_ws.ptr, control_ptr, parent_ptr) != 0
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
 end
 
 function clear_handlers!(obj::wxXmlResource)
@@ -115,7 +121,7 @@ function init_all_handlers!(obj::wxXmlResource)
     nothing
 end
 
-function insert_handler!(obj::wxXmlResource, handler::Union{wxEvtHandler, Nothing})
+function insert_handler!(obj::wxXmlResource, handler::Union{wxXmlResourceHandlerBase, Nothing})
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     KwxFFI.wxXmlResource_InsertHandler(obj.ptr, handler_ptr)
     nothing
@@ -625,5 +631,29 @@ end
 function set_flags!(obj::wxXmlResource, flags::Integer)
     KwxFFI.wxXmlResource_SetFlags(obj.ptr, Cint(flags))
     nothing
+end
+
+function enable_feature!(obj::wxXmlResource, feature::AbstractString)
+    feature_ws = wxString(feature)
+    try
+        KwxFFI.wxXmlResource_EnableFeature(obj.ptr, feature_ws.ptr)
+    finally
+        Base.delete!(feature_ws)
+    end
+    nothing
+end
+
+function get_resource_node(obj::wxXmlResource, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxXmlNode, KwxFFI.wxXmlResource_GetResourceNode(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function wxXmlResource_FindXRCIDById(numId::Integer)
+    return _wx_take_cstring(KwxFFI.wxXmlResource_FindXRCIDById(Cint(numId)))
 end
 

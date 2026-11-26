@@ -457,3 +457,15 @@ function set_tool_bitmap_bundle!(obj::wxAuiToolBar, tool_id::Integer, bitmap::Un
     nothing
 end
 
+function can_stretch(obj::wxAuiToolBar)
+    return KwxFFI.wxAuiToolBar_CanStretch(obj.ptr) != 0
+end
+
+function get_tool_text_direction(obj::wxAuiToolBar)
+    return Int(KwxFFI.wxAuiToolBar_GetToolTextDirection(obj.ptr))
+end
+
+function is_tool_text_vertical(obj::wxAuiToolBar)
+    return KwxFFI.wxAuiToolBar_IsToolTextVertical(obj.ptr) != 0
+end
+

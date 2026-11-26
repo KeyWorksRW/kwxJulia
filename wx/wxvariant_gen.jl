@@ -242,7 +242,7 @@ function set_object!(obj::wxVariant, value::Union{wxObject, Nothing})
     nothing
 end
 
-function set_array_string!(obj::wxVariant, value::Union{wxArrayString, Nothing})
+function set_array_string!(obj::wxVariant, value::Union{wxArrayStringBase, Nothing})
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxVariant_SetArrayString(obj.ptr, value_ptr)
     nothing
@@ -261,7 +261,7 @@ function get_wx_object_ptr(obj::wxVariant)
 end
 
 function get_array_string(obj::wxVariant)
-    return _wx_wrap(wxArrayString, KwxFFI.wxVariant_GetArrayString(obj.ptr))
+    return _wx_wrap(wxArrayString, KwxFFI.wxVariant_GetArrayString(obj.ptr); owned = true)
 end
 
 function get_count(obj::wxVariant)
@@ -308,16 +308,67 @@ function convert_to_bool(obj::wxVariant, value::Ref{Int32})
 end
 
 function item(obj::wxVariant, index::Integer)
-    return _wx_wrap(wxVariant, KwxFFI.wxVariant_Item(obj.ptr, Csize_t(index)))
+    return _wx_wrap(wxVariant, KwxFFI.wxVariant_Item(obj.ptr, Csize_t(index)); owned = true)
 end
 
 function get_font(obj::wxVariant)
-    return _wx_wrap(wxFont, KwxFFI.wxVariant_GetFont(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxVariant_GetFont(obj.ptr); owned = true)
+end
+
+function convert_to_char(obj::wxVariant, value::Ptr{Cvoid})
+    return KwxFFI.wxVariant_ConvertToChar(obj.ptr, value) != 0
+end
+
+function convert_to_int64(obj::wxVariant, value::Ref{Clonglong})
+    return GC.@preserve value KwxFFI.wxVariant_ConvertToInt64(obj.ptr, Base.unsafe_convert(Ptr{Clonglong}, value)) != 0
+end
+
+function convert_to_u_int64(obj::wxVariant, value::Ref{Clonglong})
+    return GC.@preserve value KwxFFI.wxVariant_ConvertToUInt64(obj.ptr, Base.unsafe_convert(Ptr{Clonglong}, value)) != 0
+end
+
+function convert_to_string(obj::wxVariant, value::AbstractString)
+    value_ws = wxString(value)
+    _result = try
+        KwxFFI.wxVariant_ConvertToString(obj.ptr, value_ws.ptr) != 0
+    finally
+        Base.delete!(value_ws)
+    end
+    return _result
+end
+
+function get_any(obj::wxVariant)
+    return _wx_wrap(wxAny, KwxFFI.wxVariant_GetAny(obj.ptr); owned = true)
+end
+
+function get_date_time(obj::wxVariant)
+    return _wx_wrap(wxDateTime, KwxFFI.wxVariant_GetDateTime(obj.ptr); owned = true)
+end
+
+function get_long_long(obj::wxVariant)
+    return Int64(KwxFFI.wxVariant_GetLongLong(obj.ptr))
+end
+
+function get_u_long_long(obj::wxVariant)
+    return Int64(KwxFFI.wxVariant_GetULongLong(obj.ptr))
+end
+
+function get_integer(obj::wxVariant)
+    return Int(KwxFFI.wxVariant_GetInteger(obj.ptr))
+end
+
+function unshare(obj::wxVariant)
+    return KwxFFI.wxVariant_Unshare(obj.ptr) != 0
+end
+
+function un_share!(obj::wxVariant)
+    KwxFFI.wxVariant_UnShare(obj.ptr)
+    nothing
 end
 
 function wxVariant_GetColourPropertyValue(variant::Union{wxVariant, Nothing})
     variant_ptr = isnothing(variant) ? C_NULL : variant.ptr
-    return _wx_wrap(wxColourPropertyValue, KwxFFI.wxVariant_GetColourPropertyValue(variant_ptr))
+    return _wx_wrap(wxColourPropertyValue, KwxFFI.wxVariant_GetColourPropertyValue(variant_ptr); owned = true)
 end
 
 function Base.delete!(obj::wxVariant)

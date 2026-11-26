@@ -47,7 +47,7 @@ function save_to(obj::wxVirtualFileDataObject, index::Integer, path::AbstractStr
     return _result
 end
 
-function save_all(obj::wxVirtualFileDataObject, dir::AbstractString, paths::Union{wxArrayString, Nothing})
+function save_all(obj::wxVirtualFileDataObject, dir::AbstractString, paths::Union{wxArrayStringBase, Nothing})
     dir_ws = wxString(dir)
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     _result = try
@@ -58,7 +58,7 @@ function save_all(obj::wxVirtualFileDataObject, dir::AbstractString, paths::Unio
     return _result
 end
 
-function save_all_to_temp_dir(obj::wxVirtualFileDataObject, paths::Union{wxArrayString, Nothing})
+function save_all_to_temp_dir(obj::wxVirtualFileDataObject, paths::Union{wxArrayStringBase, Nothing})
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     return KwxFFI.wxVirtualFileDataObject_SaveAllToTempDir(obj.ptr, paths_ptr) != 0
 end

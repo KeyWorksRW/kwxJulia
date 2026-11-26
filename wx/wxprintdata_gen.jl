@@ -7,6 +7,40 @@ function wxPrintData()
     return obj
 end
 
+function get_bin(obj::wxPrintData)
+    return Int(KwxFFI.wxPrintData_GetBin(obj.ptr))
+end
+
+function get_media(obj::wxPrintData)
+    return Int(KwxFFI.wxPrintData_GetMedia(obj.ptr))
+end
+
+function get_priv_data_len(obj::wxPrintData)
+    return Int(KwxFFI.wxPrintData_GetPrivDataLen(obj.ptr))
+end
+
+function is_ok(obj::wxPrintData)
+    return KwxFFI.wxPrintData_IsOk(obj.ptr) != 0
+end
+
+function is_orientation_reversed(obj::wxPrintData)
+    return KwxFFI.wxPrintData_IsOrientationReversed(obj.ptr) != 0
+end
+
+function ok(obj::wxPrintData)
+    return KwxFFI.wxPrintData_Ok(obj.ptr) != 0
+end
+
+function set_media!(obj::wxPrintData, media::Integer)
+    KwxFFI.wxPrintData_SetMedia(obj.ptr, Cint(media))
+    nothing
+end
+
+function set_orientation_reversed!(obj::wxPrintData, reversed::Bool)
+    KwxFFI.wxPrintData_SetOrientationReversed(obj.ptr, Cint(reversed))
+    nothing
+end
+
 function assign!(obj::wxPrintData, data::Union{wxPrintData, Nothing})
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxPrintData_Assign(obj.ptr, data_ptr)
@@ -150,8 +184,9 @@ function set_paper_size!(obj::wxPrintData, width::Integer, height::Integer)
     nothing
 end
 
-function set_preview_command!(obj::wxPrintData, command::Ptr{Cvoid})
-    KwxFFI.wxPrintData_SetPreviewCommand(obj.ptr, command)
+function set_preview_command!(obj::wxPrintData, command::Union{wxCommandBase, Nothing})
+    command_ptr = isnothing(command) ? C_NULL : command.ptr
+    KwxFFI.wxPrintData_SetPreviewCommand(obj.ptr, command_ptr)
     nothing
 end
 
@@ -160,8 +195,9 @@ function set_print_mode!(obj::wxPrintData, printMode::Integer)
     nothing
 end
 
-function set_printer_command!(obj::wxPrintData, command::Ptr{Cvoid})
-    KwxFFI.wxPrintData_SetPrinterCommand(obj.ptr, command)
+function set_printer_command!(obj::wxPrintData, command::Union{wxCommandBase, Nothing})
+    command_ptr = isnothing(command) ? C_NULL : command.ptr
+    KwxFFI.wxPrintData_SetPrinterCommand(obj.ptr, command_ptr)
     nothing
 end
 

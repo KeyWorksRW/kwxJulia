@@ -104,6 +104,10 @@ function use_app_info!(obj::wxStandardPaths, info::Integer)
     nothing
 end
 
+function uses_app_info(obj::wxStandardPaths, info::Integer)
+    return KwxFFI.wxStandardPaths_UsesAppInfo(obj.ptr, Cint(info)) != 0
+end
+
 function get_install_prefix(obj::wxStandardPaths)
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetInstallPrefix(obj.ptr))
 end

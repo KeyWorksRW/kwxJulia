@@ -138,3 +138,40 @@ function is_equal_to(obj::wxDateSpan, other::Union{wxDateSpan, Nothing})
     return KwxFFI.wxDateSpan_IsEqualTo(obj.ptr, other_ptr) != 0
 end
 
+function wxDateSpan_Day()
+    return _wx_wrap(wxDateSpan, KwxFFI.wxDateSpan_Day(); owned = true)
+end
+
+function wxDateSpan_Days(days::Integer)
+    return _wx_wrap(wxDateSpan, KwxFFI.wxDateSpan_Days(Cint(days)); owned = true)
+end
+
+function wxDateSpan_Month()
+    return _wx_wrap(wxDateSpan, KwxFFI.wxDateSpan_Month(); owned = true)
+end
+
+function wxDateSpan_Months(months::Integer)
+    return _wx_wrap(wxDateSpan, KwxFFI.wxDateSpan_Months(Cint(months)); owned = true)
+end
+
+function wxDateSpan_Week()
+    return _wx_wrap(wxDateSpan, KwxFFI.wxDateSpan_Week(); owned = true)
+end
+
+function wxDateSpan_Weeks(weeks::Integer)
+    return _wx_wrap(wxDateSpan, KwxFFI.wxDateSpan_Weeks(Cint(weeks)); owned = true)
+end
+
+function wxDateSpan_Year()
+    return _wx_wrap(wxDateSpan, KwxFFI.wxDateSpan_Year(); owned = true)
+end
+
+function wxDateSpan_Years(years::Integer)
+    return _wx_wrap(wxDateSpan, KwxFFI.wxDateSpan_Years(Cint(years)); owned = true)
+end
+
+function neg!(obj::wxDateSpan)
+    KwxFFI.wxDateSpan_Neg(obj.ptr)
+    nothing
+end
+

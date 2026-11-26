@@ -101,3 +101,58 @@ function transfer_data_from_window(obj::wxRichTextFormattingDialogBase)
     return KwxFFI.wxRichTextFormattingDialog_TransferDataFromWindow(obj.ptr) != 0
 end
 
+function add_page_id!(obj::wxRichTextFormattingDialogBase, id::Integer)
+    KwxFFI.wxRichTextFormattingDialog_AddPageId(obj.ptr, Cint(id))
+    nothing
+end
+
+function wxRichTextFormattingDialog_GetColourData(ref::Union{wxColourData, Nothing})
+    ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
+    KwxFFI.wxRichTextFormattingDialog_GetColourData(ref_ptr)
+    nothing
+end
+
+function get_image_count(obj::wxRichTextFormattingDialogBase)
+    return Int(KwxFFI.wxRichTextFormattingDialog_GetImageCount(obj.ptr))
+end
+
+function get_image_list(obj::wxRichTextFormattingDialogBase)
+    return _wx_wrap(wxImageList, KwxFFI.wxRichTextFormattingDialog_GetImageList(obj.ptr))
+end
+
+function wxRichTextFormattingDialog_GetLastPage()
+    return Int(KwxFFI.wxRichTextFormattingDialog_GetLastPage())
+end
+
+function wxRichTextFormattingDialog_GetRestoreLastPage()
+    return Int(KwxFFI.wxRichTextFormattingDialog_GetRestoreLastPage())
+end
+
+function has_images(obj::wxRichTextFormattingDialogBase)
+    return KwxFFI.wxRichTextFormattingDialog_HasImages(obj.ptr) != 0
+end
+
+function wxRichTextFormattingDialog_SetLastPage(lastPage::Integer)
+    KwxFFI.wxRichTextFormattingDialog_SetLastPage(Cint(lastPage))
+    nothing
+end
+
+function wxRichTextFormattingDialog_SetRestoreLastPage(restore::Bool)
+    KwxFFI.wxRichTextFormattingDialog_SetRestoreLastPage(Cint(restore))
+    nothing
+end
+
+function wxRichTextFormattingDialog_SetShowToolTips(show::Bool)
+    KwxFFI.wxRichTextFormattingDialog_SetShowToolTips(Cint(show))
+    nothing
+end
+
+function wxRichTextFormattingDialog_ShowToolTips()
+    return KwxFFI.wxRichTextFormattingDialog_ShowToolTips() != 0
+end
+
+function take_ownership!(obj::wxRichTextFormattingDialogBase)
+    KwxFFI.wxRichTextFormattingDialog_TakeOwnership(obj.ptr)
+    nothing
+end
+

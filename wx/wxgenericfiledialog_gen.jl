@@ -122,3 +122,51 @@ function Base.delete!(obj::wxGenericFileDialog)
     nothing
 end
 
+function get_extra_control(obj::wxGenericFileDialog)
+    return _wx_ref(wxWindow, KwxFFI.wxGenericFileDialog_GetExtraControl(obj.ptr))
+end
+
+function has_fd_flag(obj::wxGenericFileDialog, flag::Integer)
+    return KwxFFI.wxGenericFileDialog_HasFdFlag(obj.ptr, Cint(flag)) != 0
+end
+
+function set_filter_index_from_ext!(obj::wxGenericFileDialog, ext::AbstractString)
+    ext_ws = wxString(ext)
+    try
+        KwxFFI.wxGenericFileDialog_SetFilterIndexFromExt(obj.ptr, ext_ws.ptr)
+    finally
+        Base.delete!(ext_ws)
+    end
+    nothing
+end
+
+function wxGenericFileDialog_AppendExtension(filePath::AbstractString, extensionList::AbstractString)
+    filePath_ws = wxString(filePath)
+    extensionList_ws = wxString(extensionList)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxGenericFileDialog_AppendExtension(filePath_ws.ptr, extensionList_ws.ptr))
+    finally
+        Base.delete!(filePath_ws)
+        Base.delete!(extensionList_ws)
+    end
+    return _result
+end
+
+function add_shortcut(obj::wxGenericFileDialog, directory::AbstractString, flags::Integer)
+    directory_ws = wxString(directory)
+    _result = try
+        KwxFFI.wxGenericFileDialog_AddShortcut(obj.ptr, directory_ws.ptr, Cint(flags)) != 0
+    finally
+        Base.delete!(directory_ws)
+    end
+    return _result
+end
+
+function get_currently_selected_filter_index(obj::wxGenericFileDialog)
+    return Int(KwxFFI.wxGenericFileDialog_GetCurrentlySelectedFilterIndex(obj.ptr))
+end
+
+function supports_extra_control(obj::wxGenericFileDialog)
+    return KwxFFI.wxGenericFileDialog_SupportsExtraControl(obj.ptr) != 0
+end
+

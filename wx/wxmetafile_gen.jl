@@ -43,3 +43,23 @@ function get_size(obj::wxMetafile)
     return _wx_wrap(wxSize, KwxFFI.wxMetafile_GetSize(obj.ptr); owned = true)
 end
 
+function is_null(obj::wxMetafile)
+    return KwxFFI.wxMetafile_IsNull(obj.ptr) != 0
+end
+
+function ok(obj::wxMetafile)
+    return KwxFFI.wxMetafile_Ok(obj.ptr) != 0
+end
+
+function is_free(obj::wxMetafile)
+    return KwxFFI.wxMetafile_IsFree(obj.ptr) != 0
+end
+
+function realize_resource(obj::wxMetafile)
+    return KwxFFI.wxMetafile_RealizeResource(obj.ptr) != 0
+end
+
+function get_resource_handle(obj::wxMetafile)
+    return KwxFFI.wxMetafile_GetResourceHandle(obj.ptr)
+end
+

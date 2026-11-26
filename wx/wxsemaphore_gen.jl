@@ -25,3 +25,11 @@ function post(obj::wxSemaphore)
     return Int(KwxFFI.wxSemaphore_Post(obj.ptr))
 end
 
+function is_ok(obj::wxSemaphore)
+    return KwxFFI.wxSemaphore_IsOk(obj.ptr) != 0
+end
+
+function try_wait(obj::wxSemaphore)
+    return Int(KwxFFI.wxSemaphore_TryWait(obj.ptr))
+end
+

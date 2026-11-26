@@ -14,6 +14,38 @@ function wxSpinCtrl(parent::Union{wxWindow, Nothing}, id::Integer, text::Abstrac
     return obj
 end
 
+function get_range!(obj::wxSpinCtrl, minVal::Ref{Int32}, maxVal::Ref{Int32})
+    GC.@preserve minVal maxVal KwxFFI.wxSpinCtrl_GetRange(obj.ptr, Base.unsafe_convert(Ptr{Cint}, minVal), Base.unsafe_convert(Ptr{Cint}, maxVal))
+    nothing
+end
+
+function is_vertical(obj::wxSpinCtrl)
+    return KwxFFI.wxSpinCtrl_IsVertical(obj.ptr) != 0
+end
+
+function get_increment(obj::wxSpinCtrl)
+    return Int(KwxFFI.wxSpinCtrl_GetIncrement(obj.ptr))
+end
+
+function set_min!(obj::wxSpinCtrl, minVal::Integer)
+    KwxFFI.wxSpinCtrl_SetMin(obj.ptr, Cint(minVal))
+    nothing
+end
+
+function set_max!(obj::wxSpinCtrl, maxVal::Integer)
+    KwxFFI.wxSpinCtrl_SetMax(obj.ptr, Cint(maxVal))
+    nothing
+end
+
+function set_selection!(obj::wxSpinCtrl, from::Integer, to::Integer)
+    KwxFFI.wxSpinCtrl_SetSelection(obj.ptr, Clong(from), Clong(to))
+    nothing
+end
+
+function get_text_value(obj::wxSpinCtrl)
+    return _wx_take_cstring(KwxFFI.wxSpinCtrl_GetTextValue(obj.ptr))
+end
+
 function get_base(obj::wxSpinCtrl)
     return Int(KwxFFI.wxSpinCtrl_GetBase(obj.ptr))
 end

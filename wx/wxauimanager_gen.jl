@@ -45,8 +45,8 @@ function get_art_provider(obj::wxAuiManager)
     return _wx_wrap(wxAuiDockArt, KwxFFI.wxAuiManager_GetArtProvider(obj.ptr))
 end
 
-function get_dock_size_constraint!(obj::wxAuiManager, arg::Integer)
-    KwxFFI.wxAuiManager_GetDockSizeConstraint(obj.ptr, Cint(arg))
+function get_dock_size_constraint!(obj::wxAuiManager, widthPct::Ref{Float64}, heightPct::Ref{Float64})
+    GC.@preserve widthPct heightPct KwxFFI.wxAuiManager_GetDockSizeConstraint(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, widthPct), Base.unsafe_convert(Ptr{Cdouble}, heightPct))
     nothing
 end
 
@@ -261,5 +261,9 @@ function update_hint!(obj::wxAuiManager, rect::Union{wxRect, Nothing})
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
     KwxFFI.wxAuiManager_UpdateHint(obj.ptr, rect_ptr)
     nothing
+end
+
+function get_min_pane_size(obj::wxAuiManager)
+    return _wx_wrap(wxSize, KwxFFI.wxAuiManager_GetMinPaneSize(obj.ptr); owned = true)
 end
 

@@ -438,10 +438,10 @@ function wxUnusedVar(value::Ptr{Cvoid})
         (Ptr{Cvoid},),
         value)
 end
-function wxGetSingleChoiceIndex(message::Ptr{Cvoid}, caption::Ptr{Cvoid}, choices::Ptr{Cvoid}, count::Cint, parent::Ptr{Cvoid})
+function wxGetSingleChoiceIndex(message::Ptr{Cvoid}, caption::Ptr{Cvoid}, count::Cint, choices::Ptr{Cvoid}, parent::Ptr{Cvoid})
     ccall((:wxGetSingleChoiceIndex, libkwxFFI), Cint,
-        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}, Cint, Ptr{Cvoid}),
-        message, caption, choices, count, parent)
+        (Ptr{Cvoid}, Ptr{Cvoid}, Cint, Ptr{Cvoid}, Ptr{Cvoid}),
+        message, caption, count, choices, parent)
 end
 function wxGetSingleChoiceIndexArray(message::Ptr{Cvoid}, caption::Ptr{Cvoid}, choices::Ptr{Cvoid}, parent::Ptr{Cvoid})
     ccall((:wxGetSingleChoiceIndexArray, libkwxFFI), Cint,
@@ -585,6 +585,17 @@ function wxGetTranslation(str::Ptr{Cvoid})
         (Ptr{Cvoid},),
         str)
 end
+function wxGetTranslationInContext(str::Ptr{Cvoid}, domain::Ptr{Cvoid}, context::Ptr{Cvoid})
+    ccall((:wxGetTranslationInContext, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
+        str, domain, context)
+end
+function wxGetTranslationPlural(str1::Ptr{Cvoid}, str2::Ptr{Cvoid}, n::Cint, domain::Ptr{Cvoid}, context::Ptr{Cvoid})
+    ccall((:wxGetTranslationPlural, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Ptr{Cvoid}, Cint, Ptr{Cvoid}, Ptr{Cvoid}),
+        str1, str2, n, domain, context)
+end
+kwxGetCLocaleName() = ccall((:kwxGetCLocaleName, libkwxFFI), Ptr{Cchar}, ())
 wxGetZlibVersionInfo() = ccall((:wxGetZlibVersionInfo, libkwxFFI), Ptr{Cvoid}, ())
 wxGet_wxConvLibc() = ccall((:wxGet_wxConvLibc, libkwxFFI), Ptr{Cvoid}, ())
 wxGet_wxConvLocal() = ccall((:wxGet_wxConvLocal, libkwxFFI), Ptr{Cvoid}, ())
@@ -941,6 +952,26 @@ function kwxConsoleCheckBuildOptions(componentName::Cstring)
         (Cstring,),
         componentName)
 end
+function kwxPanelScrollWindowBase(pObject::Ptr{Cvoid})
+    ccall((:kwxPanelScrollWindowBase, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function kwxScrolledWindowScrollWindowBase(pObject::Ptr{Cvoid})
+    ccall((:kwxScrolledWindowScrollWindowBase, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function kwxDialogOnTransferDataFromWindowBase(pObject::Ptr{Cvoid})
+    ccall((:kwxDialogOnTransferDataFromWindowBase, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function kwxDialogOnTransferDataToWindowBase(pObject::Ptr{Cvoid})
+    ccall((:kwxDialogOnTransferDataToWindowBase, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
 function wxPrintf(text::Ptr{Cvoid})
     ccall((:wxPrintf, libkwxFFI), Cint,
         (Ptr{Cvoid},),
@@ -955,6 +986,73 @@ kwxMessageOutputUseStderr() = ccall((:kwxMessageOutputUseStderr, libkwxFFI), Cvo
 kwxMessageOutputUseStdout() = ccall((:kwxMessageOutputUseStdout, libkwxFFI), Cvoid, ())
 kwxMessageOutputReset() = ccall((:kwxMessageOutputReset, libkwxFFI), Cvoid, ())
 kwxLogUseStderr() = ccall((:kwxLogUseStderr, libkwxFFI), Cvoid, ())
+function expSetAssertMode(mode::Cint)
+    ccall((:expSetAssertMode, libkwxFFI), Cvoid,
+        (Cint,),
+        mode)
+end
+expTakeAssertReport() = ccall((:expTakeAssertReport, libkwxFFI), Ptr{Cchar}, ())
+expTriggerAssertForTest() = ccall((:expTriggerAssertForTest, libkwxFFI), Cvoid, ())
+function kwxLogRedirectToTextCtrl(text::Ptr{Cvoid})
+    ccall((:kwxLogRedirectToTextCtrl, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid},),
+        text)
+end
+function kwxLogRestoreActiveTarget(previous::Ptr{Cvoid})
+    ccall((:kwxLogRestoreActiveTarget, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        previous)
+end
+function wxLogError(msg::Ptr{Cvoid})
+    ccall((:wxLogError, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        msg)
+end
+function wxLogWarning(msg::Ptr{Cvoid})
+    ccall((:wxLogWarning, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        msg)
+end
+function wxLogMessage(msg::Ptr{Cvoid})
+    ccall((:wxLogMessage, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        msg)
+end
+function wxLogInfo(msg::Ptr{Cvoid})
+    ccall((:wxLogInfo, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        msg)
+end
+function wxLogVerbose(msg::Ptr{Cvoid})
+    ccall((:wxLogVerbose, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        msg)
+end
+function wxLogSysError(msg::Ptr{Cvoid})
+    ccall((:wxLogSysError, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        msg)
+end
+function wxLogSysErrorCode(error_code::Culong, msg::Ptr{Cvoid})
+    ccall((:wxLogSysErrorCode, libkwxFFI), Cvoid,
+        (Culong, Ptr{Cvoid}),
+        error_code, msg)
+end
+function wxLogStatus(msg::Ptr{Cvoid})
+    ccall((:wxLogStatus, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        msg)
+end
+function wxLogStatusFrame(frame::Ptr{Cvoid}, msg::Ptr{Cvoid})
+    ccall((:wxLogStatusFrame, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        frame, msg)
+end
+function wxLogFatalError(msg::Ptr{Cvoid})
+    ccall((:wxLogFatalError, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        msg)
+end
 function wxBase64EncodeBuffer(source::Ptr{Cvoid}, src_length::Csize_t)
     ccall((:wxBase64EncodeBuffer, libkwxFFI), Ptr{Cvoid},
         (Ptr{Cvoid}, Csize_t),

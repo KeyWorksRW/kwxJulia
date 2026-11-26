@@ -49,14 +49,14 @@ function add_as_sorted(obj::wxPGChoices, label::AbstractString, value::Integer)
     return _result
 end
 
-function add_strings!(obj::wxPGChoices, labels::Union{wxArrayString, Nothing}, values::Union{wxArrayInt, Nothing})
+function add_strings!(obj::wxPGChoices, labels::Union{wxArrayStringBase, Nothing}, values::Union{wxArrayInt, Nothing})
     labels_ptr = isnothing(labels) ? C_NULL : labels.ptr
     values_ptr = isnothing(values) ? C_NULL : values.ptr
     KwxFFI.wxPGChoices_AddStrings(obj.ptr, labels_ptr, values_ptr)
     nothing
 end
 
-function set!(obj::wxPGChoices, labels::Union{wxArrayString, Nothing}, values::Union{wxArrayInt, Nothing})
+function set!(obj::wxPGChoices, labels::Union{wxArrayStringBase, Nothing}, values::Union{wxArrayInt, Nothing})
     labels_ptr = isnothing(labels) ? C_NULL : labels.ptr
     values_ptr = isnothing(values) ? C_NULL : values.ptr
     KwxFFI.wxPGChoices_Set(obj.ptr, labels_ptr, values_ptr)
@@ -93,5 +93,13 @@ end
 
 function Base.copy(obj::wxPGChoices)
     return _wx_wrap(wxPGChoices, KwxFFI.wxPGChoices_Copy(obj.ptr))
+end
+
+function get_id(obj::wxPGChoices)
+    return KwxFFI.wxPGChoices_GetId(obj.ptr)
+end
+
+function get_labels(obj::wxPGChoices)
+    return _wx_wrap(wxArrayString, KwxFFI.wxPGChoices_GetLabels(obj.ptr); owned = true)
 end
 

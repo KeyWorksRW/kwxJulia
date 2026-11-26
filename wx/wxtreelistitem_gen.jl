@@ -21,3 +21,8 @@ function clone(obj::wxTreeListItem)
     return _wx_wrap(wxTreeListItem, KwxFFI.wxTreeListItem_Clone(obj.ptr))
 end
 
+function unset!(obj::wxTreeListItem)
+    KwxFFI.wxTreeListItem_Unset(obj.ptr)
+    nothing
+end
+

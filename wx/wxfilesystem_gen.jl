@@ -76,3 +76,32 @@ function wxFileSystem_AddHandler(handler::Ptr{Cvoid})
     nothing
 end
 
+function find_file_in_path(obj::wxFileSystem, pStr::AbstractString, path::AbstractString, file::AbstractString)
+    pStr_ws = wxString(pStr)
+    path_ws = wxString(path)
+    file_ws = wxString(file)
+    _result = try
+        KwxFFI.wxFileSystem_FindFileInPath(obj.ptr, pStr_ws.ptr, path_ws.ptr, file_ws.ptr) != 0
+    finally
+        Base.delete!(pStr_ws)
+        Base.delete!(path_ws)
+        Base.delete!(file_ws)
+    end
+    return _result
+end
+
+function wxFileSystem_CleanUpHandlers()
+    KwxFFI.wxFileSystem_CleanUpHandlers()
+    nothing
+end
+
+function wxFileSystem_HasHandlerForPath(location::AbstractString)
+    location_ws = wxString(location)
+    _result = try
+        KwxFFI.wxFileSystem_HasHandlerForPath(location_ws.ptr) != 0
+    finally
+        Base.delete!(location_ws)
+    end
+    return _result
+end
+

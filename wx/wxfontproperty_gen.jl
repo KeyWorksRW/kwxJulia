@@ -21,3 +21,9 @@ function Base.delete!(obj::wxFontProperty)
     nothing
 end
 
+function child_changed(obj::wxFontProperty, thisValue::Union{wxVariant, Nothing}, childIndex::Integer, childValue::Union{wxVariant, Nothing})
+    thisValue_ptr = isnothing(thisValue) ? C_NULL : thisValue.ptr
+    childValue_ptr = isnothing(childValue) ? C_NULL : childValue.ptr
+    return _wx_wrap(wxVariant, KwxFFI.wxFontProperty_ChildChanged(obj.ptr, thisValue_ptr, Cint(childIndex), childValue_ptr); owned = true)
+end
+

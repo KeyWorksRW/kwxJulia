@@ -86,7 +86,7 @@ end
 function wxFileName_DirName(dir::AbstractString, format::Integer)
     dir_ws = wxString(dir)
     _result = try
-        _wx_wrap(wxFileName, KwxFFI.wxFileName_DirName(dir_ws.ptr, Cint(format)))
+        _wx_wrap(wxFileName, KwxFFI.wxFileName_DirName(dir_ws.ptr, Cint(format)); owned = true)
     finally
         Base.delete!(dir_ws)
     end
@@ -96,7 +96,7 @@ end
 function wxFileName_FileName(file::AbstractString, format::Integer)
     file_ws = wxString(file)
     _result = try
-        _wx_wrap(wxFileName, KwxFFI.wxFileName_FileName(file_ws.ptr, Cint(format)))
+        _wx_wrap(wxFileName, KwxFFI.wxFileName_FileName(file_ws.ptr, Cint(format)); owned = true)
     finally
         Base.delete!(file_ws)
     end
@@ -106,7 +106,7 @@ end
 function wxFileName_URLToFileName(url::AbstractString)
     url_ws = wxString(url)
     _result = try
-        _wx_wrap(wxFileName, KwxFFI.wxFileName_URLToFileName(url_ws.ptr))
+        _wx_wrap(wxFileName, KwxFFI.wxFileName_URLToFileName(url_ws.ptr); owned = true)
     finally
         Base.delete!(url_ws)
     end
@@ -430,7 +430,7 @@ function dont_follow_link!(obj::wxFileName)
 end
 
 function resolve_link(obj::wxFileName)
-    return _wx_wrap(wxFileName, KwxFFI.wxFileName_ResolveLink(obj.ptr))
+    return _wx_wrap(wxFileName, KwxFFI.wxFileName_ResolveLink(obj.ptr); owned = true)
 end
 
 function Base.mkdir(obj::wxFileName, perm::Integer, flags::Integer)
@@ -457,7 +457,7 @@ function get_times(obj::wxFileName, access_time::Union{wxDateTime, Nothing}, mod
 end
 
 function get_modification_time(obj::wxFileName)
-    return _wx_wrap(wxDateTime, KwxFFI.wxFileName_GetModificationTime(obj.ptr))
+    return _wx_wrap(wxDateTime, KwxFFI.wxFileName_GetModificationTime(obj.ptr); owned = true)
 end
 
 function get_size(obj::wxFileName)
@@ -632,5 +632,71 @@ end
 
 function wxFileName_IsCaseSensitive(format::Integer)
     return KwxFFI.wxFileName_IsCaseSensitive(Cint(format)) != 0
+end
+
+function assign_temp_file_name!(obj::wxFileName, prefix::AbstractString)
+    prefix_ws = wxString(prefix)
+    try
+        KwxFFI.wxFileName_AssignTempFileName(obj.ptr, prefix_ws.ptr)
+    finally
+        Base.delete!(prefix_ws)
+    end
+    nothing
+end
+
+function assign_temp_dir_name!(obj::wxFileName, prefix::AbstractString)
+    prefix_ws = wxString(prefix)
+    try
+        KwxFFI.wxFileName_AssignTempDirName(obj.ptr, prefix_ws.ptr)
+    finally
+        Base.delete!(prefix_ws)
+    end
+    nothing
+end
+
+function get_short_path(obj::wxFileName)
+    return _wx_take_cstring(KwxFFI.wxFileName_GetShortPath(obj.ptr))
+end
+
+function get_long_path(obj::wxFileName)
+    return _wx_take_cstring(KwxFFI.wxFileName_GetLongPath(obj.ptr))
+end
+
+function get_shortcut_target(obj::wxFileName, shortcut_path::AbstractString, target_filename::AbstractString, arguments::AbstractString)
+    shortcut_path_ws = wxString(shortcut_path)
+    target_filename_ws = wxString(target_filename)
+    arguments_ws = wxString(arguments)
+    _result = try
+        KwxFFI.wxFileName_GetShortcutTarget(obj.ptr, shortcut_path_ws.ptr, target_filename_ws.ptr, arguments_ws.ptr) != 0
+    finally
+        Base.delete!(shortcut_path_ws)
+        Base.delete!(target_filename_ws)
+        Base.delete!(arguments_ws)
+    end
+    return _result
+end
+
+function wxFileName_GetSizeForPath(file::AbstractString)
+    file_ws = wxString(file)
+    _result = try
+        Int64(KwxFFI.wxFileName_GetSizeForPath(file_ws.ptr))
+    finally
+        Base.delete!(file_ws)
+    end
+    return _result
+end
+
+function wxFileName_GetVolumeString(drive::Integer, flags::Integer)
+    return _wx_take_cstring(KwxFFI.wxFileName_GetVolumeString(Cint(drive), Cint(flags)))
+end
+
+function wxFileName_SetCwd(cwd_path::AbstractString)
+    cwd_path_ws = wxString(cwd_path)
+    _result = try
+        KwxFFI.wxFileName_SetCwd(cwd_path_ws.ptr) != 0
+    finally
+        Base.delete!(cwd_path_ws)
+    end
+    return _result
 end
 

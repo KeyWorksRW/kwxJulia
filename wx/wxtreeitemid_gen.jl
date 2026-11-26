@@ -37,3 +37,7 @@ function is_ok(obj::wxTreeItemId)
     return KwxFFI.wxTreeItemId_IsOk(obj.ptr) != 0
 end
 
+function get_id(obj::wxTreeItemId)
+    return KwxFFI.wxTreeItemId_GetID(obj.ptr)
+end
+

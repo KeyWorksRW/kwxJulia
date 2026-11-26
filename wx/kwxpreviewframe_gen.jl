@@ -10,7 +10,7 @@ function kwxPreviewFrame(pObject::Ptr{Cvoid}, init::Ptr{Cvoid}, createCanvas::Pt
 end
 
 function get_control_bar(obj::kwxPreviewFrame)
-    return KwxFFI.kwxPreviewFrame_GetControlBar(obj.ptr)
+    return _wx_wrap(wxPreviewControlBar, KwxFFI.kwxPreviewFrame_GetControlBar(obj.ptr))
 end
 
 function get_preview_canvas(obj::kwxPreviewFrame)

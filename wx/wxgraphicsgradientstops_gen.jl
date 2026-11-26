@@ -20,7 +20,7 @@ function get_count(obj::wxGraphicsGradientStops)
 end
 
 function get_start_colour(obj::wxGraphicsGradientStops)
-    return _wx_wrap(wxColour, KwxFFI.wxGraphicsGradientStops_GetStartColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxGraphicsGradientStops_GetStartColour(obj.ptr); owned = true)
 end
 
 function set_start_colour!(obj::wxGraphicsGradientStops, colour::Union{wxColour, Nothing})
@@ -30,7 +30,7 @@ function set_start_colour!(obj::wxGraphicsGradientStops, colour::Union{wxColour,
 end
 
 function get_end_colour(obj::wxGraphicsGradientStops)
-    return _wx_wrap(wxColour, KwxFFI.wxGraphicsGradientStops_GetEndColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxGraphicsGradientStops_GetEndColour(obj.ptr); owned = true)
 end
 
 function set_end_colour!(obj::wxGraphicsGradientStops, colour::Union{wxColour, Nothing})

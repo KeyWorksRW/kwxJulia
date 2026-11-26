@@ -10,3 +10,154 @@ function set_on_get_version!(obj::wxRendererNativeBase, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function draw_header_button(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer, sortArrow::Integer, params::Union{wxHeaderButtonParams, Nothing})
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    params_ptr = isnothing(params) ? C_NULL : params.ptr
+    return Int(KwxFFI.wxRendererNative_DrawHeaderButton(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags), Cint(sortArrow), params_ptr))
+end
+
+function get_header_button_height(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing})
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    return Int(KwxFFI.wxRendererNative_GetHeaderButtonHeight(obj.ptr, win_ptr))
+end
+
+function draw_tree_item_button!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.wxRendererNative_DrawTreeItemButton(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
+    nothing
+end
+
+function draw_check_box!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.wxRendererNative_DrawCheckBox(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
+    nothing
+end
+
+function draw_check_mark!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.wxRendererNative_DrawCheckMark(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
+    nothing
+end
+
+function get_check_box_size(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    return _wx_wrap(wxSize, KwxFFI.wxRendererNative_GetCheckBoxSize(obj.ptr, win_ptr, Cint(flags)); owned = true)
+end
+
+function get_check_mark_size(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing})
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    return _wx_wrap(wxSize, KwxFFI.wxRendererNative_GetCheckMarkSize(obj.ptr, win_ptr); owned = true)
+end
+
+function get_expander_size(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing})
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    return _wx_wrap(wxSize, KwxFFI.wxRendererNative_GetExpanderSize(obj.ptr, win_ptr); owned = true)
+end
+
+function draw_collapse_button!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.wxRendererNative_DrawCollapseButton(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
+    nothing
+end
+
+function get_collapse_button_size(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Ptr{Cvoid})
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    return _wx_wrap(wxSize, KwxFFI.wxRendererNative_GetCollapseButtonSize(obj.ptr, win_ptr, dc); owned = true)
+end
+
+function draw_item_selection_rect!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.wxRendererNative_DrawItemSelectionRect(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
+    nothing
+end
+
+function draw_choice!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.wxRendererNative_DrawChoice(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
+    nothing
+end
+
+function draw_text_ctrl!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.wxRendererNative_DrawTextCtrl(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
+    nothing
+end
+
+function draw_radio_bitmap!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.wxRendererNative_DrawRadioBitmap(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
+    nothing
+end
+
+function draw_title_bar_bitmap!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, button::Integer, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.wxRendererNative_DrawTitleBarBitmap(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(button), Cint(flags))
+    nothing
+end
+
+function draw_gauge!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, value::Integer, maxValue::Integer, flags::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.wxRendererNative_DrawGauge(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(value), Cint(maxValue), Cint(flags))
+    nothing
+end
+
+function draw_item_text!(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, text::AbstractString, left::Integer, top::Integer, width::Integer, height::Integer, align::Integer, flags::Integer, ellipsizeMode::Integer)
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxRendererNative_DrawItemText(obj.ptr, win_ptr, dc_ptr, text_ws.ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(align), Cint(flags), Cint(ellipsizeMode))
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function wxRendererNative_Get()
+    return _wx_wrap(wxRendererNative, KwxFFI.wxRendererNative_Get())
+end
+
+function wxRendererNative_GetGeneric()
+    return _wx_wrap(wxRendererNative, KwxFFI.wxRendererNative_GetGeneric())
+end
+
+function wxRendererNative_GetDefault()
+    return _wx_wrap(wxRendererNative, KwxFFI.wxRendererNative_GetDefault())
+end
+
+function wxRendererNative_Load(name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxRendererNative, KwxFFI.wxRendererNative_Load(name_ws.ptr); owned = true)
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function wxRendererNative_Set(renderer::Union{wxRendererNativeBase, Nothing})
+    renderer_ptr = isnothing(renderer) ? C_NULL : renderer.ptr
+    return _wx_wrap(wxRendererNative, KwxFFI.wxRendererNative_Set(renderer_ptr); owned = true)
+end
+
+function Base.delete!(obj::wxRendererNativeBase)
+    KwxFFI.wxRendererNative_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+function get_version(obj::wxRendererNativeBase)
+    return _wx_wrap(wxRendererVersion, KwxFFI.wxRendererNative_GetVersion(obj.ptr); owned = true)
+end
+

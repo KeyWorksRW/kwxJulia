@@ -58,6 +58,53 @@ function wxMenu_LockAccels(locked::Bool)
     nothing
 end
 
+function find_accel(obj::wxMenu, id::Integer)
+    return Int(KwxFFI.wxMenu_FindAccel(obj.ptr, Cint(id)))
+end
+
+function get_accel_count(obj::wxMenu)
+    return Int(KwxFFI.wxMenu_GetAccelCount(obj.ptr))
+end
+
+function get_client_object(obj::wxMenu)
+    return _wx_wrap(wxClientData, KwxFFI.wxMenu_GetClientObject(obj.ptr))
+end
+
+function get_h_menu(obj::wxMenu)
+    return KwxFFI.wxMenu_GetHMenu(obj.ptr)
+end
+
+function get_max_accel_width(obj::wxMenu)
+    return Int(KwxFFI.wxMenu_GetMaxAccelWidth(obj.ptr))
+end
+
+function has_accels(obj::wxMenu)
+    return KwxFFI.wxMenu_HasAccels(obj.ptr) != 0
+end
+
+function is_unlinked(obj::wxMenu)
+    return KwxFFI.wxMenu_IsUnlinked(obj.ptr) != 0
+end
+
+function reset_max_accel_width!(obj::wxMenu)
+    KwxFFI.wxMenu_ResetMaxAccelWidth(obj.ptr)
+    nothing
+end
+
+function send_event(obj::wxMenu, itemid::Integer, checked::Integer)
+    return KwxFFI.wxMenu_SendEvent(obj.ptr, Cint(itemid), Cint(checked)) != 0
+end
+
+function wxMenu_New(title::AbstractString, style::Integer)
+    title_ws = wxString(title)
+    _result = try
+        _wx_wrap(wxMenu, KwxFFI.wxMenu_New(title_ws.ptr, Cint(style)); owned = true)
+    finally
+        Base.delete!(title_ws)
+    end
+    return _result
+end
+
 function Base.append!(obj::wxMenu, id::Integer, text::AbstractString, help::AbstractString, isCheckable::Bool)
     text_ws = wxString(text)
     help_ws = wxString(help)
@@ -179,8 +226,9 @@ function get_menu_item_count(obj::wxMenu)
     return KwxFFI.wxMenu_GetMenuItemCount(obj.ptr)
 end
 
-function get_menu_items(obj::wxMenu, list::Ptr{Cvoid})
-    return Int(KwxFFI.wxMenu_GetMenuItems(obj.ptr, list))
+function get_menu_items(obj::wxMenu, list::Union{wxList, Nothing})
+    list_ptr = isnothing(list) ? C_NULL : list.ptr
+    return Int(KwxFFI.wxMenu_GetMenuItems(obj.ptr, list_ptr))
 end
 
 function get_parent(obj::wxMenu)

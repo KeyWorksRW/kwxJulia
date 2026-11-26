@@ -7,7 +7,14 @@ function wxWindow(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y::
     return _wx_ref(wxWindow, ptr)
 end
 
-function set_accessible!(obj::wxWindow, accessible::Union{wxAccessible, Nothing})
+function wxWindow(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer, backgroundStyle::Integer)
+    parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
+    ptr = KwxFFI.wxWindow_CreateWithBackgroundStyle(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style), Cint(backgroundStyle))
+    ptr == C_NULL && error("Failed to create wxWindow")
+    return _wx_ref(wxWindow, ptr)
+end
+
+function set_accessible!(obj::wxWindow, accessible::Union{wxAccessibleBase, Nothing})
     accessible_ptr = isnothing(accessible) ? C_NULL : accessible.ptr
     KwxFFI.wxWindow_SetAccessible(obj.ptr, accessible_ptr)
     nothing
@@ -80,6 +87,10 @@ end
 
 function is_transparent_background_supported(obj::wxWindow, reason::Ptr{Cvoid})
     return KwxFFI.wxWindow_IsTransparentBackgroundSupported(obj.ptr, reason) != 0
+end
+
+function get_transparent_background_reason(obj::wxWindow)
+    return _wx_take_cstring(KwxFFI.wxWindow_GetTransparentBackgroundReason(obj.ptr))
 end
 
 function post_size_event!(obj::wxWindow)
@@ -617,7 +628,7 @@ function can_set_transparent(obj::wxWindow)
 end
 
 function get_palette(obj::wxWindow)
-    return _wx_wrap(wxPalette, KwxFFI.wxWindow_GetPalette(obj.ptr))
+    return _wx_wrap(wxPalette, KwxFFI.wxWindow_GetPalette(obj.ptr); owned = true)
 end
 
 function set_palette!(obj::wxWindow, palette::Union{wxPalette, Nothing})
@@ -693,6 +704,128 @@ end
 
 function is_top_navigation_domain(obj::wxWindow, kind::Integer)
     return KwxFFI.wxWindow_IsTopNavigationDomain(obj.ptr, Cint(kind)) != 0
+end
+
+function as_window(obj::wxWindow)
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_AsWindow(obj.ptr))
+end
+
+function wxWindow_GetCapture()
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetCapture())
+end
+
+function get_grand_parent(obj::wxWindow)
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetGrandParent(obj.ptr))
+end
+
+function get_next_sibling(obj::wxWindow)
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetNextSibling(obj.ptr))
+end
+
+function get_prev_sibling(obj::wxWindow)
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetPrevSibling(obj.ptr))
+end
+
+function get_ancestor_with_custom_palette(obj::wxWindow)
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetAncestorWithCustomPalette(obj.ptr))
+end
+
+function get_main_window_of_composite_control(obj::wxWindow)
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetMainWindowOfCompositeControl(obj.ptr))
+end
+
+function find_window_for_name(obj::wxWindow, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_ref(wxWindow, KwxFFI.wxWindow_FindWindowForName(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_scroll_helper(obj::wxWindow)
+    return KwxFFI.wxWindow_GetScrollHelper(obj.ptr)
+end
+
+function get_client_object(obj::wxWindow)
+    return _wx_wrap(wxClientData, KwxFFI.wxWindow_GetClientObject(obj.ptr))
+end
+
+function get_cursor_bundle(obj::wxWindow)
+    return _wx_wrap(wxCursorBundle, KwxFFI.wxWindow_GetCursorBundle(obj.ptr); owned = true)
+end
+
+function get_border_default(obj::wxWindow)
+    return Int(KwxFFI.wxWindow_GetBorderDefault(obj.ptr))
+end
+
+function get_best_size_wh!(obj::wxWindow, width::Ref{Int32}, height::Ref{Int32})
+    GC.@preserve width height KwxFFI.wxWindow_GetBestSizeWH(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function get_client_size_wh!(obj::wxWindow, width::Ref{Int32}, height::Ref{Int32})
+    GC.@preserve width height KwxFFI.wxWindow_GetClientSizeWH(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function get_size_wh!(obj::wxWindow, width::Ref{Int32}, height::Ref{Int32})
+    GC.@preserve width height KwxFFI.wxWindow_GetSizeWH(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function get_virtual_size_wh!(obj::wxWindow, width::Ref{Int32}, height::Ref{Int32})
+    GC.@preserve width height KwxFFI.wxWindow_GetVirtualSizeWH(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function get_position_xy!(obj::wxWindow, x::Ref{Int32}, y::Ref{Int32})
+    GC.@preserve x y KwxFFI.wxWindow_GetPositionXY(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y))
+    nothing
+end
+
+function get_screen_position_point(obj::wxWindow)
+    return _wx_wrap(wxPoint, KwxFFI.wxWindow_GetScreenPositionPoint(obj.ptr); owned = true)
+end
+
+function get_view_start_pixels!(obj::wxWindow, x::Ref{Int32}, y::Ref{Int32})
+    GC.@preserve x y KwxFFI.wxWindow_GetViewStartPixels(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y))
+    nothing
+end
+
+function get_view_start_pixels_point(obj::wxWindow)
+    return _wx_wrap(wxPoint, KwxFFI.wxWindow_GetViewStartPixelsPoint(obj.ptr); owned = true)
+end
+
+function is_exposed_area(obj::wxWindow, x::Integer, y::Integer, width::Integer, height::Integer)
+    return KwxFFI.wxWindow_IsExposedArea(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height)) != 0
+end
+
+function get_default_attributes!(obj::wxWindow, font::Union{wxFont, Nothing}, foreground::Union{wxColour, Nothing}, background::Union{wxColour, Nothing})
+    font_ptr = isnothing(font) ? C_NULL : font.ptr
+    foreground_ptr = isnothing(foreground) ? C_NULL : foreground.ptr
+    background_ptr = isnothing(background) ? C_NULL : background.ptr
+    KwxFFI.wxWindow_GetDefaultAttributes(obj.ptr, font_ptr, foreground_ptr, background_ptr)
+    nothing
+end
+
+function is_unlinked(obj::wxWindow)
+    return KwxFFI.wxWindow_IsUnlinked(obj.ptr) != 0
+end
+
+function inform_first_direction(obj::wxWindow, direction::Integer, size::Integer, availableOtherDir::Integer)
+    return KwxFFI.wxWindow_InformFirstDirection(obj.ptr, Cint(direction), Cint(size), Cint(availableOtherDir)) != 0
+end
+
+function on_internal_idle!(obj::wxWindow)
+    KwxFFI.wxWindow_OnInternalIdle(obj.ptr)
+    nothing
+end
+
+function post_size_event_to_parent!(obj::wxWindow)
+    KwxFFI.wxWindow_PostSizeEventToParent(obj.ptr)
+    nothing
 end
 
 function add_child!(obj::wxWindow, child::Union{wxWindow, Nothing})
@@ -829,7 +962,7 @@ function get_client_size(obj::wxWindow)
 end
 
 function get_cursor(obj::wxWindow)
-    return _wx_wrap(wxCursor, KwxFFI.wxWindow_GetCursor(obj.ptr))
+    return _wx_wrap(wxCursor, KwxFFI.wxWindow_GetCursor(obj.ptr); owned = true)
 end
 
 function get_drop_target(obj::wxWindow)
@@ -929,6 +1062,17 @@ function get_text_extent!(obj::wxWindow, string::AbstractString, x::Ref{Int32}, 
         Base.delete!(string_ws)
     end
     nothing
+end
+
+function get_text_extent_size(obj::wxWindow, string::AbstractString, theFont::Union{wxFont, Nothing})
+    string_ws = wxString(string)
+    theFont_ptr = isnothing(theFont) ? C_NULL : theFont.ptr
+    _result = try
+        _wx_wrap(wxSize, KwxFFI.wxWindow_GetTextExtentSize(obj.ptr, string_ws.ptr, theFont_ptr); owned = true)
+    finally
+        Base.delete!(string_ws)
+    end
+    return _result
 end
 
 function get_tool_tip(obj::wxWindow)

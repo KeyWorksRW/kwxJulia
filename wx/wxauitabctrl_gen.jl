@@ -154,3 +154,34 @@ function make_tab_visible!(obj::wxAuiTabCtrl, tabPage::Integer, win::Union{wxWin
     nothing
 end
 
+function get_book(obj::wxAuiTabCtrl)
+    return _wx_wrap(wxAuiNotebook, KwxFFI.wxAuiTabCtrl_GetBook(obj.ptr))
+end
+
+function get_hint_screen_rect(obj::wxAuiTabCtrl)
+    return _wx_wrap(wxRect, KwxFFI.wxAuiTabCtrl_GetHintScreenRect(obj.ptr); owned = true)
+end
+
+function is_dragging(obj::wxAuiTabCtrl)
+    return KwxFFI.wxAuiTabCtrl_IsDragging(obj.ptr) != 0
+end
+
+function is_flag_set(obj::wxAuiTabCtrl, flag::Integer)
+    return KwxFFI.wxAuiTabCtrl_IsFlagSet(obj.ptr, Cuint(flag)) != 0
+end
+
+function remove_all!(obj::wxAuiTabCtrl)
+    KwxFFI.wxAuiTabCtrl_RemoveAll(obj.ptr)
+    nothing
+end
+
+function remove_page_at!(obj::wxAuiTabCtrl, idx::Integer)
+    KwxFFI.wxAuiTabCtrl_RemovePageAt(obj.ptr, Csize_t(idx))
+    nothing
+end
+
+function set_row_height!(obj::wxAuiTabCtrl, rowHeight::Integer)
+    KwxFFI.wxAuiTabCtrl_SetRowHeight(obj.ptr, Cint(rowHeight))
+    nothing
+end
+

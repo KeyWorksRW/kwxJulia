@@ -14,13 +14,27 @@ function wxFrame(parent::Union{wxWindow, Nothing}, id::Integer, text::AbstractSt
     return obj
 end
 
+function wxFrame(parent::Union{wxWindow, Nothing}, id::Integer, text::AbstractString, left::Integer, top::Integer, width::Integer, height::Integer, style::Integer, backgroundStyle::Integer)
+    parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
+    text_ws = wxString(text)
+    ptr = try
+        KwxFFI.wxFrame_CreateWithBackgroundStyle(parent_ptr, Cint(id), text_ws.ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style), Cint(backgroundStyle))
+    finally
+        Base.delete!(text_ws)
+    end
+    ptr == C_NULL && error("Failed to create wxFrame")
+    obj = wxFrame(ptr, Any[], Any[])
+    isnothing(parent) || push!(parent.children, obj)
+    return obj
+end
+
 function centre!(obj::wxFrameBase, orientation::Integer)
     KwxFFI.wxFrame_Centre(obj.ptr, Cint(orientation))
     nothing
 end
 
 function get_icon(obj::wxFrameBase)
-    return _wx_wrap(wxIcon, KwxFFI.wxFrame_GetIcon(obj.ptr))
+    return _wx_wrap(wxIcon, KwxFFI.wxFrame_GetIcon(obj.ptr); owned = true)
 end
 
 function get_title(obj::wxFrameBase)
@@ -96,6 +110,20 @@ end
 function is_client_area_child(obj::wxFrameBase, child::Union{wxWindow, Nothing})
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     return KwxFFI.wxFrame_IsClientAreaChild(obj.ptr, child_ptr) != 0
+end
+
+function do_give_help!(obj::wxFrameBase, text::AbstractString, show::Bool)
+    GC.@preserve text KwxFFI.wxFrame_DoGiveHelp(obj.ptr, Base.unsafe_convert(Cstring, text), Cint(show))
+    nothing
+end
+
+function wxFrame_UseNativeStatusBar(useNative::Bool)
+    KwxFFI.wxFrame_UseNativeStatusBar(Cint(useNative))
+    nothing
+end
+
+function wxFrame_UsesNativeStatusBar()
+    return KwxFFI.wxFrame_UsesNativeStatusBar() != 0
 end
 
 function msw_get_task_bar_button(obj::wxFrameBase)

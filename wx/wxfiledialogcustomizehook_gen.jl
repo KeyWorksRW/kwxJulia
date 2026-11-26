@@ -13,3 +13,13 @@ function Base.delete!(obj::wxFileDialogCustomizeHook)
     nothing
 end
 
+function transfer_data_from_custom_controls!(obj::wxFileDialogCustomizeHook)
+    KwxFFI.wxFileDialogCustomizeHook_TransferDataFromCustomControls(obj.ptr)
+    nothing
+end
+
+function update_custom_controls!(obj::wxFileDialogCustomizeHook)
+    KwxFFI.wxFileDialogCustomizeHook_UpdateCustomControls(obj.ptr)
+    nothing
+end
+

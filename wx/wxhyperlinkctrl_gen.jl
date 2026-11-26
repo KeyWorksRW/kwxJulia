@@ -17,11 +17,11 @@ function wxHyperlinkCtrl(parent::Union{wxWindow, Nothing}, id::Integer, label::A
 end
 
 function get_hover_colour(obj::wxHyperlinkCtrl)
-    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetHoverColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetHoverColour(obj.ptr); owned = true)
 end
 
 function get_normal_colour(obj::wxHyperlinkCtrl)
-    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetNormalColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetNormalColour(obj.ptr); owned = true)
 end
 
 function get_url(obj::wxHyperlinkCtrl)
@@ -33,7 +33,7 @@ function get_visited(obj::wxHyperlinkCtrl)
 end
 
 function get_visited_colour(obj::wxHyperlinkCtrl)
-    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetVisitedColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetVisitedColour(obj.ptr); owned = true)
 end
 
 function set_hover_colour!(obj::wxHyperlinkCtrl, colour::Union{wxColour, Nothing})

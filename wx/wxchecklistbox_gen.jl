@@ -45,6 +45,10 @@ function has_client_untyped_data(obj::wxCheckListBox)
     return KwxFFI.wxItemContainer_HasClientUntypedData(obj.ptr) != 0
 end
 
+function get_strings(obj::wxCheckListBox)
+    return _wx_wrap(wxArrayString, KwxFFI.wxItemContainer_GetStrings(obj.ptr); owned = true)
+end
+
 function get_count(obj::wxCheckListBox)
     return KwxFFI.wxItemContainer_GetCount(obj.ptr)
 end

@@ -146,3 +146,46 @@ function get_attr_by_row(obj::wxDataViewListStore, row::Integer, col::Integer, a
     return KwxFFI.wxDataViewListStore_GetAttrByRow(obj.ptr, Cuint(row), Cuint(col), attr_ptr) != 0
 end
 
+function get_count(obj::wxDataViewListStore)
+    return KwxFFI.wxDataViewListStore_GetCount(obj.ptr)
+end
+
+function get_item(obj::wxDataViewListStore, row::Integer)
+    return _wx_wrap(wxDataViewItem, KwxFFI.wxDataViewListStore_GetItem(obj.ptr, Cuint(row)); owned = true)
+end
+
+function reset!(obj::wxDataViewListStore, new_size::Integer)
+    KwxFFI.wxDataViewListStore_Reset(obj.ptr, Cuint(new_size))
+    nothing
+end
+
+function row_appended!(obj::wxDataViewListStore)
+    KwxFFI.wxDataViewListStore_RowAppended(obj.ptr)
+    nothing
+end
+
+function row_changed!(obj::wxDataViewListStore, row::Integer)
+    KwxFFI.wxDataViewListStore_RowChanged(obj.ptr, Cuint(row))
+    nothing
+end
+
+function row_deleted!(obj::wxDataViewListStore, row::Integer)
+    KwxFFI.wxDataViewListStore_RowDeleted(obj.ptr, Cuint(row))
+    nothing
+end
+
+function row_inserted!(obj::wxDataViewListStore, before::Integer)
+    KwxFFI.wxDataViewListStore_RowInserted(obj.ptr, Cuint(before))
+    nothing
+end
+
+function row_prepended!(obj::wxDataViewListStore)
+    KwxFFI.wxDataViewListStore_RowPrepended(obj.ptr)
+    nothing
+end
+
+function row_value_changed!(obj::wxDataViewListStore, row::Integer, col::Integer)
+    KwxFFI.wxDataViewListStore_RowValueChanged(obj.ptr, Cuint(row), Cuint(col))
+    nothing
+end
+

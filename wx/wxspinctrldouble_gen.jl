@@ -14,6 +14,37 @@ function wxSpinCtrlDouble(parent::Union{wxWindow, Nothing}, id::Integer, value::
     return obj
 end
 
+function get_spin_button(obj::wxSpinCtrlDouble)
+    return _wx_wrap(wxSpinButton, KwxFFI.wxSpinCtrlDouble_GetSpinButton(obj.ptr))
+end
+
+function set_focus_ignoring_children!(obj::wxSpinCtrlDouble)
+    KwxFFI.wxSpinCtrlDouble_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
+function set_selection!(obj::wxSpinCtrlDouble, from::Integer, to::Integer)
+    KwxFFI.wxSpinCtrlDouble_SetSelection(obj.ptr, Clong(from), Clong(to))
+    nothing
+end
+
+function get_base(obj::wxSpinCtrlDouble)
+    return Int(KwxFFI.wxSpinCtrlDouble_GetBase(obj.ptr))
+end
+
+function get_snap_to_ticks(obj::wxSpinCtrlDouble)
+    return KwxFFI.wxSpinCtrlDouble_GetSnapToTicks(obj.ptr) != 0
+end
+
+function get_text_value(obj::wxSpinCtrlDouble)
+    return _wx_take_cstring(KwxFFI.wxSpinCtrlDouble_GetTextValue(obj.ptr))
+end
+
+function set_snap_to_ticks!(obj::wxSpinCtrlDouble, snapToTicks::Bool)
+    KwxFFI.wxSpinCtrlDouble_SetSnapToTicks(obj.ptr, Cint(snapToTicks))
+    nothing
+end
+
 function get_value(obj::wxSpinCtrlDouble)
     return Float64(KwxFFI.wxSpinCtrlDouble_GetValue(obj.ptr))
 end

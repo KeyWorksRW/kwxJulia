@@ -63,58 +63,59 @@ end
 
 function create_bitmap(obj::wxGraphicsContextBase, bitmap::Union{wxBitmapBase, Nothing})
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
-    return KwxFFI.wxGraphicsContext_CreateBitmap(obj.ptr, bitmap_ptr)
+    return _wx_wrap(wxGraphicsBitmap, KwxFFI.wxGraphicsContext_CreateBitmap(obj.ptr, bitmap_ptr); owned = true)
 end
 
 function create_bitmap_from_image(obj::wxGraphicsContextBase, image::Union{wxImage, Nothing})
     image_ptr = isnothing(image) ? C_NULL : image.ptr
-    return KwxFFI.wxGraphicsContext_CreateBitmapFromImage(obj.ptr, image_ptr)
+    return _wx_wrap(wxGraphicsBitmap, KwxFFI.wxGraphicsContext_CreateBitmapFromImage(obj.ptr, image_ptr); owned = true)
 end
 
 function create_font(obj::wxGraphicsContextBase, font::Union{wxFont, Nothing}, col::Union{wxColour, Nothing})
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     col_ptr = isnothing(col) ? C_NULL : col.ptr
-    return _wx_wrap(wxGraphicsFont, KwxFFI.wxGraphicsContext_CreateFont(obj.ptr, font_ptr, col_ptr))
+    return _wx_wrap(wxGraphicsFont, KwxFFI.wxGraphicsContext_CreateFont(obj.ptr, font_ptr, col_ptr); owned = true)
 end
 
 function create_linear_gradient_brush(obj::wxGraphicsContextBase, x1::Float64, y1::Float64, x2::Float64, y2::Float64, c1::Union{wxColour, Nothing}, c2::Union{wxColour, Nothing}, matrix::Union{wxGraphicsMatrix, Nothing})
     c1_ptr = isnothing(c1) ? C_NULL : c1.ptr
     c2_ptr = isnothing(c2) ? C_NULL : c2.ptr
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
-    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateLinearGradientBrush(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2), c1_ptr, c2_ptr, matrix_ptr))
+    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateLinearGradientBrush(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2), c1_ptr, c2_ptr, matrix_ptr); owned = true)
 end
 
 function create_pen(obj::wxGraphicsContextBase, pen::Union{wxPen, Nothing})
     pen_ptr = isnothing(pen) ? C_NULL : pen.ptr
-    return _wx_wrap(wxGraphicsPen, KwxFFI.wxGraphicsContext_CreatePen(obj.ptr, pen_ptr))
+    return _wx_wrap(wxGraphicsPen, KwxFFI.wxGraphicsContext_CreatePen(obj.ptr, pen_ptr); owned = true)
 end
 
 function create_pen_from_info(obj::wxGraphicsContextBase, info::Union{wxGraphicsPenInfo, Nothing})
     info_ptr = isnothing(info) ? C_NULL : info.ptr
-    return _wx_wrap(wxGraphicsPen, KwxFFI.wxGraphicsContext_CreatePenFromInfo(obj.ptr, info_ptr))
+    return _wx_wrap(wxGraphicsPen, KwxFFI.wxGraphicsContext_CreatePenFromInfo(obj.ptr, info_ptr); owned = true)
 end
 
 function create_linear_gradient_brush_from_stops(obj::wxGraphicsContextBase, x1::Float64, y1::Float64, x2::Float64, y2::Float64, stops::Union{wxGraphicsGradientStops, Nothing}, matrix::Union{wxGraphicsMatrix, Nothing})
     stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
-    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateLinearGradientBrushFromStops(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2), stops_ptr, matrix_ptr))
+    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateLinearGradientBrushFromStops(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2), stops_ptr, matrix_ptr); owned = true)
 end
 
 function create_radial_gradient_brush_from_stops(obj::wxGraphicsContextBase, startX::Float64, startY::Float64, endX::Float64, endY::Float64, radius::Float64, stops::Union{wxGraphicsGradientStops, Nothing}, matrix::Union{wxGraphicsMatrix, Nothing})
     stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
-    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateRadialGradientBrushFromStops(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), stops_ptr, matrix_ptr))
+    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateRadialGradientBrushFromStops(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), stops_ptr, matrix_ptr); owned = true)
 end
 
 function create_radial_gradient_brush(obj::wxGraphicsContextBase, startX::Float64, startY::Float64, endX::Float64, endY::Float64, radius::Float64, oColor::Union{wxColour, Nothing}, cColor::Union{wxColour, Nothing}, matrix::Union{wxGraphicsMatrix, Nothing})
     oColor_ptr = isnothing(oColor) ? C_NULL : oColor.ptr
     cColor_ptr = isnothing(cColor) ? C_NULL : cColor.ptr
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
-    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateRadialGradientBrush(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), oColor_ptr, cColor_ptr, matrix_ptr))
+    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateRadialGradientBrush(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), oColor_ptr, cColor_ptr, matrix_ptr); owned = true)
 end
 
-function create_sub_bitmap(obj::wxGraphicsContextBase, bitmap::Ptr{Cvoid}, x::Float64, y::Float64, w::Float64, h::Float64)
-    return KwxFFI.wxGraphicsContext_CreateSubBitmap(obj.ptr, bitmap, Cdouble(x), Cdouble(y), Cdouble(w), Cdouble(h))
+function create_sub_bitmap(obj::wxGraphicsContextBase, bitmap::Union{wxGraphicsBitmap, Nothing}, x::Float64, y::Float64, w::Float64, h::Float64)
+    bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
+    return _wx_wrap(wxGraphicsBitmap, KwxFFI.wxGraphicsContext_CreateSubBitmap(obj.ptr, bitmap_ptr, Cdouble(x), Cdouble(y), Cdouble(w), Cdouble(h)); owned = true)
 end
 
 function end_layer!(obj::wxGraphicsContextBase)
@@ -125,6 +126,10 @@ end
 function from_dip(obj::wxGraphicsContextBase, sz::Union{wxSize, Nothing})
     sz_ptr = isnothing(sz) ? C_NULL : sz.ptr
     return _wx_wrap(wxSize, KwxFFI.wxGraphicsContext_FromDIP(obj.ptr, sz_ptr); owned = true)
+end
+
+function from_dip_int(obj::wxGraphicsContextBase, value::Integer)
+    return Int(KwxFFI.wxGraphicsContext_FromDIPInt(obj.ptr, Cint(value)))
 end
 
 function set_antialias_mode(obj::wxGraphicsContextBase, antialias::Integer)
@@ -147,15 +152,15 @@ function concat_transform!(obj::wxGraphicsContextBase, matrix::Union{wxGraphicsM
 end
 
 function create_default_matrix(obj::wxGraphicsContextBase)
-    return _wx_wrap(wxGraphicsMatrix, KwxFFI.wxGraphicsContext_CreateDefaultMatrix(obj.ptr))
+    return _wx_wrap(wxGraphicsMatrix, KwxFFI.wxGraphicsContext_CreateDefaultMatrix(obj.ptr); owned = true)
 end
 
 function create_matrix(obj::wxGraphicsContextBase, a::Float64, b::Float64, c::Float64, d::Float64, tx::Float64, ty::Float64)
-    return _wx_wrap(wxGraphicsMatrix, KwxFFI.wxGraphicsContext_CreateMatrix(obj.ptr, Cdouble(a), Cdouble(b), Cdouble(c), Cdouble(d), Cdouble(tx), Cdouble(ty)))
+    return _wx_wrap(wxGraphicsMatrix, KwxFFI.wxGraphicsContext_CreateMatrix(obj.ptr, Cdouble(a), Cdouble(b), Cdouble(c), Cdouble(d), Cdouble(tx), Cdouble(ty)); owned = true)
 end
 
 function create_path(obj::wxGraphicsContextBase)
-    return _wx_wrap(wxGraphicsPath, KwxFFI.wxGraphicsContext_CreatePath(obj.ptr))
+    return _wx_wrap(wxGraphicsPath, KwxFFI.wxGraphicsContext_CreatePath(obj.ptr); owned = true)
 end
 
 function Base.delete!(obj::wxGraphicsContextBase)
@@ -170,8 +175,9 @@ function draw_bitmap!(obj::wxGraphicsContextBase, bmp::Union{wxBitmapBase, Nothi
     nothing
 end
 
-function draw_graphics_bitmap!(obj::wxGraphicsContextBase, bmp::Ptr{Cvoid}, x::Float64, y::Float64, width::Float64, height::Float64)
-    KwxFFI.wxGraphicsContext_DrawGraphicsBitmap(obj.ptr, bmp, Cdouble(x), Cdouble(y), Cdouble(width), Cdouble(height))
+function draw_graphics_bitmap!(obj::wxGraphicsContextBase, bmp::Union{wxGraphicsBitmap, Nothing}, x::Float64, y::Float64, width::Float64, height::Float64)
+    bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
+    KwxFFI.wxGraphicsContext_DrawGraphicsBitmap(obj.ptr, bmp_ptr, Cdouble(x), Cdouble(y), Cdouble(width), Cdouble(height))
     nothing
 end
 
@@ -351,5 +357,77 @@ end
 function translate!(obj::wxGraphicsContextBase, dx::Float64, dy::Float64)
     KwxFFI.wxGraphicsContext_Translate(obj.ptr, Cdouble(dx), Cdouble(dy))
     nothing
+end
+
+function disable_offset!(obj::wxGraphicsContextBase)
+    KwxFFI.wxGraphicsContext_DisableOffset(obj.ptr)
+    nothing
+end
+
+function enable_offset!(obj::wxGraphicsContextBase, enable::Bool)
+    KwxFFI.wxGraphicsContext_EnableOffset(obj.ptr, Cint(enable))
+    nothing
+end
+
+function offset_enabled(obj::wxGraphicsContextBase)
+    return KwxFFI.wxGraphicsContext_OffsetEnabled(obj.ptr) != 0
+end
+
+function should_offset(obj::wxGraphicsContextBase)
+    return KwxFFI.wxGraphicsContext_ShouldOffset(obj.ptr) != 0
+end
+
+function get_content_scale_factor(obj::wxGraphicsContextBase)
+    return Float64(KwxFFI.wxGraphicsContext_GetContentScaleFactor(obj.ptr))
+end
+
+function set_content_scale_factor!(obj::wxGraphicsContextBase, factor::Float64)
+    KwxFFI.wxGraphicsContext_SetContentScaleFactor(obj.ptr, Cdouble(factor))
+    nothing
+end
+
+function get_window(obj::wxGraphicsContextBase)
+    return _wx_ref(wxWindow, KwxFFI.wxGraphicsContext_GetWindow(obj.ptr))
+end
+
+function to_dip(obj::wxGraphicsContextBase, value::Integer)
+    return Int(KwxFFI.wxGraphicsContext_ToDIP(obj.ptr, Cint(value)))
+end
+
+function end_doc!(obj::wxGraphicsContextBase)
+    KwxFFI.wxGraphicsContext_EndDoc(obj.ptr)
+    nothing
+end
+
+function end_page!(obj::wxGraphicsContextBase)
+    KwxFFI.wxGraphicsContext_EndPage(obj.ptr)
+    nothing
+end
+
+function flush!(obj::wxGraphicsContextBase)
+    KwxFFI.wxGraphicsContext_Flush(obj.ptr)
+    nothing
+end
+
+function get_antialias_mode(obj::wxGraphicsContextBase)
+    return Int(KwxFFI.wxGraphicsContext_GetAntialiasMode(obj.ptr))
+end
+
+function get_composition_mode(obj::wxGraphicsContextBase)
+    return Int(KwxFFI.wxGraphicsContext_GetCompositionMode(obj.ptr))
+end
+
+function get_interpolation_quality(obj::wxGraphicsContextBase)
+    return Int(KwxFFI.wxGraphicsContext_GetInterpolationQuality(obj.ptr))
+end
+
+function start_doc(obj::wxGraphicsContextBase, message::AbstractString)
+    message_ws = wxString(message)
+    _result = try
+        KwxFFI.wxGraphicsContext_StartDoc(obj.ptr, message_ws.ptr) != 0
+    finally
+        Base.delete!(message_ws)
+    end
+    return _result
 end
 

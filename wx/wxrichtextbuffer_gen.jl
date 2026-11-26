@@ -216,3 +216,295 @@ function wxRichTextBuffer_GetExtWildcard(combine::Bool, save::Bool, types::Union
     return _wx_take_wxstring(KwxFFI.wxRichTextBuffer_GetExtWildcard(Cint(combine), Cint(save), types_ptr))
 end
 
+function begin_bold(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_BeginBold(obj.ptr) != 0
+end
+
+function begin_character_style(obj::wxRichTextBuffer, characterStyle::AbstractString)
+    characterStyle_ws = wxString(characterStyle)
+    _result = try
+        KwxFFI.wxRichTextBuffer_BeginCharacterStyle(obj.ptr, characterStyle_ws.ptr) != 0
+    finally
+        Base.delete!(characterStyle_ws)
+    end
+    return _result
+end
+
+function begin_font_size(obj::wxRichTextBuffer, pointSize::Integer)
+    return KwxFFI.wxRichTextBuffer_BeginFontSize(obj.ptr, Cint(pointSize)) != 0
+end
+
+function begin_italic(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_BeginItalic(obj.ptr) != 0
+end
+
+function begin_left_indent(obj::wxRichTextBuffer, leftIndent::Integer, leftSubIndent::Integer)
+    return KwxFFI.wxRichTextBuffer_BeginLeftIndent(obj.ptr, Cint(leftIndent), Cint(leftSubIndent)) != 0
+end
+
+function begin_line_spacing(obj::wxRichTextBuffer, lineSpacing::Integer)
+    return KwxFFI.wxRichTextBuffer_BeginLineSpacing(obj.ptr, Cint(lineSpacing)) != 0
+end
+
+function begin_list_style(obj::wxRichTextBuffer, listStyle::AbstractString, level::Integer, number::Integer)
+    listStyle_ws = wxString(listStyle)
+    _result = try
+        KwxFFI.wxRichTextBuffer_BeginListStyle(obj.ptr, listStyle_ws.ptr, Cint(level), Cint(number)) != 0
+    finally
+        Base.delete!(listStyle_ws)
+    end
+    return _result
+end
+
+function begin_numbered_bullet(obj::wxRichTextBuffer, bulletNumber::Integer, leftIndent::Integer, leftSubIndent::Integer, bulletStyle::Integer)
+    return KwxFFI.wxRichTextBuffer_BeginNumberedBullet(obj.ptr, Cint(bulletNumber), Cint(leftIndent), Cint(leftSubIndent), Cint(bulletStyle)) != 0
+end
+
+function begin_paragraph_spacing(obj::wxRichTextBuffer, before::Integer, after::Integer)
+    return KwxFFI.wxRichTextBuffer_BeginParagraphSpacing(obj.ptr, Cint(before), Cint(after)) != 0
+end
+
+function begin_paragraph_style(obj::wxRichTextBuffer, paragraphStyle::AbstractString)
+    paragraphStyle_ws = wxString(paragraphStyle)
+    _result = try
+        KwxFFI.wxRichTextBuffer_BeginParagraphStyle(obj.ptr, paragraphStyle_ws.ptr) != 0
+    finally
+        Base.delete!(paragraphStyle_ws)
+    end
+    return _result
+end
+
+function begin_right_indent(obj::wxRichTextBuffer, rightIndent::Integer)
+    return KwxFFI.wxRichTextBuffer_BeginRightIndent(obj.ptr, Cint(rightIndent)) != 0
+end
+
+function begin_standard_bullet(obj::wxRichTextBuffer, bulletName::AbstractString, leftIndent::Integer, leftSubIndent::Integer, bulletStyle::Integer)
+    bulletName_ws = wxString(bulletName)
+    _result = try
+        KwxFFI.wxRichTextBuffer_BeginStandardBullet(obj.ptr, bulletName_ws.ptr, Cint(leftIndent), Cint(leftSubIndent), Cint(bulletStyle)) != 0
+    finally
+        Base.delete!(bulletName_ws)
+    end
+    return _result
+end
+
+function begin_symbol_bullet(obj::wxRichTextBuffer, symbol::AbstractString, leftIndent::Integer, leftSubIndent::Integer, bulletStyle::Integer)
+    symbol_ws = wxString(symbol)
+    _result = try
+        KwxFFI.wxRichTextBuffer_BeginSymbolBullet(obj.ptr, symbol_ws.ptr, Cint(leftIndent), Cint(leftSubIndent), Cint(bulletStyle)) != 0
+    finally
+        Base.delete!(symbol_ws)
+    end
+    return _result
+end
+
+function begin_url(obj::wxRichTextBuffer, url::AbstractString, characterStyle::AbstractString)
+    url_ws = wxString(url)
+    characterStyle_ws = wxString(characterStyle)
+    _result = try
+        KwxFFI.wxRichTextBuffer_BeginURL(obj.ptr, url_ws.ptr, characterStyle_ws.ptr) != 0
+    finally
+        Base.delete!(url_ws)
+        Base.delete!(characterStyle_ws)
+    end
+    return _result
+end
+
+function begin_underline(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_BeginUnderline(obj.ptr) != 0
+end
+
+function end_alignment(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndAlignment(obj.ptr) != 0
+end
+
+function end_bold(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndBold(obj.ptr) != 0
+end
+
+function end_character_style(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndCharacterStyle(obj.ptr) != 0
+end
+
+function end_font(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndFont(obj.ptr) != 0
+end
+
+function end_font_size(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndFontSize(obj.ptr) != 0
+end
+
+function end_italic(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndItalic(obj.ptr) != 0
+end
+
+function end_left_indent(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndLeftIndent(obj.ptr) != 0
+end
+
+function end_line_spacing(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndLineSpacing(obj.ptr) != 0
+end
+
+function end_list_style(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndListStyle(obj.ptr) != 0
+end
+
+function end_numbered_bullet(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndNumberedBullet(obj.ptr) != 0
+end
+
+function end_paragraph_spacing(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndParagraphSpacing(obj.ptr) != 0
+end
+
+function end_paragraph_style(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndParagraphStyle(obj.ptr) != 0
+end
+
+function end_right_indent(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndRightIndent(obj.ptr) != 0
+end
+
+function end_standard_bullet(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndStandardBullet(obj.ptr) != 0
+end
+
+function end_symbol_bullet(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndSymbolBullet(obj.ptr) != 0
+end
+
+function end_text_colour(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndTextColour(obj.ptr) != 0
+end
+
+function end_url(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndURL(obj.ptr) != 0
+end
+
+function end_underline(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndUnderline(obj.ptr) != 0
+end
+
+function end_all_styles(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndAllStyles(obj.ptr) != 0
+end
+
+function end_style(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_EndStyle(obj.ptr) != 0
+end
+
+function clear_style_stack!(obj::wxRichTextBuffer)
+    KwxFFI.wxRichTextBuffer_ClearStyleStack(obj.ptr)
+    nothing
+end
+
+function get_style_stack_size(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_GetStyleStackSize(obj.ptr)
+end
+
+function clear_event_handlers!(obj::wxRichTextBuffer)
+    KwxFFI.wxRichTextBuffer_ClearEventHandlers(obj.ptr)
+    nothing
+end
+
+function get_command_processor(obj::wxRichTextBuffer)
+    return _wx_wrap(wxCommandProcessor, KwxFFI.wxRichTextBuffer_GetCommandProcessor(obj.ptr))
+end
+
+function get_scale(obj::wxRichTextBuffer)
+    return Float64(KwxFFI.wxRichTextBuffer_GetScale(obj.ptr))
+end
+
+function set_scale!(obj::wxRichTextBuffer, scale::Float64)
+    KwxFFI.wxRichTextBuffer_SetScale(obj.ptr, Cdouble(scale))
+    nothing
+end
+
+function is_dirty(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_IsDirty(obj.ptr) != 0
+end
+
+function is_modified(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_IsModified(obj.ptr) != 0
+end
+
+function modify!(obj::wxRichTextBuffer, modify::Bool)
+    KwxFFI.wxRichTextBuffer_Modify(obj.ptr, Cint(modify))
+    nothing
+end
+
+function can_paste_from_clipboard(obj::wxRichTextBuffer)
+    return KwxFFI.wxRichTextBuffer_CanPasteFromClipboard(obj.ptr) != 0
+end
+
+function paste_from_clipboard(obj::wxRichTextBuffer, position::Integer)
+    return KwxFFI.wxRichTextBuffer_PasteFromClipboard(obj.ptr, Clong(position)) != 0
+end
+
+function wxRichTextBuffer_CleanUpDrawingHandlers()
+    KwxFFI.wxRichTextBuffer_CleanUpDrawingHandlers()
+    nothing
+end
+
+function wxRichTextBuffer_CleanUpFieldTypes()
+    KwxFFI.wxRichTextBuffer_CleanUpFieldTypes()
+    nothing
+end
+
+function wxRichTextBuffer_CleanUpHandlers()
+    KwxFFI.wxRichTextBuffer_CleanUpHandlers()
+    nothing
+end
+
+function wxRichTextBuffer_FindHandler(name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxRichTextFileHandler, KwxFFI.wxRichTextBuffer_FindHandler(name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function wxRichTextBuffer_RemoveHandler(name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        KwxFFI.wxRichTextBuffer_RemoveHandler(name_ws.ptr) != 0
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function wxRichTextBuffer_InitStandardHandlers()
+    KwxFFI.wxRichTextBuffer_InitStandardHandlers()
+    nothing
+end
+
+function wxRichTextBuffer_GetBulletProportion()
+    return Float32(KwxFFI.wxRichTextBuffer_GetBulletProportion())
+end
+
+function wxRichTextBuffer_GetBulletRightMargin()
+    return Int(KwxFFI.wxRichTextBuffer_GetBulletRightMargin())
+end
+
+function wxRichTextBuffer_SetBulletRightMargin(margin::Integer)
+    KwxFFI.wxRichTextBuffer_SetBulletRightMargin(Cint(margin))
+    nothing
+end
+
+function wxRichTextBuffer_GetFloatingLayoutMode()
+    return KwxFFI.wxRichTextBuffer_GetFloatingLayoutMode() != 0
+end
+
+function wxRichTextBuffer_SetFloatingLayoutMode(mode::Bool)
+    KwxFFI.wxRichTextBuffer_SetFloatingLayoutMode(Cint(mode))
+    nothing
+end
+
+function wxRichTextBuffer_GetRenderer()
+    return KwxFFI.wxRichTextBuffer_GetRenderer()
+end
+

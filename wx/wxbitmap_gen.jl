@@ -69,6 +69,21 @@ function wxBitmap_CreateFromBase64(base64::Ptr{Cvoid}, len::Integer, bitmap_type
     return obj
 end
 
+function wxBitmap(icon::Union{wxIcon, Nothing})
+    icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
+    ptr = KwxFFI.wxBitmap_CreateFromIcon(icon_ptr)
+    ptr == C_NULL && error("Failed to create wxBitmap")
+    obj = wxBitmap(ptr)
+    return obj
+end
+
+function wxBitmap_CreateFromXBMData(bits::Ptr{Cvoid}, width::Integer, height::Integer)
+    ptr = KwxFFI.wxBitmap_CreateFromXBMData(bits, Cint(width), Cint(height))
+    ptr == C_NULL && error("Failed to create wxBitmap")
+    obj = wxBitmap(ptr)
+    return obj
+end
+
 function init(obj::wxBitmapBase, width::Integer, height::Integer, depth::Integer)
     return KwxFFI.wxBitmap_Init(obj.ptr, Cint(width), Cint(height), Cint(depth)) != 0
 end
@@ -107,15 +122,15 @@ function create_scaled(obj::wxBitmapBase, width::Integer, height::Integer, depth
 end
 
 function convert_to_image(obj::wxBitmapBase)
-    return _wx_wrap(wxImage, KwxFFI.wxBitmap_ConvertToImage(obj.ptr))
+    return _wx_wrap(wxImage, KwxFFI.wxBitmap_ConvertToImage(obj.ptr); owned = true)
 end
 
 function convert_to_disabled(obj::wxBitmapBase, brightness::Integer)
-    return _wx_wrap(wxBitmap, KwxFFI.wxBitmap_ConvertToDisabled(obj.ptr, Cchar(brightness)))
+    return _wx_wrap(wxBitmap, KwxFFI.wxBitmap_ConvertToDisabled(obj.ptr, Cchar(brightness)); owned = true)
 end
 
 function get_palette(obj::wxBitmapBase)
-    return _wx_wrap(wxPalette, KwxFFI.wxBitmap_GetPalette(obj.ptr))
+    return _wx_wrap(wxPalette, KwxFFI.wxBitmap_GetPalette(obj.ptr); owned = true)
 end
 
 function set_palette!(obj::wxBitmapBase, palette::Union{wxPalette, Nothing})
@@ -143,7 +158,16 @@ function copy_from_icon(obj::wxBitmapBase, icon::Union{wxIcon, Nothing})
 end
 
 function wxBitmap_NewFromPNGData(data::Ptr{Cvoid}, size::Integer)
-    return _wx_wrap(wxBitmap, KwxFFI.wxBitmap_NewFromPNGData(data, Csize_t(size)))
+    return _wx_wrap(wxBitmap, KwxFFI.wxBitmap_NewFromPNGData(data, Csize_t(size)); owned = true)
+end
+
+function rescale!(obj::wxBitmapBase, width::Integer, height::Integer)
+    KwxFFI.wxBitmap_Rescale(obj.ptr, Cint(width), Cint(height))
+    nothing
+end
+
+function create_with_logical_size(obj::wxBitmapBase, width::Integer, height::Integer, scale::Float64)
+    return KwxFFI.wxBitmap_CreateWithLogicalSize(obj.ptr, Cint(width), Cint(height), Cdouble(scale)) != 0
 end
 
 function wxBitmap_AddHandler(handler::Union{wxImageHandlerBase, Nothing})
@@ -258,5 +282,25 @@ function set_mask!(obj::wxBitmapBase, mask::Union{wxMask, Nothing})
     mask_ptr = isnothing(mask) ? C_NULL : mask.ptr
     KwxFFI.wxBitmap_SetMask(obj.ptr, mask_ptr)
     nothing
+end
+
+function is_dib(obj::wxBitmapBase)
+    return KwxFFI.wxBitmap_IsDIB(obj.ptr) != 0
+end
+
+function get_scaled_width(obj::wxBitmapBase)
+    return Float64(KwxFFI.wxBitmap_GetScaledWidth(obj.ptr))
+end
+
+function get_scaled_height(obj::wxBitmapBase)
+    return Float64(KwxFFI.wxBitmap_GetScaledHeight(obj.ptr))
+end
+
+function get_scaled_size(obj::wxBitmapBase)
+    return _wx_wrap(wxSize, KwxFFI.wxBitmap_GetScaledSize(obj.ptr); owned = true)
+end
+
+function get_selected_into(obj::wxBitmapBase)
+    return _wx_wrap(wxDC, KwxFFI.wxBitmap_GetSelectedInto(obj.ptr))
 end
 

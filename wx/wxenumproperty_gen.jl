@@ -35,3 +35,11 @@ function Base.delete!(obj::wxEnumPropertyBase)
     nothing
 end
 
+function get_index_for_value(obj::wxEnumPropertyBase, value::Integer)
+    return Int(KwxFFI.wxEnumProperty_GetIndexForValue(obj.ptr, Cint(value)))
+end
+
+function get_item_count(obj::wxEnumPropertyBase)
+    return KwxFFI.wxEnumProperty_GetItemCount(obj.ptr)
+end
+

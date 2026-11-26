@@ -40,3 +40,12 @@ function set_on_on_dismiss!(obj::wxPopupTransientWindowBase, pFunction::Ptr{Cvoi
     nothing
 end
 
+function process_left_down(obj::wxPopupTransientWindowBase, event::Union{wxMouseEvent, Nothing})
+    event_ptr = isnothing(event) ? C_NULL : event.ptr
+    return KwxFFI.wxPopupTransientWindow_ProcessLeftDown(obj.ptr, event_ptr) != 0
+end
+
+function can_dismiss(obj::wxPopupTransientWindowBase)
+    return KwxFFI.wxPopupTransientWindow_CanDismiss(obj.ptr) != 0
+end
+

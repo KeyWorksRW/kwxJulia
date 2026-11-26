@@ -12,8 +12,9 @@ function set_on_get_column_header_renderer!(obj::kwxGridCellAttrProviderHook, pF
     nothing
 end
 
-function set_get_column_header_renderer_result!(obj::kwxGridCellAttrProviderHook, renderer::Ptr{Cvoid})
-    KwxFFI.kwxGridCellAttrProviderHook_SetGetColumnHeaderRendererResult(obj.ptr, renderer)
+function set_get_column_header_renderer_result!(obj::kwxGridCellAttrProviderHook, renderer::Union{wxGridColumnHeaderRendererBase, Nothing})
+    renderer_ptr = isnothing(renderer) ? C_NULL : renderer.ptr
+    KwxFFI.kwxGridCellAttrProviderHook_SetGetColumnHeaderRendererResult(obj.ptr, renderer_ptr)
     nothing
 end
 

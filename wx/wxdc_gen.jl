@@ -129,8 +129,8 @@ function set_clipping_region_point!(obj::wxDCBase, x::Integer, y::Integer, width
     nothing
 end
 
-function get_clipping_rect(obj::wxDCBase, arg::Integer)
-    return KwxFFI.wxDC_GetClippingRect(obj.ptr, Cint(arg)) != 0
+function get_clipping_rect(obj::wxDCBase, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    return GC.@preserve x y width height KwxFFI.wxDC_GetClippingRect(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y), Base.unsafe_convert(Ptr{Cint}, width), Base.unsafe_convert(Ptr{Cint}, height)) != 0
 end
 
 function flood_fill_ex(obj::wxDCBase, x::Integer, y::Integer, col::Union{wxColour, Nothing}, style::Integer)
@@ -165,7 +165,7 @@ function stretch_blit(obj::wxDCBase, dstX::Integer, dstY::Integer, dstWidth::Int
 end
 
 function get_as_bitmap(obj::wxDCBase, x::Integer, y::Integer, width::Integer, height::Integer, useRect::Bool)
-    return _wx_wrap(wxBitmap, KwxFFI.wxDC_GetAsBitmap(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(useRect)))
+    return _wx_wrap(wxBitmap, KwxFFI.wxDC_GetAsBitmap(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(useRect)); owned = true)
 end
 
 function draw_spline!(obj::wxDCBase, x1::Integer, y1::Integer, x2::Integer, y2::Integer, x3::Integer, y3::Integer)
@@ -405,8 +405,8 @@ function get_char_width(obj::wxDCBase)
     return Int(KwxFFI.wxDC_GetCharWidth(obj.ptr))
 end
 
-function get_clipping_box!(obj::wxDCBase, arg::Integer)
-    KwxFFI.wxDC_GetClippingBox(obj.ptr, Cint(arg))
+function get_clipping_box!(obj::wxDCBase, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    GC.@preserve x y width height KwxFFI.wxDC_GetClippingBox(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y), Base.unsafe_convert(Ptr{Cint}, width), Base.unsafe_convert(Ptr{Cint}, height))
     nothing
 end
 
@@ -414,8 +414,8 @@ function get_depth(obj::wxDCBase)
     return Int(KwxFFI.wxDC_GetDepth(obj.ptr))
 end
 
-function get_device_origin!(obj::wxDCBase, arg::Integer)
-    KwxFFI.wxDC_GetDeviceOrigin(obj.ptr, Cint(arg))
+function get_device_origin!(obj::wxDCBase, x::Ref{Int32}, y::Ref{Int32})
+    GC.@preserve x y KwxFFI.wxDC_GetDeviceOrigin(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
     nothing
 end
 
@@ -429,13 +429,13 @@ function get_logical_function(obj::wxDCBase)
     return Int(KwxFFI.wxDC_GetLogicalFunction(obj.ptr))
 end
 
-function get_logical_origin!(obj::wxDCBase, arg::Integer)
-    KwxFFI.wxDC_GetLogicalOrigin(obj.ptr, Cint(arg))
+function get_logical_origin!(obj::wxDCBase, x::Ref{Int32}, y::Ref{Int32})
+    GC.@preserve x y KwxFFI.wxDC_GetLogicalOrigin(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
     nothing
 end
 
-function get_logical_scale!(obj::wxDCBase, arg::Integer)
-    KwxFFI.wxDC_GetLogicalScale(obj.ptr, Cint(arg))
+function get_logical_scale!(obj::wxDCBase, x::Ref{Float64}, y::Ref{Float64})
+    GC.@preserve x y KwxFFI.wxDC_GetLogicalScale(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, x), Base.unsafe_convert(Ptr{Cdouble}, y))
     nothing
 end
 
@@ -500,8 +500,8 @@ function get_text_foreground!(obj::wxDCBase, ref::Union{wxColour, Nothing})
     nothing
 end
 
-function get_user_scale!(obj::wxDCBase, arg::Integer)
-    KwxFFI.wxDC_GetUserScale(obj.ptr, Cint(arg))
+function get_user_scale!(obj::wxDCBase, x::Ref{Float64}, y::Ref{Float64})
+    GC.@preserve x y KwxFFI.wxDC_GetUserScale(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, x), Base.unsafe_convert(Ptr{Cdouble}, y))
     nothing
 end
 
@@ -657,6 +657,23 @@ end
 
 function start_page!(obj::wxDCBase)
     KwxFFI.wxDC_StartPage(obj.ptr)
+    nothing
+end
+
+function get_size_value(obj::wxDCBase)
+    return _wx_wrap(wxSize, KwxFFI.wxDC_GetSizeValue(obj.ptr); owned = true)
+end
+
+function get_size_mm_value(obj::wxDCBase)
+    return _wx_wrap(wxSize, KwxFFI.wxDC_GetSizeMMValue(obj.ptr); owned = true)
+end
+
+function get_transform_matrix(obj::wxDCBase)
+    return _wx_wrap(wxAffineMatrix2D, KwxFFI.wxDC_GetTransformMatrix(obj.ptr); owned = true)
+end
+
+function reset_transform_matrix!(obj::wxDCBase)
+    KwxFFI.wxDC_ResetTransformMatrix(obj.ptr)
     nothing
 end
 

@@ -12,13 +12,13 @@ function wxWebViewHandler(scheme::AbstractString)
     return obj
 end
 
-function Base.delete!(obj::wxWebViewHandler)
+function Base.delete!(obj::wxWebViewHandlerBase)
     KwxFFI.wxWebViewHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function get_file(obj::wxWebViewHandler, uri::AbstractString)
+function get_file(obj::wxWebViewHandlerBase, uri::AbstractString)
     uri_ws = wxString(uri)
     _result = try
         _wx_wrap(wxFSFile, KwxFFI.wxWebViewHandler_GetFile(obj.ptr, uri_ws.ptr))
@@ -28,7 +28,35 @@ function get_file(obj::wxWebViewHandler, uri::AbstractString)
     return _result
 end
 
-function get_name(obj::wxWebViewHandler)
+function get_name(obj::wxWebViewHandlerBase)
     return _wx_take_wxstring(KwxFFI.wxWebViewHandler_GetName(obj.ptr))
+end
+
+function get_security_url(obj::wxWebViewHandlerBase)
+    return _wx_take_cstring(KwxFFI.wxWebViewHandler_GetSecurityURL(obj.ptr))
+end
+
+function get_virtual_host(obj::wxWebViewHandlerBase)
+    return _wx_take_cstring(KwxFFI.wxWebViewHandler_GetVirtualHost(obj.ptr))
+end
+
+function set_security_url!(obj::wxWebViewHandlerBase, url::AbstractString)
+    url_ws = wxString(url)
+    try
+        KwxFFI.wxWebViewHandler_SetSecurityURL(obj.ptr, url_ws.ptr)
+    finally
+        Base.delete!(url_ws)
+    end
+    nothing
+end
+
+function set_virtual_host!(obj::wxWebViewHandlerBase, host::AbstractString)
+    host_ws = wxString(host)
+    try
+        KwxFFI.wxWebViewHandler_SetVirtualHost(obj.ptr, host_ws.ptr)
+    finally
+        Base.delete!(host_ws)
+    end
+    nothing
 end
 

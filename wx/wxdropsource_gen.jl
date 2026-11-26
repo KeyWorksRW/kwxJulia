@@ -28,3 +28,7 @@ function Base.delete!(obj::wxDropSource)
     nothing
 end
 
+function get_data_object(obj::wxDropSource)
+    return _wx_wrap(wxDataObject, KwxFFI.wxDropSource_GetDataObject(obj.ptr))
+end
+

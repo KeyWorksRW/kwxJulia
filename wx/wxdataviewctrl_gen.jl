@@ -60,6 +60,148 @@ function hit_test_column_position(obj::wxDataViewCtrlBase, x::Integer, y::Intege
     return Int(KwxFFI.wxDataViewCtrl_HitTestColumnPosition(obj.ptr, Cint(x), Cint(y), item_ptr))
 end
 
+function get_alternate_row_colour(obj::wxDataViewCtrlBase)
+    return _wx_wrap(wxColour, KwxFFI.wxDataViewCtrl_GetAlternateRowColour(obj.ptr); owned = true)
+end
+
+function get_best_column_width(obj::wxDataViewCtrlBase, idx::Integer)
+    return KwxFFI.wxDataViewCtrl_GetBestColumnWidth(obj.ptr, Cint(idx))
+end
+
+function get_column_at(obj::wxDataViewCtrlBase, pos::Integer)
+    return _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_GetColumnAt(obj.ptr, Cuint(pos)))
+end
+
+function get_model_column_index(obj::wxDataViewCtrlBase, model_column::Integer)
+    return Int(KwxFFI.wxDataViewCtrl_GetModelColumnIndex(obj.ptr, Cuint(model_column)))
+end
+
+function on_column_change!(obj::wxDataViewCtrlBase, idx::Integer)
+    KwxFFI.wxDataViewCtrl_OnColumnChange(obj.ptr, Cuint(idx))
+    nothing
+end
+
+function on_column_resized!(obj::wxDataViewCtrlBase)
+    KwxFFI.wxDataViewCtrl_OnColumnResized(obj.ptr)
+    nothing
+end
+
+function on_column_width_change!(obj::wxDataViewCtrlBase, idx::Integer)
+    KwxFFI.wxDataViewCtrl_OnColumnWidthChange(obj.ptr, Cuint(idx))
+    nothing
+end
+
+function on_columns_count_changed!(obj::wxDataViewCtrlBase)
+    KwxFFI.wxDataViewCtrl_OnColumnsCountChanged(obj.ptr)
+    nothing
+end
+
+function get_default_border(obj::wxDataViewCtrlBase)
+    return Int(KwxFFI.wxDataViewCtrl_GetDefaultBorder(obj.ptr))
+end
+
+function calc_scrolled_position!(obj::wxDataViewCtrlBase, x::Integer, y::Integer, xx::Ref{Int32}, yy::Ref{Int32})
+    GC.@preserve xx yy KwxFFI.wxDataViewCtrl_CalcScrolledPosition(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Cint}, xx), Base.unsafe_convert(Ptr{Cint}, yy))
+    nothing
+end
+
+function calc_unscrolled_position!(obj::wxDataViewCtrlBase, x::Integer, y::Integer, xx::Ref{Int32}, yy::Ref{Int32})
+    GC.@preserve xx yy KwxFFI.wxDataViewCtrl_CalcUnscrolledPosition(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Cint}, xx), Base.unsafe_convert(Ptr{Cint}, yy))
+    nothing
+end
+
+function disable_auto_scroll_outside!(obj::wxDataViewCtrlBase)
+    KwxFFI.wxDataViewCtrl_DisableAutoScrollOutside(obj.ptr)
+    nothing
+end
+
+function disable_autoscroll_without_capture!(obj::wxDataViewCtrlBase)
+    KwxFFI.wxDataViewCtrl_DisableAutoscrollWithoutCapture(obj.ptr)
+    nothing
+end
+
+function disable_keyboard_scrolling!(obj::wxDataViewCtrlBase)
+    KwxFFI.wxDataViewCtrl_DisableKeyboardScrolling(obj.ptr)
+    nothing
+end
+
+function enable_autoscroll_without_capture!(obj::wxDataViewCtrlBase)
+    KwxFFI.wxDataViewCtrl_EnableAutoscrollWithoutCapture(obj.ptr)
+    nothing
+end
+
+function enable_scrolling!(obj::wxDataViewCtrlBase, x_scrolling::Bool, y_scrolling::Bool)
+    KwxFFI.wxDataViewCtrl_EnableScrolling(obj.ptr, Cint(x_scrolling), Cint(y_scrolling))
+    nothing
+end
+
+function get_scroll_pixels_per_unit!(obj::wxDataViewCtrlBase, pixelsPerUnitX::Ref{Int32}, pixelsPerUnitY::Ref{Int32})
+    GC.@preserve pixelsPerUnitX pixelsPerUnitY KwxFFI.wxDataViewCtrl_GetScrollPixelsPerUnit(obj.ptr, Base.unsafe_convert(Ptr{Cint}, pixelsPerUnitX), Base.unsafe_convert(Ptr{Cint}, pixelsPerUnitY))
+    nothing
+end
+
+function get_target_rect(obj::wxDataViewCtrlBase)
+    return _wx_wrap(wxRect, KwxFFI.wxDataViewCtrl_GetTargetRect(obj.ptr); owned = true)
+end
+
+function get_target_window(obj::wxDataViewCtrlBase)
+    return _wx_ref(wxWindow, KwxFFI.wxDataViewCtrl_GetTargetWindow(obj.ptr))
+end
+
+function is_auto_scrolling(obj::wxDataViewCtrlBase)
+    return KwxFFI.wxDataViewCtrl_IsAutoScrolling(obj.ptr) != 0
+end
+
+function is_scrollbar_shown(obj::wxDataViewCtrlBase, orient::Integer)
+    return KwxFFI.wxDataViewCtrl_IsScrollbarShown(obj.ptr, Cint(orient)) != 0
+end
+
+function set_scale!(obj::wxDataViewCtrlBase, xs::Float64, ys::Float64)
+    KwxFFI.wxDataViewCtrl_SetScale(obj.ptr, Cdouble(xs), Cdouble(ys))
+    nothing
+end
+
+function set_scroll_page_size!(obj::wxDataViewCtrlBase, orient::Integer, pageSize::Integer)
+    KwxFFI.wxDataViewCtrl_SetScrollPageSize(obj.ptr, Cint(orient), Cint(pageSize))
+    nothing
+end
+
+function set_scroll_rate!(obj::wxDataViewCtrlBase, xstep::Integer, ystep::Integer)
+    KwxFFI.wxDataViewCtrl_SetScrollRate(obj.ptr, Cint(xstep), Cint(ystep))
+    nothing
+end
+
+function set_scrollbars!(obj::wxDataViewCtrlBase, pixelsPerUnitX::Integer, pixelsPerUnitY::Integer, noUnitsX::Integer, noUnitsY::Integer, xPos::Integer, yPos::Integer, noRefresh::Bool)
+    KwxFFI.wxDataViewCtrl_SetScrollbars(obj.ptr, Cint(pixelsPerUnitX), Cint(pixelsPerUnitY), Cint(noUnitsX), Cint(noUnitsY), Cint(xPos), Cint(yPos), Cint(noRefresh))
+    nothing
+end
+
+function stop_auto_scrolling!(obj::wxDataViewCtrlBase)
+    KwxFFI.wxDataViewCtrl_StopAutoScrolling(obj.ptr)
+    nothing
+end
+
+function adjust_scrollbars!(obj::wxDataViewCtrlBase)
+    KwxFFI.wxDataViewCtrl_AdjustScrollbars(obj.ptr)
+    nothing
+end
+
+function get_scale_x(obj::wxDataViewCtrlBase)
+    return Float64(KwxFFI.wxDataViewCtrl_GetScaleX(obj.ptr))
+end
+
+function get_scale_y(obj::wxDataViewCtrlBase)
+    return Float64(KwxFFI.wxDataViewCtrl_GetScaleY(obj.ptr))
+end
+
+function get_scroll_lines(obj::wxDataViewCtrlBase, orient::Integer)
+    return Int(KwxFFI.wxDataViewCtrl_GetScrollLines(obj.ptr, Cint(orient)))
+end
+
+function get_scroll_page_size(obj::wxDataViewCtrlBase, orient::Integer)
+    return Int(KwxFFI.wxDataViewCtrl_GetScrollPageSize(obj.ptr, Cint(orient)))
+end
+
 function associate_model(obj::wxDataViewCtrlBase, model::Union{wxDataViewModelBase, Nothing})
     model_ptr = isnothing(model) ? C_NULL : model.ptr
     return KwxFFI.wxDataViewCtrl_AssociateModel(obj.ptr, model_ptr) != 0

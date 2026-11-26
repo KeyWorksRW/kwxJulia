@@ -49,3 +49,24 @@ function subtract!(obj::wxPoint2DDouble, dx::Float64, dy::Float64)
     nothing
 end
 
+function get_rounded(obj::wxPoint2DDouble)
+    return _wx_wrap(wxPoint, KwxFFI.wxPoint2DDouble_GetRounded(obj.ptr); owned = true)
+end
+
+function get_floor(obj::wxPoint2DDouble)
+    return _wx_wrap(wxPoint, KwxFFI.wxPoint2DDouble_GetFloor(obj.ptr); owned = true)
+end
+
+function get_vector_angle(obj::wxPoint2DDouble)
+    return Float64(KwxFFI.wxPoint2DDouble_GetVectorAngle(obj.ptr))
+end
+
+function get_vector_length(obj::wxPoint2DDouble)
+    return Float64(KwxFFI.wxPoint2DDouble_GetVectorLength(obj.ptr))
+end
+
+function normalize!(obj::wxPoint2DDouble)
+    KwxFFI.wxPoint2DDouble_Normalize(obj.ptr)
+    nothing
+end
+

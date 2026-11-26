@@ -9,6 +9,29 @@ function wxSpinButton(parent::Union{wxWindow, Nothing}, id::Integer, left::Integ
     return obj
 end
 
+function get_range!(obj::wxSpinButton, minVal::Ref{Int32}, maxVal::Ref{Int32})
+    GC.@preserve minVal maxVal KwxFFI.wxSpinButton_GetRange(obj.ptr, Base.unsafe_convert(Ptr{Cint}, minVal), Base.unsafe_convert(Ptr{Cint}, maxVal))
+    nothing
+end
+
+function is_vertical(obj::wxSpinButton)
+    return KwxFFI.wxSpinButton_IsVertical(obj.ptr) != 0
+end
+
+function get_increment(obj::wxSpinButton)
+    return Int(KwxFFI.wxSpinButton_GetIncrement(obj.ptr))
+end
+
+function set_min!(obj::wxSpinButton, minVal::Integer)
+    KwxFFI.wxSpinButton_SetMin(obj.ptr, Cint(minVal))
+    nothing
+end
+
+function set_max!(obj::wxSpinButton, maxVal::Integer)
+    KwxFFI.wxSpinButton_SetMax(obj.ptr, Cint(maxVal))
+    nothing
+end
+
 function set_increment!(obj::wxSpinButton, value::Integer)
     KwxFFI.wxSpinButton_SetIncrement(obj.ptr, Cint(value))
     nothing

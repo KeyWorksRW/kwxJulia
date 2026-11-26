@@ -22,3 +22,27 @@ function set_current(obj::wxGLContext, win::Union{wxGLCanvas, Nothing})
     return KwxFFI.wxGLContext_SetCurrent(obj.ptr, win_ptr) != 0
 end
 
+function is_ok(obj::wxGLContext)
+    return KwxFFI.wxGLContext_IsOK(obj.ptr) != 0
+end
+
+function Base.delete!(obj::wxGLContext)
+    KwxFFI.wxGLContext_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+function get_glrc(obj::wxGLContext)
+    return KwxFFI.wxGLContext_GetGLRC(obj.ptr)
+end
+
+function un_share!(obj::wxGLContext)
+    KwxFFI.wxGLContext_UnShare(obj.ptr)
+    nothing
+end
+
+function wxGLContext_ClearCurrent()
+    KwxFFI.wxGLContext_ClearCurrent()
+    nothing
+end
+

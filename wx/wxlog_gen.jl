@@ -164,3 +164,67 @@ function wxLog_IsLevelEnabled(level::Integer, component::AbstractString)
     return _result
 end
 
+function log_text!(obj::wxLogBase, msg::AbstractString)
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLog_LogText(obj.ptr, msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLog_DoCreateOnDemand()
+    KwxFFI.wxLog_DoCreateOnDemand()
+    nothing
+end
+
+function wxLog_ClearTraceMasks()
+    KwxFFI.wxLog_ClearTraceMasks()
+    nothing
+end
+
+function wxLog_GetTraceMasks()
+    return _wx_wrap(wxArrayString, KwxFFI.wxLog_GetTraceMasks())
+end
+
+function wxLog_GetRepetitionCounting()
+    return KwxFFI.wxLog_GetRepetitionCounting() != 0
+end
+
+function wxLog_SetRepetitionCounting(repet_counting::Bool)
+    KwxFFI.wxLog_SetRepetitionCounting(Cint(repet_counting))
+    nothing
+end
+
+function wxLog_TimeStamp(str::AbstractString)
+    str_ws = wxString(str)
+    try
+        KwxFFI.wxLog_TimeStamp(str_ws.ptr)
+    finally
+        Base.delete!(str_ws)
+    end
+    nothing
+end
+
+function wxLog_TimeStampMS(str::AbstractString, msec::Int64)
+    str_ws = wxString(str)
+    try
+        KwxFFI.wxLog_TimeStampMS(str_ws.ptr, Clonglong(msec))
+    finally
+        Base.delete!(str_ws)
+    end
+    nothing
+end
+
+function log_record!(obj::wxLogBase, level::Integer, message::AbstractString, info::Union{wxLogRecordInfo, Nothing})
+    message_ws = wxString(message)
+    info_ptr = isnothing(info) ? C_NULL : info.ptr
+    try
+        KwxFFI.wxLog_LogRecord(obj.ptr, Cint(level), message_ws.ptr, info_ptr)
+    finally
+        Base.delete!(message_ws)
+    end
+    nothing
+end
+

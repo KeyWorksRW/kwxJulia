@@ -12,8 +12,9 @@ function add_fallbacks!(obj::wxMimeTypesManager, types::Ptr{Cvoid})
     nothing
 end
 
-function enum_all_file_types(obj::wxMimeTypesManager, list::Ptr{Cvoid})
-    return Int(KwxFFI.wxMimeTypesManager_EnumAllFileTypes(obj.ptr, list))
+function enum_all_file_types(obj::wxMimeTypesManager, list::Union{wxList, Nothing})
+    list_ptr = isnothing(list) ? C_NULL : list.ptr
+    return Int(KwxFFI.wxMimeTypesManager_EnumAllFileTypes(obj.ptr, list_ptr))
 end
 
 function get_file_type_from_extension(obj::wxMimeTypesManager, extension::AbstractString)
@@ -46,5 +47,26 @@ function is_of_type(obj::wxMimeTypesManager, type_::AbstractString, wildcard::Ab
         Base.delete!(wildcard_ws)
     end
     return _result
+end
+
+function Base.delete!(obj::wxMimeTypesManager)
+    KwxFFI.wxMimeTypesManager_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+function clear_data!(obj::wxMimeTypesManager)
+    KwxFFI.wxMimeTypesManager_ClearData(obj.ptr)
+    nothing
+end
+
+function initialize!(obj::wxMimeTypesManager, mailcapStyle::Integer, extraDir::AbstractString)
+    extraDir_ws = wxString(extraDir)
+    try
+        KwxFFI.wxMimeTypesManager_Initialize(obj.ptr, Cint(mailcapStyle), extraDir_ws.ptr)
+    finally
+        Base.delete!(extraDir_ws)
+    end
+    nothing
 end
 

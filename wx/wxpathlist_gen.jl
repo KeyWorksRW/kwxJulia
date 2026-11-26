@@ -33,3 +33,33 @@ function Base.delete!(obj::wxPathList)
     nothing
 end
 
+function add_env_list!(obj::wxPathList, envVariable::AbstractString)
+    envVariable_ws = wxString(envVariable)
+    try
+        KwxFFI.wxPathList_AddEnvList(obj.ptr, envVariable_ws.ptr)
+    finally
+        Base.delete!(envVariable_ws)
+    end
+    nothing
+end
+
+function ensure_file_accessible(obj::wxPathList, path::AbstractString)
+    path_ws = wxString(path)
+    _result = try
+        KwxFFI.wxPathList_EnsureFileAccessible(obj.ptr, path_ws.ptr) != 0
+    finally
+        Base.delete!(path_ws)
+    end
+    return _result
+end
+
+function find_absolute_valid_path(obj::wxPathList, filename::AbstractString)
+    filename_ws = wxString(filename)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxPathList_FindAbsoluteValidPath(obj.ptr, filename_ws.ptr))
+    finally
+        Base.delete!(filename_ws)
+    end
+    return _result
+end
+

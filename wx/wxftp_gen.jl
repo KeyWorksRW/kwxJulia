@@ -187,7 +187,7 @@ function get_output_stream(obj::wxFTP, path::AbstractString)
     return _result
 end
 
-function get_list(obj::wxFTP, files::Union{wxArrayString, Nothing}, wildcard::AbstractString, details::Bool)
+function get_list(obj::wxFTP, files::Union{wxArrayStringBase, Nothing}, wildcard::AbstractString, details::Bool)
     files_ptr = isnothing(files) ? C_NULL : files.ptr
     wildcard_ws = wxString(wildcard)
     _result = try

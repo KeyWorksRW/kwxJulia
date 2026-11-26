@@ -77,3 +77,19 @@ function set_old_container!(obj::wxRichTextEvent, container::Union{wxRichTextPar
     nothing
 end
 
+function clone(obj::wxRichTextEvent)
+    return _wx_wrap(wxRichTextEvent, KwxFFI.wxRichTextEvent_Clone(obj.ptr); owned = true)
+end
+
+function get_event_user_data(obj::wxRichTextEvent)
+    return _wx_ref(wxObject, KwxFFI.wxRichTextEvent_GetEventUserData(obj.ptr))
+end
+
+function get_propagated_from(obj::wxRichTextEvent)
+    return _wx_ref(wxEvtHandler, KwxFFI.wxRichTextEvent_GetPropagatedFrom(obj.ptr))
+end
+
+function get_event_category(obj::wxRichTextEvent)
+    return Int(KwxFFI.wxRichTextEvent_GetEventCategory(obj.ptr))
+end
+

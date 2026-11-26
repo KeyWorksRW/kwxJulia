@@ -7,6 +7,22 @@ function wxTaskBarIcon()
     return obj
 end
 
+function wxTaskBarIcon_IsAvailable()
+    return KwxFFI.wxTaskBarIcon_IsAvailable() != 0
+end
+
+function show_balloon(obj::wxTaskBarIcon, title::AbstractString, text::AbstractString, msec::Integer, flags::Integer)
+    title_ws = wxString(title)
+    text_ws = wxString(text)
+    _result = try
+        KwxFFI.wxTaskBarIcon_ShowBalloon(obj.ptr, title_ws.ptr, text_ws.ptr, Cuint(msec), Cint(flags)) != 0
+    finally
+        Base.delete!(title_ws)
+        Base.delete!(text_ws)
+    end
+    return _result
+end
+
 function Base.delete!(obj::wxTaskBarIcon)
     KwxFFI.wxTaskBarIcon_Delete(obj.ptr)
     obj.ptr = C_NULL
@@ -39,5 +55,10 @@ function set_icon(obj::wxTaskBarIcon, icon::Union{wxIcon, Nothing}, text::Abstra
         Base.delete!(text_ws)
     end
     return _result
+end
+
+function destroy!(obj::wxTaskBarIcon)
+    KwxFFI.wxTaskBarIcon_Destroy(obj.ptr)
+    nothing
 end
 

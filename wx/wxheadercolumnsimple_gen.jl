@@ -95,3 +95,85 @@ function set_width!(obj::wxHeaderColumnSimple, width::Integer)
     nothing
 end
 
+function change_flag!(obj::wxHeaderColumnSimple, flag::Integer, set::Bool)
+    KwxFFI.wxHeaderColumnSimple_ChangeFlag(obj.ptr, Cint(flag), Cint(set))
+    nothing
+end
+
+function clear_flag!(obj::wxHeaderColumnSimple, flag::Integer)
+    KwxFFI.wxHeaderColumnSimple_ClearFlag(obj.ptr, Cint(flag))
+    nothing
+end
+
+function get_bitmap(obj::wxHeaderColumnSimple)
+    return _wx_wrap(wxBitmap, KwxFFI.wxHeaderColumnSimple_GetBitmap(obj.ptr); owned = true)
+end
+
+function get_bitmap_bundle(obj::wxHeaderColumnSimple)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxHeaderColumnSimple_GetBitmapBundle(obj.ptr); owned = true)
+end
+
+function has_flag(obj::wxHeaderColumnSimple, flag::Integer)
+    return KwxFFI.wxHeaderColumnSimple_HasFlag(obj.ptr, Cint(flag)) != 0
+end
+
+function is_shown(obj::wxHeaderColumnSimple)
+    return KwxFFI.wxHeaderColumnSimple_IsShown(obj.ptr) != 0
+end
+
+function is_hidden(obj::wxHeaderColumnSimple)
+    return KwxFFI.wxHeaderColumnSimple_IsHidden(obj.ptr) != 0
+end
+
+function is_reorderable(obj::wxHeaderColumnSimple)
+    return KwxFFI.wxHeaderColumnSimple_IsReorderable(obj.ptr) != 0
+end
+
+function is_resizeable(obj::wxHeaderColumnSimple)
+    return KwxFFI.wxHeaderColumnSimple_IsResizeable(obj.ptr) != 0
+end
+
+function is_sortable(obj::wxHeaderColumnSimple)
+    return KwxFFI.wxHeaderColumnSimple_IsSortable(obj.ptr) != 0
+end
+
+function set_flag!(obj::wxHeaderColumnSimple, flag::Integer)
+    KwxFFI.wxHeaderColumnSimple_SetFlag(obj.ptr, Cint(flag))
+    nothing
+end
+
+function set_hidden!(obj::wxHeaderColumnSimple, hidden::Bool)
+    KwxFFI.wxHeaderColumnSimple_SetHidden(obj.ptr, Cint(hidden))
+    nothing
+end
+
+function set_reorderable!(obj::wxHeaderColumnSimple, reorderable::Bool)
+    KwxFFI.wxHeaderColumnSimple_SetReorderable(obj.ptr, Cint(reorderable))
+    nothing
+end
+
+function set_resizeable!(obj::wxHeaderColumnSimple, resizable::Bool)
+    KwxFFI.wxHeaderColumnSimple_SetResizeable(obj.ptr, Cint(resizable))
+    nothing
+end
+
+function set_sortable!(obj::wxHeaderColumnSimple, sortable::Bool)
+    KwxFFI.wxHeaderColumnSimple_SetSortable(obj.ptr, Cint(sortable))
+    nothing
+end
+
+function toggle_flag!(obj::wxHeaderColumnSimple, flag::Integer)
+    KwxFFI.wxHeaderColumnSimple_ToggleFlag(obj.ptr, Cint(flag))
+    nothing
+end
+
+function toggle_sort_order!(obj::wxHeaderColumnSimple)
+    KwxFFI.wxHeaderColumnSimple_ToggleSortOrder(obj.ptr)
+    nothing
+end
+
+function unset_as_sort_key!(obj::wxHeaderColumnSimple)
+    KwxFFI.wxHeaderColumnSimple_UnsetAsSortKey(obj.ptr)
+    nothing
+end
+

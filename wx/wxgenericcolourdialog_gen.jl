@@ -22,3 +22,23 @@ function Base.delete!(obj::wxGenericColourDialog)
     nothing
 end
 
+function calculate_measurements!(obj::wxGenericColourDialog)
+    KwxFFI.wxGenericColourDialog_CalculateMeasurements(obj.ptr)
+    nothing
+end
+
+function initialize_colours!(obj::wxGenericColourDialog)
+    KwxFFI.wxGenericColourDialog_InitializeColours(obj.ptr)
+    nothing
+end
+
+function on_basic_colour_click!(obj::wxGenericColourDialog, which::Integer)
+    KwxFFI.wxGenericColourDialog_OnBasicColourClick(obj.ptr, Cint(which))
+    nothing
+end
+
+function on_custom_colour_click!(obj::wxGenericColourDialog, which::Integer)
+    KwxFFI.wxGenericColourDialog_OnCustomColourClick(obj.ptr, Cint(which))
+    nothing
+end
+

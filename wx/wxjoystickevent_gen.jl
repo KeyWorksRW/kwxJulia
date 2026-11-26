@@ -69,3 +69,7 @@ function set_z_position!(obj::wxJoystickEvent, zPos::Integer)
     nothing
 end
 
+function get_button_ordinal(obj::wxJoystickEvent)
+    return Int(KwxFFI.wxJoystickEvent_GetButtonOrdinal(obj.ptr))
+end
+

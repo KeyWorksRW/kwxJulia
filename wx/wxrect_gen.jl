@@ -7,6 +7,13 @@ function wxRect(x::Integer, y::Integer, width::Integer, height::Integer)
     return obj
 end
 
+function wxRect()
+    ptr = KwxFFI.wxRect_CreateDefault()
+    ptr == C_NULL && error("Failed to create wxRect")
+    obj = wxRect(ptr)
+    return obj
+end
+
 function centre_in(obj::wxRect, r::Union{wxRect, Nothing}, dir::Integer)
     r_ptr = isnothing(r) ? C_NULL : r.ptr
     return _wx_wrap(wxRect, KwxFFI.wxRect_CentreIn(obj.ptr, r_ptr, Cint(dir)); owned = true)
@@ -80,8 +87,9 @@ function set_position!(obj::wxRect, p::Union{wxPoint, Nothing})
     nothing
 end
 
-function wxRect_Delete(pObject::Ptr{Cvoid})
-    KwxFFI.wxRect_Delete(pObject)
+function Base.delete!(obj::wxRect)
+    KwxFFI.wxRect_Delete(obj.ptr)
+    obj.ptr = C_NULL
     nothing
 end
 
@@ -118,6 +126,41 @@ end
 
 function set_y!(obj::wxRect, y::Integer)
     KwxFFI.wxRect_SetY(obj.ptr, Cint(y))
+    nothing
+end
+
+function get_bottom_right(obj::wxRect)
+    return _wx_wrap(wxPoint, KwxFFI.wxRect_GetBottomRight(obj.ptr); owned = true)
+end
+
+function get_left_bottom(obj::wxRect)
+    return _wx_wrap(wxPoint, KwxFFI.wxRect_GetLeftBottom(obj.ptr); owned = true)
+end
+
+function get_right_bottom(obj::wxRect)
+    return _wx_wrap(wxPoint, KwxFFI.wxRect_GetRightBottom(obj.ptr); owned = true)
+end
+
+function get_right_top(obj::wxRect)
+    return _wx_wrap(wxPoint, KwxFFI.wxRect_GetRightTop(obj.ptr); owned = true)
+end
+
+function is_empty(obj::wxRect)
+    return KwxFFI.wxRect_IsEmpty(obj.ptr) != 0
+end
+
+function set_bottom!(obj::wxRect, bottom::Integer)
+    KwxFFI.wxRect_SetBottom(obj.ptr, Cint(bottom))
+    nothing
+end
+
+function set_right!(obj::wxRect, right::Integer)
+    KwxFFI.wxRect_SetRight(obj.ptr, Cint(right))
+    nothing
+end
+
+function set_top!(obj::wxRect, top::Integer)
+    KwxFFI.wxRect_SetTop(obj.ptr, Cint(top))
     nothing
 end
 

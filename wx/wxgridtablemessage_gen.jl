@@ -42,3 +42,12 @@ function set_command_int2!(obj::wxGridTableMessage, command_int2::Integer)
     nothing
 end
 
+function get_id(obj::wxGridTableMessage)
+    return Int(KwxFFI.wxGridTableMessage_GetId(obj.ptr))
+end
+
+function set_id!(obj::wxGridTableMessage, id::Integer)
+    KwxFFI.wxGridTableMessage_SetId(obj.ptr, Cint(id))
+    nothing
+end
+

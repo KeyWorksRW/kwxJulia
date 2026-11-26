@@ -4,3 +4,136 @@ function wxConnectionBase_IsTextFormat(format::Integer)
     return KwxFFI.wxConnectionBase_IsTextFormat(Cint(format)) != 0
 end
 
+function disconnect(obj::wxConnectionBaseBaseBase)
+    return KwxFFI.wxConnectionBase_Disconnect(obj.ptr) != 0
+end
+
+function request(obj::wxConnectionBaseBaseBase, item::AbstractString, size::Ptr{Cvoid}, format::Integer)
+    item_ws = wxString(item)
+    _result = try
+        KwxFFI.wxConnectionBase_Request(obj.ptr, item_ws.ptr, size, Cint(format))
+    finally
+        Base.delete!(item_ws)
+    end
+    return _result
+end
+
+function on_poke(obj::wxConnectionBaseBaseBase, topic::AbstractString, item::AbstractString, data::Ptr{Cvoid}, size::Integer, format::Integer)
+    topic_ws = wxString(topic)
+    item_ws = wxString(item)
+    _result = try
+        KwxFFI.wxConnectionBase_OnPoke(obj.ptr, topic_ws.ptr, item_ws.ptr, data, Cint(size), Cint(format)) != 0
+    finally
+        Base.delete!(topic_ws)
+        Base.delete!(item_ws)
+    end
+    return _result
+end
+
+function execute_str(obj::wxConnectionBaseBaseBase, s::AbstractString, size::Integer)
+    return GC.@preserve s KwxFFI.wxConnectionBase_ExecuteStr(obj.ptr, Base.unsafe_convert(Cstring, s), Csize_t(size)) != 0
+end
+
+function execute(obj::wxConnectionBaseBaseBase, s::AbstractString)
+    s_ws = wxString(s)
+    _result = try
+        KwxFFI.wxConnectionBase_Execute(obj.ptr, s_ws.ptr) != 0
+    finally
+        Base.delete!(s_ws)
+    end
+    return _result
+end
+
+function poke_str(obj::wxConnectionBaseBaseBase, item::AbstractString, s::AbstractString, size::Integer)
+    item_ws = wxString(item)
+    _result = try
+        GC.@preserve s KwxFFI.wxConnectionBase_PokeStr(obj.ptr, item_ws.ptr, Base.unsafe_convert(Cstring, s), Csize_t(size)) != 0
+    finally
+        Base.delete!(item_ws)
+    end
+    return _result
+end
+
+function poke(obj::wxConnectionBaseBaseBase, item::AbstractString, s::AbstractString)
+    item_ws = wxString(item)
+    s_ws = wxString(s)
+    _result = try
+        KwxFFI.wxConnectionBase_Poke(obj.ptr, item_ws.ptr, s_ws.ptr) != 0
+    finally
+        Base.delete!(item_ws)
+        Base.delete!(s_ws)
+    end
+    return _result
+end
+
+function advise_str(obj::wxConnectionBaseBaseBase, item::AbstractString, s::AbstractString, size::Integer)
+    item_ws = wxString(item)
+    _result = try
+        GC.@preserve s KwxFFI.wxConnectionBase_AdviseStr(obj.ptr, item_ws.ptr, Base.unsafe_convert(Cstring, s), Csize_t(size)) != 0
+    finally
+        Base.delete!(item_ws)
+    end
+    return _result
+end
+
+function advise(obj::wxConnectionBaseBaseBase, item::AbstractString, s::AbstractString)
+    item_ws = wxString(item)
+    s_ws = wxString(s)
+    _result = try
+        KwxFFI.wxConnectionBase_Advise(obj.ptr, item_ws.ptr, s_ws.ptr) != 0
+    finally
+        Base.delete!(item_ws)
+        Base.delete!(s_ws)
+    end
+    return _result
+end
+
+function get_buffer_at_least(obj::wxConnectionBaseBaseBase, bytes::Integer)
+    return KwxFFI.wxConnectionBase_GetBufferAtLeast(obj.ptr, Csize_t(bytes))
+end
+
+function get_connected(obj::wxConnectionBaseBaseBase)
+    return KwxFFI.wxConnectionBase_GetConnected(obj.ptr) != 0
+end
+
+function set_connected!(obj::wxConnectionBaseBaseBase, c::Bool)
+    KwxFFI.wxConnectionBase_SetConnected(obj.ptr, Cint(c))
+    nothing
+end
+
+function on_exec(obj::wxConnectionBaseBaseBase, topic::AbstractString, data::AbstractString)
+    topic_ws = wxString(topic)
+    data_ws = wxString(data)
+    _result = try
+        KwxFFI.wxConnectionBase_OnExec(obj.ptr, topic_ws.ptr, data_ws.ptr) != 0
+    finally
+        Base.delete!(topic_ws)
+        Base.delete!(data_ws)
+    end
+    return _result
+end
+
+function on_start_advise(obj::wxConnectionBaseBaseBase, topic::AbstractString, item::AbstractString)
+    topic_ws = wxString(topic)
+    item_ws = wxString(item)
+    _result = try
+        KwxFFI.wxConnectionBase_OnStartAdvise(obj.ptr, topic_ws.ptr, item_ws.ptr) != 0
+    finally
+        Base.delete!(topic_ws)
+        Base.delete!(item_ws)
+    end
+    return _result
+end
+
+function on_stop_advise(obj::wxConnectionBaseBaseBase, topic::AbstractString, item::AbstractString)
+    topic_ws = wxString(topic)
+    item_ws = wxString(item)
+    _result = try
+        KwxFFI.wxConnectionBase_OnStopAdvise(obj.ptr, topic_ws.ptr, item_ws.ptr) != 0
+    finally
+        Base.delete!(topic_ws)
+        Base.delete!(item_ws)
+    end
+    return _result
+end
+

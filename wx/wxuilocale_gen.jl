@@ -15,7 +15,7 @@ end
 function wxUILocale_FromTag(tag::AbstractString)
     tag_ws = wxString(tag)
     _result = try
-        _wx_wrap(wxUILocale, KwxFFI.wxUILocale_FromTag(tag_ws.ptr))
+        _wx_wrap(wxUILocale, KwxFFI.wxUILocale_FromTag(tag_ws.ptr); owned = true)
     finally
         Base.delete!(tag_ws)
     end
@@ -27,7 +27,7 @@ function wxUILocale_GetLanguageInfo(lang::Integer)
 end
 
 function wxUILocale_GetCurrent()
-    return _wx_wrap(wxUILocale, KwxFFI.wxUILocale_GetCurrent())
+    return _wx_wrap(wxUILocale, KwxFFI.wxUILocale_GetCurrent(); owned = true)
 end
 
 function Base.delete!(obj::wxUILocale)
@@ -124,6 +124,76 @@ end
 
 function wxUILocale_GetLanguageCanonicalName(language::Integer)
     return _wx_take_wxstring(KwxFFI.wxUILocale_GetLanguageCanonicalName(Cint(language)))
+end
+
+function wxUILocale_GetPreferredUILanguages()
+    return _wx_wrap(wxArrayString, KwxFFI.wxUILocale_GetPreferredUILanguages(); owned = true)
+end
+
+function wxUILocale_FindLanguageInfo(locale::AbstractString)
+    locale_ws = wxString(locale)
+    _result = try
+        KwxFFI.wxUILocale_FindLanguageInfo(locale_ws.ptr)
+    finally
+        Base.delete!(locale_ws)
+    end
+    return _result
+end
+
+function get_locale_id_name(obj::wxUILocale)
+    return _wx_take_cstring(KwxFFI.wxUILocale_GetLocaleIdName(obj.ptr))
+end
+
+function get_locale_id_tag(obj::wxUILocale)
+    return _wx_take_cstring(KwxFFI.wxUILocale_GetLocaleIdTag(obj.ptr))
+end
+
+function wxUILocale_GetSystemLocaleIdName()
+    return _wx_take_cstring(KwxFFI.wxUILocale_GetSystemLocaleIdName())
+end
+
+function wxUILocale_GetSystemLocaleIdTag()
+    return _wx_take_cstring(KwxFFI.wxUILocale_GetSystemLocaleIdTag())
+end
+
+function get_number_formatting_group_separator(obj::wxUILocale)
+    return _wx_take_cstring(KwxFFI.wxUILocale_GetNumberFormattingGroupSeparator(obj.ptr))
+end
+
+function get_number_formatting_decimal_separator(obj::wxUILocale)
+    return _wx_take_cstring(KwxFFI.wxUILocale_GetNumberFormattingDecimalSeparator(obj.ptr))
+end
+
+function get_number_formatting_fractional_digits(obj::wxUILocale)
+    return Int(KwxFFI.wxUILocale_GetNumberFormattingFractionalDigits(obj.ptr))
+end
+
+function get_number_formatting_grouping_count(obj::wxUILocale)
+    return Int(KwxFFI.wxUILocale_GetNumberFormattingGroupingCount(obj.ptr))
+end
+
+function get_number_formatting_grouping_at(obj::wxUILocale, index::Integer)
+    return Int(KwxFFI.wxUILocale_GetNumberFormattingGroupingAt(obj.ptr, Cint(index)))
+end
+
+function get_currency_info_group_separator(obj::wxUILocale)
+    return _wx_take_cstring(KwxFFI.wxUILocale_GetCurrencyInfoGroupSeparator(obj.ptr))
+end
+
+function get_currency_info_decimal_separator(obj::wxUILocale)
+    return _wx_take_cstring(KwxFFI.wxUILocale_GetCurrencyInfoDecimalSeparator(obj.ptr))
+end
+
+function get_currency_info_fractional_digits(obj::wxUILocale)
+    return Int(KwxFFI.wxUILocale_GetCurrencyInfoFractionalDigits(obj.ptr))
+end
+
+function get_currency_info_grouping_count(obj::wxUILocale)
+    return Int(KwxFFI.wxUILocale_GetCurrencyInfoGroupingCount(obj.ptr))
+end
+
+function get_currency_info_grouping_at(obj::wxUILocale, index::Integer)
+    return Int(KwxFFI.wxUILocale_GetCurrencyInfoGroupingAt(obj.ptr, Cint(index)))
 end
 
 function wxUILocale_GetInfo(index::Integer, category::Integer)

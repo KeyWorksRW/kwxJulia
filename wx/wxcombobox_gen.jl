@@ -238,7 +238,7 @@ function auto_complete(obj::wxComboBox, count::Integer, items::Ptr{Cvoid})
     return KwxFFI.wxTextEntry_AutoComplete(obj.ptr, Cint(count), items) != 0
 end
 
-function auto_complete_strings(obj::wxComboBox, items::Union{wxArrayString, Nothing})
+function auto_complete_strings(obj::wxComboBox, items::Union{wxArrayStringBase, Nothing})
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxTextEntry_AutoCompleteStrings(obj.ptr, items_ptr) != 0
 end
@@ -290,6 +290,10 @@ end
 
 function has_client_untyped_data(obj::wxComboBox)
     return KwxFFI.wxItemContainer_HasClientUntypedData(obj.ptr) != 0
+end
+
+function get_strings(obj::wxComboBox)
+    return _wx_wrap(wxArrayString, KwxFFI.wxItemContainer_GetStrings(obj.ptr); owned = true)
 end
 
 function get_count(obj::wxComboBox)
@@ -397,6 +401,10 @@ end
 
 function has_client_data(obj::wxComboBox)
     return KwxFFI.wxItemContainer_HasClientData(obj.ptr) != 0
+end
+
+function is_text_empty(obj::wxComboBoxBase)
+    return KwxFFI.wxComboBox_IsTextEmpty(obj.ptr) != 0
 end
 
 function Base.append!(obj::wxComboBoxBase, item::AbstractString)

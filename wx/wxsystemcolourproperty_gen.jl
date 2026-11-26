@@ -15,22 +15,31 @@ function wxSystemColourProperty(label::AbstractString, name::AbstractString, val
     return obj
 end
 
-function Base.delete!(obj::wxSystemColourProperty)
+function Base.delete!(obj::wxSystemColourPropertyBase)
     KwxFFI.wxSystemColourProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function get_val(obj::wxSystemColourProperty)
-    return _wx_wrap(wxColourPropertyValue, KwxFFI.wxSystemColourProperty_GetVal(obj.ptr))
+function get_val(obj::wxSystemColourPropertyBase)
+    return _wx_wrap(wxColourPropertyValue, KwxFFI.wxSystemColourProperty_GetVal(obj.ptr); owned = true)
 end
 
-function get_colour(obj::wxSystemColourProperty, index::Integer)
-    return _wx_wrap(wxColour, KwxFFI.wxSystemColourProperty_GetColour(obj.ptr, Cint(index)))
+function get_colour(obj::wxSystemColourPropertyBase, index::Integer)
+    return _wx_wrap(wxColour, KwxFFI.wxSystemColourProperty_GetColour(obj.ptr, Cint(index)); owned = true)
 end
 
-function col_to_ind(obj::wxSystemColourProperty, colour::Union{wxColour, Nothing})
+function col_to_ind(obj::wxSystemColourPropertyBase, colour::Union{wxColour, Nothing})
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     return Int(KwxFFI.wxSystemColourProperty_ColToInd(obj.ptr, colour_ptr))
+end
+
+function colour_to_string(obj::wxSystemColourPropertyBase, colour::Union{wxColour, Nothing}, index::Integer, flags::Integer)
+    colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
+    return _wx_take_wxstring(KwxFFI.wxSystemColourProperty_ColourToString(obj.ptr, colour_ptr, Cint(index), Cint(flags)))
+end
+
+function get_custom_colour_index(obj::wxSystemColourPropertyBase)
+    return Int(KwxFFI.wxSystemColourProperty_GetCustomColourIndex(obj.ptr))
 end
 

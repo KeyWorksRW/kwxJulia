@@ -14,18 +14,31 @@ function set_scroll_rate!(obj::wxScrolledWindowBase, xstep::Integer, ystep::Inte
     nothing
 end
 
+function get_target_rect(obj::wxScrolledWindowBase)
+    return _wx_wrap(wxRect, KwxFFI.wxScrolledWindow_GetTargetRect(obj.ptr); owned = true)
+end
+
+function is_auto_scrolling(obj::wxScrolledWindowBase)
+    return KwxFFI.wxScrolledWindow_IsAutoScrolling(obj.ptr) != 0
+end
+
+function stop_auto_scrolling!(obj::wxScrolledWindowBase)
+    KwxFFI.wxScrolledWindow_StopAutoScrolling(obj.ptr)
+    nothing
+end
+
 function adjust_scrollbars!(obj::wxScrolledWindowBase)
     KwxFFI.wxScrolledWindow_AdjustScrollbars(obj.ptr)
     nothing
 end
 
-function calc_scrolled_position!(obj::wxScrolledWindowBase, x::Integer, y::Integer, arg::Integer)
-    KwxFFI.wxScrolledWindow_CalcScrolledPosition(obj.ptr, Cint(x), Cint(y), Cint(arg))
+function calc_scrolled_position!(obj::wxScrolledWindowBase, x::Integer, y::Integer, xx::Ref{Int32}, yy::Ref{Int32})
+    GC.@preserve xx yy KwxFFI.wxScrolledWindow_CalcScrolledPosition(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Cint}, xx), Base.unsafe_convert(Ptr{Cint}, yy))
     nothing
 end
 
-function calc_unscrolled_position!(obj::wxScrolledWindowBase, x::Integer, y::Integer, arg::Integer)
-    KwxFFI.wxScrolledWindow_CalcUnscrolledPosition(obj.ptr, Cint(x), Cint(y), Cint(arg))
+function calc_unscrolled_position!(obj::wxScrolledWindowBase, x::Integer, y::Integer, xx::Ref{Int32}, yy::Ref{Int32})
+    GC.@preserve xx yy KwxFFI.wxScrolledWindow_CalcUnscrolledPosition(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Cint}, xx), Base.unsafe_convert(Ptr{Cint}, yy))
     nothing
 end
 
@@ -46,8 +59,8 @@ function get_scroll_page_size(obj::wxScrolledWindowBase, orient::Integer)
     return Int(KwxFFI.wxScrolledWindow_GetScrollPageSize(obj.ptr, Cint(orient)))
 end
 
-function get_scroll_pixels_per_unit!(obj::wxScrolledWindowBase, arg::Integer)
-    KwxFFI.wxScrolledWindow_GetScrollPixelsPerUnit(obj.ptr, Cint(arg))
+function get_scroll_pixels_per_unit!(obj::wxScrolledWindowBase, x::Ref{Int32}, y::Ref{Int32})
+    GC.@preserve x y KwxFFI.wxScrolledWindow_GetScrollPixelsPerUnit(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
     nothing
 end
 
@@ -55,13 +68,13 @@ function get_target_window(obj::wxScrolledWindowBase)
     return _wx_ref(wxWindow, KwxFFI.wxScrolledWindow_GetTargetWindow(obj.ptr))
 end
 
-function get_view_start!(obj::wxScrolledWindowBase, arg::Integer)
-    KwxFFI.wxScrolledWindow_GetViewStart(obj.ptr, Cint(arg))
+function get_view_start!(obj::wxScrolledWindowBase, x::Ref{Int32}, y::Ref{Int32})
+    GC.@preserve x y KwxFFI.wxScrolledWindow_GetViewStart(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
     nothing
 end
 
-function get_virtual_size!(obj::wxScrolledWindowBase, arg::Integer)
-    KwxFFI.wxScrolledWindow_GetVirtualSize(obj.ptr, Cint(arg))
+function get_virtual_size!(obj::wxScrolledWindowBase, x::Ref{Int32}, y::Ref{Int32})
+    GC.@preserve x y KwxFFI.wxScrolledWindow_GetVirtualSize(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
     nothing
 end
 
@@ -108,8 +121,8 @@ function set_target_window!(obj::wxScrolledWindowBase, target::Union{wxWindow, N
     nothing
 end
 
-function view_start!(obj::wxScrolledWindowBase, arg::Integer)
-    KwxFFI.wxScrolledWindow_ViewStart(obj.ptr, Cint(arg))
+function view_start!(obj::wxScrolledWindowBase, x::Ref{Int32}, y::Ref{Int32})
+    GC.@preserve x y KwxFFI.wxScrolledWindow_ViewStart(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
     nothing
 end
 

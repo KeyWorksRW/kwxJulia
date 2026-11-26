@@ -15,6 +15,14 @@ function wxPageSetupDialogData(printData::Union{wxPrintData, Nothing})
     return obj
 end
 
+function is_ok(obj::wxPageSetupDialogData)
+    return KwxFFI.wxPageSetupDialogData_IsOk(obj.ptr) != 0
+end
+
+function ok(obj::wxPageSetupDialogData)
+    return KwxFFI.wxPageSetupDialogData_Ok(obj.ptr) != 0
+end
+
 function assign!(obj::wxPageSetupDialogData, data::Union{wxPageSetupDialogData, Nothing})
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxPageSetupDialogData_Assign(obj.ptr, data_ptr)

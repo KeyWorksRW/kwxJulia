@@ -14,3 +14,20 @@ function set_data_object!(obj::wxDropTargetBase, dataObject::Union{wxDataObjectB
     nothing
 end
 
+function on_drop(obj::wxDropTargetBase, x_coord::Integer, y_coord::Integer)
+    return KwxFFI.wxDropTarget_OnDrop(obj.ptr, Cint(x_coord), Cint(y_coord)) != 0
+end
+
+function get_default_action(obj::wxDropTargetBase)
+    return Int(KwxFFI.wxDropTarget_GetDefaultAction(obj.ptr))
+end
+
+function get_matching_pair(obj::wxDropTargetBase)
+    return _wx_wrap(wxDataFormat, KwxFFI.wxDropTarget_GetMatchingPair(obj.ptr); owned = true)
+end
+
+function on_leave!(obj::wxDropTargetBase)
+    KwxFFI.wxDropTarget_OnLeave(obj.ptr)
+    nothing
+end
+

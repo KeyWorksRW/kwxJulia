@@ -16,3 +16,28 @@ function get_replace_string(obj::wxFindDialogEvent)
     return _wx_take_wxstring(KwxFFI.wxFindDialogEvent_GetReplaceString(obj.ptr))
 end
 
+function set_find_string!(obj::wxFindDialogEvent, str::AbstractString)
+    str_ws = wxString(str)
+    try
+        KwxFFI.wxFindDialogEvent_SetFindString(obj.ptr, str_ws.ptr)
+    finally
+        Base.delete!(str_ws)
+    end
+    nothing
+end
+
+function set_flags!(obj::wxFindDialogEvent, flags::Integer)
+    KwxFFI.wxFindDialogEvent_SetFlags(obj.ptr, Cint(flags))
+    nothing
+end
+
+function set_replace_string!(obj::wxFindDialogEvent, str::AbstractString)
+    str_ws = wxString(str)
+    try
+        KwxFFI.wxFindDialogEvent_SetReplaceString(obj.ptr, str_ws.ptr)
+    finally
+        Base.delete!(str_ws)
+    end
+    nothing
+end
+

@@ -63,3 +63,21 @@ function show!(obj::wxCaret)
     nothing
 end
 
+function get_position_point(obj::wxCaret)
+    return _wx_wrap(wxPoint, KwxFFI.wxCaret_GetPositionPoint(obj.ptr); owned = true)
+end
+
+function get_size_value(obj::wxCaret)
+    return _wx_wrap(wxSize, KwxFFI.wxCaret_GetSizeValue(obj.ptr); owned = true)
+end
+
+function on_kill_focus!(obj::wxCaret)
+    KwxFFI.wxCaret_OnKillFocus(obj.ptr)
+    nothing
+end
+
+function on_set_focus!(obj::wxCaret)
+    KwxFFI.wxCaret_OnSetFocus(obj.ptr)
+    nothing
+end
+

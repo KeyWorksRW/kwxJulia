@@ -153,3 +153,11 @@ function get_item!(obj::wxDataViewIndexListModel, row::Integer, result::Union{wx
     nothing
 end
 
+function get_count(obj::wxDataViewIndexListModel)
+    return KwxFFI.wxDataViewIndexListModel_GetCount(obj.ptr)
+end
+
+function is_enabled_by_row(obj::wxDataViewIndexListModel, row::Integer, col::Integer)
+    return KwxFFI.wxDataViewIndexListModel_IsEnabledByRow(obj.ptr, Cuint(row), Cuint(col)) != 0
+end
+

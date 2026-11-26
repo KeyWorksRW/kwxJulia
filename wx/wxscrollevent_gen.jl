@@ -8,3 +8,13 @@ function get_position(obj::wxScrollEvent)
     return Int(KwxFFI.wxScrollEvent_GetPosition(obj.ptr))
 end
 
+function set_orientation!(obj::wxScrollEvent, orient::Integer)
+    KwxFFI.wxScrollEvent_SetOrientation(obj.ptr, Cint(orient))
+    nothing
+end
+
+function set_position!(obj::wxScrollEvent, pos::Integer)
+    KwxFFI.wxScrollEvent_SetPosition(obj.ptr, Cint(pos))
+    nothing
+end
+

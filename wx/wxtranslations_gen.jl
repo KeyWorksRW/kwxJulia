@@ -41,7 +41,7 @@ end
 function get_available_translations(obj::wxTranslations, domain::AbstractString)
     domain_ws = wxString(domain)
     _result = try
-        _wx_wrap(wxArrayString, KwxFFI.wxTranslations_GetAvailableTranslations(obj.ptr, domain_ws.ptr))
+        _wx_wrap(wxArrayString, KwxFFI.wxTranslations_GetAvailableTranslations(obj.ptr, domain_ws.ptr); owned = true)
     finally
         Base.delete!(domain_ws)
     end
@@ -120,6 +120,20 @@ function get_translated_string(obj::wxTranslations, text::AbstractString, domain
     context_ws = wxString(context)
     _result = try
         _wx_take_wxstring(KwxFFI.wxTranslations_GetTranslatedString(obj.ptr, text_ws.ptr, domain_ws.ptr, context_ws.ptr))
+    finally
+        Base.delete!(text_ws)
+        Base.delete!(domain_ws)
+        Base.delete!(context_ws)
+    end
+    return _result
+end
+
+function get_translated_string_plural(obj::wxTranslations, text::AbstractString, n::Integer, domain::AbstractString, context::AbstractString)
+    text_ws = wxString(text)
+    domain_ws = wxString(domain)
+    context_ws = wxString(context)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxTranslations_GetTranslatedStringPlural(obj.ptr, text_ws.ptr, Cuint(n), domain_ws.ptr, context_ws.ptr))
     finally
         Base.delete!(text_ws)
         Base.delete!(domain_ws)

@@ -17,3 +17,7 @@ function wxMask(bitmap::Union{wxBitmapBase, Nothing}, colour::Union{wxColour, No
     return obj
 end
 
+function get_bitmap(obj::wxMask)
+    return _wx_wrap(wxBitmap, KwxFFI.wxMask_GetBitmap(obj.ptr); owned = true)
+end
+

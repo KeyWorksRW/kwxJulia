@@ -90,3 +90,47 @@ function set_style!(obj::wxTextValidatorBase, style::Integer)
     nothing
 end
 
+function add_char_excludes!(obj::wxTextValidatorBase, chars::AbstractString)
+    chars_ws = wxString(chars)
+    try
+        KwxFFI.wxTextValidator_AddCharExcludes(obj.ptr, chars_ws.ptr)
+    finally
+        Base.delete!(chars_ws)
+    end
+    nothing
+end
+
+function add_exclude!(obj::wxTextValidatorBase, exclude::AbstractString)
+    exclude_ws = wxString(exclude)
+    try
+        KwxFFI.wxTextValidator_AddExclude(obj.ptr, exclude_ws.ptr)
+    finally
+        Base.delete!(exclude_ws)
+    end
+    nothing
+end
+
+function add_include!(obj::wxTextValidatorBase, include::AbstractString)
+    include_ws = wxString(include)
+    try
+        KwxFFI.wxTextValidator_AddInclude(obj.ptr, include_ws.ptr)
+    finally
+        Base.delete!(include_ws)
+    end
+    nothing
+end
+
+function get_text_entry(obj::wxTextValidatorBase)
+    return _wx_wrap(wxTextEntry, KwxFFI.wxTextValidator_GetTextEntry(obj.ptr))
+end
+
+function is_valid(obj::wxTextValidatorBase, str::AbstractString)
+    str_ws = wxString(str)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxTextValidator_IsValid(obj.ptr, str_ws.ptr))
+    finally
+        Base.delete!(str_ws)
+    end
+    return _result
+end
+

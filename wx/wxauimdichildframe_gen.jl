@@ -66,7 +66,7 @@ function set_icons!(obj::wxAuiMDIChildFrameBase, icons::Union{wxIconBundle, Noth
 end
 
 function get_icons(obj::wxAuiMDIChildFrameBase)
-    return _wx_wrap(wxIconBundle, KwxFFI.wxAuiMDIChildFrame_GetIcons(obj.ptr))
+    return _wx_wrap(wxIconBundle, KwxFFI.wxAuiMDIChildFrame_GetIcons(obj.ptr); owned = true)
 end
 
 function set_icon!(obj::wxAuiMDIChildFrameBase, icon::Union{wxIcon, Nothing})
@@ -76,10 +76,18 @@ function set_icon!(obj::wxAuiMDIChildFrameBase, icon::Union{wxIcon, Nothing})
 end
 
 function get_icon(obj::wxAuiMDIChildFrameBase)
-    return _wx_wrap(wxIcon, KwxFFI.wxAuiMDIChildFrame_GetIcon(obj.ptr))
+    return _wx_wrap(wxIcon, KwxFFI.wxAuiMDIChildFrame_GetIcon(obj.ptr); owned = true)
 end
 
 function get_mdi_parent(obj::wxAuiMDIChildFrameBase)
     return _wx_ref(wxWindow, KwxFFI.wxAuiMDIChildFrame_GetMDIParent(obj.ptr))
+end
+
+function get_mdi_parent_frame(obj::wxAuiMDIChildFrameBase)
+    return _wx_wrap(wxAuiMDIParentFrame, KwxFFI.wxAuiMDIChildFrame_GetMDIParentFrame(obj.ptr))
+end
+
+function get_mdi_parent_frame_base(obj::wxAuiMDIChildFrameBase)
+    return _wx_wrap(wxMDIParentFrame, KwxFFI.wxAuiMDIChildFrame_GetMDIParentFrameBase(obj.ptr))
 end
 

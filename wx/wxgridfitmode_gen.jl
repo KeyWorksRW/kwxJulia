@@ -28,6 +28,38 @@ function wxGridFitMode(ellipsizeMode::Integer)
     return obj
 end
 
+function wxGridFitMode_Clip()
+    return _wx_wrap(wxGridFitMode, KwxFFI.wxGridFitMode_Clip(); owned = true)
+end
+
+function wxGridFitMode_Ellipsize(ellipsizeMode::Integer)
+    return _wx_wrap(wxGridFitMode, KwxFFI.wxGridFitMode_Ellipsize(Cint(ellipsizeMode)); owned = true)
+end
+
+function wxGridFitMode_Overflow()
+    return _wx_wrap(wxGridFitMode, KwxFFI.wxGridFitMode_Overflow(); owned = true)
+end
+
+function wxGridFitMode_FromOverflowFlag(allow::Bool)
+    return _wx_wrap(wxGridFitMode, KwxFFI.wxGridFitMode_FromOverflowFlag(Cint(allow)); owned = true)
+end
+
+function get_ellipsize_mode(obj::wxGridFitMode)
+    return Int(KwxFFI.wxGridFitMode_GetEllipsizeMode(obj.ptr))
+end
+
+function is_clip(obj::wxGridFitMode)
+    return KwxFFI.wxGridFitMode_IsClip(obj.ptr) != 0
+end
+
+function is_overflow(obj::wxGridFitMode)
+    return KwxFFI.wxGridFitMode_IsOverflow(obj.ptr) != 0
+end
+
+function is_specified(obj::wxGridFitMode)
+    return KwxFFI.wxGridFitMode_IsSpecified(obj.ptr) != 0
+end
+
 function Base.delete!(obj::wxGridFitMode)
     KwxFFI.wxGridFitMode_Delete(obj.ptr)
     obj.ptr = C_NULL

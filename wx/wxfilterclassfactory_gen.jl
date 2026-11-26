@@ -28,3 +28,22 @@ function get_next(obj::wxFilterClassFactory)
     return _wx_wrap(wxFilterClassFactory, KwxFFI.wxFilterClassFactory_GetNext(obj.ptr))
 end
 
+function push_front!(obj::wxFilterClassFactory)
+    KwxFFI.wxFilterClassFactory_PushFront(obj.ptr)
+    nothing
+end
+
+function remove!(obj::wxFilterClassFactory)
+    KwxFFI.wxFilterClassFactory_Remove(obj.ptr)
+    nothing
+end
+
+function un_share!(obj::wxFilterClassFactory)
+    KwxFFI.wxFilterClassFactory_UnShare(obj.ptr)
+    nothing
+end
+
+function get_class_info(obj::wxFilterClassFactory)
+    return _wx_wrap(wxClassInfo, KwxFFI.wxFilterClassFactory_GetClassInfo(obj.ptr))
+end
+

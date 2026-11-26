@@ -5,7 +5,7 @@ function get_bar(obj::wxRibbonButtonBarEvent)
 end
 
 function get_button(obj::wxRibbonButtonBarEvent)
-    return KwxFFI.wxRibbonButtonBarEvent_GetButton(obj.ptr)
+    return _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBarEvent_GetButton(obj.ptr))
 end
 
 function popup_menu(obj::wxRibbonButtonBarEvent, menu::Union{wxMenu, Nothing})
@@ -19,8 +19,9 @@ function set_bar!(obj::wxRibbonButtonBarEvent, bar::Union{wxRibbonButtonBar, Not
     nothing
 end
 
-function set_button!(obj::wxRibbonButtonBarEvent, button::Ptr{Cvoid})
-    KwxFFI.wxRibbonButtonBarEvent_SetButton(obj.ptr, button)
+function set_button!(obj::wxRibbonButtonBarEvent, button::Union{wxRibbonButtonBarButtonBase, Nothing})
+    button_ptr = isnothing(button) ? C_NULL : button.ptr
+    KwxFFI.wxRibbonButtonBarEvent_SetButton(obj.ptr, button_ptr)
     nothing
 end
 

@@ -4,3 +4,7 @@ function get_active(obj::wxActivateEvent)
     return KwxFFI.wxActivateEvent_GetActive(obj.ptr) != 0
 end
 
+function get_activation_reason(obj::wxActivateEvent)
+    return Int(KwxFFI.wxActivateEvent_GetActivationReason(obj.ptr))
+end
+

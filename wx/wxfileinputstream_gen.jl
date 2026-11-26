@@ -12,6 +12,13 @@ function wxFileInputStream(ofileName::AbstractString)
     return obj
 end
 
+function wxFileInputStream(file_descriptor::Integer)
+    ptr = KwxFFI.wxFileInputStream_CreateFromFd(Cint(file_descriptor))
+    ptr == C_NULL && error("Failed to create wxFileInputStream")
+    obj = wxFileInputStream(ptr)
+    return obj
+end
+
 function get_length(obj::wxFileInputStream)
     return Int64(KwxFFI.wxFileInputStream_GetLength(obj.ptr))
 end
@@ -24,5 +31,13 @@ end
 
 function is_ok(obj::wxFileInputStream)
     return KwxFFI.wxFileInputStream_IsOk(obj.ptr) != 0
+end
+
+function ok(obj::wxFileInputStream)
+    return KwxFFI.wxFileInputStream_Ok(obj.ptr) != 0
+end
+
+function get_file(obj::wxFileInputStream)
+    return _wx_wrap(wxFile, KwxFFI.wxFileInputStream_GetFile(obj.ptr))
 end
 

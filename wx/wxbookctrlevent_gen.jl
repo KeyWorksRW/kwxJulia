@@ -15,3 +15,13 @@ function get_old_selection(obj::wxBookCtrlEventBase)
     return Int(KwxFFI.wxBookCtrlEvent_GetOldSelection(obj.ptr))
 end
 
+function set_old_selection!(obj::wxBookCtrlEventBase, nOldSel::Integer)
+    KwxFFI.wxBookCtrlEvent_SetOldSelection(obj.ptr, Cint(nOldSel))
+    nothing
+end
+
+function set_selection!(obj::wxBookCtrlEventBase, nSel::Integer)
+    KwxFFI.wxBookCtrlEvent_SetSelection(obj.ptr, Cint(nSel))
+    nothing
+end
+

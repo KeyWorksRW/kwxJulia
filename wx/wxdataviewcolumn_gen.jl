@@ -28,7 +28,7 @@ function set_title!(obj::wxDataViewColumn, title::AbstractString)
 end
 
 function get_bitmap_bundle(obj::wxDataViewColumn)
-    return _wx_wrap(wxBitmapBundle, KwxFFI.wxDataViewColumn_GetBitmapBundle(obj.ptr))
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxDataViewColumn_GetBitmapBundle(obj.ptr); owned = true)
 end
 
 function set_bitmap!(obj::wxDataViewColumn, bitmap::Union{wxBitmapBundle, Nothing})
@@ -147,5 +147,36 @@ end
 
 function get_renderer(obj::wxDataViewColumn)
     return _wx_wrap(wxDataViewRenderer, KwxFFI.wxDataViewColumn_GetRenderer(obj.ptr))
+end
+
+function clear_flag!(obj::wxDataViewColumn, flag::Integer)
+    KwxFFI.wxDataViewColumn_ClearFlag(obj.ptr, Cint(flag))
+    nothing
+end
+
+function has_flag(obj::wxDataViewColumn, flag::Integer)
+    return KwxFFI.wxDataViewColumn_HasFlag(obj.ptr, Cint(flag)) != 0
+end
+
+function toggle_flag!(obj::wxDataViewColumn, flag::Integer)
+    KwxFFI.wxDataViewColumn_ToggleFlag(obj.ptr, Cint(flag))
+    nothing
+end
+
+function toggle_sort_order!(obj::wxDataViewColumn)
+    KwxFFI.wxDataViewColumn_ToggleSortOrder(obj.ptr)
+    nothing
+end
+
+function get_owner(obj::wxDataViewColumn)
+    return _wx_wrap(wxDataViewCtrl, KwxFFI.wxDataViewColumn_GetOwner(obj.ptr))
+end
+
+function get_bitmap(obj::wxDataViewColumn)
+    return _wx_wrap(wxBitmap, KwxFFI.wxDataViewColumn_GetBitmap(obj.ptr); owned = true)
+end
+
+function wx_get_specified_width(obj::wxDataViewColumn)
+    return Int(KwxFFI.wxDataViewColumn_WXGetSpecifiedWidth(obj.ptr))
 end
 

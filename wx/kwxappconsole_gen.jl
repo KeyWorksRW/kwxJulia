@@ -13,6 +13,11 @@ function Base.delete!(obj::kwxAppConsole)
     nothing
 end
 
+function set_on_on_init!(obj::kwxAppConsole, pFunction::Ptr{Cvoid})
+    KwxFFI.kwxAppConsole_SetOnOnInit(obj.ptr, pFunction)
+    nothing
+end
+
 function set_on_on_cmd_line_parsed!(obj::kwxAppConsole, pFunction::Ptr{Cvoid})
     KwxFFI.kwxAppConsole_SetOnOnCmdLineParsed(obj.ptr, pFunction)
     nothing

@@ -9,6 +9,138 @@ function wxRibbonBar(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, 
     return obj
 end
 
+function are_key_tips_shown(obj::wxRibbonBar)
+    return KwxFFI.wxRibbonBar_AreKeyTipsShown(obj.ptr) != 0
+end
+
+function show_key_tips(obj::wxRibbonBar)
+    return KwxFFI.wxRibbonBar_ShowKeyTips(obj.ptr) != 0
+end
+
+function hide_key_tips!(obj::wxRibbonBar)
+    KwxFFI.wxRibbonBar_HideKeyTips(obj.ptr)
+    nothing
+end
+
+function set_key_tips_trigger_key!(obj::wxRibbonBar, key_code::Integer, modifiers::Integer)
+    KwxFFI.wxRibbonBar_SetKeyTipsTriggerKey(obj.ptr, Cint(key_code), Cint(modifiers))
+    nothing
+end
+
+function add_key_tips_trigger_key!(obj::wxRibbonBar, key_code::Integer, modifiers::Integer)
+    KwxFFI.wxRibbonBar_AddKeyTipsTriggerKey(obj.ptr, Cint(key_code), Cint(modifiers))
+    nothing
+end
+
+function clear_key_tips_trigger_keys!(obj::wxRibbonBar)
+    KwxFFI.wxRibbonBar_ClearKeyTipsTriggerKeys(obj.ptr)
+    nothing
+end
+
+function get_display_mode(obj::wxRibbonBar)
+    return Int(KwxFFI.wxRibbonBar_GetDisplayMode(obj.ptr))
+end
+
+function hide_panels!(obj::wxRibbonBar)
+    KwxFFI.wxRibbonBar_HidePanels(obj.ptr)
+    nothing
+end
+
+function is_page_shown(obj::wxRibbonBar, page::Integer)
+    return KwxFFI.wxRibbonBar_IsPageShown(obj.ptr, Csize_t(page)) != 0
+end
+
+function is_page_highlighted(obj::wxRibbonBar, page::Integer)
+    return KwxFFI.wxRibbonBar_IsPageHighlighted(obj.ptr, Csize_t(page)) != 0
+end
+
+function remove_page_highlight!(obj::wxRibbonBar, page::Integer)
+    KwxFFI.wxRibbonBar_RemovePageHighlight(obj.ptr, Csize_t(page))
+    nothing
+end
+
+function set_active_page_index(obj::wxRibbonBar, page::Integer)
+    return KwxFFI.wxRibbonBar_SetActivePageIndex(obj.ptr, Csize_t(page)) != 0
+end
+
+function show_backstage!(obj::wxRibbonBar, show::Bool)
+    KwxFFI.wxRibbonBar_ShowBackstage(obj.ptr, Cint(show))
+    nothing
+end
+
+function is_backstage_shown(obj::wxRibbonBar)
+    return KwxFFI.wxRibbonBar_IsBackstageShown(obj.ptr) != 0
+end
+
+function style_backstage_tab!(obj::wxRibbonBar, style::Bool)
+    KwxFFI.wxRibbonBar_StyleBackstageTab(obj.ptr, Cint(style))
+    nothing
+end
+
+function is_backstage_tab_styled(obj::wxRibbonBar)
+    return KwxFFI.wxRibbonBar_IsBackstageTabStyled(obj.ptr) != 0
+end
+
+function get_backstage_tab_colour(obj::wxRibbonBar)
+    return _wx_wrap(wxColour, KwxFFI.wxRibbonBar_GetBackstageTabColour(obj.ptr); owned = true)
+end
+
+function update_backstage_colours!(obj::wxRibbonBar)
+    KwxFFI.wxRibbonBar_UpdateBackstageColours(obj.ptr)
+    nothing
+end
+
+function get_backstage_page(obj::wxRibbonBar)
+    return _wx_wrap(wxRibbonPage, KwxFFI.wxRibbonBar_GetBackstagePage(obj.ptr))
+end
+
+function set_backstage_page!(obj::wxRibbonBar, page::Union{wxRibbonPage, Nothing})
+    page_ptr = isnothing(page) ? C_NULL : page.ptr
+    KwxFFI.wxRibbonBar_SetBackstagePage(obj.ptr, page_ptr)
+    nothing
+end
+
+function set_backstage!(obj::wxRibbonBar, backstage::Union{wxBackstage, Nothing}, content::Union{wxWindow, Nothing})
+    backstage_ptr = isnothing(backstage) ? C_NULL : backstage.ptr
+    content_ptr = isnothing(content) ? C_NULL : content.ptr
+    KwxFFI.wxRibbonBar_SetBackstage(obj.ptr, backstage_ptr, content_ptr)
+    nothing
+end
+
+function is_toggle_button_hovered(obj::wxRibbonBar)
+    return KwxFFI.wxRibbonBar_IsToggleButtonHovered(obj.ptr) != 0
+end
+
+function is_help_button_hovered(obj::wxRibbonBar)
+    return KwxFFI.wxRibbonBar_IsHelpButtonHovered(obj.ptr) != 0
+end
+
+function is_tab_row_focused(obj::wxRibbonBar)
+    return KwxFFI.wxRibbonBar_IsTabRowFocused(obj.ptr) != 0
+end
+
+function hide_if_expanded!(obj::wxRibbonBar)
+    KwxFFI.wxRibbonBar_HideIfExpanded(obj.ptr)
+    nothing
+end
+
+function has_focusable_items(obj::wxRibbonBar)
+    return KwxFFI.wxRibbonBar_HasFocusableItems(obj.ptr) != 0
+end
+
+function focus_first_item(obj::wxRibbonBar)
+    return KwxFFI.wxRibbonBar_FocusFirstItem(obj.ptr) != 0
+end
+
+function focus_last_item(obj::wxRibbonBar)
+    return KwxFFI.wxRibbonBar_FocusLastItem(obj.ptr) != 0
+end
+
+function clear_focused_item!(obj::wxRibbonBar)
+    KwxFFI.wxRibbonBar_ClearFocusedItem(obj.ptr)
+    nothing
+end
+
 function add_page_highlight!(obj::wxRibbonBar, page::Integer, highlight::Bool)
     KwxFFI.wxRibbonBar_AddPageHighlight(obj.ptr, Csize_t(page), Cint(highlight))
     nothing
@@ -109,7 +241,7 @@ function realize(obj::wxRibbonBar)
     return KwxFFI.wxRibbonBar_Realize(obj.ptr) != 0
 end
 
-function set_art_provider!(obj::wxRibbonBar, art::Union{wxRibbonArtProvider, Nothing})
+function set_art_provider!(obj::wxRibbonBar, art::Union{wxRibbonArtProviderBase, Nothing})
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonBar_SetArtProvider(obj.ptr, art_ptr)
     nothing

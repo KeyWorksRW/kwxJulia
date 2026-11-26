@@ -221,7 +221,7 @@ end
 
 function get_property_value(obj::wxPropertyGridInterface, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValue(obj.ptr, id_ptr))
+    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValue(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_string(obj::wxPropertyGridInterface, id::Union{wxPGPropertyBase, Nothing})
@@ -465,7 +465,7 @@ function get_property_attribute(obj::wxPropertyGridInterface, id::Union{wxPGProp
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     attrName_ws = wxString(attrName)
     _result = try
-        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyAttribute(obj.ptr, id_ptr, attrName_ws.ptr))
+        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyAttribute(obj.ptr, id_ptr, attrName_ws.ptr); owned = true)
     finally
         Base.delete!(attrName_ws)
     end
@@ -511,7 +511,7 @@ function get_property_values(obj::wxPropertyGridInterface, listname::AbstractStr
     listname_ws = wxString(listname)
     baseparent_ptr = isnothing(baseparent) ? C_NULL : baseparent.ptr
     _result = try
-        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValues(obj.ptr, listname_ws.ptr, baseparent_ptr, Cint(flags)))
+        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValues(obj.ptr, listname_ws.ptr, baseparent_ptr, Cint(flags)); owned = true)
     finally
         Base.delete!(listname_ws)
     end
@@ -547,12 +547,12 @@ end
 
 function get_property_background_colour(obj::wxPropertyGridInterface, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyBackgroundColour(obj.ptr, id_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyBackgroundColour(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_text_colour(obj::wxPropertyGridInterface, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyTextColour(obj.ptr, id_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyTextColour(obj.ptr, id_ptr); owned = true)
 end
 
 function set_property_max_length(obj::wxPropertyGridInterface, id::Union{wxPGPropertyBase, Nothing}, maxLen::Integer)
@@ -577,17 +577,17 @@ end
 
 function get_property_value_as_array_string(obj::wxPropertyGridInterface, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxArrayString, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayString(obj.ptr, id_ptr))
+    return _wx_wrap(wxArrayString, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayString(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_array_int(obj::wxPropertyGridInterface, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxArrayInt, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayInt(obj.ptr, id_ptr))
+    return _wx_wrap(wxArrayInt, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayInt(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_date_time(obj::wxPropertyGridInterface, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxDateTime, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsDateTime(obj.ptr, id_ptr))
+    return _wx_wrap(wxDateTime, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsDateTime(obj.ptr, id_ptr); owned = true)
 end
 
 function wxPropertyGridInterface_GetEditorByName(name::AbstractString)
@@ -615,5 +615,31 @@ function wxPropertyGridInterface_SetBoolChoices(trueChoice::AbstractString, fals
         Base.delete!(falseChoice_ws)
     end
     nothing
+end
+
+function get_property_by_name_sub(obj::wxPropertyGridInterface, name::AbstractString, subname::AbstractString)
+    name_ws = wxString(name)
+    subname_ws = wxString(subname)
+    _result = try
+        _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyByNameSub(obj.ptr, name_ws.ptr, subname_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+        Base.delete!(subname_ws)
+    end
+    return _result
+end
+
+function get_property_by_name_a(obj::wxPropertyGridInterface, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyByNameA(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_v_iterator(obj::wxPropertyGridInterface, flags::Integer)
+    return _wx_wrap(wxPGVIterator, KwxFFI.wxPropertyGridInterface_GetVIterator(obj.ptr, Cint(flags)); owned = true)
 end
 

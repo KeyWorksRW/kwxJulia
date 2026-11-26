@@ -6,6 +6,14 @@ function Base.delete!(obj::wxStreamBaseBase)
     nothing
 end
 
+function get_length(obj::wxStreamBaseBase)
+    return Int64(KwxFFI.wxStreamBase_GetLength(obj.ptr))
+end
+
+function is_seekable(obj::wxStreamBaseBase)
+    return KwxFFI.wxStreamBase_IsSeekable(obj.ptr) != 0
+end
+
 function get_last_error(obj::wxStreamBaseBase)
     return Int(KwxFFI.wxStreamBase_GetLastError(obj.ptr))
 end

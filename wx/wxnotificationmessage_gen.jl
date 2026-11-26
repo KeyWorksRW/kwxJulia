@@ -15,7 +15,7 @@ function wxNotificationMessage(title::AbstractString, message::AbstractString, p
     return obj
 end
 
-function add_action(obj::wxNotificationMessageBase, actionid::Integer, label::AbstractString)
+function add_action(obj::wxNotificationMessageBaseBase, actionid::Integer, label::AbstractString)
     label_ws = wxString(label)
     _result = try
         KwxFFI.wxNotificationMessage_AddAction(obj.ptr, Cint(actionid), label_ws.ptr) != 0
@@ -25,11 +25,11 @@ function add_action(obj::wxNotificationMessageBase, actionid::Integer, label::Ab
     return _result
 end
 
-function Base.close(obj::wxNotificationMessageBase)
+function Base.close(obj::wxNotificationMessageBaseBase)
     return KwxFFI.wxNotificationMessage_Close(obj.ptr) != 0
 end
 
-function Base.delete!(obj::wxNotificationMessageBase)
+function Base.delete!(obj::wxNotificationMessageBaseBase)
     KwxFFI.wxNotificationMessage_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
@@ -47,24 +47,24 @@ function wxNotificationMessage_MSWUseToasts(shortcutPath::AbstractString, appId:
     return _result
 end
 
-function set_flags!(obj::wxNotificationMessageBase, flags::Integer)
+function set_flags!(obj::wxNotificationMessageBaseBase, flags::Integer)
     KwxFFI.wxNotificationMessage_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
-function set_icon!(obj::wxNotificationMessageBase, icon::Union{wxIcon, Nothing})
+function set_icon!(obj::wxNotificationMessageBaseBase, icon::Union{wxIcon, Nothing})
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxNotificationMessage_SetIcon(obj.ptr, icon_ptr)
     nothing
 end
 
-function set_icon_bitmap!(obj::wxNotificationMessageBase, icon::Union{wxBitmapBase, Nothing})
+function set_icon_bitmap!(obj::wxNotificationMessageBaseBase, icon::Union{wxBitmapBase, Nothing})
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxNotificationMessage_SetIconBitmap(obj.ptr, icon_ptr)
     nothing
 end
 
-function set_message!(obj::wxNotificationMessageBase, message::AbstractString)
+function set_message!(obj::wxNotificationMessageBaseBase, message::AbstractString)
     message_ws = wxString(message)
     try
         KwxFFI.wxNotificationMessage_SetMessage(obj.ptr, message_ws.ptr)
@@ -74,13 +74,13 @@ function set_message!(obj::wxNotificationMessageBase, message::AbstractString)
     nothing
 end
 
-function set_parent!(obj::wxNotificationMessageBase, parent::Union{wxWindow, Nothing})
+function set_parent!(obj::wxNotificationMessageBaseBase, parent::Union{wxWindow, Nothing})
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxNotificationMessage_SetParent(obj.ptr, parent_ptr)
     nothing
 end
 
-function set_title!(obj::wxNotificationMessageBase, title::AbstractString)
+function set_title!(obj::wxNotificationMessageBaseBase, title::AbstractString)
     title_ws = wxString(title)
     try
         KwxFFI.wxNotificationMessage_SetTitle(obj.ptr, title_ws.ptr)
@@ -90,7 +90,7 @@ function set_title!(obj::wxNotificationMessageBase, title::AbstractString)
     nothing
 end
 
-function Base.show(obj::wxNotificationMessageBase, timeout::Integer)
+function Base.show(obj::wxNotificationMessageBaseBase, timeout::Integer)
     return KwxFFI.wxNotificationMessage_Show(obj.ptr, Cint(timeout)) != 0
 end
 

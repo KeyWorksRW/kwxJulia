@@ -70,6 +70,11 @@ function is_input_opened(obj::wxProcessBase)
     return KwxFFI.wxProcess_IsInputOpened(obj.ptr) != 0
 end
 
+function set_pid!(obj::wxProcessBase, pid::Integer)
+    KwxFFI.wxProcess_SetPid(obj.ptr, Clong(pid))
+    nothing
+end
+
 function close_output!(obj::wxProcessBase)
     KwxFFI.wxProcess_CloseOutput(obj.ptr)
     nothing

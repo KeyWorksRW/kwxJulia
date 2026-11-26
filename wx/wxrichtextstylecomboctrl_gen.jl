@@ -40,3 +40,7 @@ function get_rich_text_ctrl(obj::wxRichTextStyleComboCtrl)
     return _wx_wrap(wxRichTextCtrl, KwxFFI.wxRichTextStyleComboCtrl_GetRichTextCtrl(obj.ptr))
 end
 
+function get_button(obj::wxRichTextStyleComboCtrl)
+    return _wx_ref(wxWindow, KwxFFI.wxRichTextStyleComboCtrl_GetButton(obj.ptr))
+end
+

@@ -19,7 +19,7 @@ function wxOverlayDC(overlay::Union{wxOverlay, Nothing}, win::Union{wxWindow, No
 end
 
 function create_gcdc(obj::wxOverlayDC)
-    return _wx_wrap(wxGCDC, KwxFFI.wxOverlayDC_CreateGCDC(obj.ptr))
+    return _wx_wrap(wxGCDC, KwxFFI.wxOverlayDC_CreateGCDC(obj.ptr); owned = true)
 end
 
 function Base.delete!(obj::wxOverlayDC)

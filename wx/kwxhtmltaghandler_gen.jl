@@ -23,3 +23,27 @@ function set_on_handle_tag!(obj::kwxHtmlTagHandler, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_supported_tags!(obj::kwxHtmlTagHandler, tags::AbstractString)
+    tags_ws = wxString(tags)
+    try
+        KwxFFI.kwxHtmlTagHandler_SetSupportedTags(obj.ptr, tags_ws.ptr)
+    finally
+        Base.delete!(tags_ws)
+    end
+    nothing
+end
+
+function set_on_handle_tag_with_data!(obj::kwxHtmlTagHandler, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    KwxFFI.kwxHtmlTagHandler_SetOnHandleTagWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
+function set_handle_tag_result!(obj::kwxHtmlTagHandler, result::Integer)
+    KwxFFI.kwxHtmlTagHandler_SetHandleTagResult(obj.ptr, Cint(result))
+    nothing
+end
+
+function get_parser(obj::kwxHtmlTagHandler)
+    return KwxFFI.kwxHtmlTagHandler_GetParser(obj.ptr)
+end
+

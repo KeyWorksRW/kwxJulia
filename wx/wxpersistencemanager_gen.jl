@@ -10,7 +10,7 @@ function set!(obj::wxPersistenceManager, manager::Union{wxPersistenceManager, No
     nothing
 end
 
-function register(obj::wxPersistenceManager, object::Ptr{Cvoid}, persistent_object::Union{wxPersistentObject, Nothing})
+function register(obj::wxPersistenceManager, object::Ptr{Cvoid}, persistent_object::Union{wxPersistentObjectBase, Nothing})
     persistent_object_ptr = isnothing(persistent_object) ? C_NULL : persistent_object.ptr
     return _wx_wrap(wxPersistentObject, KwxFFI.wxPersistenceManager_Register(obj.ptr, object, persistent_object_ptr))
 end
@@ -38,7 +38,7 @@ function save_and_unregister!(obj::wxPersistenceManager, object::Ptr{Cvoid})
     nothing
 end
 
-function register_and_restore(obj::wxPersistenceManager, object::Ptr{Cvoid}, persistent_object::Union{wxPersistentObject, Nothing})
+function register_and_restore(obj::wxPersistenceManager, object::Ptr{Cvoid}, persistent_object::Union{wxPersistentObjectBase, Nothing})
     persistent_object_ptr = isnothing(persistent_object) ? C_NULL : persistent_object.ptr
     return KwxFFI.wxPersistenceManager_RegisterAndRestore(obj.ptr, object, persistent_object_ptr) != 0
 end

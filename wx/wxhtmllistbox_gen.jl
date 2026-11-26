@@ -34,3 +34,93 @@ function set_on_get_selected_text_colour!(obj::wxHtmlListBoxBase, pFunction::Ptr
     nothing
 end
 
+function calc_scrolled_position(obj::wxHtmlListBoxBase, coord::Integer)
+    return Int(KwxFFI.wxHtmlListBox_CalcScrolledPosition(obj.ptr, Cint(coord)))
+end
+
+function calc_unscrolled_position(obj::wxHtmlListBoxBase, coord::Integer)
+    return Int(KwxFFI.wxHtmlListBox_CalcUnscrolledPosition(obj.ptr, Cint(coord)))
+end
+
+function disable_keyboard_scrolling!(obj::wxHtmlListBoxBase)
+    KwxFFI.wxHtmlListBox_DisableKeyboardScrolling(obj.ptr)
+    nothing
+end
+
+function enable_physical_scrolling!(obj::wxHtmlListBoxBase, scrolling::Bool)
+    KwxFFI.wxHtmlListBox_EnablePhysicalScrolling(obj.ptr, Cint(scrolling))
+    nothing
+end
+
+function get_current(obj::wxHtmlListBoxBase)
+    return Int(KwxFFI.wxHtmlListBox_GetCurrent(obj.ptr))
+end
+
+function set_current!(obj::wxHtmlListBoxBase, current::Integer)
+    KwxFFI.wxHtmlListBox_SetCurrent(obj.ptr, Cint(current))
+    nothing
+end
+
+function get_margins(obj::wxHtmlListBoxBase)
+    return _wx_wrap(wxPoint, KwxFFI.wxHtmlListBox_GetMargins(obj.ptr); owned = true)
+end
+
+function get_target_window(obj::wxHtmlListBoxBase)
+    return _wx_ref(wxWindow, KwxFFI.wxHtmlListBox_GetTargetWindow(obj.ptr))
+end
+
+function is_visible(obj::wxHtmlListBoxBase, unit::Integer)
+    return KwxFFI.wxHtmlListBox_IsVisible(obj.ptr, Csize_t(unit)) != 0
+end
+
+function refresh_selected!(obj::wxHtmlListBoxBase)
+    KwxFFI.wxHtmlListBox_RefreshSelected(obj.ptr)
+    nothing
+end
+
+function remove_scrollbar!(obj::wxHtmlListBoxBase)
+    KwxFFI.wxHtmlListBox_RemoveScrollbar(obj.ptr)
+    nothing
+end
+
+function get_row_count(obj::wxHtmlListBoxBase)
+    return KwxFFI.wxHtmlListBox_GetRowCount(obj.ptr)
+end
+
+function set_row_count!(obj::wxHtmlListBoxBase, rowCount::Integer)
+    KwxFFI.wxHtmlListBox_SetRowCount(obj.ptr, Csize_t(rowCount))
+    nothing
+end
+
+function get_visible_begin(obj::wxHtmlListBoxBase)
+    return KwxFFI.wxHtmlListBox_GetVisibleBegin(obj.ptr)
+end
+
+function get_visible_end(obj::wxHtmlListBoxBase)
+    return KwxFFI.wxHtmlListBox_GetVisibleEnd(obj.ptr)
+end
+
+function get_visible_rows_begin(obj::wxHtmlListBoxBase)
+    return KwxFFI.wxHtmlListBox_GetVisibleRowsBegin(obj.ptr)
+end
+
+function get_visible_rows_end(obj::wxHtmlListBoxBase)
+    return KwxFFI.wxHtmlListBox_GetVisibleRowsEnd(obj.ptr)
+end
+
+function is_row_visible(obj::wxHtmlListBoxBase, row::Integer)
+    return KwxFFI.wxHtmlListBox_IsRowVisible(obj.ptr, Csize_t(row)) != 0
+end
+
+function scroll_to_row(obj::wxHtmlListBoxBase, row::Integer)
+    return KwxFFI.wxHtmlListBox_ScrollToRow(obj.ptr, Csize_t(row)) != 0
+end
+
+function scroll_rows(obj::wxHtmlListBoxBase, rows::Integer)
+    return KwxFFI.wxHtmlListBox_ScrollRows(obj.ptr, Cint(rows)) != 0
+end
+
+function scroll_row_pages(obj::wxHtmlListBoxBase, pages::Integer)
+    return KwxFFI.wxHtmlListBox_ScrollRowPages(obj.ptr, Cint(pages)) != 0
+end
+

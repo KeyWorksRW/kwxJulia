@@ -238,7 +238,7 @@ function auto_complete(obj::wxTextCtrl, count::Integer, items::Ptr{Cvoid})
     return KwxFFI.wxTextEntry_AutoComplete(obj.ptr, Cint(count), items) != 0
 end
 
-function auto_complete_strings(obj::wxTextCtrl, items::Union{wxArrayString, Nothing})
+function auto_complete_strings(obj::wxTextCtrl, items::Union{wxArrayStringBase, Nothing})
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxTextEntry_AutoCompleteStrings(obj.ptr, items_ptr) != 0
 end
@@ -256,7 +256,7 @@ function auto_complete_completer(obj::wxTextCtrl, completer::Union{wxTextComplet
     return KwxFFI.wxTextEntry_AutoCompleteCompleter(obj.ptr, completer_ptr) != 0
 end
 
-function emulate_key_press(obj::wxTextCtrl, keyevent::Union{wxKeyEvent, Nothing})
+function emulate_key_press(obj::wxTextCtrl, keyevent::Union{wxKeyEventBase, Nothing})
     keyevent_ptr = isnothing(keyevent) ? C_NULL : keyevent.ptr
     return Int(KwxFFI.wxTextCtrl_EmulateKeyPress(obj.ptr, keyevent_ptr))
 end
@@ -293,6 +293,38 @@ end
 
 function should_inherit_colours(obj::wxTextCtrl)
     return KwxFFI.wxTextCtrl_ShouldInheritColours(obj.ptr) != 0
+end
+
+function is_rich(obj::wxTextCtrl)
+    return KwxFFI.wxTextCtrl_IsRich(obj.ptr) != 0
+end
+
+function get_rich_version(obj::wxTextCtrl)
+    return Int(KwxFFI.wxTextCtrl_GetRichVersion(obj.ptr))
+end
+
+function is_ink_edit(obj::wxTextCtrl)
+    return KwxFFI.wxTextCtrl_IsInkEdit(obj.ptr) != 0
+end
+
+function show_native_caret(obj::wxTextCtrl)
+    return KwxFFI.wxTextCtrl_ShowNativeCaret(obj.ptr) != 0
+end
+
+function hide_native_caret(obj::wxTextCtrl)
+    return KwxFFI.wxTextCtrl_HideNativeCaret(obj.ptr) != 0
+end
+
+function get_proof_check_options(obj::wxTextCtrl)
+    return Int(KwxFFI.wxTextCtrl_GetProofCheckOptions(obj.ptr))
+end
+
+function get_proof_check_language(obj::wxTextCtrl)
+    return _wx_take_cstring(KwxFFI.wxTextCtrl_GetProofCheckLanguage(obj.ptr))
+end
+
+function enable_proof_check(obj::wxTextCtrl)
+    return KwxFFI.wxTextCtrl_EnableProofCheck(obj.ptr) != 0
 end
 
 function discard_edits!(obj::wxTextCtrl)

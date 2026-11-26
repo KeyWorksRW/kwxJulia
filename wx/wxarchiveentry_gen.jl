@@ -73,3 +73,8 @@ function set_name!(obj::wxArchiveEntryBase, entry_name::AbstractString, path_for
     nothing
 end
 
+function unset_notifier!(obj::wxArchiveEntryBase)
+    KwxFFI.wxArchiveEntry_UnsetNotifier(obj.ptr)
+    nothing
+end
+

@@ -100,3 +100,8 @@ function set_metric!(obj::wxAuiDockArt, id::Integer, new_val::Integer)
     nothing
 end
 
+function update_colours_from_system!(obj::wxAuiDockArt)
+    KwxFFI.wxAuiDockArt_UpdateColoursFromSystem(obj.ptr)
+    nothing
+end
+

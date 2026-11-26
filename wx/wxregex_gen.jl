@@ -117,3 +117,27 @@ function replace_first(obj::wxRegEx, text::AbstractString, replacement::Abstract
     return _result
 end
 
+function wxRegEx_QuoteMeta(str::AbstractString)
+    str_ws = wxString(str)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxRegEx_QuoteMeta(str_ws.ptr))
+    finally
+        Base.delete!(str_ws)
+    end
+    return _result
+end
+
+function wxRegEx_ConvertFromBasic(basic_expr::AbstractString)
+    basic_expr_ws = wxString(basic_expr)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxRegEx_ConvertFromBasic(basic_expr_ws.ptr))
+    finally
+        Base.delete!(basic_expr_ws)
+    end
+    return _result
+end
+
+function wxRegEx_GetLibraryVersionInfo()
+    return _wx_wrap(wxVersionInfo, KwxFFI.wxRegEx_GetLibraryVersionInfo(); owned = true)
+end
+

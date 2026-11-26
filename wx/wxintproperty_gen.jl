@@ -20,3 +20,15 @@ function Base.delete!(obj::wxIntProperty)
     nothing
 end
 
+function add_spin_step_value(obj::wxIntProperty, step_scale::Integer)
+    return _wx_wrap(wxVariant, KwxFFI.wxIntProperty_AddSpinStepValue(obj.ptr, Clong(step_scale)); owned = true)
+end
+
+function wxIntProperty_GetClassValidator()
+    return _wx_wrap(wxValidator, KwxFFI.wxIntProperty_GetClassValidator(); owned = true)
+end
+
+function use_spin_motion(obj::wxIntProperty)
+    return KwxFFI.wxIntProperty_UseSpinMotion(obj.ptr) != 0
+end
+

@@ -43,6 +43,12 @@ function set_icon_bitmap!(obj::wxRichToolTip, icon::Union{wxBitmapBase, Nothing}
     nothing
 end
 
+function set_icon_bundle!(obj::wxRichToolTip, icon::Union{wxBitmapBundle, Nothing})
+    icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
+    KwxFFI.wxRichToolTip_SetIconBundle(obj.ptr, icon_ptr)
+    nothing
+end
+
 function set_timeout!(obj::wxRichToolTip, milliseconds::Integer, show_delay::Integer)
     KwxFFI.wxRichToolTip_SetTimeout(obj.ptr, Cuint(milliseconds), Cuint(show_delay))
     nothing

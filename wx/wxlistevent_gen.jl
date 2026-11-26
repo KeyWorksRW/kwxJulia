@@ -62,3 +62,33 @@ function get_text(obj::wxListEvent)
     return _wx_take_wxstring(KwxFFI.wxListEvent_GetText(obj.ptr))
 end
 
+function set_cache_from!(obj::wxListEvent, cacheFrom::Integer)
+    KwxFFI.wxListEvent_SetCacheFrom(obj.ptr, Clong(cacheFrom))
+    nothing
+end
+
+function set_cache_to!(obj::wxListEvent, cacheTo::Integer)
+    KwxFFI.wxListEvent_SetCacheTo(obj.ptr, Clong(cacheTo))
+    nothing
+end
+
+function set_column!(obj::wxListEvent, col::Integer)
+    KwxFFI.wxListEvent_SetColumn(obj.ptr, Cint(col))
+    nothing
+end
+
+function set_edit_canceled!(obj::wxListEvent, editCancelled::Bool)
+    KwxFFI.wxListEvent_SetEditCanceled(obj.ptr, Cint(editCancelled))
+    nothing
+end
+
+function set_index!(obj::wxListEvent, index::Integer)
+    KwxFFI.wxListEvent_SetIndex(obj.ptr, Clong(index))
+    nothing
+end
+
+function set_key_code!(obj::wxListEvent, code::Integer)
+    KwxFFI.wxListEvent_SetKeyCode(obj.ptr, Cint(code))
+    nothing
+end
+

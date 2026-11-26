@@ -16,7 +16,7 @@ function Base.delete!(obj::wxColourPickerEvent)
 end
 
 function get_colour(obj::wxColourPickerEvent)
-    return _wx_wrap(wxColour, KwxFFI.wxColourPickerEvent_GetColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxColourPickerEvent_GetColour(obj.ptr); owned = true)
 end
 
 function set_colour!(obj::wxColourPickerEvent, colour::Union{wxColour, Nothing})

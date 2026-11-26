@@ -86,7 +86,7 @@ function get_render_state(obj::wxDataViewCustomRendererBase)
 end
 
 function get_current_value(obj::wxDataViewCustomRendererBase)
-    return _wx_wrap(wxVariant, KwxFFI.wxDataViewCustomRenderer_GetCurrentValue(obj.ptr))
+    return _wx_wrap(wxVariant, KwxFFI.wxDataViewCustomRenderer_GetCurrentValue(obj.ptr); owned = true)
 end
 
 function get_editor_rect(obj::wxDataViewCustomRendererBase)
@@ -204,5 +204,9 @@ function set_accessible_description!(obj::wxDataViewCustomRendererBase, descript
         Base.delete!(description_ws)
     end
     nothing
+end
+
+function wxDataViewCustomRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewCustomRenderer_GetDefaultType())
 end
 

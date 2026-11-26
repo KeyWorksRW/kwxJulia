@@ -96,39 +96,39 @@ function clear!(obj::wxImage, value::Integer)
 end
 
 function Base.size(obj::wxImage, width::Integer, height::Integer, x::Integer, y::Integer, r::Integer, g::Integer, b::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_Size(obj.ptr, Cint(width), Cint(height), Cint(x), Cint(y), Cint(r), Cint(g), Cint(b)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_Size(obj.ptr, Cint(width), Cint(height), Cint(x), Cint(y), Cint(r), Cint(g), Cint(b)); owned = true)
 end
 
 function resample_nearest(obj::wxImage, width::Integer, height::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleNearest(obj.ptr, Cint(width), Cint(height)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleNearest(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function resample_box(obj::wxImage, width::Integer, height::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleBox(obj.ptr, Cint(width), Cint(height)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleBox(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function resample_bilinear(obj::wxImage, width::Integer, height::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleBilinear(obj.ptr, Cint(width), Cint(height)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleBilinear(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function resample_bicubic(obj::wxImage, width::Integer, height::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleBicubic(obj.ptr, Cint(width), Cint(height)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleBicubic(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function blur(obj::wxImage, radius::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_Blur(obj.ptr, Cint(radius)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_Blur(obj.ptr, Cint(radius)); owned = true)
 end
 
 function blur_horizontal(obj::wxImage, radius::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_BlurHorizontal(obj.ptr, Cint(radius)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_BlurHorizontal(obj.ptr, Cint(radius)); owned = true)
 end
 
 function blur_vertical(obj::wxImage, radius::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_BlurVertical(obj.ptr, Cint(radius)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_BlurVertical(obj.ptr, Cint(radius)); owned = true)
 end
 
 function shrink_by(obj::wxImage, xFactor::Integer, yFactor::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_ShrinkBy(obj.ptr, Cint(xFactor), Cint(yFactor)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_ShrinkBy(obj.ptr, Cint(xFactor), Cint(yFactor)); owned = true)
 end
 
 function Base.resize!(obj::wxImage, width::Integer, height::Integer, x::Integer, y::Integer, r::Integer, g::Integer, b::Integer)
@@ -137,27 +137,27 @@ function Base.resize!(obj::wxImage, width::Integer, height::Integer, x::Integer,
 end
 
 function rotate180(obj::wxImage)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_Rotate180(obj.ptr))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_Rotate180(obj.ptr); owned = true)
 end
 
 function convert_to_greyscale(obj::wxImage)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToGreyscale(obj.ptr))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToGreyscale(obj.ptr); owned = true)
 end
 
 function convert_to_greyscale_ex(obj::wxImage, weightR::Float64, weightG::Float64, weightB::Float64)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToGreyscaleEx(obj.ptr, Cdouble(weightR), Cdouble(weightG), Cdouble(weightB)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToGreyscaleEx(obj.ptr, Cdouble(weightR), Cdouble(weightG), Cdouble(weightB)); owned = true)
 end
 
 function convert_to_mono(obj::wxImage, r::Integer, g::Integer, b::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToMono(obj.ptr, Cuchar(r), Cuchar(g), Cuchar(b)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToMono(obj.ptr, Cuchar(r), Cuchar(g), Cuchar(b)); owned = true)
 end
 
 function convert_to_disabled(obj::wxImage, brightness::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToDisabled(obj.ptr, Cchar(brightness)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToDisabled(obj.ptr, Cchar(brightness)); owned = true)
 end
 
 function change_lightness(obj::wxImage, alpha::Integer)
-    return _wx_wrap(wxImage, KwxFFI.wxImage_ChangeLightness(obj.ptr, Cint(alpha)))
+    return _wx_wrap(wxImage, KwxFFI.wxImage_ChangeLightness(obj.ptr, Cint(alpha)); owned = true)
 end
 
 function set_rgb_rect!(obj::wxImage, x::Integer, y::Integer, width::Integer, height::Integer, r::Integer, g::Integer, b::Integer)
@@ -314,7 +314,7 @@ function has_palette(obj::wxImage)
 end
 
 function get_palette(obj::wxImage)
-    return _wx_wrap(wxPalette, KwxFFI.wxImage_GetPalette(obj.ptr))
+    return _wx_wrap(wxPalette, KwxFFI.wxImage_GetPalette(obj.ptr); owned = true)
 end
 
 function set_palette!(obj::wxImage, palette::Union{wxPalette, Nothing})
@@ -520,7 +520,7 @@ end
 function get_option_int(obj::wxImage, name::AbstractString)
     name_ws = wxString(name)
     _result = try
-        KwxFFI.wxImage_GetOptionInt(obj.ptr, name_ws.ptr) != 0
+        Int(KwxFFI.wxImage_GetOptionInt(obj.ptr, name_ws.ptr))
     finally
         Base.delete!(name_ws)
     end
@@ -535,6 +535,16 @@ function has_option(obj::wxImage, name::AbstractString)
         Base.delete!(name_ws)
     end
     return _result
+end
+
+function wxImage_HSVtoRGB(hue::Float64, saturation::Float64, value::Float64, red::Ref{Cdouble}, green::Ref{Cdouble}, blue::Ref{Cdouble})
+    GC.@preserve red green blue KwxFFI.wxImage_HSVtoRGB(Cdouble(hue), Cdouble(saturation), Cdouble(value), Base.unsafe_convert(Ptr{Cdouble}, red), Base.unsafe_convert(Ptr{Cdouble}, green), Base.unsafe_convert(Ptr{Cdouble}, blue))
+    nothing
+end
+
+function wxImage_RGBtoHSV(red::Integer, green::Integer, blue::Integer, hue::Ref{Cdouble}, saturation::Ref{Cdouble}, value::Ref{Cdouble})
+    GC.@preserve hue saturation value KwxFFI.wxImage_RGBtoHSV(Cint(red), Cint(green), Cint(blue), Base.unsafe_convert(Ptr{Cdouble}, hue), Base.unsafe_convert(Ptr{Cdouble}, saturation), Base.unsafe_convert(Ptr{Cdouble}, value))
+    nothing
 end
 
 function initialize!(obj::wxImage, width::Integer, height::Integer, clear::Bool)
@@ -570,6 +580,10 @@ end
 
 function is_ok(obj::wxImage)
     return KwxFFI.wxImage_IsOk(obj.ptr) != 0
+end
+
+function ok(obj::wxImage)
+    return KwxFFI.wxImage_Ok(obj.ptr) != 0
 end
 
 function paste!(obj::wxImage, image::Union{wxImage, Nothing}, x::Integer, y::Integer, alphaBlend::Integer)

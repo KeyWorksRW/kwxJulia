@@ -129,6 +129,14 @@ function get_stream(obj::wxStreamBuffer)
     return _wx_wrap(wxStreamBase, KwxFFI.wxStreamBuffer_GetStream(obj.ptr))
 end
 
+function get_input_stream(obj::wxStreamBuffer)
+    return _wx_wrap(wxInputStream, KwxFFI.wxStreamBuffer_GetInputStream(obj.ptr))
+end
+
+function get_output_stream(obj::wxStreamBuffer)
+    return _wx_wrap(wxOutputStream, KwxFFI.wxStreamBuffer_GetOutputStream(obj.ptr))
+end
+
 function has_buffer(obj::wxStreamBuffer)
     return KwxFFI.wxStreamBuffer_HasBuffer(obj.ptr) != 0
 end

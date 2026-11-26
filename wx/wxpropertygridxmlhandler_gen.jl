@@ -13,3 +13,18 @@ function Base.delete!(obj::wxPropertyGridXmlHandler)
     nothing
 end
 
+function add_style!(obj::wxPropertyGridXmlHandler, name::AbstractString, value::Integer)
+    name_ws = wxString(name)
+    try
+        KwxFFI.wxPropertyGridXmlHandler_AddStyle(obj.ptr, name_ws.ptr, Cint(value))
+    finally
+        Base.delete!(name_ws)
+    end
+    nothing
+end
+
+function add_window_styles!(obj::wxPropertyGridXmlHandler)
+    KwxFFI.wxPropertyGridXmlHandler_AddWindowStyles(obj.ptr)
+    nothing
+end
+

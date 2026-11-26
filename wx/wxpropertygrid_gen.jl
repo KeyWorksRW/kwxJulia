@@ -225,7 +225,7 @@ end
 
 function get_property_value(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValue(obj.ptr, id_ptr))
+    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValue(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_string(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
@@ -469,7 +469,7 @@ function get_property_attribute(obj::wxPropertyGrid, id::Union{wxPGPropertyBase,
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     attrName_ws = wxString(attrName)
     _result = try
-        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyAttribute(obj.ptr, id_ptr, attrName_ws.ptr))
+        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyAttribute(obj.ptr, id_ptr, attrName_ws.ptr); owned = true)
     finally
         Base.delete!(attrName_ws)
     end
@@ -515,7 +515,7 @@ function get_property_values(obj::wxPropertyGrid, listname::AbstractString, base
     listname_ws = wxString(listname)
     baseparent_ptr = isnothing(baseparent) ? C_NULL : baseparent.ptr
     _result = try
-        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValues(obj.ptr, listname_ws.ptr, baseparent_ptr, Cint(flags)))
+        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValues(obj.ptr, listname_ws.ptr, baseparent_ptr, Cint(flags)); owned = true)
     finally
         Base.delete!(listname_ws)
     end
@@ -551,12 +551,12 @@ end
 
 function get_property_background_colour(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyBackgroundColour(obj.ptr, id_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyBackgroundColour(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_text_colour(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyTextColour(obj.ptr, id_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyTextColour(obj.ptr, id_ptr); owned = true)
 end
 
 function set_property_max_length(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, maxLen::Integer)
@@ -581,17 +581,43 @@ end
 
 function get_property_value_as_array_string(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxArrayString, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayString(obj.ptr, id_ptr))
+    return _wx_wrap(wxArrayString, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayString(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_array_int(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxArrayInt, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayInt(obj.ptr, id_ptr))
+    return _wx_wrap(wxArrayInt, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayInt(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_date_time(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxDateTime, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsDateTime(obj.ptr, id_ptr))
+    return _wx_wrap(wxDateTime, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsDateTime(obj.ptr, id_ptr); owned = true)
+end
+
+function get_property_by_name_sub(obj::wxPropertyGrid, name::AbstractString, subname::AbstractString)
+    name_ws = wxString(name)
+    subname_ws = wxString(subname)
+    _result = try
+        _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyByNameSub(obj.ptr, name_ws.ptr, subname_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+        Base.delete!(subname_ws)
+    end
+    return _result
+end
+
+function get_property_by_name_a(obj::wxPropertyGrid, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyByNameA(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_v_iterator(obj::wxPropertyGrid, flags::Integer)
+    return _wx_wrap(wxPGVIterator, KwxFFI.wxPropertyGridInterface_GetVIterator(obj.ptr, Cint(flags)); owned = true)
 end
 
 function get_column_count(obj::wxPropertyGrid)
@@ -664,7 +690,7 @@ function get_label_editor(obj::wxPropertyGrid)
 end
 
 function get_validation_info(obj::wxPropertyGrid)
-    return _wx_wrap(wxPGValidationInfo, KwxFFI.wxPropertyGrid_GetValidationInfo(obj.ptr))
+    return _wx_wrap(wxPGValidationInfo, KwxFFI.wxPropertyGrid_GetValidationInfo(obj.ptr); owned = true)
 end
 
 function get_image_size(obj::wxPropertyGrid, property::Union{wxPGPropertyBase, Nothing}, item::Integer)
@@ -688,47 +714,47 @@ function fit_columns(obj::wxPropertyGrid)
 end
 
 function get_caption_font(obj::wxPropertyGrid)
-    return _wx_wrap(wxFont, KwxFFI.wxPropertyGrid_GetCaptionFont(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxPropertyGrid_GetCaptionFont(obj.ptr); owned = true)
 end
 
 function get_caption_background_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCaptionBackgroundColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCaptionBackgroundColour(obj.ptr); owned = true)
 end
 
 function get_caption_foreground_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCaptionForegroundColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCaptionForegroundColour(obj.ptr); owned = true)
 end
 
 function get_cell_background_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellBackgroundColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellBackgroundColour(obj.ptr); owned = true)
 end
 
 function get_cell_disabled_text_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellDisabledTextColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellDisabledTextColour(obj.ptr); owned = true)
 end
 
 function get_cell_text_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellTextColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellTextColour(obj.ptr); owned = true)
 end
 
 function get_empty_space_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetEmptySpaceColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetEmptySpaceColour(obj.ptr); owned = true)
 end
 
 function get_line_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetLineColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetLineColour(obj.ptr); owned = true)
 end
 
 function get_margin_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetMarginColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetMarginColour(obj.ptr); owned = true)
 end
 
 function get_selection_background_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetSelectionBackgroundColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetSelectionBackgroundColour(obj.ptr); owned = true)
 end
 
 function get_selection_foreground_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetSelectionForegroundColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetSelectionForegroundColour(obj.ptr); owned = true)
 end
 
 function set_caption_background_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
@@ -792,15 +818,15 @@ function set_selection_text_colour!(obj::wxPropertyGrid, colour::Union{wxColour,
 end
 
 function get_property_default_cell(obj::wxPropertyGrid)
-    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetPropertyDefaultCell(obj.ptr))
+    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetPropertyDefaultCell(obj.ptr); owned = true)
 end
 
 function get_category_default_cell(obj::wxPropertyGrid)
-    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetCategoryDefaultCell(obj.ptr))
+    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetCategoryDefaultCell(obj.ptr); owned = true)
 end
 
 function get_unspecified_value_appearance(obj::wxPropertyGrid)
-    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetUnspecifiedValueAppearance(obj.ptr))
+    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetUnspecifiedValueAppearance(obj.ptr); owned = true)
 end
 
 function set_unspecified_value_appearance!(obj::wxPropertyGrid, cell::Union{wxPGCellBase, Nothing})
@@ -957,8 +983,86 @@ function set_font(obj::wxPropertyGrid, font::Union{wxFont, Nothing})
     return KwxFFI.wxPropertyGrid_SetFont(obj.ptr, font_ptr) != 0
 end
 
+function wxPropertyGrid_AutoGetTranslation(enable::Bool)
+    KwxFFI.wxPropertyGrid_AutoGetTranslation(Cint(enable))
+    nothing
+end
+
+function wxPropertyGrid_ExpandEscapeSequences(dest::AbstractString, source::AbstractString)
+    dest_ws = wxString(dest)
+    source_ws = wxString(source)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxPropertyGrid_ExpandEscapeSequences(dest_ws.ptr, source_ws.ptr))
+    finally
+        Base.delete!(dest_ws)
+        Base.delete!(source_ws)
+    end
+    return _result
+end
+
+function wxPropertyGrid_IsSmallScreen()
+    return KwxFFI.wxPropertyGrid_IsSmallScreen() != 0
+end
+
+function enable_system_theme!(obj::wxPropertyGrid, enable::Bool)
+    KwxFFI.wxPropertyGrid_EnableSystemTheme(obj.ptr, Cint(enable))
+    nothing
+end
+
+function is_system_theme_disabled(obj::wxPropertyGrid)
+    return KwxFFI.wxPropertyGrid_IsSystemThemeDisabled(obj.ptr) != 0
+end
+
+function get_common_value_count(obj::wxPropertyGrid)
+    return KwxFFI.wxPropertyGrid_GetCommonValueCount(obj.ptr)
+end
+
+function get_common_value_label(obj::wxPropertyGrid, index::Integer)
+    return _wx_take_wxstring(KwxFFI.wxPropertyGrid_GetCommonValueLabel(obj.ptr, Cuint(index)))
+end
+
+function get_item_at_y(obj::wxPropertyGrid, y::Integer)
+    return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGrid_GetItemAtY(obj.ptr, Cint(y)))
+end
+
+function get_primary_editor(obj::wxPropertyGrid)
+    return _wx_ref(wxWindow, KwxFFI.wxPropertyGrid_GetPrimaryEditor(obj.ptr))
+end
+
+function get_unspecified_common_value(obj::wxPropertyGrid)
+    return Int(KwxFFI.wxPropertyGrid_GetUnspecifiedCommonValue(obj.ptr))
+end
+
+function set_unspecified_common_value!(obj::wxPropertyGrid, index::Integer)
+    KwxFFI.wxPropertyGrid_SetUnspecifiedCommonValue(obj.ptr, Cint(index))
+    nothing
+end
+
+function set_cur_control_bold_font!(obj::wxPropertyGrid)
+    KwxFFI.wxPropertyGrid_SetCurControlBoldFont(obj.ptr)
+    nothing
+end
+
+function setup_text_ctrl_value!(obj::wxPropertyGrid, text::AbstractString)
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxPropertyGrid_SetupTextCtrlValue(obj.ptr, text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function was_value_changed_in_event(obj::wxPropertyGrid)
+    return KwxFFI.wxPropertyGrid_WasValueChangedInEvent(obj.ptr) != 0
+end
+
+function get_status_bar(obj::wxPropertyGrid)
+    return _wx_wrap(wxStatusBar, KwxFFI.wxPropertyGrid_GetStatusBar(obj.ptr))
+end
+
 function get_uncommitted_property_value(obj::wxPropertyGrid)
-    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGrid_GetUncommittedPropertyValue(obj.ptr))
+    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGrid_GetUncommittedPropertyValue(obj.ptr); owned = true)
 end
 
 function disable_property(obj::wxPropertyGrid, propName::AbstractString)

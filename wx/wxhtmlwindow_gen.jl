@@ -144,6 +144,11 @@ function get_parser(obj::wxHtmlWindow)
     return KwxFFI.wxHtmlWindow_GetParser(obj.ptr)
 end
 
+function add_tag_handler!(obj::wxHtmlWindow, handler::Ptr{Cvoid})
+    KwxFFI.wxHtmlWindow_AddTagHandler(obj.ptr, handler)
+    nothing
+end
+
 function load_file(obj::wxHtmlWindow, filename::Union{wxFileName, Nothing})
     filename_ptr = isnothing(filename) ? C_NULL : filename.ptr
     return KwxFFI.wxHtmlWindow_LoadFile(obj.ptr, filename_ptr) != 0
@@ -194,5 +199,39 @@ end
 
 function to_text(obj::wxHtmlWindow)
     return _wx_take_wxstring(KwxFFI.wxHtmlWindow_ToText(obj.ptr))
+end
+
+function get_html_window(obj::wxHtmlWindow)
+    return _wx_ref(wxWindow, KwxFFI.wxHtmlWindow_GetHTMLWindow(obj.ptr))
+end
+
+function get_html_background_colour(obj::wxHtmlWindow)
+    return _wx_wrap(wxColour, KwxFFI.wxHtmlWindow_GetHTMLBackgroundColour(obj.ptr); owned = true)
+end
+
+function set_html_status_text!(obj::wxHtmlWindow, text::AbstractString)
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxHtmlWindow_SetHTMLStatusText(obj.ptr, text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function set_html_window_title!(obj::wxHtmlWindow, title::AbstractString)
+    title_ws = wxString(title)
+    try
+        KwxFFI.wxHtmlWindow_SetHTMLWindowTitle(obj.ptr, title_ws.ptr)
+    finally
+        Base.delete!(title_ws)
+    end
+    nothing
+end
+
+function add_processor!(obj::wxHtmlWindow, processor::Union{wxHtmlProcessor, Nothing})
+    processor_ptr = isnothing(processor) ? C_NULL : processor.ptr
+    KwxFFI.wxHtmlWindow_AddProcessor(obj.ptr, processor_ptr)
+    nothing
 end
 

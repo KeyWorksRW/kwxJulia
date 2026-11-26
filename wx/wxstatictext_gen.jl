@@ -14,12 +14,29 @@ function wxStaticText(parent::Union{wxWindow, Nothing}, id::Integer, text::Abstr
     return obj
 end
 
-function wrap!(obj::wxStaticText, width::Integer)
+function wrap!(obj::wxStaticTextBaseBase, width::Integer)
     KwxFFI.wxStaticText_Wrap(obj.ptr, Cint(width))
     nothing
 end
 
-function is_ellipsized(obj::wxStaticText)
+function is_ellipsized(obj::wxStaticTextBaseBase)
     return KwxFFI.wxStaticText_IsEllipsized(obj.ptr) != 0
+end
+
+function get_min_size_from_known_direction(obj::wxStaticTextBaseBase, direction::Integer, size::Integer, availableOtherDir::Integer)
+    return _wx_wrap(wxSize, KwxFFI.wxStaticTextBase_GetMinSizeFromKnownDirection(obj.ptr, Cint(direction), Cint(size), Cint(availableOtherDir)); owned = true)
+end
+
+function accepts_focus(obj::wxStaticTextBaseBase)
+    return KwxFFI.wxStaticTextBase_AcceptsFocus(obj.ptr) != 0
+end
+
+function has_transparent_background(obj::wxStaticTextBaseBase)
+    return KwxFFI.wxStaticTextBase_HasTransparentBackground(obj.ptr) != 0
+end
+
+function set_window_style_flag!(obj::wxStaticTextBaseBase, style::Integer)
+    KwxFFI.wxStaticTextBase_SetWindowStyleFlag(obj.ptr, Clong(style))
+    nothing
 end
 

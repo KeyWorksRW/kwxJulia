@@ -139,7 +139,7 @@ end
 
 function get_item_icon(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing})
     item_ptr = isnothing(item) ? C_NULL : item.ptr
-    return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeStore_GetItemIcon(obj.ptr, item_ptr))
+    return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeStore_GetItemIcon(obj.ptr, item_ptr); owned = true)
 end
 
 function set_item_expanded_icon!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing}, icon::Union{wxBitmapBundle, Nothing})
@@ -151,7 +151,7 @@ end
 
 function get_item_expanded_icon(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing})
     item_ptr = isnothing(item) ? C_NULL : item.ptr
-    return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeStore_GetItemExpandedIcon(obj.ptr, item_ptr))
+    return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeStore_GetItemExpandedIcon(obj.ptr, item_ptr); owned = true)
 end
 
 function set_item_data!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing}, data::Union{wxClientDataBase, Nothing})

@@ -4,7 +4,7 @@ function get_art_provider(obj::wxRibbonControlBase)
     return _wx_wrap(wxRibbonArtProvider, KwxFFI.wxRibbonControl_GetArtProvider(obj.ptr))
 end
 
-function set_art_provider!(obj::wxRibbonControlBase, art::Union{wxRibbonArtProvider, Nothing})
+function set_art_provider!(obj::wxRibbonControlBase, art::Union{wxRibbonArtProviderBase, Nothing})
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonControl_SetArtProvider(obj.ptr, art_ptr)
     nothing

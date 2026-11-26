@@ -169,3 +169,366 @@ function get_tabs(obj::wxTextAttrBase)
     return _wx_wrap(wxArrayInt, KwxFFI.wxTextAttr_GetTabs(obj.ptr); owned = true)
 end
 
+function add_flag!(obj::wxTextAttrBase, flag::Integer)
+    KwxFFI.wxTextAttr_AddFlag(obj.ptr, Clong(flag))
+    nothing
+end
+
+function get_bullet_font(obj::wxTextAttrBase)
+    return _wx_take_cstring(KwxFFI.wxTextAttr_GetBulletFont(obj.ptr))
+end
+
+function get_bullet_name(obj::wxTextAttrBase)
+    return _wx_take_cstring(KwxFFI.wxTextAttr_GetBulletName(obj.ptr))
+end
+
+function get_bullet_number(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetBulletNumber(obj.ptr))
+end
+
+function get_bullet_style(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetBulletStyle(obj.ptr))
+end
+
+function get_bullet_text(obj::wxTextAttrBase)
+    return _wx_take_cstring(KwxFFI.wxTextAttr_GetBulletText(obj.ptr))
+end
+
+function get_character_style_name(obj::wxTextAttrBase)
+    return _wx_take_cstring(KwxFFI.wxTextAttr_GetCharacterStyleName(obj.ptr))
+end
+
+function get_flags(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetFlags(obj.ptr))
+end
+
+function get_font_encoding(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetFontEncoding(obj.ptr))
+end
+
+function get_font_face_name(obj::wxTextAttrBase)
+    return _wx_take_cstring(KwxFFI.wxTextAttr_GetFontFaceName(obj.ptr))
+end
+
+function get_font_family(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetFontFamily(obj.ptr))
+end
+
+function get_font_size(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetFontSize(obj.ptr))
+end
+
+function get_font_strikethrough(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_GetFontStrikethrough(obj.ptr) != 0
+end
+
+function get_font_style(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetFontStyle(obj.ptr))
+end
+
+function get_font_underlined(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_GetFontUnderlined(obj.ptr) != 0
+end
+
+function get_font_weight(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetFontWeight(obj.ptr))
+end
+
+function get_left_sub_indent(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetLeftSubIndent(obj.ptr))
+end
+
+function get_line_spacing(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetLineSpacing(obj.ptr))
+end
+
+function get_list_style_name(obj::wxTextAttrBase)
+    return _wx_take_cstring(KwxFFI.wxTextAttr_GetListStyleName(obj.ptr))
+end
+
+function get_outline_level(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetOutlineLevel(obj.ptr))
+end
+
+function get_paragraph_spacing_before(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetParagraphSpacingBefore(obj.ptr))
+end
+
+function get_paragraph_style_name(obj::wxTextAttrBase)
+    return _wx_take_cstring(KwxFFI.wxTextAttr_GetParagraphStyleName(obj.ptr))
+end
+
+function get_right_indent(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetRightIndent(obj.ptr))
+end
+
+function get_text_effect_flags(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetTextEffectFlags(obj.ptr))
+end
+
+function get_text_effects(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetTextEffects(obj.ptr))
+end
+
+function get_url(obj::wxTextAttrBase)
+    return _wx_take_cstring(KwxFFI.wxTextAttr_GetURL(obj.ptr))
+end
+
+function get_underline_colour(obj::wxTextAttrBase)
+    return _wx_wrap(wxColour, KwxFFI.wxTextAttr_GetUnderlineColour(obj.ptr); owned = true)
+end
+
+function get_underline_type(obj::wxTextAttrBase)
+    return Int(KwxFFI.wxTextAttr_GetUnderlineType(obj.ptr))
+end
+
+function has_bullet_name(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasBulletName(obj.ptr) != 0
+end
+
+function has_bullet_number(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasBulletNumber(obj.ptr) != 0
+end
+
+function has_bullet_style(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasBulletStyle(obj.ptr) != 0
+end
+
+function has_bullet_text(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasBulletText(obj.ptr) != 0
+end
+
+function has_character_style_name(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasCharacterStyleName(obj.ptr) != 0
+end
+
+function has_flag(obj::wxTextAttrBase, flag::Integer)
+    return KwxFFI.wxTextAttr_HasFlag(obj.ptr, Clong(flag)) != 0
+end
+
+function has_font_encoding(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasFontEncoding(obj.ptr) != 0
+end
+
+function has_font_face_name(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasFontFaceName(obj.ptr) != 0
+end
+
+function has_font_family(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasFontFamily(obj.ptr) != 0
+end
+
+function has_font_italic(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasFontItalic(obj.ptr) != 0
+end
+
+function has_font_point_size(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasFontPointSize(obj.ptr) != 0
+end
+
+function has_font_size(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasFontSize(obj.ptr) != 0
+end
+
+function has_font_strikethrough(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasFontStrikethrough(obj.ptr) != 0
+end
+
+function has_font_underlined(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasFontUnderlined(obj.ptr) != 0
+end
+
+function has_font_weight(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasFontWeight(obj.ptr) != 0
+end
+
+function has_line_spacing(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasLineSpacing(obj.ptr) != 0
+end
+
+function has_list_style_name(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasListStyleName(obj.ptr) != 0
+end
+
+function has_outline_level(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasOutlineLevel(obj.ptr) != 0
+end
+
+function has_page_break(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasPageBreak(obj.ptr) != 0
+end
+
+function has_paragraph_spacing_after(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasParagraphSpacingAfter(obj.ptr) != 0
+end
+
+function has_paragraph_spacing_before(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasParagraphSpacingBefore(obj.ptr) != 0
+end
+
+function has_paragraph_style_name(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasParagraphStyleName(obj.ptr) != 0
+end
+
+function has_right_indent(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasRightIndent(obj.ptr) != 0
+end
+
+function has_tabs(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasTabs(obj.ptr) != 0
+end
+
+function has_text_effect(obj::wxTextAttrBase, effect::Integer)
+    return KwxFFI.wxTextAttr_HasTextEffect(obj.ptr, Cint(effect)) != 0
+end
+
+function has_text_effects(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasTextEffects(obj.ptr) != 0
+end
+
+function has_url(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_HasURL(obj.ptr) != 0
+end
+
+function init!(obj::wxTextAttrBase)
+    KwxFFI.wxTextAttr_Init(obj.ptr)
+    nothing
+end
+
+function is_character_style(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_IsCharacterStyle(obj.ptr) != 0
+end
+
+function is_paragraph_style(obj::wxTextAttrBase)
+    return KwxFFI.wxTextAttr_IsParagraphStyle(obj.ptr) != 0
+end
+
+function remove_flag!(obj::wxTextAttrBase, flag::Integer)
+    KwxFFI.wxTextAttr_RemoveFlag(obj.ptr, Clong(flag))
+    nothing
+end
+
+function set_bullet_font!(obj::wxTextAttrBase, bulletFont::AbstractString)
+    bulletFont_ws = wxString(bulletFont)
+    try
+        KwxFFI.wxTextAttr_SetBulletFont(obj.ptr, bulletFont_ws.ptr)
+    finally
+        Base.delete!(bulletFont_ws)
+    end
+    nothing
+end
+
+function set_bullet_name!(obj::wxTextAttrBase, name::AbstractString)
+    name_ws = wxString(name)
+    try
+        KwxFFI.wxTextAttr_SetBulletName(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
+    nothing
+end
+
+function set_bullet_number!(obj::wxTextAttrBase, number::Integer)
+    KwxFFI.wxTextAttr_SetBulletNumber(obj.ptr, Cint(number))
+    nothing
+end
+
+function set_bullet_style!(obj::wxTextAttrBase, style::Integer)
+    KwxFFI.wxTextAttr_SetBulletStyle(obj.ptr, Cint(style))
+    nothing
+end
+
+function set_bullet_text!(obj::wxTextAttrBase, text::AbstractString)
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxTextAttr_SetBulletText(obj.ptr, text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function set_character_style_name!(obj::wxTextAttrBase, name::AbstractString)
+    name_ws = wxString(name)
+    try
+        KwxFFI.wxTextAttr_SetCharacterStyleName(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
+    nothing
+end
+
+function set_font_pixel_size!(obj::wxTextAttrBase, pixelSize::Integer)
+    KwxFFI.wxTextAttr_SetFontPixelSize(obj.ptr, Cint(pixelSize))
+    nothing
+end
+
+function set_font_point_size!(obj::wxTextAttrBase, pointSize::Integer)
+    KwxFFI.wxTextAttr_SetFontPointSize(obj.ptr, Cint(pointSize))
+    nothing
+end
+
+function set_font_strikethrough!(obj::wxTextAttrBase, strikethrough::Bool)
+    KwxFFI.wxTextAttr_SetFontStrikethrough(obj.ptr, Cint(strikethrough))
+    nothing
+end
+
+function set_list_style_name!(obj::wxTextAttrBase, name::AbstractString)
+    name_ws = wxString(name)
+    try
+        KwxFFI.wxTextAttr_SetListStyleName(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
+    nothing
+end
+
+function set_outline_level!(obj::wxTextAttrBase, level::Integer)
+    KwxFFI.wxTextAttr_SetOutlineLevel(obj.ptr, Cint(level))
+    nothing
+end
+
+function set_page_break!(obj::wxTextAttrBase, pageBreak::Bool)
+    KwxFFI.wxTextAttr_SetPageBreak(obj.ptr, Cint(pageBreak))
+    nothing
+end
+
+function set_paragraph_spacing_before!(obj::wxTextAttrBase, spacing::Integer)
+    KwxFFI.wxTextAttr_SetParagraphSpacingBefore(obj.ptr, Cint(spacing))
+    nothing
+end
+
+function set_paragraph_style_name!(obj::wxTextAttrBase, name::AbstractString)
+    name_ws = wxString(name)
+    try
+        KwxFFI.wxTextAttr_SetParagraphStyleName(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
+    nothing
+end
+
+function set_text_effect_flags!(obj::wxTextAttrBase, effects::Integer)
+    KwxFFI.wxTextAttr_SetTextEffectFlags(obj.ptr, Cint(effects))
+    nothing
+end
+
+function set_text_effects!(obj::wxTextAttrBase, effects::Integer)
+    KwxFFI.wxTextAttr_SetTextEffects(obj.ptr, Cint(effects))
+    nothing
+end
+
+function set_url!(obj::wxTextAttrBase, url::AbstractString)
+    url_ws = wxString(url)
+    try
+        KwxFFI.wxTextAttr_SetURL(obj.ptr, url_ws.ptr)
+    finally
+        Base.delete!(url_ws)
+    end
+    nothing
+end
+
+function wxTextAttr_BitlistsEqPartial(valueA::Integer, valueB::Integer, flags::Integer)
+    return KwxFFI.wxTextAttr_BitlistsEqPartial(Cint(valueA), Cint(valueB), Cint(flags)) != 0
+end
+

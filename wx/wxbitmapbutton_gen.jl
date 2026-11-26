@@ -51,21 +51,18 @@ function get_margin_y(obj::wxBitmapButtonBase)
     return Int(KwxFFI.wxBitmapButton_GetMarginY(obj.ptr))
 end
 
-function set_bitmap_disabled!(obj::wxBitmapButtonBase, disabled::Union{wxBitmapBase, Nothing})
-    disabled_ptr = isnothing(disabled) ? C_NULL : disabled.ptr
-    KwxFFI.wxBitmapButton_SetBitmapDisabled(obj.ptr, disabled_ptr)
+function set_bitmap_disabled!(obj::wxBitmapButtonBase, disabled::Ptr{Cvoid})
+    KwxFFI.wxBitmapButton_SetBitmapDisabled(obj.ptr, disabled)
     nothing
 end
 
-function set_bitmap_focus!(obj::wxBitmapButtonBase, focus::Union{wxBitmapBase, Nothing})
-    focus_ptr = isnothing(focus) ? C_NULL : focus.ptr
-    KwxFFI.wxBitmapButton_SetBitmapFocus(obj.ptr, focus_ptr)
+function set_bitmap_focus!(obj::wxBitmapButtonBase, focus::Ptr{Cvoid})
+    KwxFFI.wxBitmapButton_SetBitmapFocus(obj.ptr, focus)
     nothing
 end
 
-function set_bitmap_label!(obj::wxBitmapButtonBase, bitmap::Union{wxBitmapBase, Nothing})
-    bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
-    KwxFFI.wxBitmapButton_SetBitmapLabel(obj.ptr, bitmap_ptr)
+function set_bitmap_label!(obj::wxBitmapButtonBase, bitmap::Ptr{Cvoid})
+    KwxFFI.wxBitmapButton_SetBitmapLabel(obj.ptr, bitmap)
     nothing
 end
 

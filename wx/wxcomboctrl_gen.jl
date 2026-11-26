@@ -238,7 +238,7 @@ function auto_complete(obj::wxComboCtrl, count::Integer, items::Ptr{Cvoid})
     return KwxFFI.wxTextEntry_AutoComplete(obj.ptr, Cint(count), items) != 0
 end
 
-function auto_complete_strings(obj::wxComboCtrl, items::Union{wxArrayString, Nothing})
+function auto_complete_strings(obj::wxComboCtrl, items::Union{wxArrayStringBase, Nothing})
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxTextEntry_AutoCompleteStrings(obj.ptr, items_ptr) != 0
 end
@@ -277,19 +277,19 @@ function enable_popup_animation!(obj::wxComboCtrlBase, enable::Bool)
 end
 
 function get_bitmap_disabled(obj::wxComboCtrlBase)
-    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapDisabled(obj.ptr))
+    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapDisabled(obj.ptr); owned = true)
 end
 
 function get_bitmap_hover(obj::wxComboCtrlBase)
-    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapHover(obj.ptr))
+    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapHover(obj.ptr); owned = true)
 end
 
 function get_bitmap_normal(obj::wxComboCtrlBase)
-    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapNormal(obj.ptr))
+    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapNormal(obj.ptr); owned = true)
 end
 
 function get_bitmap_pressed(obj::wxComboCtrlBase)
-    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapPressed(obj.ptr))
+    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapPressed(obj.ptr); owned = true)
 end
 
 function get_button_size(obj::wxComboCtrlBase)
@@ -354,7 +354,7 @@ function is_editable(obj::wxComboCtrlBase)
     return KwxFFI.wxComboCtrl_IsEditable(obj.ptr) != 0
 end
 
-function is_key_popup_toggle(obj::wxComboCtrlBase, event::Union{wxKeyEvent, Nothing})
+function is_key_popup_toggle(obj::wxComboCtrlBase, event::Union{wxKeyEventBase, Nothing})
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return KwxFFI.wxComboCtrl_IsKeyPopupToggle(obj.ptr, event_ptr) != 0
 end
@@ -535,6 +535,29 @@ end
 
 function use_alt_popup_window!(obj::wxComboCtrlBase, enable::Bool)
     KwxFFI.wxComboCtrl_UseAltPopupWindow(obj.ptr, Cint(enable))
+    nothing
+end
+
+function get_button(obj::wxComboCtrlBase)
+    return _wx_ref(wxWindow, KwxFFI.wxComboCtrl_GetButton(obj.ptr))
+end
+
+function is_created(obj::wxComboCtrlBase)
+    return KwxFFI.wxComboCtrl_IsCreated(obj.ptr) != 0
+end
+
+function on_popup_destroy!(obj::wxComboCtrlBase)
+    KwxFFI.wxComboCtrl_OnPopupDestroy(obj.ptr)
+    nothing
+end
+
+function on_popup_dismiss!(obj::wxComboCtrlBase, generateEvent::Bool)
+    KwxFFI.wxComboCtrl_OnPopupDismiss(obj.ptr, Cint(generateEvent))
+    nothing
+end
+
+function on_button_click!(obj::wxComboCtrlBase)
+    KwxFFI.wxComboCtrl_OnButtonClick(obj.ptr)
     nothing
 end
 

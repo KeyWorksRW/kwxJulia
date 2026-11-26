@@ -9,6 +9,390 @@ function wxGrid(parent::Union{wxWindow, Nothing}, id::Integer, left::Integer, to
     return obj
 end
 
+function are_horz_grid_lines_clipped(obj::wxGrid)
+    return KwxFFI.wxGrid_AreHorzGridLinesClipped(obj.ptr) != 0
+end
+
+function are_vert_grid_lines_clipped(obj::wxGrid)
+    return KwxFFI.wxGrid_AreVertGridLinesClipped(obj.ptr) != 0
+end
+
+function can_drag_cell(obj::wxGrid)
+    return KwxFFI.wxGrid_CanDragCell(obj.ptr) != 0
+end
+
+function can_drag_col_label_size(obj::wxGrid)
+    return KwxFFI.wxGrid_CanDragColLabelSize(obj.ptr) != 0
+end
+
+function can_drag_col_move(obj::wxGrid)
+    return KwxFFI.wxGrid_CanDragColMove(obj.ptr) != 0
+end
+
+function can_drag_grid_col_edges(obj::wxGrid)
+    return KwxFFI.wxGrid_CanDragGridColEdges(obj.ptr) != 0
+end
+
+function can_drag_grid_row_edges(obj::wxGrid)
+    return KwxFFI.wxGrid_CanDragGridRowEdges(obj.ptr) != 0
+end
+
+function can_drag_row_label_size(obj::wxGrid)
+    return KwxFFI.wxGrid_CanDragRowLabelSize(obj.ptr) != 0
+end
+
+function can_drag_row_move(obj::wxGrid)
+    return KwxFFI.wxGrid_CanDragRowMove(obj.ptr) != 0
+end
+
+function cancel_mouse_capture!(obj::wxGrid)
+    KwxFFI.wxGrid_CancelMouseCapture(obj.ptr)
+    nothing
+end
+
+function clip_horz_grid_lines!(obj::wxGrid, clip::Bool)
+    KwxFFI.wxGrid_ClipHorzGridLines(obj.ptr, Cint(clip))
+    nothing
+end
+
+function clip_vert_grid_lines!(obj::wxGrid, clip::Bool)
+    KwxFFI.wxGrid_ClipVertGridLines(obj.ptr, Cint(clip))
+    nothing
+end
+
+function copy_selection(obj::wxGrid)
+    return KwxFFI.wxGrid_CopySelection(obj.ptr) != 0
+end
+
+function disable_col_resize!(obj::wxGrid, col::Integer)
+    KwxFFI.wxGrid_DisableColResize(obj.ptr, Cint(col))
+    nothing
+end
+
+function disable_drag_cell!(obj::wxGrid)
+    KwxFFI.wxGrid_DisableDragCell(obj.ptr)
+    nothing
+end
+
+function disable_drag_col_label_size!(obj::wxGrid)
+    KwxFFI.wxGrid_DisableDragColLabelSize(obj.ptr)
+    nothing
+end
+
+function disable_drag_col_move!(obj::wxGrid)
+    KwxFFI.wxGrid_DisableDragColMove(obj.ptr)
+    nothing
+end
+
+function disable_drag_row_label_size!(obj::wxGrid)
+    KwxFFI.wxGrid_DisableDragRowLabelSize(obj.ptr)
+    nothing
+end
+
+function disable_drag_row_move!(obj::wxGrid)
+    KwxFFI.wxGrid_DisableDragRowMove(obj.ptr)
+    nothing
+end
+
+function disable_hiding_columns!(obj::wxGrid)
+    KwxFFI.wxGrid_DisableHidingColumns(obj.ptr)
+    nothing
+end
+
+function enable_col_resize!(obj::wxGrid, col::Integer)
+    KwxFFI.wxGrid_EnableColResize(obj.ptr, Cint(col))
+    nothing
+end
+
+function enable_row_resize!(obj::wxGrid, row::Integer)
+    KwxFFI.wxGrid_EnableRowResize(obj.ptr, Cint(row))
+    nothing
+end
+
+function get_cell_fit_mode(obj::wxGrid, row::Integer, col::Integer)
+    return _wx_wrap(wxGridFitMode, KwxFFI.wxGrid_GetCellFitMode(obj.ptr, Cint(row), Cint(col)); owned = true)
+end
+
+function get_cell_overflow(obj::wxGrid, row::Integer, col::Integer)
+    return KwxFFI.wxGrid_GetCellOverflow(obj.ptr, Cint(row), Cint(col)) != 0
+end
+
+function get_col_label_minimal_size(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetColLabelMinimalSize(obj.ptr))
+end
+
+function get_col_label_text_orientation(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetColLabelTextOrientation(obj.ptr))
+end
+
+function get_col_minimal_acceptable_width(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetColMinimalAcceptableWidth(obj.ptr))
+end
+
+function get_col_sizes(obj::wxGrid)
+    return _wx_wrap(wxGridSizesInfo, KwxFFI.wxGrid_GetColSizes(obj.ptr); owned = true)
+end
+
+function get_corner_label_value(obj::wxGrid)
+    return _wx_take_cstring(KwxFFI.wxGrid_GetCornerLabelValue(obj.ptr))
+end
+
+function get_default_cell_fit_mode(obj::wxGrid)
+    return _wx_wrap(wxGridFitMode, KwxFFI.wxGrid_GetDefaultCellFitMode(obj.ptr); owned = true)
+end
+
+function get_default_cell_overflow(obj::wxGrid)
+    return KwxFFI.wxGrid_GetDefaultCellOverflow(obj.ptr) != 0
+end
+
+function get_first_fully_visible_column(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetFirstFullyVisibleColumn(obj.ptr))
+end
+
+function get_first_fully_visible_row(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetFirstFullyVisibleRow(obj.ptr))
+end
+
+function get_frozen_col_grid_window(obj::wxGrid)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_GetFrozenColGridWindow(obj.ptr))
+end
+
+function get_frozen_col_label_window(obj::wxGrid)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_GetFrozenColLabelWindow(obj.ptr))
+end
+
+function get_frozen_corner_grid_window(obj::wxGrid)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_GetFrozenCornerGridWindow(obj.ptr))
+end
+
+function get_frozen_row_grid_window(obj::wxGrid)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_GetFrozenRowGridWindow(obj.ptr))
+end
+
+function get_frozen_row_label_window(obj::wxGrid)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_GetFrozenRowLabelWindow(obj.ptr))
+end
+
+function get_grid_col_header(obj::wxGrid)
+    return _wx_wrap(wxHeaderCtrl, KwxFFI.wxGrid_GetGridColHeader(obj.ptr))
+end
+
+function get_grid_col_label_window(obj::wxGrid)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_GetGridColLabelWindow(obj.ptr))
+end
+
+function get_grid_corner_label_window(obj::wxGrid)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_GetGridCornerLabelWindow(obj.ptr))
+end
+
+function get_grid_cursor_coords(obj::wxGrid)
+    return _wx_wrap(wxGridCellCoords, KwxFFI.wxGrid_GetGridCursorCoords(obj.ptr); owned = true)
+end
+
+function get_grid_frozen_border_colour(obj::wxGrid)
+    return _wx_wrap(wxColour, KwxFFI.wxGrid_GetGridFrozenBorderColour(obj.ptr); owned = true)
+end
+
+function get_grid_frozen_border_pen_width(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetGridFrozenBorderPenWidth(obj.ptr))
+end
+
+function get_grid_row_label_window(obj::wxGrid)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_GetGridRowLabelWindow(obj.ptr))
+end
+
+function get_grid_window(obj::wxGrid)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_GetGridWindow(obj.ptr))
+end
+
+function get_number_frozen_cols(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetNumberFrozenCols(obj.ptr))
+end
+
+function get_number_frozen_rows(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetNumberFrozenRows(obj.ptr))
+end
+
+function get_or_create_cell_attr(obj::wxGrid, row::Integer, col::Integer)
+    return _wx_wrap(wxGridCellAttr, KwxFFI.wxGrid_GetOrCreateCellAttr(obj.ptr, Cint(row), Cint(col)))
+end
+
+function get_row_height(obj::wxGrid, row::Integer)
+    return Int(KwxFFI.wxGrid_GetRowHeight(obj.ptr, Cint(row)))
+end
+
+function get_row_label_minimal_size(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetRowLabelMinimalSize(obj.ptr))
+end
+
+function get_row_minimal_acceptable_height(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetRowMinimalAcceptableHeight(obj.ptr))
+end
+
+function get_row_sizes(obj::wxGrid)
+    return _wx_wrap(wxGridSizesInfo, KwxFFI.wxGrid_GetRowSizes(obj.ptr); owned = true)
+end
+
+function get_scroll_line_x(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetScrollLineX(obj.ptr))
+end
+
+function get_scroll_line_y(obj::wxGrid)
+    return Int(KwxFFI.wxGrid_GetScrollLineY(obj.ptr))
+end
+
+function get_selected_col_blocks(obj::wxGrid)
+    return _wx_wrap(wxGridBlockCoordsArray, KwxFFI.wxGrid_GetSelectedColBlocks(obj.ptr))
+end
+
+function get_selected_row_blocks(obj::wxGrid)
+    return _wx_wrap(wxGridBlockCoordsArray, KwxFFI.wxGrid_GetSelectedRowBlocks(obj.ptr))
+end
+
+function go_to_cell!(obj::wxGrid, row::Integer, col::Integer)
+    KwxFFI.wxGrid_GoToCell(obj.ptr, Cint(row), Cint(col))
+    nothing
+end
+
+function hide_col_labels!(obj::wxGrid)
+    KwxFFI.wxGrid_HideColLabels(obj.ptr)
+    nothing
+end
+
+function invalidate_overlay_selection!(obj::wxGrid)
+    KwxFFI.wxGrid_InvalidateOverlaySelection(obj.ptr)
+    nothing
+end
+
+function is_col_label_highlighted(obj::wxGrid, col::Integer)
+    return KwxFFI.wxGrid_IsColLabelHighlighted(obj.ptr, Cint(col)) != 0
+end
+
+function is_col_shown(obj::wxGrid, col::Integer)
+    return KwxFFI.wxGrid_IsColShown(obj.ptr, Cint(col)) != 0
+end
+
+function is_row_label_highlighted(obj::wxGrid, row::Integer)
+    return KwxFFI.wxGrid_IsRowLabelHighlighted(obj.ptr, Cint(row)) != 0
+end
+
+function is_row_shown(obj::wxGrid, row::Integer)
+    return KwxFFI.wxGrid_IsRowShown(obj.ptr, Cint(row)) != 0
+end
+
+function is_using_native_header(obj::wxGrid)
+    return KwxFFI.wxGrid_IsUsingNativeHeader(obj.ptr) != 0
+end
+
+function refresh_area!(obj::wxGrid, areas::Integer)
+    KwxFFI.wxGrid_RefreshArea(obj.ptr, Cint(areas))
+    nothing
+end
+
+function refresh_attr!(obj::wxGrid, row::Integer, col::Integer)
+    KwxFFI.wxGrid_RefreshAttr(obj.ptr, Cint(row), Cint(col))
+    nothing
+end
+
+function refresh_block!(obj::wxGrid, topRow::Integer, leftCol::Integer, bottomRow::Integer, rightCol::Integer)
+    KwxFFI.wxGrid_RefreshBlock(obj.ptr, Cint(topRow), Cint(leftCol), Cint(bottomRow), Cint(rightCol))
+    nothing
+end
+
+function reset_row_pos!(obj::wxGrid)
+    KwxFFI.wxGrid_ResetRowPos(obj.ptr)
+    nothing
+end
+
+function set_col_label_minimal_size!(obj::wxGrid, height::Integer)
+    KwxFFI.wxGrid_SetColLabelMinimalSize(obj.ptr, Cint(height))
+    nothing
+end
+
+function set_col_label_text_orientation!(obj::wxGrid, textOrientation::Integer)
+    KwxFFI.wxGrid_SetColLabelTextOrientation(obj.ptr, Cint(textOrientation))
+    nothing
+end
+
+function set_col_minimal_acceptable_width!(obj::wxGrid, width::Integer)
+    KwxFFI.wxGrid_SetColMinimalAcceptableWidth(obj.ptr, Cint(width))
+    nothing
+end
+
+function set_corner_label_value!(obj::wxGrid, value::AbstractString)
+    value_ws = wxString(value)
+    try
+        KwxFFI.wxGrid_SetCornerLabelValue(obj.ptr, value_ws.ptr)
+    finally
+        Base.delete!(value_ws)
+    end
+    nothing
+end
+
+function set_grid_frozen_border_pen_width!(obj::wxGrid, width::Integer)
+    KwxFFI.wxGrid_SetGridFrozenBorderPenWidth(obj.ptr, Cint(width))
+    nothing
+end
+
+function set_row_label_minimal_size!(obj::wxGrid, width::Integer)
+    KwxFFI.wxGrid_SetRowLabelMinimalSize(obj.ptr, Cint(width))
+    nothing
+end
+
+function set_row_minimal_acceptable_height!(obj::wxGrid, width::Integer)
+    KwxFFI.wxGrid_SetRowMinimalAcceptableHeight(obj.ptr, Cint(width))
+    nothing
+end
+
+function set_row_pos!(obj::wxGrid, idx::Integer, pos::Integer)
+    KwxFFI.wxGrid_SetRowPos(obj.ptr, Cint(idx), Cint(pos))
+    nothing
+end
+
+function set_scroll_line_x!(obj::wxGrid, xPos::Integer)
+    KwxFFI.wxGrid_SetScrollLineX(obj.ptr, Cint(xPos))
+    nothing
+end
+
+function set_scroll_line_y!(obj::wxGrid, yPos::Integer)
+    KwxFFI.wxGrid_SetScrollLineY(obj.ptr, Cint(yPos))
+    nothing
+end
+
+function unset_sorting_column!(obj::wxGrid)
+    KwxFFI.wxGrid_UnsetSortingColumn(obj.ptr)
+    nothing
+end
+
+function update_grid_windows!(obj::wxGrid)
+    KwxFFI.wxGrid_UpdateGridWindows(obj.ptr)
+    nothing
+end
+
+function uses_overlay_selection(obj::wxGrid)
+    return KwxFFI.wxGrid_UsesOverlaySelection(obj.ptr) != 0
+end
+
+function get_col_grid_line_pen(obj::wxGrid, col::Integer)
+    return _wx_wrap(wxPen, KwxFFI.wxGrid_GetColGridLinePen(obj.ptr, Cint(col)); owned = true)
+end
+
+function get_row_grid_line_pen(obj::wxGrid, row::Integer)
+    return _wx_wrap(wxPen, KwxFFI.wxGrid_GetRowGridLinePen(obj.ptr, Cint(row)); owned = true)
+end
+
+function get_default_grid_line_pen(obj::wxGrid)
+    return _wx_wrap(wxPen, KwxFFI.wxGrid_GetDefaultGridLinePen(obj.ptr); owned = true)
+end
+
+function cell_to_grid_window(obj::wxGrid, row::Integer, col::Integer)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_CellToGridWindow(obj.ptr, Cint(row), Cint(col)))
+end
+
+function device_pos_to_grid_window(obj::wxGrid, xPos::Integer, yPos::Integer)
+    return _wx_ref(wxWindow, KwxFFI.wxGrid_DevicePosToGridWindow(obj.ptr, Cint(xPos), Cint(yPos)))
+end
+
 function append_cols(obj::wxGrid, numCols::Integer, updateLabels::Bool)
     return KwxFFI.wxGrid_AppendCols(obj.ptr, Cint(numCols), Cint(updateLabels)) != 0
 end
@@ -441,9 +825,9 @@ function get_table(obj::wxGrid)
     return _wx_wrap(wxGridTableBase, KwxFFI.wxGrid_GetTable(obj.ptr))
 end
 
-function get_text_box_size!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, count::Integer, lines::Ptr{Cvoid}, arg::Integer)
+function get_text_box_size!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, count::Integer, lines::Ptr{Cvoid}, width::Ref{Int32}, height::Ref{Int32})
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
-    KwxFFI.wxGrid_GetTextBoxSize(obj.ptr, dc_ptr, Cint(count), lines, Cint(arg))
+    GC.@preserve width height KwxFFI.wxGrid_GetTextBoxSize(obj.ptr, dc_ptr, Cint(count), lines, Base.unsafe_convert(Ptr{Cint}, width), Base.unsafe_convert(Ptr{Cint}, height))
     nothing
 end
 

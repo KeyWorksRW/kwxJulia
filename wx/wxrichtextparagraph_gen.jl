@@ -13,3 +13,65 @@ function Base.delete!(obj::wxRichTextParagraph)
     nothing
 end
 
+function allocate_line(obj::wxRichTextParagraph, pos::Integer)
+    return KwxFFI.wxRichTextParagraph_AllocateLine(obj.ptr, Cint(pos))
+end
+
+function clear_lines!(obj::wxRichTextParagraph)
+    KwxFFI.wxRichTextParagraph_ClearLines(obj.ptr)
+    nothing
+end
+
+function clear_unused_lines(obj::wxRichTextParagraph, lineCount::Integer)
+    return KwxFFI.wxRichTextParagraph_ClearUnusedLines(obj.ptr, Cint(lineCount)) != 0
+end
+
+function find_object_at_position(obj::wxRichTextParagraph, position::Integer)
+    return _wx_wrap(wxRichTextObject, KwxFFI.wxRichTextParagraph_FindObjectAtPosition(obj.ptr, Clong(position)))
+end
+
+function get_bullet_text(obj::wxRichTextParagraph)
+    return _wx_take_cstring(KwxFFI.wxRichTextParagraph_GetBulletText(obj.ptr))
+end
+
+function get_combined_attributes(obj::wxRichTextParagraph, includingBoxAttr::Bool)
+    return _wx_wrap(wxRichTextAttr, KwxFFI.wxRichTextParagraph_GetCombinedAttributes(obj.ptr, Cint(includingBoxAttr)); owned = true)
+end
+
+function get_first_line_break_position(obj::wxRichTextParagraph, pos::Integer)
+    return Int(KwxFFI.wxRichTextParagraph_GetFirstLineBreakPosition(obj.ptr, Clong(pos)))
+end
+
+function get_impacted_by_floating_objects(obj::wxRichTextParagraph)
+    return Int(KwxFFI.wxRichTextParagraph_GetImpactedByFloatingObjects(obj.ptr))
+end
+
+function set_impacted_by_floating_objects!(obj::wxRichTextParagraph, impacted::Integer)
+    KwxFFI.wxRichTextParagraph_SetImpactedByFloatingObjects(obj.ptr, Cint(impacted))
+    nothing
+end
+
+function insert_text(obj::wxRichTextParagraph, pos::Integer, text::AbstractString)
+    text_ws = wxString(text)
+    _result = try
+        KwxFFI.wxRichTextParagraph_InsertText(obj.ptr, Clong(pos), text_ws.ptr) != 0
+    finally
+        Base.delete!(text_ws)
+    end
+    return _result
+end
+
+function wxRichTextParagraph_ClearDefaultTabs()
+    KwxFFI.wxRichTextParagraph_ClearDefaultTabs()
+    nothing
+end
+
+function wxRichTextParagraph_GetDefaultTabs()
+    return _wx_wrap(wxArrayInt, KwxFFI.wxRichTextParagraph_GetDefaultTabs(); owned = true)
+end
+
+function wxRichTextParagraph_InitDefaultTabs()
+    KwxFFI.wxRichTextParagraph_InitDefaultTabs()
+    nothing
+end
+

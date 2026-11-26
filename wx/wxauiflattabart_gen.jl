@@ -23,3 +23,27 @@ function set_active_colour!(obj::wxAuiFlatTabArt, colour::Union{wxColour, Nothin
     nothing
 end
 
+function Base.delete!(obj::wxAuiFlatTabArt)
+    KwxFFI.wxAuiFlatTabArt_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+function get_normal_font(obj::wxAuiFlatTabArt)
+    return _wx_wrap(wxFont, KwxFFI.wxAuiFlatTabArt_GetNormalFont(obj.ptr); owned = true)
+end
+
+function get_selected_font(obj::wxAuiFlatTabArt)
+    return _wx_wrap(wxFont, KwxFFI.wxAuiFlatTabArt_GetSelectedFont(obj.ptr); owned = true)
+end
+
+function update_colours_from_system!(obj::wxAuiFlatTabArt)
+    KwxFFI.wxAuiFlatTabArt_UpdateColoursFromSystem(obj.ptr)
+    nothing
+end
+
+function update_dpi!(obj::wxAuiFlatTabArt)
+    KwxFFI.wxAuiFlatTabArt_UpdateDpi(obj.ptr)
+    nothing
+end
+

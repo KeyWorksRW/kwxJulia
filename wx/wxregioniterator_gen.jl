@@ -61,3 +61,11 @@ function reset_to_region!(obj::wxRegionIterator, region::Union{wxRegion, Nothing
     nothing
 end
 
+function get_w(obj::wxRegionIterator)
+    return Int(KwxFFI.wxRegionIterator_GetW(obj.ptr))
+end
+
+function get_h(obj::wxRegionIterator)
+    return Int(KwxFFI.wxRegionIterator_GetH(obj.ptr))
+end
+

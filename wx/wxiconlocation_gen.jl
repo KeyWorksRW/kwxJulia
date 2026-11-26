@@ -36,3 +36,12 @@ function set_file_name!(obj::wxIconLocation, file_name::AbstractString)
     nothing
 end
 
+function get_index(obj::wxIconLocation)
+    return Int(KwxFFI.wxIconLocation_GetIndex(obj.ptr))
+end
+
+function set_index!(obj::wxIconLocation, index::Integer)
+    KwxFFI.wxIconLocation_SetIndex(obj.ptr, Cint(index))
+    nothing
+end
+

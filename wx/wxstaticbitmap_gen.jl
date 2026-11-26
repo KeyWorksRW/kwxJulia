@@ -10,6 +10,15 @@ function wxStaticBitmap(parent::Union{wxWindow, Nothing}, id::Integer, bitmap::U
     return obj
 end
 
+function wxStaticBitmap(parent::Union{wxWindow, Nothing}, id::Integer, bitmap::Ptr{Cvoid}, left::Integer, top::Integer, width::Integer, height::Integer, style::Integer)
+    parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
+    ptr = KwxFFI.wxStaticBitmap_CreateWithBundle(parent_ptr, Cint(id), bitmap, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
+    ptr == C_NULL && error("Failed to create wxStaticBitmap")
+    obj = wxStaticBitmap(ptr, Any[], Any[])
+    isnothing(parent) || push!(parent.children, obj)
+    return obj
+end
+
 function Base.delete!(obj::wxStaticBitmap)
     KwxFFI.wxStaticBitmap_Delete(obj.ptr)
     obj.ptr = C_NULL
@@ -47,5 +56,27 @@ end
 
 function get_scale_mode(obj::wxStaticBitmap)
     return Int(KwxFFI.wxStaticBitmap_GetScaleMode(obj.ptr))
+end
+
+function set_bitmap!(obj::wxStaticBitmap, bitmap::wxBitmapBundle)
+    bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
+    KwxFFI.wxStaticBitmapBase_SetBitmap(obj.ptr, bitmap_ptr)
+    nothing
+end
+
+function get_bitmap(obj::wxStaticBitmap)
+    return _wx_wrap(wxBitmap, KwxFFI.wxStaticBitmapBase_GetBitmap(obj.ptr); owned = true)
+end
+
+function get_icon(obj::wxStaticBitmap)
+    return _wx_wrap(wxIcon, KwxFFI.wxStaticBitmapBase_GetIcon(obj.ptr); owned = true)
+end
+
+function accepts_focus(obj::wxStaticBitmap)
+    return KwxFFI.wxStaticBitmapBase_AcceptsFocus(obj.ptr) != 0
+end
+
+function has_transparent_background(obj::wxStaticBitmap)
+    return KwxFFI.wxStaticBitmapBase_HasTransparentBackground(obj.ptr) != 0
 end
 

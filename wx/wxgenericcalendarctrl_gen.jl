@@ -33,3 +33,11 @@ function set_upper_date_limit(obj::wxGenericCalendarCtrl, date::Ptr{Cvoid})
     return KwxFFI.wxGenericCalendarCtrl_SetUpperDateLimit(obj.ptr, date) != 0
 end
 
+function get_month_control(obj::wxGenericCalendarCtrl)
+    return _wx_ref(wxControl, KwxFFI.wxGenericCalendarCtrl_GetMonthControl(obj.ptr))
+end
+
+function get_year_control(obj::wxGenericCalendarCtrl)
+    return _wx_ref(wxControl, KwxFFI.wxGenericCalendarCtrl_GetYearControl(obj.ptr))
+end
+

@@ -63,3 +63,13 @@ function load(obj::wxAnimation, stream::Union{wxInputStreamBase, Nothing}, type_
     return KwxFFI.wxAnimation_Load(obj.ptr, stream_ptr, Cint(type_)) != 0
 end
 
+function wxAnimation_CleanUpHandlers()
+    KwxFFI.wxAnimation_CleanUpHandlers()
+    nothing
+end
+
+function wxAnimation_InitStandardHandlers()
+    KwxFFI.wxAnimation_InitStandardHandlers()
+    nothing
+end
+

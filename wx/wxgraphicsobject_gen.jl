@@ -7,17 +7,17 @@ function wxGraphicsObject()
     return obj
 end
 
-function Base.delete!(obj::wxGraphicsObject)
+function Base.delete!(obj::wxGraphicsObjectBase)
     KwxFFI.wxGraphicsObject_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function get_renderer(obj::wxGraphicsObject)
+function get_renderer(obj::wxGraphicsObjectBase)
     return _wx_wrap(wxGraphicsRenderer, KwxFFI.wxGraphicsObject_GetRenderer(obj.ptr))
 end
 
-function is_null(obj::wxGraphicsObject)
+function is_null(obj::wxGraphicsObjectBase)
     return KwxFFI.wxGraphicsObject_IsNull(obj.ptr) != 0
 end
 

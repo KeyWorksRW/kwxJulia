@@ -409,3 +409,33 @@ function icon_bundle(obj::wxAuiPaneInfo, bitmap::Union{wxBitmapBundle, Nothing})
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_IconBundle(obj.ptr, bitmap_ptr))
 end
 
+function is_destroy_on_close(obj::wxAuiPaneInfo)
+    return KwxFFI.wxAuiPaneInfo_IsDestroyOnClose(obj.ptr) != 0
+end
+
+function is_horizontal(obj::wxAuiPaneInfo)
+    return KwxFFI.wxAuiPaneInfo_IsHorizontal(obj.ptr) != 0
+end
+
+function is_valid(obj::wxAuiPaneInfo)
+    return KwxFFI.wxAuiPaneInfo_IsValid(obj.ptr) != 0
+end
+
+function is_vertical(obj::wxAuiPaneInfo)
+    return KwxFFI.wxAuiPaneInfo_IsVertical(obj.ptr) != 0
+end
+
+function is_vertical_or_center(obj::wxAuiPaneInfo)
+    return KwxFFI.wxAuiPaneInfo_IsVerticalOrCenter(obj.ptr) != 0
+end
+
+function maximize!(obj::wxAuiPaneInfo)
+    KwxFFI.wxAuiPaneInfo_Maximize(obj.ptr)
+    nothing
+end
+
+function restore!(obj::wxAuiPaneInfo)
+    KwxFFI.wxAuiPaneInfo_Restore(obj.ptr)
+    nothing
+end
+

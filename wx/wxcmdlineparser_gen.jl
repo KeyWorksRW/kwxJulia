@@ -7,6 +7,25 @@ function wxCmdLineParser()
     return obj
 end
 
+function wxCmdLineParser(argc::Integer, argv::Ptr{Cvoid})
+    ptr = KwxFFI.wxCmdLineParser_CreateFromArgv(Cint(argc), argv)
+    ptr == C_NULL && error("Failed to create wxCmdLineParser")
+    obj = wxCmdLineParser(ptr)
+    return obj
+end
+
+function wxCmdLineParser(cmdline::AbstractString)
+    cmdline_ws = wxString(cmdline)
+    ptr = try
+        KwxFFI.wxCmdLineParser_CreateFromString(cmdline_ws.ptr)
+    finally
+        Base.delete!(cmdline_ws)
+    end
+    ptr == C_NULL && error("Failed to create wxCmdLineParser")
+    obj = wxCmdLineParser(ptr)
+    return obj
+end
+
 function add_long_option!(obj::wxCmdLineParser, lng::AbstractString, desc::AbstractString, type_::Integer, flags::Integer)
     lng_ws = wxString(lng)
     desc_ws = wxString(desc)
@@ -166,5 +185,113 @@ function get_option_long(obj::wxCmdLineParser, name::AbstractString, default_val
         Base.delete!(name_ws)
     end
     return _result
+end
+
+function add_long_switch!(obj::wxCmdLineParser, long_name::AbstractString, desc::AbstractString, flags::Integer)
+    long_name_ws = wxString(long_name)
+    desc_ws = wxString(desc)
+    try
+        KwxFFI.wxCmdLineParser_AddLongSwitch(obj.ptr, long_name_ws.ptr, desc_ws.ptr, Cint(flags))
+    finally
+        Base.delete!(long_name_ws)
+        Base.delete!(desc_ws)
+    end
+    nothing
+end
+
+function are_long_options_enabled(obj::wxCmdLineParser)
+    return KwxFFI.wxCmdLineParser_AreLongOptionsEnabled(obj.ptr) != 0
+end
+
+function disable_long_options!(obj::wxCmdLineParser)
+    KwxFFI.wxCmdLineParser_DisableLongOptions(obj.ptr)
+    nothing
+end
+
+function enable_long_options!(obj::wxCmdLineParser, enable::Bool)
+    KwxFFI.wxCmdLineParser_EnableLongOptions(obj.ptr, Cint(enable))
+    nothing
+end
+
+function found_double(obj::wxCmdLineParser, name::AbstractString, value::Ref{Cdouble})
+    name_ws = wxString(name)
+    _result = try
+        GC.@preserve value KwxFFI.wxCmdLineParser_FoundDouble(obj.ptr, name_ws.ptr, Base.unsafe_convert(Ptr{Cdouble}, value)) != 0
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function found_long(obj::wxCmdLineParser, name::AbstractString, value::Ref{Clong})
+    name_ws = wxString(name)
+    _result = try
+        GC.@preserve value KwxFFI.wxCmdLineParser_FoundLong(obj.ptr, name_ws.ptr, Base.unsafe_convert(Ptr{Clong}, value)) != 0
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function found_str(obj::wxCmdLineParser, name::AbstractString, value::AbstractString)
+    name_ws = wxString(name)
+    value_ws = wxString(value)
+    _result = try
+        KwxFFI.wxCmdLineParser_FoundStr(obj.ptr, name_ws.ptr, value_ws.ptr) != 0
+    finally
+        Base.delete!(name_ws)
+        Base.delete!(value_ws)
+    end
+    return _result
+end
+
+function reset!(obj::wxCmdLineParser)
+    KwxFFI.wxCmdLineParser_Reset(obj.ptr)
+    nothing
+end
+
+function set_cmd_line!(obj::wxCmdLineParser, cmdline::AbstractString)
+    cmdline_ws = wxString(cmdline)
+    try
+        KwxFFI.wxCmdLineParser_SetCmdLine(obj.ptr, cmdline_ws.ptr)
+    finally
+        Base.delete!(cmdline_ws)
+    end
+    nothing
+end
+
+function set_cmd_line_argv!(obj::wxCmdLineParser, argc::Integer, argv::Ptr{Cvoid})
+    KwxFFI.wxCmdLineParser_SetCmdLineArgv(obj.ptr, Cint(argc), argv)
+    nothing
+end
+
+function set_logo!(obj::wxCmdLineParser, logo::AbstractString)
+    logo_ws = wxString(logo)
+    try
+        KwxFFI.wxCmdLineParser_SetLogo(obj.ptr, logo_ws.ptr)
+    finally
+        Base.delete!(logo_ws)
+    end
+    nothing
+end
+
+function set_switch_chars!(obj::wxCmdLineParser, switch_chars::AbstractString)
+    switch_chars_ws = wxString(switch_chars)
+    try
+        KwxFFI.wxCmdLineParser_SetSwitchChars(obj.ptr, switch_chars_ws.ptr)
+    finally
+        Base.delete!(switch_chars_ws)
+    end
+    nothing
+end
+
+function set_usage_synopsis!(obj::wxCmdLineParser, synopsis::AbstractString)
+    synopsis_ws = wxString(synopsis)
+    try
+        KwxFFI.wxCmdLineParser_SetUsageSynopsis(obj.ptr, synopsis_ws.ptr)
+    finally
+        Base.delete!(synopsis_ws)
+    end
+    nothing
 end
 

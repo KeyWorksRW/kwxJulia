@@ -19,6 +19,23 @@ function wxAnimationCtrl(parent::Union{wxWindow, Nothing}, id::Integer, anim::Un
     return obj
 end
 
+function is_using_window_background_colour(obj::wxAnimationCtrl)
+    return KwxFFI.wxAnimationCtrl_IsUsingWindowBackgroundColour(obj.ptr) != 0
+end
+
+function set_use_window_background_colour!(obj::wxAnimationCtrl, useWinBackground::Bool)
+    KwxFFI.wxAnimationCtrl_SetUseWindowBackgroundColour(obj.ptr, Cint(useWinBackground))
+    nothing
+end
+
+function play_ex(obj::wxAnimationCtrl, looped::Bool)
+    return KwxFFI.wxAnimationCtrl_PlayEx(obj.ptr, Cint(looped)) != 0
+end
+
+function get_backing_store(obj::wxAnimationCtrl)
+    return _wx_wrap(wxBitmap, KwxFFI.wxAnimationCtrl_GetBackingStore(obj.ptr); owned = true)
+end
+
 function get_animation!(obj::wxAnimationCtrl, anim::Union{wxAnimation, Nothing})
     anim_ptr = isnothing(anim) ? C_NULL : anim.ptr
     KwxFFI.wxAnimationCtrl_GetAnimation(obj.ptr, anim_ptr)
@@ -87,5 +104,25 @@ function set_animation_bundle!(obj::wxAnimationCtrl, bundle::Union{wxAnimationBu
     bundle_ptr = isnothing(bundle) ? C_NULL : bundle.ptr
     KwxFFI.wxAnimationCtrl_SetAnimationBundle(obj.ptr, bundle_ptr)
     nothing
+end
+
+function set_animation!(obj::wxAnimationCtrl, animations::wxAnimationBundle)
+    animations_ptr = isnothing(animations) ? C_NULL : animations.ptr
+    KwxFFI.wxAnimationCtrlBase_SetAnimation(obj.ptr, animations_ptr)
+    nothing
+end
+
+function get_animation(obj::wxAnimationCtrl)
+    return _wx_wrap(wxAnimation, KwxFFI.wxAnimationCtrlBase_GetAnimation(obj.ptr); owned = true)
+end
+
+function set_inactive_bitmap!(obj::wxAnimationCtrl, bmp::wxBitmapBundle)
+    bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
+    KwxFFI.wxAnimationCtrlBase_SetInactiveBitmap(obj.ptr, bmp_ptr)
+    nothing
+end
+
+function get_inactive_bitmap(obj::wxAnimationCtrl)
+    return _wx_wrap(wxBitmap, KwxFFI.wxAnimationCtrlBase_GetInactiveBitmap(obj.ptr); owned = true)
 end
 

@@ -74,3 +74,24 @@ function get_notebook(obj::wxAuiMDIParentFrameBase)
     return _wx_wrap(wxAuiNotebook, KwxFFI.wxAuiMDIParentFrame_GetNotebook(obj.ptr))
 end
 
+function get_art_provider(obj::wxAuiMDIParentFrameBase)
+    return _wx_wrap(wxAuiTabArt, KwxFFI.wxAuiMDIParentFrame_GetArtProvider(obj.ptr))
+end
+
+function get_client_window(obj::wxAuiMDIParentFrameBase)
+    return _wx_wrap(wxAuiMDIClientWindow, KwxFFI.wxAuiMDIParentFrame_GetClientWindow(obj.ptr))
+end
+
+function get_window_menu(obj::wxAuiMDIParentFrameBase)
+    return _wx_wrap(wxMenu, KwxFFI.wxAuiMDIParentFrame_GetWindowMenu(obj.ptr))
+end
+
+function arrange_icons!(obj::wxAuiMDIParentFrameBase)
+    KwxFFI.wxAuiMDIParentFrame_ArrangeIcons(obj.ptr)
+    nothing
+end
+
+function on_create_client(obj::wxAuiMDIParentFrameBase)
+    return _wx_wrap(wxAuiMDIClientWindow, KwxFFI.wxAuiMDIParentFrame_OnCreateClient(obj.ptr))
+end
+

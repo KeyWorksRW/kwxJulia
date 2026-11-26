@@ -7,6 +7,18 @@ function wxDynamicLibrary()
     return obj
 end
 
+function wxDynamicLibrary(libname::AbstractString, flags::Integer)
+    libname_ws = wxString(libname)
+    ptr = try
+        KwxFFI.wxDynamicLibrary_CreateFromName(libname_ws.ptr, Cint(flags))
+    finally
+        Base.delete!(libname_ws)
+    end
+    ptr == C_NULL && error("Failed to create wxDynamicLibrary")
+    obj = wxDynamicLibrary(ptr)
+    return obj
+end
+
 function Base.delete!(obj::wxDynamicLibrary)
     KwxFFI.wxDynamicLibrary_Delete(obj.ptr)
     obj.ptr = C_NULL
@@ -58,5 +70,65 @@ end
 
 function get_name(obj::wxDynamicLibrary)
     return _wx_take_wxstring(KwxFFI.wxDynamicLibrary_GetName(obj.ptr))
+end
+
+function wxDynamicLibrary_ListLoaded()
+    return _wx_wrap(kwxDynamicLibraryList, KwxFFI.wxDynamicLibrary_ListLoaded(); owned = true)
+end
+
+function wxDynamicLibrary_MSWGetModuleHandle(name::AbstractString, address::Ptr{Cvoid})
+    name_ws = wxString(name)
+    _result = try
+        KwxFFI.wxDynamicLibrary_MSWGetModuleHandle(name_ws.ptr, address)
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_by_ordinal(obj::wxDynamicLibrary, ordinal::Integer)
+    return KwxFFI.wxDynamicLibrary_GetByOrdinal(obj.ptr, Cint(ordinal))
+end
+
+function get_lib_handle(obj::wxDynamicLibrary)
+    return KwxFFI.wxDynamicLibrary_GetLibHandle(obj.ptr)
+end
+
+function get_symbol_aor_w(obj::wxDynamicLibrary, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        KwxFFI.wxDynamicLibrary_GetSymbolAorW(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function raw_get_symbol(obj::wxDynamicLibrary, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        KwxFFI.wxDynamicLibrary_RawGetSymbol(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function wxDynamicLibrary_GetPluginsDirectory()
+    return _wx_take_cstring(KwxFFI.wxDynamicLibrary_GetPluginsDirectory())
+end
+
+function wxDynamicLibrary_GetProgramHandle()
+    return KwxFFI.wxDynamicLibrary_GetProgramHandle()
+end
+
+function wxDynamicLibrary_RawLoad(libname::AbstractString, flags::Integer)
+    libname_ws = wxString(libname)
+    _result = try
+        KwxFFI.wxDynamicLibrary_RawLoad(libname_ws.ptr, Cint(flags))
+    finally
+        Base.delete!(libname_ws)
+    end
+    return _result
 end
 

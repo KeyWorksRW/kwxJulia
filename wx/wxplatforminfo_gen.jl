@@ -14,11 +14,11 @@ function Base.delete!(obj::wxPlatformInfo)
 end
 
 function wxPlatformInfo_Get()
-    return _wx_wrap(wxPlatformInfo, KwxFFI.wxPlatformInfo_Get())
+    return _wx_wrap(wxPlatformInfo, KwxFFI.wxPlatformInfo_Get(); owned = true)
 end
 
 function wxPlatformInfo_GetCurrent()
-    return _wx_wrap(wxPlatformInfo, KwxFFI.wxPlatformInfo_GetCurrent())
+    return _wx_wrap(wxPlatformInfo, KwxFFI.wxPlatformInfo_GetCurrent(); owned = true)
 end
 
 function wxPlatformInfo_GetOperatingSystemIdFromName(name::AbstractString)
@@ -249,5 +249,37 @@ function set_desktop_environment!(obj::wxPlatformInfo, desktop_environment::Abst
         Base.delete!(desktop_environment_ws)
     end
     nothing
+end
+
+function check_os_version(obj::wxPlatformInfo, major::Integer, minor::Integer, micro::Integer)
+    return KwxFFI.wxPlatformInfo_CheckOSVersion(obj.ptr, Cint(major), Cint(minor), Cint(micro)) != 0
+end
+
+function check_toolkit_version(obj::wxPlatformInfo, major::Integer, minor::Integer, micro::Integer)
+    return KwxFFI.wxPlatformInfo_CheckToolkitVersion(obj.ptr, Cint(major), Cint(minor), Cint(micro)) != 0
+end
+
+function get_linux_distribution_info_id(obj::wxPlatformInfo)
+    return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoId(obj.ptr))
+end
+
+function get_linux_distribution_info_release(obj::wxPlatformInfo)
+    return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoRelease(obj.ptr))
+end
+
+function get_linux_distribution_info_code_name(obj::wxPlatformInfo)
+    return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoCodeName(obj.ptr))
+end
+
+function get_linux_distribution_info_description(obj::wxPlatformInfo)
+    return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoDescription(obj.ptr))
+end
+
+function get_linux_distribution_info_parent_name(obj::wxPlatformInfo)
+    return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoParentName(obj.ptr))
+end
+
+function get_linux_distribution_info_parent_code_name(obj::wxPlatformInfo)
+    return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoParentCodeName(obj.ptr))
 end
 

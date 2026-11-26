@@ -56,3 +56,11 @@ function Base.show(obj::wxDragImage)
     return KwxFFI.wxDragImage_Show(obj.ptr) != 0
 end
 
+function get_cursor_himagelist(obj::wxDragImage)
+    return KwxFFI.wxDragImage_GetCursorHIMAGELIST(obj.ptr)
+end
+
+function get_himagelist(obj::wxDragImage)
+    return KwxFFI.wxDragImage_GetHIMAGELIST(obj.ptr)
+end
+

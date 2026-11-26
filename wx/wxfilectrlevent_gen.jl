@@ -14,7 +14,7 @@ function Base.delete!(obj::wxFileCtrlEvent)
     nothing
 end
 
-function set_files!(obj::wxFileCtrlEvent, files::Union{wxArrayString, Nothing})
+function set_files!(obj::wxFileCtrlEvent, files::Union{wxArrayStringBase, Nothing})
     files_ptr = isnothing(files) ? C_NULL : files.ptr
     KwxFFI.wxFileCtrlEvent_SetFiles(obj.ptr, files_ptr)
     nothing
@@ -35,7 +35,7 @@ function set_filter_index!(obj::wxFileCtrlEvent, filter_index::Integer)
     nothing
 end
 
-function get_files!(obj::wxFileCtrlEvent, files::Union{wxArrayString, Nothing})
+function get_files!(obj::wxFileCtrlEvent, files::Union{wxArrayStringBase, Nothing})
     files_ptr = isnothing(files) ? C_NULL : files.ptr
     KwxFFI.wxFileCtrlEvent_GetFiles(obj.ptr, files_ptr)
     nothing

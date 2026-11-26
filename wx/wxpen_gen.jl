@@ -125,3 +125,19 @@ function set_width!(obj::wxPen, width::Integer)
     nothing
 end
 
+function get_quality(obj::wxPen)
+    return Int(KwxFFI.wxPen_GetQuality(obj.ptr))
+end
+
+function get_dash_count(obj::wxPen)
+    return Int(KwxFFI.wxPen_GetDashCount(obj.ptr))
+end
+
+function is_transparent(obj::wxPen)
+    return KwxFFI.wxPen_IsTransparent(obj.ptr) != 0
+end
+
+function is_non_transparent(obj::wxPen)
+    return KwxFFI.wxPen_IsNonTransparent(obj.ptr) != 0
+end
+

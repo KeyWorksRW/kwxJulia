@@ -54,6 +54,10 @@ function kwxMSAA_GetChild(accessible::Ptr{Cvoid}, childId::Integer)
     return KwxFFI.kwxMSAA_GetChild(accessible, Cint(childId))
 end
 
+function kwxMSAA_GetChildWithStatus(accessible::Ptr{Cvoid}, childId::Integer, result::Ref{Int32})
+    return GC.@preserve result KwxFFI.kwxMSAA_GetChildWithStatus(accessible, Cint(childId), Base.unsafe_convert(Ptr{Cint}, result))
+end
+
 function kwxMSAA_GetAccessibleChildCount(accessible::Ptr{Cvoid})
     return Int(KwxFFI.kwxMSAA_GetAccessibleChildCount(accessible))
 end

@@ -9,6 +9,16 @@ function wxSlider(parent::Union{wxWindow, Nothing}, id::Integer, init::Integer, 
     return obj
 end
 
+function set_min!(obj::wxSlider, minValue::Integer)
+    KwxFFI.wxSlider_SetMin(obj.ptr, Cint(minValue))
+    nothing
+end
+
+function set_max!(obj::wxSlider, maxValue::Integer)
+    KwxFFI.wxSlider_SetMax(obj.ptr, Cint(maxValue))
+    nothing
+end
+
 function clear_sel!(obj::wxSlider)
     KwxFFI.wxSlider_ClearSel(obj.ptr)
     nothing

@@ -57,3 +57,7 @@ function get_style_choice(obj::wxRichTextStyleListCtrl)
     return _wx_wrap(wxChoice, KwxFFI.wxRichTextStyleListCtrl_GetStyleChoice(obj.ptr))
 end
 
+function style_index_to_type(obj::wxRichTextStyleListCtrl, index::Integer)
+    return Int(KwxFFI.wxRichTextStyleListCtrl_StyleIndexToType(obj.ptr, Cint(index)))
+end
+

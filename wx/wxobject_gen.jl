@@ -15,6 +15,11 @@ function get_class_info(obj::wxObject)
     return _wx_wrap(wxClassInfo, KwxFFI.wxObject_GetClassInfo(obj.ptr))
 end
 
+function un_share!(obj::wxObject)
+    KwxFFI.wxObject_UnShare(obj.ptr)
+    nothing
+end
+
 function get_client_closure(obj::wxObject)
     return _wx_wrap(wxClosure, KwxFFI.wxObject_GetClientClosure(obj.ptr))
 end

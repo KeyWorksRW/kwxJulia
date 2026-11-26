@@ -20,13 +20,13 @@ function Base.delete!(obj::wxEditableListBox)
     nothing
 end
 
-function set_strings!(obj::wxEditableListBox, strings::Union{wxArrayString, Nothing})
+function set_strings!(obj::wxEditableListBox, strings::Union{wxArrayStringBase, Nothing})
     strings_ptr = isnothing(strings) ? C_NULL : strings.ptr
     KwxFFI.wxEditableListBox_SetStrings(obj.ptr, strings_ptr)
     nothing
 end
 
-function get_strings!(obj::wxEditableListBox, strings::Union{wxArrayString, Nothing})
+function get_strings!(obj::wxEditableListBox, strings::Union{wxArrayStringBase, Nothing})
     strings_ptr = isnothing(strings) ? C_NULL : strings.ptr
     KwxFFI.wxEditableListBox_GetStrings(obj.ptr, strings_ptr)
     nothing

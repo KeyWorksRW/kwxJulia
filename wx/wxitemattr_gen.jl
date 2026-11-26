@@ -65,3 +65,7 @@ function get_font(obj::wxItemAttr)
     return _wx_wrap(wxFont, KwxFFI.wxItemAttr_GetFont(obj.ptr))
 end
 
+function is_default(obj::wxItemAttr)
+    return KwxFFI.wxItemAttr_IsDefault(obj.ptr) != 0
+end
+

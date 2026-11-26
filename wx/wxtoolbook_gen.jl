@@ -104,3 +104,17 @@ function set_selection(obj::wxToolbook, nPage::Integer)
     return Int(KwxFFI.wxToolbook_SetSelection(obj.ptr, Cint(nPage)))
 end
 
+function enable_page(obj::wxToolbook, page::Integer, enable::Bool)
+    return KwxFFI.wxToolbook_EnablePage(obj.ptr, Csize_t(page), Cint(enable)) != 0
+end
+
+function realize!(obj::wxToolbook)
+    KwxFFI.wxToolbook_Realize(obj.ptr)
+    nothing
+end
+
+function set_focus_ignoring_children!(obj::wxToolbook)
+    KwxFFI.wxToolbook_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+

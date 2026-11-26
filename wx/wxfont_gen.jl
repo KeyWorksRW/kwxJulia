@@ -171,35 +171,35 @@ function scale!(obj::wxFont, factor::Float32)
 end
 
 function bold(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Bold(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Bold(obj.ptr); owned = true)
 end
 
 function italic(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Italic(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Italic(obj.ptr); owned = true)
 end
 
 function underlined(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Underlined(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Underlined(obj.ptr); owned = true)
 end
 
 function strikethrough(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Strikethrough(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Strikethrough(obj.ptr); owned = true)
 end
 
 function larger(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Larger(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Larger(obj.ptr); owned = true)
 end
 
 function smaller(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Smaller(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Smaller(obj.ptr); owned = true)
 end
 
 function scaled(obj::wxFont, factor::Float32)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Scaled(obj.ptr, Cfloat(factor)))
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Scaled(obj.ptr, Cfloat(factor)); owned = true)
 end
 
 function get_base_font(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_GetBaseFont(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxFont_GetBaseFont(obj.ptr); owned = true)
 end
 
 function wxFont_AddPrivateFont(filename::AbstractString)
@@ -287,14 +287,14 @@ function set_encoding!(obj::wxFont, encoding::Integer)
     nothing
 end
 
-function set_face_name!(obj::wxFont, faceName::AbstractString)
+function set_face_name(obj::wxFont, faceName::AbstractString)
     faceName_ws = wxString(faceName)
-    try
-        KwxFFI.wxFont_SetFaceName(obj.ptr, faceName_ws.ptr)
+    _result = try
+        KwxFFI.wxFont_SetFaceName(obj.ptr, faceName_ws.ptr) != 0
     finally
         Base.delete!(faceName_ws)
     end
-    nothing
+    return _result
 end
 
 function set_family!(obj::wxFont, family::Integer)
@@ -320,5 +320,15 @@ end
 function set_weight!(obj::wxFont, weight::Integer)
     KwxFFI.wxFont_SetWeight(obj.ptr, Cint(weight))
     nothing
+end
+
+function wxFont_New(nativeFontDesc::AbstractString)
+    nativeFontDesc_ws = wxString(nativeFontDesc)
+    _result = try
+        _wx_wrap(wxFont, KwxFFI.wxFont_New(nativeFontDesc_ws.ptr); owned = true)
+    finally
+        Base.delete!(nativeFontDesc_ws)
+    end
+    return _result
 end
 

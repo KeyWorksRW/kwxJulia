@@ -116,3 +116,125 @@ function set_on_on_measure_item!(obj::wxVListBoxBase, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function calc_scrolled_position(obj::wxVListBoxBase, coord::Integer)
+    return Int(KwxFFI.wxVListBox_CalcScrolledPosition(obj.ptr, Cint(coord)))
+end
+
+function calc_unscrolled_position(obj::wxVListBoxBase, coord::Integer)
+    return Int(KwxFFI.wxVListBox_CalcUnscrolledPosition(obj.ptr, Cint(coord)))
+end
+
+function disable_keyboard_scrolling!(obj::wxVListBoxBase)
+    KwxFFI.wxVListBox_DisableKeyboardScrolling(obj.ptr)
+    nothing
+end
+
+function enable_physical_scrolling!(obj::wxVListBoxBase, scrolling::Bool)
+    KwxFFI.wxVListBox_EnablePhysicalScrolling(obj.ptr, Cint(scrolling))
+    nothing
+end
+
+function get_current(obj::wxVListBoxBase)
+    return Int(KwxFFI.wxVListBox_GetCurrent(obj.ptr))
+end
+
+function set_current!(obj::wxVListBoxBase, current::Integer)
+    KwxFFI.wxVListBox_SetCurrent(obj.ptr, Cint(current))
+    nothing
+end
+
+function get_margins(obj::wxVListBoxBase)
+    return _wx_wrap(wxPoint, KwxFFI.wxVListBox_GetMargins(obj.ptr); owned = true)
+end
+
+function get_row_count(obj::wxVListBoxBase)
+    return KwxFFI.wxVListBox_GetRowCount(obj.ptr)
+end
+
+function set_row_count!(obj::wxVListBoxBase, rowCount::Integer)
+    KwxFFI.wxVListBox_SetRowCount(obj.ptr, Csize_t(rowCount))
+    nothing
+end
+
+function get_visible_begin(obj::wxVListBoxBase)
+    return KwxFFI.wxVListBox_GetVisibleBegin(obj.ptr)
+end
+
+function get_visible_end(obj::wxVListBoxBase)
+    return KwxFFI.wxVListBox_GetVisibleEnd(obj.ptr)
+end
+
+function get_visible_rows_begin(obj::wxVListBoxBase)
+    return KwxFFI.wxVListBox_GetVisibleRowsBegin(obj.ptr)
+end
+
+function get_visible_rows_end(obj::wxVListBoxBase)
+    return KwxFFI.wxVListBox_GetVisibleRowsEnd(obj.ptr)
+end
+
+function is_row_visible(obj::wxVListBoxBase, row::Integer)
+    return KwxFFI.wxVListBox_IsRowVisible(obj.ptr, Csize_t(row)) != 0
+end
+
+function is_visible(obj::wxVListBoxBase, unit::Integer)
+    return KwxFFI.wxVListBox_IsVisible(obj.ptr, Csize_t(unit)) != 0
+end
+
+function scroll_to_row(obj::wxVListBoxBase, row::Integer)
+    return KwxFFI.wxVListBox_ScrollToRow(obj.ptr, Csize_t(row)) != 0
+end
+
+function scroll_rows(obj::wxVListBoxBase, rows::Integer)
+    return KwxFFI.wxVListBox_ScrollRows(obj.ptr, Cint(rows)) != 0
+end
+
+function scroll_row_pages(obj::wxVListBoxBase, pages::Integer)
+    return KwxFFI.wxVListBox_ScrollRowPages(obj.ptr, Cint(pages)) != 0
+end
+
+function refresh_row!(obj::wxVListBoxBase, row::Integer)
+    KwxFFI.wxVListBox_RefreshRow(obj.ptr, Csize_t(row))
+    nothing
+end
+
+function refresh_rows!(obj::wxVListBoxBase, from::Integer, to::Integer)
+    KwxFFI.wxVListBox_RefreshRows(obj.ptr, Csize_t(from), Csize_t(to))
+    nothing
+end
+
+function refresh_selected!(obj::wxVListBoxBase)
+    KwxFFI.wxVListBox_RefreshSelected(obj.ptr)
+    nothing
+end
+
+function refresh_all!(obj::wxVListBoxBase)
+    KwxFFI.wxVListBox_RefreshAll(obj.ptr)
+    nothing
+end
+
+function get_target_window(obj::wxVListBoxBase)
+    return _wx_ref(wxWindow, KwxFFI.wxVListBox_GetTargetWindow(obj.ptr))
+end
+
+function remove_scrollbar!(obj::wxVListBoxBase)
+    KwxFFI.wxVListBox_RemoveScrollbar(obj.ptr)
+    nothing
+end
+
+function get_orientation_target_size(obj::wxVListBoxBase)
+    return Int(KwxFFI.wxVListBox_GetOrientationTargetSize(obj.ptr))
+end
+
+function get_non_orientation_target_size(obj::wxVListBoxBase)
+    return Int(KwxFFI.wxVListBox_GetNonOrientationTargetSize(obj.ptr))
+end
+
+function get_orientation(obj::wxVListBoxBase)
+    return Int(KwxFFI.wxVListBox_GetOrientation(obj.ptr))
+end
+
+function update_scrollbar!(obj::wxVListBoxBase)
+    KwxFFI.wxVListBox_UpdateScrollbar(obj.ptr)
+    nothing
+end
+

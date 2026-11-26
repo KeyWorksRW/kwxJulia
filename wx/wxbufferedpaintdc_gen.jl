@@ -23,3 +23,17 @@ function Base.delete!(obj::wxBufferedPaintDC)
     nothing
 end
 
+function get_style(obj::wxBufferedPaintDC)
+    return Int(KwxFFI.wxBufferedPaintDC_GetStyle(obj.ptr))
+end
+
+function set_style!(obj::wxBufferedPaintDC, style::Integer)
+    KwxFFI.wxBufferedPaintDC_SetStyle(obj.ptr, Cint(style))
+    nothing
+end
+
+function un_mask!(obj::wxBufferedPaintDC)
+    KwxFFI.wxBufferedPaintDC_UnMask(obj.ptr)
+    nothing
+end
+

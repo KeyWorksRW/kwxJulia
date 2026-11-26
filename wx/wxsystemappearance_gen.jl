@@ -20,3 +20,9 @@ function get_name(obj::wxSystemAppearance)
     return _wx_take_wxstring(KwxFFI.wxSystemAppearance_GetName(obj.ptr))
 end
 
+function Base.delete!(obj::wxSystemAppearance)
+    KwxFFI.wxSystemAppearance_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+

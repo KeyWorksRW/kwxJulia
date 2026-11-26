@@ -99,3 +99,37 @@ function set_normal_text_font_name!(obj::wxSymbolPickerDialog, fontName::Abstrac
     nothing
 end
 
+function get_bitmap_resource(obj::wxSymbolPickerDialog, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxBitmap, KwxFFI.wxSymbolPickerDialog_GetBitmapResource(obj.ptr, name_ws.ptr); owned = true)
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_icon_resource(obj::wxSymbolPickerDialog, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxIcon, KwxFFI.wxSymbolPickerDialog_GetIconResource(obj.ptr, name_ws.ptr); owned = true)
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function update_symbol_display!(obj::wxSymbolPickerDialog, updateSymbolList::Bool, showAtSubset::Bool)
+    KwxFFI.wxSymbolPickerDialog_UpdateSymbolDisplay(obj.ptr, Cint(updateSymbolList), Cint(showAtSubset))
+    nothing
+end
+
+function wxSymbolPickerDialog_SetShowToolTips(show::Bool)
+    KwxFFI.wxSymbolPickerDialog_SetShowToolTips(Cint(show))
+    nothing
+end
+
+function wxSymbolPickerDialog_ShowToolTips()
+    return KwxFFI.wxSymbolPickerDialog_ShowToolTips() != 0
+end
+

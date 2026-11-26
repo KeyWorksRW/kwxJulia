@@ -91,3 +91,20 @@ function is_primary(obj::wxDisplay)
     return KwxFFI.wxDisplay_IsPrimary(obj.ptr) != 0
 end
 
+function is_connected(obj::wxDisplay)
+    return KwxFFI.wxDisplay_IsConnected(obj.ptr) != 0
+end
+
+function wxDisplay_GetStdPPI()
+    return _wx_wrap(wxSize, KwxFFI.wxDisplay_GetStdPPI(); owned = true)
+end
+
+function wxDisplay_GetStdPPIValue()
+    return Int(KwxFFI.wxDisplay_GetStdPPIValue())
+end
+
+function wxDisplay_InvalidateCache()
+    KwxFFI.wxDisplay_InvalidateCache()
+    nothing
+end
+

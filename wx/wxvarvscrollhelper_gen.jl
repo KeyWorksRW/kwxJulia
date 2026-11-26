@@ -5,3 +5,70 @@ function set_on_on_get_row_height!(obj::wxVarVScrollHelperBase, pFunction::Ptr{C
     nothing
 end
 
+function set_on_on_get_row_height_with_data!(obj::wxVarVScrollHelperBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    KwxFFI.wxVarVScrollHelper_SetOnOnGetRowHeightWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
+function set_on_get_row_height_result!(obj::wxVarVScrollHelperBase, result::Integer)
+    KwxFFI.wxVarVScrollHelper_SetOnGetRowHeightResult(obj.ptr, Cint(result))
+    nothing
+end
+
+function get_pending_row(obj::wxVarVScrollHelperBase)
+    return KwxFFI.wxVarVScrollHelper_GetPendingRow(obj.ptr)
+end
+
+function set_row_count!(obj::wxVarVScrollHelperBase, rowCount::Integer)
+    KwxFFI.wxVarVScrollHelper_SetRowCount(obj.ptr, Csize_t(rowCount))
+    nothing
+end
+
+function get_row_count(obj::wxVarVScrollHelperBase)
+    return KwxFFI.wxVarVScrollHelper_GetRowCount(obj.ptr)
+end
+
+function get_visible_begin(obj::wxVarVScrollHelperBase)
+    return KwxFFI.wxVarVScrollHelper_GetVisibleBegin(obj.ptr)
+end
+
+function get_visible_end(obj::wxVarVScrollHelperBase)
+    return KwxFFI.wxVarVScrollHelper_GetVisibleEnd(obj.ptr)
+end
+
+function is_row_visible(obj::wxVarVScrollHelperBase, row::Integer)
+    return KwxFFI.wxVarVScrollHelper_IsRowVisible(obj.ptr, Csize_t(row)) != 0
+end
+
+function refresh_row!(obj::wxVarVScrollHelperBase, row::Integer)
+    KwxFFI.wxVarVScrollHelper_RefreshRow(obj.ptr, Csize_t(row))
+    nothing
+end
+
+function refresh_rows!(obj::wxVarVScrollHelperBase, from::Integer, to::Integer)
+    KwxFFI.wxVarVScrollHelper_RefreshRows(obj.ptr, Csize_t(from), Csize_t(to))
+    nothing
+end
+
+function scroll_rows(obj::wxVarVScrollHelperBase, rows::Integer)
+    return KwxFFI.wxVarVScrollHelper_ScrollRows(obj.ptr, Cint(rows)) != 0
+end
+
+function scroll_row_pages(obj::wxVarVScrollHelperBase, pages::Integer)
+    return KwxFFI.wxVarVScrollHelper_ScrollRowPages(obj.ptr, Cint(pages)) != 0
+end
+
+function scroll_to_row(obj::wxVarVScrollHelperBase, row::Integer)
+    return KwxFFI.wxVarVScrollHelper_ScrollToRow(obj.ptr, Csize_t(row)) != 0
+end
+
+function refresh_all!(obj::wxVarVScrollHelperBase)
+    KwxFFI.wxVarVScrollHelper_RefreshAll(obj.ptr)
+    nothing
+end
+
+function enable_physical_scrolling!(obj::wxVarVScrollHelperBase, scrolling::Bool)
+    KwxFFI.wxVarVScrollHelper_EnablePhysicalScrolling(obj.ptr, Cint(scrolling))
+    nothing
+end
+

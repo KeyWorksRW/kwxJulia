@@ -588,3 +588,43 @@ function wxDateTime_wxDateTime(hi_long::Integer, lo_long::Integer)
     return KwxFFI.wxDateTime_wxDateTime(Cint(hi_long), Cint(lo_long))
 end
 
+function get_jdn(obj::wxDateTime)
+    return Float64(KwxFFI.wxDateTime_GetJDN(obj.ptr))
+end
+
+function get_mjd(obj::wxDateTime)
+    return Float64(KwxFFI.wxDateTime_GetMJD(obj.ptr))
+end
+
+function parse_date_str(obj::wxDateTime, date::AbstractString)
+    return _wx_take_cstring(GC.@preserve date KwxFFI.wxDateTime_ParseDateStr(obj.ptr, Base.unsafe_convert(Cstring, date)))
+end
+
+function parse_date_time_str(obj::wxDateTime, datetime::AbstractString)
+    return _wx_take_cstring(GC.@preserve datetime KwxFFI.wxDateTime_ParseDateTimeStr(obj.ptr, Base.unsafe_convert(Cstring, datetime)))
+end
+
+function parse_rfc822date_str(obj::wxDateTime, date::AbstractString)
+    return _wx_take_cstring(GC.@preserve date KwxFFI.wxDateTime_ParseRfc822DateStr(obj.ptr, Base.unsafe_convert(Cstring, date)))
+end
+
+function parse_time_str(obj::wxDateTime, time::AbstractString)
+    return _wx_take_cstring(GC.@preserve time KwxFFI.wxDateTime_ParseTimeStr(obj.ptr, Base.unsafe_convert(Cstring, time)))
+end
+
+function wxDateTime_GetAmPmStrings(am_string::AbstractString, pm_string::AbstractString)
+    am_string_ws = wxString(am_string)
+    pm_string_ws = wxString(pm_string)
+    try
+        KwxFFI.wxDateTime_GetAmPmStrings(am_string_ws.ptr, pm_string_ws.ptr)
+    finally
+        Base.delete!(am_string_ws)
+        Base.delete!(pm_string_ws)
+    end
+    nothing
+end
+
+function wxDateTime_SetToWeekOfYear(year::Integer, num_week::Integer, weekday::Integer)
+    return _wx_wrap(wxDateTime, KwxFFI.wxDateTime_SetToWeekOfYear(Cint(year), Cint(num_week), Cint(weekday)); owned = true)
+end
+

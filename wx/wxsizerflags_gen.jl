@@ -7,6 +7,21 @@ function wxSizerFlags(proportion::Integer)
     return obj
 end
 
+function centre!(obj::wxSizerFlags)
+    KwxFFI.wxSizerFlags_Centre(obj.ptr)
+    nothing
+end
+
+function centre_horizontal!(obj::wxSizerFlags)
+    KwxFFI.wxSizerFlags_CentreHorizontal(obj.ptr)
+    nothing
+end
+
+function centre_vertical!(obj::wxSizerFlags)
+    KwxFFI.wxSizerFlags_CentreVertical(obj.ptr)
+    nothing
+end
+
 function Base.delete!(obj::wxSizerFlags)
     KwxFFI.wxSizerFlags_Delete(obj.ptr)
     obj.ptr = C_NULL

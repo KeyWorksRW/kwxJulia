@@ -45,6 +45,10 @@ function has_client_untyped_data(obj::wxListBox)
     return KwxFFI.wxItemContainer_HasClientUntypedData(obj.ptr) != 0
 end
 
+function get_strings(obj::wxListBox)
+    return _wx_wrap(wxArrayString, KwxFFI.wxItemContainer_GetStrings(obj.ptr); owned = true)
+end
+
 function get_count(obj::wxListBox)
     return KwxFFI.wxItemContainer_GetCount(obj.ptr)
 end
@@ -165,6 +169,54 @@ function has_client_data(obj::wxListBox)
     return KwxFFI.wxItemContainer_HasClientData(obj.ptr) != 0
 end
 
+function append_and_ensure_visible!(obj::wxListBoxBase, item::AbstractString)
+    item_ws = wxString(item)
+    try
+        KwxFFI.wxListBox_AppendAndEnsureVisible(obj.ptr, item_ws.ptr)
+    finally
+        Base.delete!(item_ws)
+    end
+    nothing
+end
+
+function deselect!(obj::wxListBoxBase, n::Integer)
+    KwxFFI.wxListBox_Deselect(obj.ptr, Cint(n))
+    nothing
+end
+
+function deselect_all!(obj::wxListBoxBase, itemToLeaveSelected::Integer)
+    KwxFFI.wxListBox_DeselectAll(obj.ptr, Cint(itemToLeaveSelected))
+    nothing
+end
+
+function has_multiple_selection(obj::wxListBoxBase)
+    return KwxFFI.wxListBox_HasMultipleSelection(obj.ptr) != 0
+end
+
+function refresh_item(obj::wxListBoxBase, n::Integer)
+    return KwxFFI.wxListBox_RefreshItem(obj.ptr, Csize_t(n)) != 0
+end
+
+function set_first_item_string!(obj::wxListBoxBase, item::AbstractString)
+    item_ws = wxString(item)
+    try
+        KwxFFI.wxListBox_SetFirstItemString(obj.ptr, item_ws.ptr)
+    finally
+        Base.delete!(item_ws)
+    end
+    nothing
+end
+
+function set_horizontal_extent!(obj::wxListBoxBase, extent::AbstractString)
+    extent_ws = wxString(extent)
+    try
+        KwxFFI.wxListBox_SetHorizontalExtent(obj.ptr, extent_ws.ptr)
+    finally
+        Base.delete!(extent_ws)
+    end
+    nothing
+end
+
 function Base.append!(obj::wxListBoxBase, item::AbstractString)
     item_ws = wxString(item)
     try
@@ -176,7 +228,7 @@ function Base.append!(obj::wxListBoxBase, item::AbstractString)
 end
 
 function get_item(obj::wxListBoxBase, n::Integer)
-    return KwxFFI.wxListBox_GetItem(obj.ptr, Csize_t(n))
+    return _wx_wrap(wxOwnerDrawn, KwxFFI.wxListBox_GetItem(obj.ptr, Csize_t(n)))
 end
 
 function set_font(obj::wxListBoxBase, font::Union{wxFont, Nothing})

@@ -47,6 +47,13 @@ function wxColour(red::Integer, green::Integer, blue::Integer, alpha::Integer)
     return obj
 end
 
+function wxColour_CreateUTF8(colourName::AbstractString)
+    ptr = GC.@preserve colourName KwxFFI.wxColour_CreateUTF8(Base.unsafe_convert(Cstring, colourName))
+    ptr == C_NULL && error("Failed to create wxColour")
+    obj = wxColour(ptr)
+    return obj
+end
+
 function get_int(obj::wxColour)
     return Int(KwxFFI.wxColour_GetInt(obj.ptr))
 end
@@ -117,5 +124,66 @@ end
 
 function wxColour_ValidName(name::Ptr{Cvoid})
     return KwxFFI.wxColour_ValidName(name) != 0
+end
+
+function change_lightness(obj::wxColour, alpha::Integer)
+    return _wx_wrap(wxColour, KwxFFI.wxColour_ChangeLightness(obj.ptr, Cint(alpha)); owned = true)
+end
+
+function get_red(obj::wxColour)
+    return KwxFFI.wxColour_GetRed(obj.ptr)
+end
+
+function get_green(obj::wxColour)
+    return KwxFFI.wxColour_GetGreen(obj.ptr)
+end
+
+function get_blue(obj::wxColour)
+    return KwxFFI.wxColour_GetBlue(obj.ptr)
+end
+
+function get_alpha(obj::wxColour)
+    return KwxFFI.wxColour_GetAlpha(obj.ptr)
+end
+
+function get_luminance(obj::wxColour)
+    return Float64(KwxFFI.wxColour_GetLuminance(obj.ptr))
+end
+
+function get_rgb(obj::wxColour)
+    return KwxFFI.wxColour_GetRGB(obj.ptr)
+end
+
+function get_rgba(obj::wxColour)
+    return KwxFFI.wxColour_GetRGBA(obj.ptr)
+end
+
+function is_opaque(obj::wxColour)
+    return KwxFFI.wxColour_IsOpaque(obj.ptr) != 0
+end
+
+function is_translucent(obj::wxColour)
+    return KwxFFI.wxColour_IsTranslucent(obj.ptr) != 0
+end
+
+function is_transparent(obj::wxColour)
+    return KwxFFI.wxColour_IsTransparent(obj.ptr) != 0
+end
+
+function is_solid(obj::wxColour)
+    return KwxFFI.wxColour_IsSolid(obj.ptr) != 0
+end
+
+function ok(obj::wxColour)
+    return KwxFFI.wxColour_Ok(obj.ptr) != 0
+end
+
+function make_disabled_in_place!(obj::wxColour, brightness::Integer)
+    KwxFFI.wxColour_MakeDisabledInPlace(obj.ptr, Cint(brightness))
+    nothing
+end
+
+function wxColour_AlphaBlend(foreground::Integer, background::Integer, alpha::Float64)
+    return KwxFFI.wxColour_AlphaBlend(Cint(foreground), Cint(background), Cdouble(alpha))
 end
 

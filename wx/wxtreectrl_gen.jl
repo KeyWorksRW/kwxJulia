@@ -74,13 +74,13 @@ function paint_combo_control!(obj::wxTreeCtrl, dc::Union{wxDCBase, Nothing}, x::
     nothing
 end
 
-function on_combo_key_event!(obj::wxTreeCtrl, event::Union{wxKeyEvent, Nothing})
+function on_combo_key_event!(obj::wxTreeCtrl, event::Union{wxKeyEventBase, Nothing})
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxComboPopup_OnComboKeyEvent(obj.ptr, event_ptr)
     nothing
 end
 
-function on_combo_char_event!(obj::wxTreeCtrl, event::Union{wxKeyEvent, Nothing})
+function on_combo_char_event!(obj::wxTreeCtrl, event::Union{wxKeyEventBase, Nothing})
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxComboPopup_OnComboCharEvent(obj.ptr, event_ptr)
     nothing
@@ -203,6 +203,29 @@ end
 
 function enable_bell_on_no_match!(obj::wxTreeCtrl, on::Bool)
     KwxFFI.wxTreeCtrl_EnableBellOnNoMatch(obj.ptr, Cint(on))
+    nothing
+end
+
+function enable_system_theme!(obj::wxTreeCtrl, enable::Bool)
+    KwxFFI.wxTreeCtrl_EnableSystemTheme(obj.ptr, Cint(enable))
+    nothing
+end
+
+function is_system_theme_disabled(obj::wxTreeCtrl)
+    return KwxFFI.wxTreeCtrl_IsSystemThemeDisabled(obj.ptr) != 0
+end
+
+function get_quick_best_size(obj::wxTreeCtrl)
+    return KwxFFI.wxTreeCtrl_GetQuickBestSize(obj.ptr) != 0
+end
+
+function set_quick_best_size!(obj::wxTreeCtrl, quick::Bool)
+    KwxFFI.wxTreeCtrl_SetQuickBestSize(obj.ptr, Cint(quick))
+    nothing
+end
+
+function take_ownership!(obj::wxTreeCtrl)
+    KwxFFI.wxTreeCtrl_TakeOwnership(obj.ptr)
     nothing
 end
 
@@ -689,16 +712,16 @@ end
 
 function get_item_text_colour(obj::wxTreeCtrl, item::Union{wxTreeItemId, Nothing})
     item_ptr = isnothing(item) ? C_NULL : item.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxTreeCtrl_GetItemTextColour(obj.ptr, item_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxTreeCtrl_GetItemTextColour(obj.ptr, item_ptr); owned = true)
 end
 
 function get_item_background_colour(obj::wxTreeCtrl, item::Union{wxTreeItemId, Nothing})
     item_ptr = isnothing(item) ? C_NULL : item.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxTreeCtrl_GetItemBackgroundColour(obj.ptr, item_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxTreeCtrl_GetItemBackgroundColour(obj.ptr, item_ptr); owned = true)
 end
 
 function get_item_font(obj::wxTreeCtrl, item::Union{wxTreeItemId, Nothing})
     item_ptr = isnothing(item) ? C_NULL : item.ptr
-    return _wx_wrap(wxFont, KwxFFI.wxTreeCtrl_GetItemFont(obj.ptr, item_ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxTreeCtrl_GetItemFont(obj.ptr, item_ptr); owned = true)
 end
 

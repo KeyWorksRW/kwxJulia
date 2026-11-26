@@ -10,7 +10,7 @@ function wxPageSetupDialog(parent::Union{wxWindow, Nothing}, data::Union{wxPageS
 end
 
 function get_page_setup_dialog_data(obj::wxPageSetupDialog)
-    return _wx_wrap(wxPageSetupDialogData, KwxFFI.wxPageSetupDialog_GetPageSetupDialogData(obj.ptr))
+    return _wx_wrap(wxPageSetupDialogData, KwxFFI.wxPageSetupDialog_GetPageSetupDialogData(obj.ptr); owned = true)
 end
 
 function get_page_setup_data!(obj::wxPageSetupDialog, ref::Union{wxPageSetupDialogData, Nothing})

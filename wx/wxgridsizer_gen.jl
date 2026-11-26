@@ -7,6 +7,13 @@ function wxGridSizer(rows::Integer, cols::Integer, vgap::Integer, hgap::Integer)
     return obj
 end
 
+function wxGridSizer_Create2(rows::Integer, cols::Integer, vgap::Integer, hgap::Integer)
+    ptr = KwxFFI.wxGridSizer_Create2(Cint(rows), Cint(cols), Cint(vgap), Cint(hgap))
+    ptr == C_NULL && error("Failed to create wxGridSizer")
+    obj = wxGridSizer(ptr)
+    return obj
+end
+
 function get_effective_cols_count(obj::wxGridSizerBase)
     return Int(KwxFFI.wxGridSizer_GetEffectiveColsCount(obj.ptr))
 end

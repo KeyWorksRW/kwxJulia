@@ -28,6 +28,10 @@ function wxBitmapBundle(base64::Ptr{Cvoid}, len::Integer, default_w::Integer, de
     return obj
 end
 
+function wxBitmapBundle_FromSVG(data::AbstractString, width::Integer, height::Integer)
+    return _wx_wrap(wxBitmapBundle, GC.@preserve data KwxFFI.wxBitmapBundle_FromSVG(Base.unsafe_convert(Cstring, data), Cint(width), Cint(height)); owned = true)
+end
+
 function Base.delete!(obj::wxBitmapBundle)
     KwxFFI.wxBitmapBundle_Delete(obj.ptr)
     obj.ptr = C_NULL
@@ -73,5 +77,46 @@ function wxBitmapBundle_FromSVGFile(file::AbstractString, width::Integer, height
         Base.delete!(file_ws)
     end
     return _result
+end
+
+function clear!(obj::wxBitmapBundle)
+    KwxFFI.wxBitmapBundle_Clear(obj.ptr)
+    nothing
+end
+
+function wxBitmapBundle_FromFiles(fullpathname::AbstractString)
+    fullpathname_ws = wxString(fullpathname)
+    _result = try
+        _wx_wrap(wxBitmapBundle, KwxFFI.wxBitmapBundle_FromFiles(fullpathname_ws.ptr); owned = true)
+    finally
+        Base.delete!(fullpathname_ws)
+    end
+    return _result
+end
+
+function wxBitmapBundle_FromFilesPath(path::AbstractString, filename::AbstractString, extension::AbstractString)
+    path_ws = wxString(path)
+    filename_ws = wxString(filename)
+    extension_ws = wxString(extension)
+    _result = try
+        _wx_wrap(wxBitmapBundle, KwxFFI.wxBitmapBundle_FromFilesPath(path_ws.ptr, filename_ws.ptr, extension_ws.ptr); owned = true)
+    finally
+        Base.delete!(path_ws)
+        Base.delete!(filename_ws)
+        Base.delete!(extension_ws)
+    end
+    return _result
+end
+
+function get_impl(obj::wxBitmapBundle)
+    return _wx_wrap(wxBitmapBundleImpl, KwxFFI.wxBitmapBundle_GetImpl(obj.ptr))
+end
+
+function get_preferred_bitmap_size_at_scale(obj::wxBitmapBundle, scale::Float64)
+    return _wx_wrap(wxSize, KwxFFI.wxBitmapBundle_GetPreferredBitmapSizeAtScale(obj.ptr, Cdouble(scale)); owned = true)
+end
+
+function make_disabled(obj::wxBitmapBundle)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxBitmapBundle_MakeDisabled(obj.ptr); owned = true)
 end
 

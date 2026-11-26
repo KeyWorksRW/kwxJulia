@@ -12,3 +12,62 @@ function read_string(obj::wxDataInputStream)
     return _wx_take_wxstring(KwxFFI.wxDataInputStream_ReadString(obj.ptr))
 end
 
+function big_endian_ordered!(obj::wxDataInputStream, beOrder::Bool)
+    KwxFFI.wxDataInputStream_BigEndianOrdered(obj.ptr, Cint(beOrder))
+    nothing
+end
+
+function is_ok(obj::wxDataInputStream)
+    return KwxFFI.wxDataInputStream_IsOk(obj.ptr) != 0
+end
+
+function use_basic_precisions!(obj::wxDataInputStream)
+    KwxFFI.wxDataInputStream_UseBasicPrecisions(obj.ptr)
+    nothing
+end
+
+function read16buffer!(obj::wxDataInputStream, buffer::Ptr{Cvoid}, size::Integer)
+    KwxFFI.wxDataInputStream_Read16Buffer(obj.ptr, buffer, Csize_t(size))
+    nothing
+end
+
+function read32(obj::wxDataInputStream)
+    return KwxFFI.wxDataInputStream_Read32(obj.ptr)
+end
+
+function read32buffer!(obj::wxDataInputStream, buffer::Ptr{Cvoid}, size::Integer)
+    KwxFFI.wxDataInputStream_Read32Buffer(obj.ptr, buffer, Csize_t(size))
+    nothing
+end
+
+function read64(obj::wxDataInputStream)
+    return Int64(KwxFFI.wxDataInputStream_Read64(obj.ptr))
+end
+
+function read64buffer!(obj::wxDataInputStream, buffer::Ptr{Cvoid}, size::Integer)
+    KwxFFI.wxDataInputStream_Read64Buffer(obj.ptr, buffer, Csize_t(size))
+    nothing
+end
+
+function read_ll(obj::wxDataInputStream)
+    return _wx_wrap(wxLongLong, KwxFFI.wxDataInputStream_ReadLL(obj.ptr); owned = true)
+end
+
+function read8(obj::wxDataInputStream)
+    return KwxFFI.wxDataInputStream_Read8(obj.ptr)
+end
+
+function read8buffer!(obj::wxDataInputStream, buffer::Ptr{Cvoid}, size::Integer)
+    KwxFFI.wxDataInputStream_Read8Buffer(obj.ptr, buffer, Csize_t(size))
+    nothing
+end
+
+function read_double_buffer!(obj::wxDataInputStream, buffer::Ptr{Cvoid}, size::Integer)
+    KwxFFI.wxDataInputStream_ReadDoubleBuffer(obj.ptr, buffer, Csize_t(size))
+    nothing
+end
+
+function read_float(obj::wxDataInputStream)
+    return Float32(KwxFFI.wxDataInputStream_ReadFloat(obj.ptr))
+end
+

@@ -10,8 +10,36 @@ function wxFontPickerCtrl(parent::Union{wxWindow, Nothing}, id::Integer, initial
     return obj
 end
 
+function set_focus_ignoring_children!(obj::wxFontPickerCtrl)
+    KwxFFI.wxFontPickerCtrl_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
+function get_selected_colour(obj::wxFontPickerCtrl)
+    return _wx_wrap(wxColour, KwxFFI.wxFontPickerCtrl_GetSelectedColour(obj.ptr); owned = true)
+end
+
+function get_min_point_size(obj::wxFontPickerCtrl)
+    return KwxFFI.wxFontPickerCtrl_GetMinPointSize(obj.ptr)
+end
+
+function set_min_point_size!(obj::wxFontPickerCtrl, min::Integer)
+    KwxFFI.wxFontPickerCtrl_SetMinPointSize(obj.ptr, Cuint(min))
+    nothing
+end
+
+function string2font(obj::wxFontPickerCtrl, font::AbstractString)
+    font_ws = wxString(font)
+    _result = try
+        _wx_wrap(wxFont, KwxFFI.wxFontPickerCtrl_String2Font(obj.ptr, font_ws.ptr); owned = true)
+    finally
+        Base.delete!(font_ws)
+    end
+    return _result
+end
+
 function get_selected_font(obj::wxFontPickerCtrl)
-    return _wx_wrap(wxFont, KwxFFI.wxFontPickerCtrl_GetSelectedFont(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxFontPickerCtrl_GetSelectedFont(obj.ptr); owned = true)
 end
 
 function set_selected_font!(obj::wxFontPickerCtrl, font::Union{wxFont, Nothing})

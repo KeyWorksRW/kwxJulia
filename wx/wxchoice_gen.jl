@@ -45,6 +45,10 @@ function has_client_untyped_data(obj::wxChoice)
     return KwxFFI.wxItemContainer_HasClientUntypedData(obj.ptr) != 0
 end
 
+function get_strings(obj::wxChoice)
+    return _wx_wrap(wxArrayString, KwxFFI.wxItemContainer_GetStrings(obj.ptr); owned = true)
+end
+
 function get_count(obj::wxChoice)
     return KwxFFI.wxItemContainer_GetCount(obj.ptr)
 end

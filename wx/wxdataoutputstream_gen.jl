@@ -20,3 +20,37 @@ function write_string!(obj::wxDataOutputStream, string::AbstractString)
     nothing
 end
 
+function big_endian_ordered!(obj::wxDataOutputStream, beOrder::Bool)
+    KwxFFI.wxDataOutputStream_BigEndianOrdered(obj.ptr, Cint(beOrder))
+    nothing
+end
+
+function is_ok(obj::wxDataOutputStream)
+    return KwxFFI.wxDataOutputStream_IsOk(obj.ptr) != 0
+end
+
+function use_basic_precisions!(obj::wxDataOutputStream)
+    KwxFFI.wxDataOutputStream_UseBasicPrecisions(obj.ptr)
+    nothing
+end
+
+function write32buffer!(obj::wxDataOutputStream, buffer::Ptr{Cvoid}, size::Integer)
+    KwxFFI.wxDataOutputStream_Write32Buffer(obj.ptr, buffer, Csize_t(size))
+    nothing
+end
+
+function write64buffer!(obj::wxDataOutputStream, buffer::Ptr{Cvoid}, size::Integer)
+    KwxFFI.wxDataOutputStream_Write64Buffer(obj.ptr, buffer, Csize_t(size))
+    nothing
+end
+
+function write8buffer!(obj::wxDataOutputStream, buffer::Ptr{Cvoid}, size::Integer)
+    KwxFFI.wxDataOutputStream_Write8Buffer(obj.ptr, buffer, Csize_t(size))
+    nothing
+end
+
+function write_double_buffer!(obj::wxDataOutputStream, buffer::Ptr{Cvoid}, size::Integer)
+    KwxFFI.wxDataOutputStream_WriteDoubleBuffer(obj.ptr, buffer, Csize_t(size))
+    nothing
+end
+

@@ -4,3 +4,7 @@ function tell_i(obj::wxBufferedInputStream)
     return Int(KwxFFI.wxBufferedInputStream_TellI(obj.ptr))
 end
 
+function get_input_stream_buffer(obj::wxBufferedInputStream)
+    return _wx_wrap(wxStreamBuffer, KwxFFI.wxBufferedInputStream_GetInputStreamBuffer(obj.ptr))
+end
+

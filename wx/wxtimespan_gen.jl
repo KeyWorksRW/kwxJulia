@@ -174,3 +174,48 @@ function format(obj::wxTimeSpan, format::AbstractString)
     return _result
 end
 
+function wxTimeSpan_Day()
+    return _wx_wrap(wxTimeSpan, KwxFFI.wxTimeSpan_Day(); owned = true)
+end
+
+function wxTimeSpan_Days(days::Integer)
+    return _wx_wrap(wxTimeSpan, KwxFFI.wxTimeSpan_Days(Clong(days)); owned = true)
+end
+
+function wxTimeSpan_Hour()
+    return _wx_wrap(wxTimeSpan, KwxFFI.wxTimeSpan_Hour(); owned = true)
+end
+
+function wxTimeSpan_Hours(hours::Integer)
+    return _wx_wrap(wxTimeSpan, KwxFFI.wxTimeSpan_Hours(Clong(hours)); owned = true)
+end
+
+function wxTimeSpan_Millisecond()
+    return _wx_wrap(wxTimeSpan, KwxFFI.wxTimeSpan_Millisecond(); owned = true)
+end
+
+function wxTimeSpan_Minute()
+    return _wx_wrap(wxTimeSpan, KwxFFI.wxTimeSpan_Minute(); owned = true)
+end
+
+function wxTimeSpan_Minutes(minutes::Integer)
+    return _wx_wrap(wxTimeSpan, KwxFFI.wxTimeSpan_Minutes(Clong(minutes)); owned = true)
+end
+
+function wxTimeSpan_Second()
+    return _wx_wrap(wxTimeSpan, KwxFFI.wxTimeSpan_Second(); owned = true)
+end
+
+function wxTimeSpan_Week()
+    return _wx_wrap(wxTimeSpan, KwxFFI.wxTimeSpan_Week(); owned = true)
+end
+
+function wxTimeSpan_Weeks(weeks::Integer)
+    return _wx_wrap(wxTimeSpan, KwxFFI.wxTimeSpan_Weeks(Clong(weeks)); owned = true)
+end
+
+function neg!(obj::wxTimeSpan)
+    KwxFFI.wxTimeSpan_Neg(obj.ptr)
+    nothing
+end
+

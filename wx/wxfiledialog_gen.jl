@@ -147,3 +147,45 @@ function get_extra_control(obj::wxFileDialog)
     return _wx_ref(wxWindow, KwxFFI.wxFileDialog_GetExtraControl(obj.ptr))
 end
 
+function has_fd_flag(obj::wxFileDialog, flag::Integer)
+    return KwxFFI.wxFileDialog_HasFdFlag(obj.ptr, Cint(flag)) != 0
+end
+
+function set_filter_index_from_ext!(obj::wxFileDialog, ext::AbstractString)
+    ext_ws = wxString(ext)
+    try
+        KwxFFI.wxFileDialog_SetFilterIndexFromExt(obj.ptr, ext_ws.ptr)
+    finally
+        Base.delete!(ext_ws)
+    end
+    nothing
+end
+
+function wxFileDialog_AppendExtension(filePath::AbstractString, extensionList::AbstractString)
+    filePath_ws = wxString(filePath)
+    extensionList_ws = wxString(extensionList)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxFileDialog_AppendExtension(filePath_ws.ptr, extensionList_ws.ptr))
+    finally
+        Base.delete!(filePath_ws)
+        Base.delete!(extensionList_ws)
+    end
+    return _result
+end
+
+function supports_extra_control(obj::wxFileDialog)
+    return KwxFFI.wxFileDialog_SupportsExtraControl(obj.ptr) != 0
+end
+
+function get_paths!(obj::wxFileDialog, paths::wxArrayStringBase)
+    paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
+    KwxFFI.wxFileDialogBase_GetPaths(obj.ptr, paths_ptr)
+    nothing
+end
+
+function get_filenames!(obj::wxFileDialog, files::wxArrayStringBase)
+    files_ptr = isnothing(files) ? C_NULL : files.ptr
+    KwxFFI.wxFileDialogBase_GetFilenames(obj.ptr, files_ptr)
+    nothing
+end
+

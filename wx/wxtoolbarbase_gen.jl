@@ -7,7 +7,7 @@ function add_check_tool(obj::wxToolBarBaseBase, toolid::Integer, label::Abstract
     shortHelp_ws = wxString(shortHelp)
     longHelp_ws = wxString(longHelp)
     _result = try
-        KwxFFI.wxToolBarBase_AddCheckTool(obj.ptr, Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, shortHelp_ws.ptr, longHelp_ws.ptr, clientData)
+        _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_AddCheckTool(obj.ptr, Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, shortHelp_ws.ptr, longHelp_ws.ptr, clientData))
     finally
         Base.delete!(label_ws)
         Base.delete!(shortHelp_ws)
@@ -33,7 +33,7 @@ function add_radio_tool(obj::wxToolBarBaseBase, toolid::Integer, label::Abstract
     shortHelp_ws = wxString(shortHelp)
     longHelp_ws = wxString(longHelp)
     _result = try
-        KwxFFI.wxToolBarBase_AddRadioTool(obj.ptr, Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, shortHelp_ws.ptr, longHelp_ws.ptr, clientData)
+        _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_AddRadioTool(obj.ptr, Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, shortHelp_ws.ptr, longHelp_ws.ptr, clientData))
     finally
         Base.delete!(label_ws)
         Base.delete!(shortHelp_ws)
@@ -43,11 +43,11 @@ function add_radio_tool(obj::wxToolBarBaseBase, toolid::Integer, label::Abstract
 end
 
 function add_separator(obj::wxToolBarBaseBase)
-    return KwxFFI.wxToolBarBase_AddSeparator(obj.ptr)
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_AddSeparator(obj.ptr))
 end
 
 function add_stretchable_space(obj::wxToolBarBaseBase)
-    return KwxFFI.wxToolBarBase_AddStretchableSpace(obj.ptr)
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_AddStretchableSpace(obj.ptr))
 end
 
 function add_tool(obj::wxToolBarBaseBase, toolid::Integer, label::AbstractString, bitmap::Ptr{Cvoid}, bmpDisabled::Ptr{Cvoid}, kind::Integer, shortHelp::AbstractString, longHelp::AbstractString, clientData::Ptr{Cvoid})
@@ -55,7 +55,7 @@ function add_tool(obj::wxToolBarBaseBase, toolid::Integer, label::AbstractString
     shortHelp_ws = wxString(shortHelp)
     longHelp_ws = wxString(longHelp)
     _result = try
-        KwxFFI.wxToolBarBase_AddTool(obj.ptr, Cint(toolid), label_ws.ptr, bitmap, bmpDisabled, Cint(kind), shortHelp_ws.ptr, longHelp_ws.ptr, clientData)
+        _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_AddTool(obj.ptr, Cint(toolid), label_ws.ptr, bitmap, bmpDisabled, Cint(kind), shortHelp_ws.ptr, longHelp_ws.ptr, clientData))
     finally
         Base.delete!(label_ws)
         Base.delete!(shortHelp_ws)
@@ -96,7 +96,7 @@ function insert_tool(obj::wxToolBarBaseBase, pos::Integer, toolid::Integer, labe
     shortHelp_ws = wxString(shortHelp)
     longHelp_ws = wxString(longHelp)
     _result = try
-        KwxFFI.wxToolBarBase_InsertTool(obj.ptr, Csize_t(pos), Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, Cint(kind), shortHelp_ws.ptr, longHelp_ws.ptr, clientData)
+        _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_InsertTool(obj.ptr, Csize_t(pos), Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, Cint(kind), shortHelp_ws.ptr, longHelp_ws.ptr, clientData))
     finally
         Base.delete!(label_ws)
         Base.delete!(shortHelp_ws)
@@ -114,7 +114,7 @@ function realize(obj::wxToolBarBaseBase)
 end
 
 function remove_tool(obj::wxToolBarBaseBase, toolid::Integer)
-    return KwxFFI.wxToolBarBase_RemoveTool(obj.ptr, Cint(toolid))
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_RemoveTool(obj.ptr, Cint(toolid)))
 end
 
 function set_dropdown_menu(obj::wxToolBarBaseBase, toolid::Integer, menu::Ptr{Cvoid})
@@ -154,6 +154,122 @@ end
 
 function toggle_tool!(obj::wxToolBarBaseBase, toolid::Integer, toggle::Bool)
     KwxFFI.wxToolBarBase_ToggleTool(obj.ptr, Cint(toolid), Cint(toggle))
+    nothing
+end
+
+function find_by_id(obj::wxToolBarBaseBase, toolid::Integer)
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_FindById(obj.ptr, Cint(toolid)))
+end
+
+function get_tool_by_pos(obj::wxToolBarBaseBase, pos::Integer)
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_GetToolByPos(obj.ptr, Cint(pos)))
+end
+
+function get_direction(obj::wxToolBarBaseBase)
+    return Int(KwxFFI.wxToolBarBase_GetDirection(obj.ptr))
+end
+
+function get_margins(obj::wxToolBarBaseBase)
+    return _wx_wrap(wxSize, KwxFFI.wxToolBarBase_GetMargins(obj.ptr); owned = true)
+end
+
+function get_max_cols(obj::wxToolBarBaseBase)
+    return Int(KwxFFI.wxToolBarBase_GetMaxCols(obj.ptr))
+end
+
+function get_max_rows(obj::wxToolBarBaseBase)
+    return Int(KwxFFI.wxToolBarBase_GetMaxRows(obj.ptr))
+end
+
+function set_max_rows_cols!(obj::wxToolBarBaseBase, rows::Integer, cols::Integer)
+    KwxFFI.wxToolBarBase_SetMaxRowsCols(obj.ptr, Cint(rows), Cint(cols))
+    nothing
+end
+
+function clear_tools!(obj::wxToolBarBaseBase)
+    KwxFFI.wxToolBarBase_ClearTools(obj.ptr)
+    nothing
+end
+
+function delete_tool_by_pos(obj::wxToolBarBaseBase, pos::Integer)
+    return KwxFFI.wxToolBarBase_DeleteToolByPos(obj.ptr, Csize_t(pos)) != 0
+end
+
+function find_control(obj::wxToolBarBaseBase, toolid::Integer)
+    return _wx_ref(wxControl, KwxFFI.wxToolBarBase_FindControl(obj.ptr, Cint(toolid)))
+end
+
+function get_tool_bitmap_size(obj::wxToolBarBaseBase)
+    return _wx_wrap(wxSize, KwxFFI.wxToolBarBase_GetToolBitmapSize(obj.ptr); owned = true)
+end
+
+function get_tool_client_data(obj::wxToolBarBaseBase, toolid::Integer)
+    return _wx_ref(wxObject, KwxFFI.wxToolBarBase_GetToolClientData(obj.ptr, Cint(toolid)))
+end
+
+function get_tool_long_help(obj::wxToolBarBaseBase, toolid::Integer)
+    return _wx_take_wxstring(KwxFFI.wxToolBarBase_GetToolLongHelp(obj.ptr, Cint(toolid)))
+end
+
+function get_tool_margins(obj::wxToolBarBaseBase)
+    return _wx_wrap(wxSize, KwxFFI.wxToolBarBase_GetToolMargins(obj.ptr); owned = true)
+end
+
+function get_tool_pos(obj::wxToolBarBaseBase, id::Integer)
+    return Int(KwxFFI.wxToolBarBase_GetToolPos(obj.ptr, Cint(id)))
+end
+
+function get_tool_separation(obj::wxToolBarBaseBase)
+    return Int(KwxFFI.wxToolBarBase_GetToolSeparation(obj.ptr))
+end
+
+function get_tool_short_help(obj::wxToolBarBaseBase, toolid::Integer)
+    return _wx_take_wxstring(KwxFFI.wxToolBarBase_GetToolShortHelp(obj.ptr, Cint(toolid)))
+end
+
+function get_tool_size(obj::wxToolBarBaseBase)
+    return _wx_wrap(wxSize, KwxFFI.wxToolBarBase_GetToolSize(obj.ptr); owned = true)
+end
+
+function insert_separator(obj::wxToolBarBaseBase, pos::Integer)
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_InsertSeparator(obj.ptr, Csize_t(pos)))
+end
+
+function insert_stretchable_space(obj::wxToolBarBaseBase, pos::Integer)
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBarBase_InsertStretchableSpace(obj.ptr, Csize_t(pos)))
+end
+
+function on_left_click(obj::wxToolBarBaseBase, toolid::Integer, toggleDown::Bool)
+    return KwxFFI.wxToolBarBase_OnLeftClick(obj.ptr, Cint(toolid), Cint(toggleDown)) != 0
+end
+
+function on_mouse_enter!(obj::wxToolBarBaseBase, toolid::Integer)
+    KwxFFI.wxToolBarBase_OnMouseEnter(obj.ptr, Cint(toolid))
+    nothing
+end
+
+function on_right_click!(obj::wxToolBarBaseBase, toolid::Integer, x::Integer, y::Integer)
+    KwxFFI.wxToolBarBase_OnRightClick(obj.ptr, Cint(toolid), Clong(x), Clong(y))
+    nothing
+end
+
+function set_toggle!(obj::wxToolBarBaseBase, toolid::Integer, toggle::Bool)
+    KwxFFI.wxToolBarBase_SetToggle(obj.ptr, Cint(toolid), Cint(toggle))
+    nothing
+end
+
+function set_tool_long_help!(obj::wxToolBarBaseBase, toolid::Integer, helpString::AbstractString)
+    helpString_ws = wxString(helpString)
+    try
+        KwxFFI.wxToolBarBase_SetToolLongHelp(obj.ptr, Cint(toolid), helpString_ws.ptr)
+    finally
+        Base.delete!(helpString_ws)
+    end
+    nothing
+end
+
+function set_tool_packing!(obj::wxToolBarBaseBase, packing::Integer)
+    KwxFFI.wxToolBarBase_SetToolPacking(obj.ptr, Cint(packing))
     nothing
 end
 

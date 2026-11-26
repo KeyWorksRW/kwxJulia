@@ -45,6 +45,95 @@ function wxMenuItem_Create()
     return obj
 end
 
+function get_bitmap_checked(obj::wxMenuItem, checked::Bool)
+    return _wx_wrap(wxBitmap, KwxFFI.wxMenuItem_GetBitmapChecked(obj.ptr, Cint(checked)); owned = true)
+end
+
+function get_bitmap_bundle(obj::wxMenuItem)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxMenuItem_GetBitmapBundle(obj.ptr); owned = true)
+end
+
+function get_bitmap_bundle_checked(obj::wxMenuItem, checked::Bool)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxMenuItem_GetBitmapBundleChecked(obj.ptr, Cint(checked)); owned = true)
+end
+
+function get_disabled_bitmap(obj::wxMenuItem)
+    return _wx_wrap(wxBitmap, KwxFFI.wxMenuItem_GetDisabledBitmap(obj.ptr); owned = true)
+end
+
+function get_disabled_bitmap_bundle(obj::wxMenuItem)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxMenuItem_GetDisabledBitmapBundle(obj.ptr); owned = true)
+end
+
+function get_font(obj::wxMenuItem)
+    return _wx_wrap(wxFont, KwxFFI.wxMenuItem_GetFont(obj.ptr))
+end
+
+function get_text_colour(obj::wxMenuItem)
+    return _wx_wrap(wxColour, KwxFFI.wxMenuItem_GetTextColour(obj.ptr))
+end
+
+function get_background_colour(obj::wxMenuItem)
+    return _wx_wrap(wxColour, KwxFFI.wxMenuItem_GetBackgroundColour(obj.ptr))
+end
+
+function get_margin_width(obj::wxMenuItem)
+    return Int(KwxFFI.wxMenuItem_GetMarginWidth(obj.ptr))
+end
+
+function set_margin_width!(obj::wxMenuItem, width::Integer)
+    KwxFFI.wxMenuItem_SetMarginWidth(obj.ptr, Cint(width))
+    nothing
+end
+
+function wxMenuItem_GetDefaultMarginWidth()
+    return Int(KwxFFI.wxMenuItem_GetDefaultMarginWidth())
+end
+
+function measure_accel_width(obj::wxMenuItem)
+    return Int(KwxFFI.wxMenuItem_MeasureAccelWidth(obj.ptr))
+end
+
+function is_owner_drawn(obj::wxMenuItem)
+    return KwxFFI.wxMenuItem_IsOwnerDrawn(obj.ptr) != 0
+end
+
+function set_owner_drawn!(obj::wxMenuItem, ownerDrawn::Bool)
+    KwxFFI.wxMenuItem_SetOwnerDrawn(obj.ptr, Cint(ownerDrawn))
+    nothing
+end
+
+function get_name(obj::wxMenuItem)
+    return _wx_take_cstring(KwxFFI.wxMenuItem_GetName(obj.ptr))
+end
+
+function wxMenuItem_GetAccelFromString(label::AbstractString)
+    label_ws = wxString(label)
+    _result = try
+        _wx_wrap(wxAcceleratorEntry, KwxFFI.wxMenuItem_GetAccelFromString(label_ws.ptr); owned = true)
+    finally
+        Base.delete!(label_ws)
+    end
+    return _result
+end
+
+function clear_extra_accels!(obj::wxMenuItem)
+    KwxFFI.wxMenuItem_ClearExtraAccels(obj.ptr)
+    nothing
+end
+
+function set_font!(obj::wxMenuItem, font::Union{wxFont, Nothing})
+    font_ptr = isnothing(font) ? C_NULL : font.ptr
+    KwxFFI.wxMenuItem_SetFont(obj.ptr, font_ptr)
+    nothing
+end
+
+function set_text_colour!(obj::wxMenuItem, text_colour::Union{wxColour, Nothing})
+    text_colour_ptr = isnothing(text_colour) ? C_NULL : text_colour.ptr
+    KwxFFI.wxMenuItem_SetTextColour(obj.ptr, text_colour_ptr)
+    nothing
+end
+
 function check!(obj::wxMenuItem, check::Bool)
     KwxFFI.wxMenuItem_Check(obj.ptr, Cint(check))
     nothing
@@ -182,7 +271,7 @@ function set_bitmap!(obj::wxMenuItem, bmp::Union{wxBitmapBundle, Nothing})
 end
 
 function get_bitmap(obj::wxMenuItem)
-    return _wx_wrap(wxBitmap, KwxFFI.wxMenuItem_GetBitmap(obj.ptr))
+    return _wx_wrap(wxBitmap, KwxFFI.wxMenuItem_GetBitmap(obj.ptr); owned = true)
 end
 
 function get_accel(obj::wxMenuItem)

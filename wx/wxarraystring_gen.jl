@@ -7,7 +7,28 @@ function wxArrayString()
     return obj
 end
 
-function add!(obj::wxArrayString, str::AbstractString)
+function wxArrayString(count::Integer, strings::Ptr{Cvoid})
+    ptr = KwxFFI.wxArrayString_CreateFromStrings(Cint(count), strings)
+    ptr == C_NULL && error("Failed to create wxArrayString")
+    obj = wxArrayString(ptr)
+    return obj
+end
+
+function wxArrayString(arg::Integer)
+    ptr = KwxFFI.wxArrayString_CreateFromArray(Cint(arg))
+    ptr == C_NULL && error("Failed to create wxArrayString")
+    obj = wxArrayString(ptr)
+    return obj
+end
+
+function wxArrayString_CreateCount(count::Integer)
+    ptr = KwxFFI.wxArrayString_CreateCount(Cint(count))
+    ptr == C_NULL && error("Failed to create wxArrayString")
+    obj = wxArrayString(ptr)
+    return obj
+end
+
+function add!(obj::wxArrayStringBase, str::AbstractString)
     str_ws = wxString(str)
     try
         KwxFFI.wxArrayString_Add(obj.ptr, str_ws.ptr)
@@ -17,15 +38,15 @@ function add!(obj::wxArrayString, str::AbstractString)
     nothing
 end
 
-function get_count(obj::wxArrayString)
+function get_count(obj::wxArrayStringBase)
     return Int(KwxFFI.wxArrayString_GetCount(obj.ptr))
 end
 
-function Base.count(obj::wxArrayString)
+function Base.count(obj::wxArrayStringBase)
     return Int(KwxFFI.wxArrayString_Count(obj.ptr))
 end
 
-function Base.insert!(obj::wxArrayString, str::AbstractString, index::Integer)
+function Base.insert!(obj::wxArrayStringBase, str::AbstractString, index::Integer)
     str_ws = wxString(str)
     try
         KwxFFI.wxArrayString_Insert(obj.ptr, str_ws.ptr, Cint(index))
@@ -35,35 +56,69 @@ function Base.insert!(obj::wxArrayString, str::AbstractString, index::Integer)
     nothing
 end
 
-function remove_at!(obj::wxArrayString, index::Integer, count::Integer)
+function remove_at!(obj::wxArrayStringBase, index::Integer, count::Integer)
     KwxFFI.wxArrayString_RemoveAt(obj.ptr, Cint(index), Cint(count))
     nothing
 end
 
-function is_empty(obj::wxArrayString)
+function is_empty(obj::wxArrayStringBase)
     return KwxFFI.wxArrayString_IsEmpty(obj.ptr) != 0
 end
 
-function item(obj::wxArrayString, index::Integer)
+function item(obj::wxArrayStringBase, index::Integer)
     return _wx_take_wxstring(KwxFFI.wxArrayString_Item(obj.ptr, Cint(index)))
 end
 
-function Base.sort!(obj::wxArrayString, reverse::Bool)
+function Base.sort!(obj::wxArrayStringBase, reverse::Bool)
     KwxFFI.wxArrayString_Sort(obj.ptr, Cint(reverse))
     nothing
 end
 
-function alloc!(obj::wxArrayString, count::Integer)
+function alloc!(obj::wxArrayStringBase, count::Integer)
     KwxFFI.wxArrayString_Alloc(obj.ptr, Cint(count))
     nothing
 end
 
-function clear!(obj::wxArrayString)
+function clear!(obj::wxArrayStringBase)
     KwxFFI.wxArrayString_Clear(obj.ptr)
     nothing
 end
 
-function Base.delete!(obj::wxArrayString)
+function empty!(obj::wxArrayStringBase)
+    KwxFFI.wxArrayString_Empty(obj.ptr)
+    nothing
+end
+
+function shrink!(obj::wxArrayStringBase)
+    KwxFFI.wxArrayString_Shrink(obj.ptr)
+    nothing
+end
+
+function index(obj::wxArrayStringBase, item::AbstractString, case_sensitive::Bool, from_end::Bool)
+    item_ws = wxString(item)
+    _result = try
+        Int(KwxFFI.wxArrayString_Index(obj.ptr, item_ws.ptr, Cint(case_sensitive), Cint(from_end)))
+    finally
+        Base.delete!(item_ws)
+    end
+    return _result
+end
+
+function last(obj::wxArrayStringBase)
+    return _wx_take_wxstring(KwxFFI.wxArrayString_Last(obj.ptr))
+end
+
+function remove!(obj::wxArrayStringBase, item::AbstractString)
+    item_ws = wxString(item)
+    try
+        KwxFFI.wxArrayString_Remove(obj.ptr, item_ws.ptr)
+    finally
+        Base.delete!(item_ws)
+    end
+    nothing
+end
+
+function Base.delete!(obj::wxArrayStringBase)
     KwxFFI.wxArrayString_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing

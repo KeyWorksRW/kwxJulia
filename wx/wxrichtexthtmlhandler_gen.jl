@@ -63,3 +63,13 @@ function get_font_size_mapping(obj::wxRichTextHTMLHandler)
     return _wx_wrap(wxArrayInt, KwxFFI.wxRichTextHTMLHandler_GetFontSizeMapping(obj.ptr); owned = true)
 end
 
+function get_temporary_image_locations!(obj::wxRichTextHTMLHandler, locations::Ptr{Cvoid})
+    KwxFFI.wxRichTextHTMLHandler_GetTemporaryImageLocations(obj.ptr, locations)
+    nothing
+end
+
+function wxRichTextHTMLHandler_SetFileCounter(counter::Integer)
+    KwxFFI.wxRichTextHTMLHandler_SetFileCounter(Cint(counter))
+    nothing
+end
+

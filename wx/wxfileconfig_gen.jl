@@ -66,3 +66,39 @@ function disable_auto_save!(obj::wxFileConfig)
     nothing
 end
 
+function wxFileConfig_MigrateLocalFile(name::AbstractString, new_style::Integer, old_style::Integer, old_path_out::AbstractString, new_path_out::AbstractString, error_out::AbstractString)
+    name_ws = wxString(name)
+    old_path_out_ws = wxString(old_path_out)
+    new_path_out_ws = wxString(new_path_out)
+    error_out_ws = wxString(error_out)
+    try
+        KwxFFI.wxFileConfig_MigrateLocalFile(name_ws.ptr, Cint(new_style), Cint(old_style), old_path_out_ws.ptr, new_path_out_ws.ptr, error_out_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+        Base.delete!(old_path_out_ws)
+        Base.delete!(new_path_out_ws)
+        Base.delete!(error_out_ws)
+    end
+    nothing
+end
+
+function wxFileConfig_GetGlobalFile(szFile::AbstractString)
+    szFile_ws = wxString(szFile)
+    _result = try
+        _wx_wrap(wxFileName, KwxFFI.wxFileConfig_GetGlobalFile(szFile_ws.ptr); owned = true)
+    finally
+        Base.delete!(szFile_ws)
+    end
+    return _result
+end
+
+function wxFileConfig_GetLocalFile(szFile::AbstractString, style::Integer)
+    szFile_ws = wxString(szFile)
+    _result = try
+        _wx_wrap(wxFileName, KwxFFI.wxFileConfig_GetLocalFile(szFile_ws.ptr, Cint(style)); owned = true)
+    finally
+        Base.delete!(szFile_ws)
+    end
+    return _result
+end
+

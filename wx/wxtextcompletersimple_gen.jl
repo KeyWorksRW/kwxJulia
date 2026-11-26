@@ -5,3 +5,17 @@ function set_on_get_completions!(obj::wxTextCompleterSimpleBase, pFunction::Ptr{
     nothing
 end
 
+function start(obj::wxTextCompleterSimpleBase, prefix::AbstractString)
+    prefix_ws = wxString(prefix)
+    _result = try
+        KwxFFI.wxTextCompleterSimple_Start(obj.ptr, prefix_ws.ptr) != 0
+    finally
+        Base.delete!(prefix_ws)
+    end
+    return _result
+end
+
+function get_next(obj::wxTextCompleterSimpleBase)
+    return _wx_take_cstring(KwxFFI.wxTextCompleterSimple_GetNext(obj.ptr))
+end
+

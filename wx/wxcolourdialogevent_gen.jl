@@ -10,7 +10,7 @@ function wxColourDialogEvent(id::Integer, dialog::Union{wxColourDialog, Nothing}
 end
 
 function get_colour(obj::wxColourDialogEvent)
-    return _wx_wrap(wxColour, KwxFFI.wxColourDialogEvent_GetColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxColourDialogEvent_GetColour(obj.ptr); owned = true)
 end
 
 function get_dialog(obj::wxColourDialogEvent)

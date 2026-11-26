@@ -43,3 +43,23 @@ function swap_buffers(obj::wxGLCanvas)
     return KwxFFI.wxGLCanvas_SwapBuffers(obj.ptr) != 0
 end
 
+function get_swap_interval(obj::wxGLCanvas)
+    return Int(KwxFFI.wxGLCanvas_GetSwapInterval(obj.ptr))
+end
+
+function set_swap_interval(obj::wxGLCanvas, interval::Integer)
+    return Int(KwxFFI.wxGLCanvas_SetSwapInterval(obj.ptr, Cint(interval)))
+end
+
+function get_glctx_attrs(obj::wxGLCanvas)
+    return _wx_wrap(wxGLContextAttrs, KwxFFI.wxGLCanvas_GetGLCTXAttrs(obj.ptr))
+end
+
+function get_hdc(obj::wxGLCanvas)
+    return KwxFFI.wxGLCanvas_GetHDC(obj.ptr)
+end
+
+function wxGLCanvas_IsExtensionInList(list::AbstractString, extension::AbstractString)
+    return GC.@preserve list extension KwxFFI.wxGLCanvas_IsExtensionInList(Base.unsafe_convert(Cstring, list), Base.unsafe_convert(Cstring, extension)) != 0
+end
+

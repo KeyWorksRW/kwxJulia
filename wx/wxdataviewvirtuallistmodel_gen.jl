@@ -153,3 +153,11 @@ function get_item!(obj::wxDataViewVirtualListModel, row::Integer, result::Union{
     nothing
 end
 
+function get_count(obj::wxDataViewVirtualListModel)
+    return KwxFFI.wxDataViewVirtualListModel_GetCount(obj.ptr)
+end
+
+function is_enabled_by_row(obj::wxDataViewVirtualListModel, row::Integer, col::Integer)
+    return KwxFFI.wxDataViewVirtualListModel_IsEnabledByRow(obj.ptr, Cuint(row), Cuint(col)) != 0
+end
+

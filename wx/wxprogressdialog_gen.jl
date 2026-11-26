@@ -66,3 +66,28 @@ function pulse(obj::wxProgressDialog, message::AbstractString, skip::Ref{Int32})
     return _result
 end
 
+function get_message(obj::wxProgressDialog)
+    return _wx_take_cstring(KwxFFI.wxProgressDialog_GetMessage(obj.ptr))
+end
+
+function get_range(obj::wxProgressDialog)
+    return Int(KwxFFI.wxProgressDialog_GetRange(obj.ptr))
+end
+
+function get_value(obj::wxProgressDialog)
+    return Int(KwxFFI.wxProgressDialog_GetValue(obj.ptr))
+end
+
+function set_range!(obj::wxProgressDialog, maximum::Integer)
+    KwxFFI.wxProgressDialog_SetRange(obj.ptr, Cint(maximum))
+    nothing
+end
+
+function was_cancelled(obj::wxProgressDialog)
+    return KwxFFI.wxProgressDialog_WasCancelled(obj.ptr) != 0
+end
+
+function was_skipped(obj::wxProgressDialog)
+    return KwxFFI.wxProgressDialog_WasSkipped(obj.ptr) != 0
+end
+

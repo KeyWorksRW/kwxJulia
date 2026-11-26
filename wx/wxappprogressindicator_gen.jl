@@ -33,3 +33,8 @@ function Base.delete!(obj::wxAppProgressIndicator)
     nothing
 end
 
+function reset!(obj::wxAppProgressIndicator)
+    KwxFFI.wxAppProgressIndicator_Reset(obj.ptr)
+    nothing
+end
+

@@ -7,6 +7,12 @@ function wxBusyInfoFlags()
     return obj
 end
 
+function parent!(obj::wxBusyInfoFlags, parent::Union{wxWindow, Nothing})
+    parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
+    KwxFFI.wxBusyInfoFlags_Parent(obj.ptr, parent_ptr)
+    nothing
+end
+
 function set_parent!(obj::wxBusyInfoFlags, parent::Union{wxWindow, Nothing})
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxBusyInfoFlags_SetParent(obj.ptr, parent_ptr)
@@ -59,6 +65,36 @@ end
 function Base.delete!(obj::wxBusyInfoFlags)
     KwxFFI.wxBusyInfoFlags_Delete(obj.ptr)
     obj.ptr = C_NULL
+    nothing
+end
+
+function label!(obj::wxBusyInfoFlags, label::AbstractString)
+    label_ws = wxString(label)
+    try
+        KwxFFI.wxBusyInfoFlags_Label(obj.ptr, label_ws.ptr)
+    finally
+        Base.delete!(label_ws)
+    end
+    nothing
+end
+
+function text!(obj::wxBusyInfoFlags, text::AbstractString)
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxBusyInfoFlags_Text(obj.ptr, text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function title!(obj::wxBusyInfoFlags, title::AbstractString)
+    title_ws = wxString(title)
+    try
+        KwxFFI.wxBusyInfoFlags_Title(obj.ptr, title_ws.ptr)
+    finally
+        Base.delete!(title_ws)
+    end
     nothing
 end
 

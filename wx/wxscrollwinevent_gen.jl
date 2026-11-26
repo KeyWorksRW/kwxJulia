@@ -18,3 +18,12 @@ function set_position!(obj::wxScrollWinEvent, pos::Integer)
     nothing
 end
 
+function get_pixel_offset(obj::wxScrollWinEvent)
+    return Int(KwxFFI.wxScrollWinEvent_GetPixelOffset(obj.ptr))
+end
+
+function set_pixel_offset!(obj::wxScrollWinEvent, pixelOffset::Integer)
+    KwxFFI.wxScrollWinEvent_SetPixelOffset(obj.ptr, Cint(pixelOffset))
+    nothing
+end
+

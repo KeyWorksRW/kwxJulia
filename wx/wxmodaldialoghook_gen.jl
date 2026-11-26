@@ -31,3 +31,7 @@ function Base.delete!(obj::wxModalDialogHookBase)
     nothing
 end
 
+function wxModalDialogHook_GetOpenCount()
+    return Int(KwxFFI.wxModalDialogHook_GetOpenCount())
+end
+

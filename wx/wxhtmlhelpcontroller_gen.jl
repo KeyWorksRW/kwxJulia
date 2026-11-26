@@ -8,6 +8,37 @@ function wxHtmlHelpController(style::Integer, parentWindow::Union{wxWindow, Noth
     return obj
 end
 
+function find_top_level_window(obj::wxHtmlHelpController)
+    return _wx_ref(wxWindow, KwxFFI.wxHtmlHelpController_FindTopLevelWindow(obj.ptr))
+end
+
+function get_parent_window(obj::wxHtmlHelpController)
+    return _wx_ref(wxWindow, KwxFFI.wxHtmlHelpController_GetParentWindow(obj.ptr))
+end
+
+function get_dialog(obj::wxHtmlHelpController)
+    return KwxFFI.wxHtmlHelpController_GetDialog(obj.ptr)
+end
+
+function get_help_data(obj::wxHtmlHelpController)
+    return _wx_wrap(wxHtmlHelpData, KwxFFI.wxHtmlHelpController_GetHelpData(obj.ptr))
+end
+
+function get_help_window(obj::wxHtmlHelpController)
+    return _wx_wrap(wxHtmlHelpWindow, KwxFFI.wxHtmlHelpController_GetHelpWindow(obj.ptr))
+end
+
+function make_modal_if_needed!(obj::wxHtmlHelpController)
+    KwxFFI.wxHtmlHelpController_MakeModalIfNeeded(obj.ptr)
+    nothing
+end
+
+function set_help_window!(obj::wxHtmlHelpController, help_window::Union{wxHtmlHelpWindow, Nothing})
+    help_window_ptr = isnothing(help_window) ? C_NULL : help_window.ptr
+    KwxFFI.wxHtmlHelpController_SetHelpWindow(obj.ptr, help_window_ptr)
+    nothing
+end
+
 function add_book(obj::wxHtmlHelpController, book::Ptr{Cvoid}, show_wait_msg::Integer)
     return KwxFFI.wxHtmlHelpController_AddBook(obj.ptr, book, Cint(show_wait_msg)) != 0
 end

@@ -21,3 +21,19 @@ function Base.delete!(obj::wxColourProperty)
     nothing
 end
 
+function get_colour(obj::wxColourProperty, index::Integer)
+    return _wx_wrap(wxColour, KwxFFI.wxColourProperty_GetColour(obj.ptr, Cint(index)); owned = true)
+end
+
+function get_custom_colour_index(obj::wxColourProperty)
+    return Int(KwxFFI.wxColourProperty_GetCustomColourIndex(obj.ptr))
+end
+
+function get_index_for_value(obj::wxColourProperty, value::Integer)
+    return Int(KwxFFI.wxColourProperty_GetIndexForValue(obj.ptr, Cint(value)))
+end
+
+function get_item_count(obj::wxColourProperty)
+    return KwxFFI.wxColourProperty_GetItemCount(obj.ptr)
+end
+

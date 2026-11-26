@@ -33,7 +33,7 @@ function is_ok(obj::wxAcceleratorEntry)
     return KwxFFI.wxAcceleratorEntry_IsOk(obj.ptr) != 0
 end
 
-function matches_event(obj::wxAcceleratorEntry, event::Union{wxKeyEvent, Nothing})
+function matches_event(obj::wxAcceleratorEntry, event::Union{wxKeyEventBase, Nothing})
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return KwxFFI.wxAcceleratorEntry_MatchesEvent(obj.ptr, event_ptr) != 0
 end

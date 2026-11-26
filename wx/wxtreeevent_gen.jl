@@ -37,3 +37,36 @@ function get_point(obj::wxTreeEvent)
     return _wx_wrap(wxPoint, KwxFFI.wxTreeEvent_GetPoint(obj.ptr); owned = true)
 end
 
+function get_key_code(obj::wxTreeEvent)
+    return Int(KwxFFI.wxTreeEvent_GetKeyCode(obj.ptr))
+end
+
+function get_tool_tip(obj::wxTreeEvent)
+    return _wx_take_cstring(KwxFFI.wxTreeEvent_GetToolTip(obj.ptr))
+end
+
+function set_edit_canceled!(obj::wxTreeEvent, editCancelled::Bool)
+    KwxFFI.wxTreeEvent_SetEditCanceled(obj.ptr, Cint(editCancelled))
+    nothing
+end
+
+function set_label!(obj::wxTreeEvent, label::AbstractString)
+    label_ws = wxString(label)
+    try
+        KwxFFI.wxTreeEvent_SetLabel(obj.ptr, label_ws.ptr)
+    finally
+        Base.delete!(label_ws)
+    end
+    nothing
+end
+
+function set_tool_tip!(obj::wxTreeEvent, toolTip::AbstractString)
+    toolTip_ws = wxString(toolTip)
+    try
+        KwxFFI.wxTreeEvent_SetToolTip(obj.ptr, toolTip_ws.ptr)
+    finally
+        Base.delete!(toolTip_ws)
+    end
+    nothing
+end
+

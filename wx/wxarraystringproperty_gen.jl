@@ -14,7 +14,7 @@ function wxArrayStringProperty(label::AbstractString, name::AbstractString, coun
     return obj
 end
 
-function wxArrayStringProperty(label::AbstractString, name::AbstractString, value::Union{wxArrayString, Nothing})
+function wxArrayStringProperty(label::AbstractString, name::AbstractString, value::Union{wxArrayStringBase, Nothing})
     label_ws = wxString(label)
     name_ws = wxString(name)
     value_ptr = isnothing(value) ? C_NULL : value.ptr

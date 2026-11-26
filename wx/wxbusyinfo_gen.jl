@@ -27,3 +27,23 @@ function Base.delete!(obj::wxBusyInfo)
     nothing
 end
 
+function update_label!(obj::wxBusyInfo, str::AbstractString)
+    str_ws = wxString(str)
+    try
+        KwxFFI.wxBusyInfo_UpdateLabel(obj.ptr, str_ws.ptr)
+    finally
+        Base.delete!(str_ws)
+    end
+    nothing
+end
+
+function update_text!(obj::wxBusyInfo, str::AbstractString)
+    str_ws = wxString(str)
+    try
+        KwxFFI.wxBusyInfo_UpdateText(obj.ptr, str_ws.ptr)
+    finally
+        Base.delete!(str_ws)
+    end
+    nothing
+end
+

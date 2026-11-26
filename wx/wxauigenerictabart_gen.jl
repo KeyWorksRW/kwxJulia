@@ -23,3 +23,21 @@ function set_active_colour!(obj::wxAuiGenericTabArt, colour::Union{wxColour, Not
     nothing
 end
 
+function get_normal_font(obj::wxAuiGenericTabArt)
+    return _wx_wrap(wxFont, KwxFFI.wxAuiGenericTabArt_GetNormalFont(obj.ptr); owned = true)
+end
+
+function get_selected_font(obj::wxAuiGenericTabArt)
+    return _wx_wrap(wxFont, KwxFFI.wxAuiGenericTabArt_GetSelectedFont(obj.ptr); owned = true)
+end
+
+function update_colours_from_system!(obj::wxAuiGenericTabArt)
+    KwxFFI.wxAuiGenericTabArt_UpdateColoursFromSystem(obj.ptr)
+    nothing
+end
+
+function update_dpi!(obj::wxAuiGenericTabArt)
+    KwxFFI.wxAuiGenericTabArt_UpdateDpi(obj.ptr)
+    nothing
+end
+

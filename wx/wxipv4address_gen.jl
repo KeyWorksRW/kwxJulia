@@ -21,3 +21,49 @@ function broadcast_address(obj::wxIPV4address)
     return KwxFFI.wxIPV4address_BroadcastAddress(obj.ptr) != 0
 end
 
+function hostname(obj::wxIPV4address)
+    return _wx_take_cstring(KwxFFI.wxIPV4address_Hostname(obj.ptr))
+end
+
+function hostname_set(obj::wxIPV4address, hostname::AbstractString)
+    hostname_ws = wxString(hostname)
+    _result = try
+        KwxFFI.wxIPV4address_HostnameSet(obj.ptr, hostname_ws.ptr) != 0
+    finally
+        Base.delete!(hostname_ws)
+    end
+    return _result
+end
+
+function service(obj::wxIPV4address)
+    return KwxFFI.wxIPV4address_Service(obj.ptr)
+end
+
+function service_set_port(obj::wxIPV4address, service::Integer)
+    return KwxFFI.wxIPV4address_ServiceSetPort(obj.ptr, Cint(service)) != 0
+end
+
+function ip_address(obj::wxIPV4address)
+    return _wx_take_cstring(KwxFFI.wxIPV4address_IPAddress(obj.ptr))
+end
+
+function any_address(obj::wxIPV4address)
+    return KwxFFI.wxIPV4address_AnyAddress(obj.ptr) != 0
+end
+
+function local_host(obj::wxIPV4address)
+    return KwxFFI.wxIPV4address_LocalHost(obj.ptr) != 0
+end
+
+function orig_hostname(obj::wxIPV4address)
+    return _wx_take_cstring(KwxFFI.wxIPV4address_OrigHostname(obj.ptr))
+end
+
+function is_local_host(obj::wxIPV4address)
+    return KwxFFI.wxIPV4address_IsLocalHost(obj.ptr) != 0
+end
+
+function type_(obj::wxIPV4address)
+    return Int(KwxFFI.wxIPV4address_Type(obj.ptr))
+end
+

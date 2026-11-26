@@ -2,29 +2,34 @@
 
 function create_context(obj::wxGraphicsRenderer, dc::Union{wxWindowDCBase, Nothing})
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
-    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContext(obj.ptr, dc_ptr))
+    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContext(obj.ptr, dc_ptr); owned = true)
 end
 
 function create_context_from_window(obj::wxGraphicsRenderer, window::Union{wxWindow, Nothing})
     window_ptr = isnothing(window) ? C_NULL : window.ptr
-    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContextFromWindow(obj.ptr, window_ptr))
+    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContextFromWindow(obj.ptr, window_ptr); owned = true)
 end
 
 function create_context_from_memory(obj::wxGraphicsRenderer, dc::Union{wxMemoryDCBase, Nothing})
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
-    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContextFromMemory(obj.ptr, dc_ptr))
+    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContextFromMemory(obj.ptr, dc_ptr); owned = true)
+end
+
+function create_context_from_unknown_dc(obj::wxGraphicsRenderer, dc::Union{wxDCBase, Nothing})
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContextFromUnknownDC(obj.ptr, dc_ptr); owned = true)
 end
 
 function create_context_from_native_context(obj::wxGraphicsRenderer, context::Ptr{Cvoid})
-    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContextFromNativeContext(obj.ptr, context))
+    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContextFromNativeContext(obj.ptr, context); owned = true)
 end
 
 function create_context_from_native_window(obj::wxGraphicsRenderer, window::Ptr{Cvoid})
-    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContextFromNativeWindow(obj.ptr, window))
+    return _wx_wrap(wxGraphicsContext, KwxFFI.wxGraphicsRenderer_CreateContextFromNativeWindow(obj.ptr, window); owned = true)
 end
 
 function create_path(obj::wxGraphicsRenderer)
-    return _wx_wrap(wxGraphicsPath, KwxFFI.wxGraphicsRenderer_CreatePath(obj.ptr))
+    return _wx_wrap(wxGraphicsPath, KwxFFI.wxGraphicsRenderer_CreatePath(obj.ptr); owned = true)
 end
 
 function Base.delete!(obj::wxGraphicsRenderer)
@@ -56,5 +61,21 @@ end
 function get_version!(obj::wxGraphicsRenderer, major::Ref{Int32}, minor::Ref{Int32}, micro::Ref{Int32})
     GC.@preserve major minor micro KwxFFI.wxGraphicsRenderer_GetVersion(obj.ptr, Base.unsafe_convert(Ptr{Cint}, major), Base.unsafe_convert(Ptr{Cint}, minor), Base.unsafe_convert(Ptr{Cint}, micro))
     nothing
+end
+
+function wxGraphicsRenderer_GetDefault()
+    return _wx_wrap(wxGraphicsRenderer, KwxFFI.wxGraphicsRenderer_GetDefault())
+end
+
+function wxGraphicsRenderer_GetCairo()
+    return _wx_wrap(wxGraphicsRenderer, KwxFFI.wxGraphicsRenderer_GetCairo())
+end
+
+function wxGraphicsRenderer_GetGDIPlus()
+    return _wx_wrap(wxGraphicsRenderer, KwxFFI.wxGraphicsRenderer_GetGDIPlus())
+end
+
+function wxGraphicsRenderer_GetDirect2D()
+    return _wx_wrap(wxGraphicsRenderer, KwxFFI.wxGraphicsRenderer_GetDirect2D())
 end
 

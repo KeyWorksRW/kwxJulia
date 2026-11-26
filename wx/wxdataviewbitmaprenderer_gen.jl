@@ -14,3 +14,7 @@ function wxDataViewBitmapRenderer(variantType::AbstractString, mode::Integer, al
     return obj
 end
 
+function wxDataViewBitmapRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewBitmapRenderer_GetDefaultType())
+end
+

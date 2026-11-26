@@ -7,6 +7,13 @@ function wxPoint(xx::Integer, yy::Integer)
     return obj
 end
 
+function wxPoint()
+    ptr = KwxFFI.wxPoint_CreateDefault()
+    ptr == C_NULL && error("Failed to create wxPoint")
+    obj = wxPoint(ptr)
+    return obj
+end
+
 function is_fully_specified(obj::wxPoint)
     return KwxFFI.wxPoint_IsFullySpecified(obj.ptr) != 0
 end

@@ -7,6 +7,11 @@ function wxDataViewItem_Create(id::Ptr{Cvoid})
     return obj
 end
 
+function unset!(obj::wxDataViewItem)
+    KwxFFI.wxDataViewItem_Unset(obj.ptr)
+    nothing
+end
+
 function Base.delete!(obj::wxDataViewItem)
     KwxFFI.wxDataViewItem_Delete(obj.ptr)
     obj.ptr = C_NULL

@@ -16,6 +16,23 @@ function wxDirPickerCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
     return obj
 end
 
+function set_focus_ignoring_children!(obj::wxDirPickerCtrl)
+    KwxFFI.wxDirPickerCtrl_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
+function get_event_type(obj::wxDirPickerCtrl)
+    return Int(KwxFFI.wxDirPickerCtrl_GetEventType(obj.ptr))
+end
+
+function get_text_ctrl_value(obj::wxDirPickerCtrl)
+    return _wx_take_cstring(KwxFFI.wxDirPickerCtrl_GetTextCtrlValue(obj.ptr))
+end
+
+function is_cwd_to_update(obj::wxDirPickerCtrl)
+    return KwxFFI.wxDirPickerCtrl_IsCwdToUpdate(obj.ptr) != 0
+end
+
 function get_path(obj::wxDirPickerCtrl)
     return _wx_take_wxstring(KwxFFI.wxDirPickerCtrl_GetPath(obj.ptr))
 end

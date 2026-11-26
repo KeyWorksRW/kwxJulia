@@ -27,6 +27,6 @@ function get_anchor(obj::wxFSFile)
 end
 
 function get_modification_time(obj::wxFSFile)
-    return _wx_wrap(wxDateTime, KwxFFI.wxFSFile_GetModificationTime(obj.ptr))
+    return _wx_wrap(wxDateTime, KwxFFI.wxFSFile_GetModificationTime(obj.ptr); owned = true)
 end
 

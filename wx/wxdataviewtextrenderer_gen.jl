@@ -19,3 +19,7 @@ function enable_markup!(obj::wxDataViewTextRenderer, enable::Bool)
     nothing
 end
 
+function wxDataViewTextRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewTextRenderer_GetDefaultType())
+end
+

@@ -155,3 +155,47 @@ function get_buffer(obj::wxRichTextParagraphLayoutBoxBase)
     return _wx_wrap(wxRichTextBuffer, KwxFFI.wxRichTextParagraphLayoutBox_GetBuffer(obj.ptr))
 end
 
+function get_floating_object_count(obj::wxRichTextParagraphLayoutBoxBase)
+    return Int(KwxFFI.wxRichTextParagraphLayoutBox_GetFloatingObjectCount(obj.ptr))
+end
+
+function get_invalid_range(obj::wxRichTextParagraphLayoutBoxBase, wholeParagraphs::Bool)
+    return _wx_wrap(wxRichTextRange, KwxFFI.wxRichTextParagraphLayoutBox_GetInvalidRange(obj.ptr, Cint(wholeParagraphs)); owned = true)
+end
+
+function is_dirty(obj::wxRichTextParagraphLayoutBoxBase)
+    return KwxFFI.wxRichTextParagraphLayoutBox_IsDirty(obj.ptr) != 0
+end
+
+function get_line_at_position(obj::wxRichTextParagraphLayoutBoxBase, pos::Integer, caretPosition::Bool)
+    return KwxFFI.wxRichTextParagraphLayoutBox_GetLineAtPosition(obj.ptr, Clong(pos), Cint(caretPosition))
+end
+
+function get_line_at_y_position(obj::wxRichTextParagraphLayoutBoxBase, y::Integer)
+    return KwxFFI.wxRichTextParagraphLayoutBox_GetLineAtYPosition(obj.ptr, Cint(y))
+end
+
+function get_line_count(obj::wxRichTextParagraphLayoutBoxBase)
+    return Int(KwxFFI.wxRichTextParagraphLayoutBox_GetLineCount(obj.ptr))
+end
+
+function get_line_for_visible_line_number(obj::wxRichTextParagraphLayoutBoxBase, lineNumber::Integer)
+    return KwxFFI.wxRichTextParagraphLayoutBox_GetLineForVisibleLineNumber(obj.ptr, Clong(lineNumber))
+end
+
+function get_line_size_at_position(obj::wxRichTextParagraphLayoutBoxBase, pos::Integer, caretPosition::Bool)
+    return _wx_wrap(wxSize, KwxFFI.wxRichTextParagraphLayoutBox_GetLineSizeAtPosition(obj.ptr, Clong(pos), Cint(caretPosition)); owned = true)
+end
+
+function get_paragraph_at_line(obj::wxRichTextParagraphLayoutBoxBase, paragraphNumber::Integer)
+    return _wx_wrap(wxRichTextParagraph, KwxFFI.wxRichTextParagraphLayoutBox_GetParagraphAtLine(obj.ptr, Clong(paragraphNumber)))
+end
+
+function get_paragraph_at_position(obj::wxRichTextParagraphLayoutBoxBase, pos::Integer, caretPosition::Bool)
+    return _wx_wrap(wxRichTextParagraph, KwxFFI.wxRichTextParagraphLayoutBox_GetParagraphAtPosition(obj.ptr, Clong(pos), Cint(caretPosition)))
+end
+
+function get_visible_line_number(obj::wxRichTextParagraphLayoutBoxBase, pos::Integer, caretPosition::Bool, startOfLine::Bool)
+    return Int(KwxFFI.wxRichTextParagraphLayoutBox_GetVisibleLineNumber(obj.ptr, Clong(pos), Cint(caretPosition), Cint(startOfLine)))
+end
+

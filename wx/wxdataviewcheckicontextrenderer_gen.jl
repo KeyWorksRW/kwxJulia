@@ -19,3 +19,7 @@ function allow3rd_state_for_user!(obj::wxDataViewCheckIconTextRenderer, allow::B
     nothing
 end
 
+function wxDataViewCheckIconTextRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewCheckIconTextRenderer_GetDefaultType())
+end
+

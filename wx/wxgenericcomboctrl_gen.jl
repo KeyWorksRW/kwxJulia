@@ -14,3 +14,8 @@ function wxGenericComboCtrl(parent::Union{wxWindow, Nothing}, id::Integer, value
     return obj
 end
 
+function set_focus_ignoring_children!(obj::wxGenericComboCtrl)
+    KwxFFI.wxGenericComboCtrl_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+

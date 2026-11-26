@@ -7,6 +7,14 @@ function wxAffineMatrix2D()
     return obj
 end
 
+function wxAffineMatrix2D(other::Union{wxAffineMatrix2D, Nothing})
+    other_ptr = isnothing(other) ? C_NULL : other.ptr
+    ptr = KwxFFI.wxAffineMatrix2D_CreateCopy(other_ptr)
+    ptr == C_NULL && error("Failed to create wxAffineMatrix2D")
+    obj = wxAffineMatrix2D(ptr)
+    return obj
+end
+
 function Base.delete!(obj::wxAffineMatrix2D)
     KwxFFI.wxAffineMatrix2D_Delete(obj.ptr)
     obj.ptr = C_NULL
@@ -69,6 +77,34 @@ end
 
 function transform_distance!(obj::wxAffineMatrix2D, x::Ref{Cdouble}, y::Ref{Cdouble})
     GC.@preserve x y KwxFFI.wxAffineMatrix2D_TransformDistance(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, x), Base.unsafe_convert(Ptr{Cdouble}, y))
+    nothing
+end
+
+function get_matrix!(obj::wxAffineMatrix2D, matrix::Union{wxMatrix2D, Nothing}, translation::Union{wxPoint2DDouble, Nothing})
+    matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
+    translation_ptr = isnothing(translation) ? C_NULL : translation.ptr
+    KwxFFI.wxAffineMatrix2D_GetMatrix(obj.ptr, matrix_ptr, translation_ptr)
+    nothing
+end
+
+function set_matrix!(obj::wxAffineMatrix2D, matrix::Union{wxMatrix2D, Nothing}, translation::Union{wxPoint2DDouble, Nothing})
+    matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
+    translation_ptr = isnothing(translation) ? C_NULL : translation.ptr
+    KwxFFI.wxAffineMatrix2D_SetMatrix(obj.ptr, matrix_ptr, translation_ptr)
+    nothing
+end
+
+function transform_point_to!(obj::wxAffineMatrix2D, src::Union{wxPoint2DDouble, Nothing}, dst::Union{wxPoint2DDouble, Nothing})
+    src_ptr = isnothing(src) ? C_NULL : src.ptr
+    dst_ptr = isnothing(dst) ? C_NULL : dst.ptr
+    KwxFFI.wxAffineMatrix2D_TransformPointTo(obj.ptr, src_ptr, dst_ptr)
+    nothing
+end
+
+function transform_distance_to!(obj::wxAffineMatrix2D, src::Union{wxPoint2DDouble, Nothing}, dst::Union{wxPoint2DDouble, Nothing})
+    src_ptr = isnothing(src) ? C_NULL : src.ptr
+    dst_ptr = isnothing(dst) ? C_NULL : dst.ptr
+    KwxFFI.wxAffineMatrix2D_TransformDistanceTo(obj.ptr, src_ptr, dst_ptr)
     nothing
 end
 

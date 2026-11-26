@@ -51,3 +51,21 @@ function set_custom_colour!(obj::wxColourData, index::Integer, colour::Union{wxC
     nothing
 end
 
+function from_string(obj::wxColourData, str::AbstractString)
+    str_ws = wxString(str)
+    _result = try
+        KwxFFI.wxColourData_FromString(obj.ptr, str_ws.ptr) != 0
+    finally
+        Base.delete!(str_ws)
+    end
+    return _result
+end
+
+function to_string(obj::wxColourData)
+    return _wx_take_cstring(KwxFFI.wxColourData_ToString(obj.ptr))
+end
+
+function get_choose_alpha(obj::wxColourData)
+    return KwxFFI.wxColourData_GetChooseAlpha(obj.ptr) != 0
+end
+

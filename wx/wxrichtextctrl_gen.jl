@@ -233,7 +233,7 @@ function auto_complete(obj::wxRichTextCtrl, count::Integer, items::Ptr{Cvoid})
     return KwxFFI.wxTextEntry_AutoComplete(obj.ptr, Cint(count), items) != 0
 end
 
-function auto_complete_strings(obj::wxRichTextCtrl, items::Union{wxArrayString, Nothing})
+function auto_complete_strings(obj::wxRichTextCtrl, items::Union{wxArrayStringBase, Nothing})
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxTextEntry_AutoCompleteStrings(obj.ptr, items_ptr) != 0
 end
@@ -801,6 +801,277 @@ function get_first_visible_point!(obj::wxRichTextCtrlBase, x::Ref{Int32}, y::Ref
     nothing
 end
 
+function calc_scrolled_position!(obj::wxRichTextCtrlBase, x::Integer, y::Integer, xx::Ref{Int32}, yy::Ref{Int32})
+    GC.@preserve xx yy KwxFFI.wxRichTextCtrl_CalcScrolledPosition(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Cint}, xx), Base.unsafe_convert(Ptr{Cint}, yy))
+    nothing
+end
+
+function calc_unscrolled_position!(obj::wxRichTextCtrlBase, x::Integer, y::Integer, xx::Ref{Int32}, yy::Ref{Int32})
+    GC.@preserve xx yy KwxFFI.wxRichTextCtrl_CalcUnscrolledPosition(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Cint}, xx), Base.unsafe_convert(Ptr{Cint}, yy))
+    nothing
+end
+
+function disable_auto_scroll_outside!(obj::wxRichTextCtrlBase)
+    KwxFFI.wxRichTextCtrl_DisableAutoScrollOutside(obj.ptr)
+    nothing
+end
+
+function disable_autoscroll_without_capture!(obj::wxRichTextCtrlBase)
+    KwxFFI.wxRichTextCtrl_DisableAutoscrollWithoutCapture(obj.ptr)
+    nothing
+end
+
+function disable_keyboard_scrolling!(obj::wxRichTextCtrlBase)
+    KwxFFI.wxRichTextCtrl_DisableKeyboardScrolling(obj.ptr)
+    nothing
+end
+
+function enable_autoscroll_without_capture!(obj::wxRichTextCtrlBase)
+    KwxFFI.wxRichTextCtrl_EnableAutoscrollWithoutCapture(obj.ptr)
+    nothing
+end
+
+function enable_scrolling!(obj::wxRichTextCtrlBase, x_scrolling::Bool, y_scrolling::Bool)
+    KwxFFI.wxRichTextCtrl_EnableScrolling(obj.ptr, Cint(x_scrolling), Cint(y_scrolling))
+    nothing
+end
+
+function get_scroll_lines(obj::wxRichTextCtrlBase, orient::Integer)
+    return Int(KwxFFI.wxRichTextCtrl_GetScrollLines(obj.ptr, Cint(orient)))
+end
+
+function get_scroll_page_size(obj::wxRichTextCtrlBase, orient::Integer)
+    return Int(KwxFFI.wxRichTextCtrl_GetScrollPageSize(obj.ptr, Cint(orient)))
+end
+
+function get_scroll_pixels_per_unit!(obj::wxRichTextCtrlBase, pixelsPerUnitX::Ref{Int32}, pixelsPerUnitY::Ref{Int32})
+    GC.@preserve pixelsPerUnitX pixelsPerUnitY KwxFFI.wxRichTextCtrl_GetScrollPixelsPerUnit(obj.ptr, Base.unsafe_convert(Ptr{Cint}, pixelsPerUnitX), Base.unsafe_convert(Ptr{Cint}, pixelsPerUnitY))
+    nothing
+end
+
+function get_target_rect(obj::wxRichTextCtrlBase)
+    return _wx_wrap(wxRect, KwxFFI.wxRichTextCtrl_GetTargetRect(obj.ptr); owned = true)
+end
+
+function get_target_window(obj::wxRichTextCtrlBase)
+    return _wx_ref(wxWindow, KwxFFI.wxRichTextCtrl_GetTargetWindow(obj.ptr))
+end
+
+function get_view_start!(obj::wxRichTextCtrlBase, x::Ref{Int32}, y::Ref{Int32})
+    GC.@preserve x y KwxFFI.wxRichTextCtrl_GetViewStart(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
+    nothing
+end
+
+function get_view_start_point(obj::wxRichTextCtrlBase)
+    return _wx_wrap(wxPoint, KwxFFI.wxRichTextCtrl_GetViewStartPoint(obj.ptr); owned = true)
+end
+
+function is_auto_scrolling(obj::wxRichTextCtrlBase)
+    return KwxFFI.wxRichTextCtrl_IsAutoScrolling(obj.ptr) != 0
+end
+
+function is_scrollbar_shown(obj::wxRichTextCtrlBase, orient::Integer)
+    return KwxFFI.wxRichTextCtrl_IsScrollbarShown(obj.ptr, Cint(orient)) != 0
+end
+
+function scroll!(obj::wxRichTextCtrlBase, x::Integer, y::Integer)
+    KwxFFI.wxRichTextCtrl_Scroll(obj.ptr, Cint(x), Cint(y))
+    nothing
+end
+
+function set_scale_xy!(obj::wxRichTextCtrlBase, xs::Float64, ys::Float64)
+    KwxFFI.wxRichTextCtrl_SetScaleXY(obj.ptr, Cdouble(xs), Cdouble(ys))
+    nothing
+end
+
+function get_scale_x(obj::wxRichTextCtrlBase)
+    return Float64(KwxFFI.wxRichTextCtrl_GetScaleX(obj.ptr))
+end
+
+function get_scale_y(obj::wxRichTextCtrlBase)
+    return Float64(KwxFFI.wxRichTextCtrl_GetScaleY(obj.ptr))
+end
+
+function set_scroll_page_size!(obj::wxRichTextCtrlBase, orient::Integer, pageSize::Integer)
+    KwxFFI.wxRichTextCtrl_SetScrollPageSize(obj.ptr, Cint(orient), Cint(pageSize))
+    nothing
+end
+
+function set_scroll_rate!(obj::wxRichTextCtrlBase, xstep::Integer, ystep::Integer)
+    KwxFFI.wxRichTextCtrl_SetScrollRate(obj.ptr, Cint(xstep), Cint(ystep))
+    nothing
+end
+
+function set_scrollbars!(obj::wxRichTextCtrlBase, pixelsPerUnitX::Integer, pixelsPerUnitY::Integer, noUnitsX::Integer, noUnitsY::Integer, xPos::Integer, yPos::Integer, noRefresh::Bool)
+    KwxFFI.wxRichTextCtrl_SetScrollbars(obj.ptr, Cint(pixelsPerUnitX), Cint(pixelsPerUnitY), Cint(noUnitsX), Cint(noUnitsY), Cint(xPos), Cint(yPos), Cint(noRefresh))
+    nothing
+end
+
+function stop_auto_scrolling!(obj::wxRichTextCtrlBase)
+    KwxFFI.wxRichTextCtrl_StopAutoScrolling(obj.ptr)
+    nothing
+end
+
+function adjust_scrollbars!(obj::wxRichTextCtrlBase)
+    KwxFFI.wxRichTextCtrl_AdjustScrollbars(obj.ptr)
+    nothing
+end
+
+function get_buffer_bitmap(obj::wxRichTextCtrlBase)
+    return _wx_wrap(wxBitmap, KwxFFI.wxRichTextCtrl_GetBufferBitmap(obj.ptr))
+end
+
+function get_caret_position_for_default_style(obj::wxRichTextCtrlBase)
+    return Int(KwxFFI.wxRichTextCtrl_GetCaretPositionForDefaultStyle(obj.ptr))
+end
+
+function set_caret_position_for_default_style!(obj::wxRichTextCtrlBase, pos::Integer)
+    KwxFFI.wxRichTextCtrl_SetCaretPositionForDefaultStyle(obj.ptr, Clong(pos))
+    nothing
+end
+
+function is_default_style_showing(obj::wxRichTextCtrlBase)
+    return KwxFFI.wxRichTextCtrl_IsDefaultStyleShowing(obj.ptr) != 0
+end
+
+function enable_images!(obj::wxRichTextCtrlBase, enable::Bool)
+    KwxFFI.wxRichTextCtrl_EnableImages(obj.ptr, Cint(enable))
+    nothing
+end
+
+function get_images_enabled(obj::wxRichTextCtrlBase)
+    return KwxFFI.wxRichTextCtrl_GetImagesEnabled(obj.ptr) != 0
+end
+
+function enable_delayed_image_loading!(obj::wxRichTextCtrlBase, enable::Bool)
+    KwxFFI.wxRichTextCtrl_EnableDelayedImageLoading(obj.ptr, Cint(enable))
+    nothing
+end
+
+function get_delayed_image_loading(obj::wxRichTextCtrlBase)
+    return KwxFFI.wxRichTextCtrl_GetDelayedImageLoading(obj.ptr) != 0
+end
+
+function process_delayed_image_loading(obj::wxRichTextCtrlBase, refresh::Bool)
+    return KwxFFI.wxRichTextCtrl_ProcessDelayedImageLoading(obj.ptr, Cint(refresh)) != 0
+end
+
+function request_delayed_image_processing!(obj::wxRichTextCtrlBase)
+    KwxFFI.wxRichTextCtrl_RequestDelayedImageProcessing(obj.ptr)
+    nothing
+end
+
+function get_visible_line_for_caret_position(obj::wxRichTextCtrlBase, caretPosition::Integer)
+    return KwxFFI.wxRichTextCtrl_GetVisibleLineForCaretPosition(obj.ptr, Clong(caretPosition))
+end
+
+function move_caret_back!(obj::wxRichTextCtrlBase, oldPosition::Integer)
+    KwxFFI.wxRichTextCtrl_MoveCaretBack(obj.ptr, Clong(oldPosition))
+    nothing
+end
+
+function move_caret_forward!(obj::wxRichTextCtrlBase, oldPosition::Integer)
+    KwxFFI.wxRichTextCtrl_MoveCaretForward(obj.ptr, Clong(oldPosition))
+    nothing
+end
+
+function position_to_coords(obj::wxRichTextCtrlBase, pos::Integer)
+    return _wx_wrap(wxPoint, KwxFFI.wxRichTextCtrl_PositionToCoords(obj.ptr, Clong(pos)); owned = true)
+end
+
+function invalidate!(obj::wxRichTextCtrlBase)
+    KwxFFI.wxRichTextCtrl_Invalidate(obj.ptr)
+    nothing
+end
+
+function set_modified!(obj::wxRichTextCtrlBase, modified::Bool)
+    KwxFFI.wxRichTextCtrl_SetModified(obj.ptr, Cint(modified))
+    nothing
+end
+
+function empty_undo_buffer!(obj::wxRichTextCtrlBase)
+    KwxFFI.wxRichTextCtrl_EmptyUndoBuffer(obj.ptr)
+    nothing
+end
+
+function begin_batch_undo(obj::wxRichTextCtrlBase, cmdName::AbstractString)
+    cmdName_ws = wxString(cmdName)
+    _result = try
+        KwxFFI.wxRichTextCtrl_BeginBatchUndo(obj.ptr, cmdName_ws.ptr) != 0
+    finally
+        Base.delete!(cmdName_ws)
+    end
+    return _result
+end
+
+function end_batch_undo(obj::wxRichTextCtrlBase)
+    return KwxFFI.wxRichTextCtrl_EndBatchUndo(obj.ptr) != 0
+end
+
+function batching_undo(obj::wxRichTextCtrlBase)
+    return KwxFFI.wxRichTextCtrl_BatchingUndo(obj.ptr) != 0
+end
+
+function suppressing_undo(obj::wxRichTextCtrlBase)
+    return KwxFFI.wxRichTextCtrl_SuppressingUndo(obj.ptr) != 0
+end
+
+function delete_selected_content(obj::wxRichTextCtrlBase, newPos::Ref{Clong})
+    return GC.@preserve newPos KwxFFI.wxRichTextCtrl_DeleteSelectedContent(obj.ptr, Base.unsafe_convert(Ptr{Clong}, newPos)) != 0
+end
+
+function extend_selection(obj::wxRichTextCtrlBase, oldPosition::Integer, newPosition::Integer, flags::Integer)
+    return KwxFFI.wxRichTextCtrl_ExtendSelection(obj.ptr, Clong(oldPosition), Clong(newPosition), Cint(flags)) != 0
+end
+
+function keyboard_navigate(obj::wxRichTextCtrlBase, keyCode::Integer, flags::Integer)
+    return KwxFFI.wxRichTextCtrl_KeyboardNavigate(obj.ptr, Cint(keyCode), Cint(flags)) != 0
+end
+
+function is_rtf_supported(obj::wxRichTextCtrlBase)
+    return KwxFFI.wxRichTextCtrl_IsRTFSupported(obj.ptr) != 0
+end
+
+function get_rtf_value(obj::wxRichTextCtrlBase)
+    return _wx_take_cstring(KwxFFI.wxRichTextCtrl_GetRTFValue(obj.ptr))
+end
+
+function set_rtf_value!(obj::wxRichTextCtrlBase, value::AbstractString)
+    value_ws = wxString(value)
+    try
+        KwxFFI.wxRichTextCtrl_SetRTFValue(obj.ptr, value_ws.ptr)
+    finally
+        Base.delete!(value_ws)
+    end
+    nothing
+end
+
+function get_line_height(obj::wxRichTextCtrlBase)
+    return Int(KwxFFI.wxRichTextCtrl_GetLineHeight(obj.ptr))
+end
+
+function set_line_height!(obj::wxRichTextCtrlBase, height::Integer)
+    KwxFFI.wxRichTextCtrl_SetLineHeight(obj.ptr, Cint(height))
+    nothing
+end
+
+function get_text_cursor(obj::wxRichTextCtrlBase)
+    return _wx_wrap(wxCursor, KwxFFI.wxRichTextCtrl_GetTextCursor(obj.ptr); owned = true)
+end
+
+function get_url_cursor(obj::wxRichTextCtrlBase)
+    return _wx_wrap(wxCursor, KwxFFI.wxRichTextCtrl_GetURLCursor(obj.ptr); owned = true)
+end
+
+function wxRichTextCtrl_GetAvailableFontNames()
+    return _wx_wrap(wxArrayString, KwxFFI.wxRichTextCtrl_GetAvailableFontNames(); owned = true)
+end
+
+function wxRichTextCtrl_ClearAvailableFontNames()
+    KwxFFI.wxRichTextCtrl_ClearAvailableFontNames()
+    nothing
+end
+
 function get_value(obj::wxRichTextCtrlBase)
     return _wx_take_wxstring(KwxFFI.wxRichTextCtrl_GetValue(obj.ptr))
 end
@@ -1040,7 +1311,7 @@ function set_default_style(obj::wxRichTextCtrlBase, style::Union{wxTextAttrBase,
 end
 
 function get_default_style(obj::wxRichTextCtrlBase)
-    return _wx_wrap(wxTextAttr, KwxFFI.wxRichTextCtrl_GetDefaultStyle(obj.ptr))
+    return _wx_wrap(wxTextAttr, KwxFFI.wxRichTextCtrl_GetDefaultStyle(obj.ptr); owned = true)
 end
 
 function set_font(obj::wxRichTextCtrlBase, font::Union{wxFont, Nothing})

@@ -18,6 +18,23 @@ function wxFilePickerCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::Inte
     return obj
 end
 
+function set_focus_ignoring_children!(obj::wxFilePickerCtrl)
+    KwxFFI.wxFilePickerCtrl_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
+function get_event_type(obj::wxFilePickerCtrl)
+    return Int(KwxFFI.wxFilePickerCtrl_GetEventType(obj.ptr))
+end
+
+function get_text_ctrl_value(obj::wxFilePickerCtrl)
+    return _wx_take_cstring(KwxFFI.wxFilePickerCtrl_GetTextCtrlValue(obj.ptr))
+end
+
+function is_cwd_to_update(obj::wxFilePickerCtrl)
+    return KwxFFI.wxFilePickerCtrl_IsCwdToUpdate(obj.ptr) != 0
+end
+
 function get_path(obj::wxFilePickerCtrl)
     return _wx_take_wxstring(KwxFFI.wxFilePickerCtrl_GetPath(obj.ptr))
 end

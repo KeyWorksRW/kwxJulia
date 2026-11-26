@@ -7,6 +7,26 @@ function wxSVGAttributes()
     return obj
 end
 
+function role!(obj::wxSVGAttributes, role::AbstractString)
+    role_ws = wxString(role)
+    try
+        KwxFFI.wxSVGAttributes_Role(obj.ptr, role_ws.ptr)
+    finally
+        Base.delete!(role_ws)
+    end
+    nothing
+end
+
+function aria_label!(obj::wxSVGAttributes, label::AbstractString)
+    label_ws = wxString(label)
+    try
+        KwxFFI.wxSVGAttributes_AriaLabel(obj.ptr, label_ws.ptr)
+    finally
+        Base.delete!(label_ws)
+    end
+    nothing
+end
+
 function Base.delete!(obj::wxSVGAttributes)
     KwxFFI.wxSVGAttributes_Delete(obj.ptr)
     obj.ptr = C_NULL
@@ -162,5 +182,70 @@ end
 
 function is_empty(obj::wxSVGAttributes)
     return KwxFFI.wxSVGAttributes_IsEmpty(obj.ptr) != 0
+end
+
+function aria_described_by!(obj::wxSVGAttributes, id::AbstractString)
+    id_ws = wxString(id)
+    try
+        KwxFFI.wxSVGAttributes_AriaDescribedBy(obj.ptr, id_ws.ptr)
+    finally
+        Base.delete!(id_ws)
+    end
+    nothing
+end
+
+function aria_details!(obj::wxSVGAttributes, id::AbstractString)
+    id_ws = wxString(id)
+    try
+        KwxFFI.wxSVGAttributes_AriaDetails(obj.ptr, id_ws.ptr)
+    finally
+        Base.delete!(id_ws)
+    end
+    nothing
+end
+
+function aria_hidden!(obj::wxSVGAttributes, hidden::Bool)
+    KwxFFI.wxSVGAttributes_AriaHidden(obj.ptr, Cint(hidden))
+    nothing
+end
+
+function aria_labelled_by!(obj::wxSVGAttributes, id::AbstractString)
+    id_ws = wxString(id)
+    try
+        KwxFFI.wxSVGAttributes_AriaLabelledBy(obj.ptr, id_ws.ptr)
+    finally
+        Base.delete!(id_ws)
+    end
+    nothing
+end
+
+function aria_role_description!(obj::wxSVGAttributes, desc::AbstractString)
+    desc_ws = wxString(desc)
+    try
+        KwxFFI.wxSVGAttributes_AriaRoleDescription(obj.ptr, desc_ws.ptr)
+    finally
+        Base.delete!(desc_ws)
+    end
+    nothing
+end
+
+function class!(obj::wxSVGAttributes, className::AbstractString)
+    className_ws = wxString(className)
+    try
+        KwxFFI.wxSVGAttributes_Class(obj.ptr, className_ws.ptr)
+    finally
+        Base.delete!(className_ws)
+    end
+    nothing
+end
+
+function id!(obj::wxSVGAttributes, id::AbstractString)
+    id_ws = wxString(id)
+    try
+        KwxFFI.wxSVGAttributes_Id(obj.ptr, id_ws.ptr)
+    finally
+        Base.delete!(id_ws)
+    end
+    nothing
 end
 

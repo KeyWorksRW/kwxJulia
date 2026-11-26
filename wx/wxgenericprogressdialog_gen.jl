@@ -47,3 +47,28 @@ function Base.delete!(obj::wxGenericProgressDialog)
     nothing
 end
 
+function get_message(obj::wxGenericProgressDialog)
+    return _wx_take_cstring(KwxFFI.wxGenericProgressDialog_GetMessage(obj.ptr))
+end
+
+function get_range(obj::wxGenericProgressDialog)
+    return Int(KwxFFI.wxGenericProgressDialog_GetRange(obj.ptr))
+end
+
+function get_value(obj::wxGenericProgressDialog)
+    return Int(KwxFFI.wxGenericProgressDialog_GetValue(obj.ptr))
+end
+
+function set_range!(obj::wxGenericProgressDialog, maximum::Integer)
+    KwxFFI.wxGenericProgressDialog_SetRange(obj.ptr, Cint(maximum))
+    nothing
+end
+
+function was_cancelled(obj::wxGenericProgressDialog)
+    return KwxFFI.wxGenericProgressDialog_WasCancelled(obj.ptr) != 0
+end
+
+function was_skipped(obj::wxGenericProgressDialog)
+    return KwxFFI.wxGenericProgressDialog_WasSkipped(obj.ptr) != 0
+end
+

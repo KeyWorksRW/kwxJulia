@@ -54,3 +54,7 @@ function Base.delete!(obj::wxGenericDirDialog)
     nothing
 end
 
+function get_input_ctrl(obj::wxGenericDirDialog)
+    return _wx_wrap(wxTextCtrl, KwxFFI.wxGenericDirDialog_GetInputCtrl(obj.ptr))
+end
+

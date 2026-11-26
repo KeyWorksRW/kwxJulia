@@ -13,3 +13,7 @@ function Base.delete!(obj::wxMemoryInputStream)
     nothing
 end
 
+function get_input_stream_buffer(obj::wxMemoryInputStream)
+    return _wx_wrap(wxStreamBuffer, KwxFFI.wxMemoryInputStream_GetInputStreamBuffer(obj.ptr))
+end
+

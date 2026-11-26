@@ -7,6 +7,13 @@ function wxSize(width::Integer, height::Integer)
     return obj
 end
 
+function wxSize()
+    ptr = KwxFFI.wxSize_CreateDefault()
+    ptr == C_NULL && error("Failed to create wxSize")
+    obj = wxSize(ptr)
+    return obj
+end
+
 function inc_by!(obj::wxSize, dx::Integer, dy::Integer)
     KwxFFI.wxSize_IncBy(obj.ptr, Cint(dx), Cint(dy))
     nothing
@@ -47,6 +54,38 @@ end
 
 function set_width!(obj::wxSize, width::Integer)
     KwxFFI.wxSize_SetWidth(obj.ptr, Cint(width))
+    nothing
+end
+
+function dec_by!(obj::wxSize, delta_x::Integer, delta_y::Integer)
+    KwxFFI.wxSize_DecBy(obj.ptr, Cint(delta_x), Cint(delta_y))
+    nothing
+end
+
+function dec_by_amount!(obj::wxSize, amount::Integer)
+    KwxFFI.wxSize_DecByAmount(obj.ptr, Cint(amount))
+    nothing
+end
+
+function get_x(obj::wxSize)
+    return Int(KwxFFI.wxSize_GetX(obj.ptr))
+end
+
+function get_y(obj::wxSize)
+    return Int(KwxFFI.wxSize_GetY(obj.ptr))
+end
+
+function inc_by_amount!(obj::wxSize, amount::Integer)
+    KwxFFI.wxSize_IncByAmount(obj.ptr, Cint(amount))
+    nothing
+end
+
+function is_empty(obj::wxSize)
+    return KwxFFI.wxSize_IsEmpty(obj.ptr) != 0
+end
+
+function set!(obj::wxSize, new_x::Integer, new_y::Integer)
+    KwxFFI.wxSize_Set(obj.ptr, Cint(new_x), Cint(new_y))
     nothing
 end
 

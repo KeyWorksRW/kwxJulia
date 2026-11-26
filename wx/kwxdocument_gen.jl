@@ -111,6 +111,16 @@ function set_on_open_document_result!(obj::kwxDocument, result::Bool)
     nothing
 end
 
+function set_on_load_object_with_data!(obj::kwxDocument, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    KwxFFI.kwxDocument_SetOnLoadObjectWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
+function set_on_save_object_with_data!(obj::kwxDocument, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    KwxFFI.kwxDocument_SetOnSaveObjectWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
 function on_create_base(obj::kwxDocument, path::AbstractString, flags::Integer)
     path_ws = wxString(path)
     _result = try

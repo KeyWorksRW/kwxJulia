@@ -42,6 +42,10 @@ function get_value(obj::wxCheckBox)
     return KwxFFI.wxCheckBox_GetValue(obj.ptr) != 0
 end
 
+function is_checked(obj::wxCheckBox)
+    return KwxFFI.wxCheckBox_IsChecked(obj.ptr) != 0
+end
+
 function set_value!(obj::wxCheckBox, value::Bool)
     KwxFFI.wxCheckBox_SetValue(obj.ptr, Cint(value))
     nothing

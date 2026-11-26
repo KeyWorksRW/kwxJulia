@@ -85,3 +85,17 @@ function set_sash_visible!(obj::wxSashWindowBase, edge::Integer, sash::Bool)
     nothing
 end
 
+function sash_hit_test(obj::wxSashWindowBase, x::Integer, y::Integer, tolerance::Integer)
+    return Int(KwxFFI.wxSashWindow_SashHitTest(obj.ptr, Cint(x), Cint(y), Cint(tolerance)))
+end
+
+function size_windows!(obj::wxSashWindowBase)
+    KwxFFI.wxSashWindow_SizeWindows(obj.ptr)
+    nothing
+end
+
+function init_colours!(obj::wxSashWindowBase)
+    KwxFFI.wxSashWindow_InitColours(obj.ptr)
+    nothing
+end
+

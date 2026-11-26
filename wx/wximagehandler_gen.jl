@@ -83,3 +83,7 @@ function save_file(obj::wxImageHandlerBase, image::Union{wxImage, Nothing}, stre
     return KwxFFI.wxImageHandler_SaveFile(obj.ptr, image_ptr, stream_ptr, Cint(verbose)) != 0
 end
 
+function get_alt_extensions(obj::wxImageHandlerBase)
+    return _wx_wrap(wxArrayString, KwxFFI.wxImageHandler_GetAltExtensions(obj.ptr))
+end
+

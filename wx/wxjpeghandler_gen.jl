@@ -7,3 +7,7 @@ function wxJPEGHandler()
     return obj
 end
 
+function wxJPEGHandler_GetLibraryVersionInfo()
+    return _wx_wrap(wxVersionInfo, KwxFFI.wxJPEGHandler_GetLibraryVersionInfo(); owned = true)
+end
+

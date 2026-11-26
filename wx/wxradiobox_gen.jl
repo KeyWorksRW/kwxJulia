@@ -14,6 +14,102 @@ function wxRadioBox(parent::Union{wxWindow, Nothing}, id::Integer, text::Abstrac
     return obj
 end
 
+function get_count(obj::wxRadioBox)
+    return KwxFFI.wxItemContainerImmutable_GetCount(obj.ptr)
+end
+
+function is_empty(obj::wxRadioBox)
+    return KwxFFI.wxItemContainerImmutable_IsEmpty(obj.ptr) != 0
+end
+
+function get_string(obj::wxRadioBox, n::Integer)
+    return _wx_take_cstring(KwxFFI.wxItemContainerImmutable_GetString(obj.ptr, Cuint(n)))
+end
+
+function get_strings(obj::wxRadioBox)
+    return _wx_wrap(wxArrayString, KwxFFI.wxItemContainerImmutable_GetStrings(obj.ptr); owned = true)
+end
+
+function set_string!(obj::wxRadioBox, n::Integer, text::AbstractString)
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxItemContainerImmutable_SetString(obj.ptr, Cuint(n), text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function find_string(obj::wxRadioBox, text::AbstractString, caseSensitive::Bool)
+    text_ws = wxString(text)
+    _result = try
+        Int(KwxFFI.wxItemContainerImmutable_FindString(obj.ptr, text_ws.ptr, Cint(caseSensitive)))
+    finally
+        Base.delete!(text_ws)
+    end
+    return _result
+end
+
+function get_selection(obj::wxRadioBox)
+    return Int(KwxFFI.wxItemContainerImmutable_GetSelection(obj.ptr))
+end
+
+function set_selection!(obj::wxRadioBox, n::Integer)
+    KwxFFI.wxItemContainerImmutable_SetSelection(obj.ptr, Cint(n))
+    nothing
+end
+
+function set_string_selection(obj::wxRadioBox, text::AbstractString)
+    text_ws = wxString(text)
+    _result = try
+        KwxFFI.wxItemContainerImmutable_SetStringSelection(obj.ptr, text_ws.ptr) != 0
+    finally
+        Base.delete!(text_ws)
+    end
+    return _result
+end
+
+function get_string_selection(obj::wxRadioBox)
+    return _wx_take_cstring(KwxFFI.wxItemContainerImmutable_GetStringSelection(obj.ptr))
+end
+
+function select!(obj::wxRadioBox, n::Integer)
+    KwxFFI.wxItemContainerImmutable_Select(obj.ptr, Cint(n))
+    nothing
+end
+
+function get_item_help_text(obj::wxRadioBox, n::Integer)
+    return _wx_take_cstring(KwxFFI.wxRadioBox_GetItemHelpText(obj.ptr, Cuint(n)))
+end
+
+function get_item_tool_tip(obj::wxRadioBox, item::Integer)
+    return _wx_wrap(wxToolTip, KwxFFI.wxRadioBox_GetItemToolTip(obj.ptr, Cuint(item)))
+end
+
+function has_tool_tips(obj::wxRadioBox)
+    return KwxFFI.wxRadioBox_HasToolTips(obj.ptr) != 0
+end
+
+function set_item_help_text!(obj::wxRadioBox, n::Integer, helpText::AbstractString)
+    helpText_ws = wxString(helpText)
+    try
+        KwxFFI.wxRadioBox_SetItemHelpText(obj.ptr, Cuint(n), helpText_ws.ptr)
+    finally
+        Base.delete!(helpText_ws)
+    end
+    nothing
+end
+
+function set_item_tool_tip!(obj::wxRadioBox, item::Integer, text::AbstractString)
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxRadioBox_SetItemToolTip(obj.ptr, Cuint(item), text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
 function enable(obj::wxRadioBox, n::Integer, enable::Bool)
     return KwxFFI.wxRadioBox_Enable(obj.ptr, Cuint(n), Cint(enable)) != 0
 end
@@ -45,14 +141,6 @@ function get_number_of_rows_or_cols(obj::wxRadioBox)
     return Int(KwxFFI.wxRadioBox_GetNumberOfRowsOrCols(obj.ptr))
 end
 
-function get_selection(obj::wxRadioBox)
-    return Int(KwxFFI.wxRadioBox_GetSelection(obj.ptr))
-end
-
-function get_string_selection(obj::wxRadioBox)
-    return _wx_take_wxstring(KwxFFI.wxRadioBox_GetStringSelection(obj.ptr))
-end
-
 function number(obj::wxRadioBox)
     return Int(KwxFFI.wxRadioBox_Number(obj.ptr))
 end
@@ -69,11 +157,6 @@ end
 
 function set_number_of_rows_or_cols!(obj::wxRadioBox, count::Integer)
     KwxFFI.wxRadioBox_SetNumberOfRowsOrCols(obj.ptr, Cint(count))
-    nothing
-end
-
-function set_selection!(obj::wxRadioBox, selection::Integer)
-    KwxFFI.wxRadioBox_SetSelection(obj.ptr, Cint(selection))
     nothing
 end
 
@@ -106,9 +189,5 @@ end
 
 function is_item_shown(obj::wxRadioBox, item::Integer)
     return KwxFFI.wxRadioBox_IsItemShown(obj.ptr, Cint(item)) != 0
-end
-
-function get_count(obj::wxRadioBox)
-    return Int(KwxFFI.wxRadioBox_GetCount(obj.ptr))
 end
 

@@ -229,3 +229,23 @@ function get_alignment(obj::wxAuiToolBarItem)
     return Int(KwxFFI.wxAuiToolBarItem_GetAlignment(obj.ptr))
 end
 
+function can_be_toggled(obj::wxAuiToolBarItem)
+    return KwxFFI.wxAuiToolBarItem_CanBeToggled(obj.ptr) != 0
+end
+
+function get_bitmap_bundle(obj::wxAuiToolBarItem)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxAuiToolBarItem_GetBitmapBundle(obj.ptr))
+end
+
+function get_disabled_bitmap_bundle(obj::wxAuiToolBarItem)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxAuiToolBarItem_GetDisabledBitmapBundle(obj.ptr))
+end
+
+function get_hover_bitmap_bundle(obj::wxAuiToolBarItem)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxAuiToolBarItem_GetHoverBitmapBundle(obj.ptr))
+end
+
+function get_client_data(obj::wxAuiToolBarItem)
+    return _wx_ref(wxObject, KwxFFI.wxAuiToolBarItem_GetClientData(obj.ptr))
+end
+

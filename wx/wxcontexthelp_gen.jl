@@ -8,6 +8,15 @@ function wxContextHelp(win::Union{wxWindow, Nothing}, beginHelp::Bool)
     return obj
 end
 
+function event_loop(obj::wxContextHelp)
+    return KwxFFI.wxContextHelp_EventLoop(obj.ptr) != 0
+end
+
+function set_status!(obj::wxContextHelp, status::Bool)
+    KwxFFI.wxContextHelp_SetStatus(obj.ptr, Cint(status))
+    nothing
+end
+
 function begin_context_help(obj::wxContextHelp, win::Union{wxWindow, Nothing})
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return KwxFFI.wxContextHelp_BeginContextHelp(obj.ptr, win_ptr) != 0

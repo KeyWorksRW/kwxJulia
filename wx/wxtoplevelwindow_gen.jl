@@ -20,6 +20,20 @@ function wxTopLevelWindow_GetDefaultSize()
     return _wx_wrap(wxSize, KwxFFI.wxTopLevelWindow_GetDefaultSize(); owned = true)
 end
 
+function get_tmp_default_item(obj::wxTopLevelWindow)
+    return _wx_ref(wxWindow, KwxFFI.wxTopLevelWindow_GetTmpDefaultItem(obj.ptr))
+end
+
+function is_visible(obj::wxTopLevelWindow)
+    return KwxFFI.wxTopLevelWindow_IsVisible(obj.ptr) != 0
+end
+
+function get_rect_for_top_level_children!(obj::wxTopLevelWindow, rect::Union{wxRect, Nothing})
+    rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
+    KwxFFI.wxTopLevelWindow_GetRectForTopLevelChildren(obj.ptr, rect_ptr)
+    nothing
+end
+
 function enable_close_button(obj::wxTopLevelWindow, enable::Bool)
     return KwxFFI.wxTopLevelWindow_EnableCloseButton(obj.ptr, Cint(enable)) != 0
 end

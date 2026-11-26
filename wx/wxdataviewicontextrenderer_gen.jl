@@ -14,3 +14,7 @@ function wxDataViewIconTextRenderer(variantType::AbstractString, mode::Integer, 
     return obj
 end
 
+function wxDataViewIconTextRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewIconTextRenderer_GetDefaultType())
+end
+

@@ -24,3 +24,21 @@ function write_string!(obj::wxTextOutputStream, txt::AbstractString)
     nothing
 end
 
+function flush!(obj::wxTextOutputStream)
+    KwxFFI.wxTextOutputStream_Flush(obj.ptr)
+    nothing
+end
+
+function get_mode(obj::wxTextOutputStream)
+    return Int(KwxFFI.wxTextOutputStream_GetMode(obj.ptr))
+end
+
+function get_output_stream(obj::wxTextOutputStream)
+    return _wx_wrap(wxOutputStream, KwxFFI.wxTextOutputStream_GetOutputStream(obj.ptr))
+end
+
+function write_double!(obj::wxTextOutputStream, value::Float64)
+    KwxFFI.wxTextOutputStream_WriteDouble(obj.ptr, Cdouble(value))
+    nothing
+end
+

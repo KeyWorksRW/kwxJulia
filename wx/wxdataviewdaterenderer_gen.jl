@@ -7,3 +7,7 @@ function wxDataViewDateRenderer(variantType::AbstractString, mode::Integer, alig
     return obj
 end
 
+function wxDataViewDateRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewDateRenderer_GetDefaultType())
+end
+

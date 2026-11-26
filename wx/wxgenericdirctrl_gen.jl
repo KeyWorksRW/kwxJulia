@@ -49,7 +49,7 @@ function get_file_path(obj::wxGenericDirCtrl)
     return _wx_take_wxstring(KwxFFI.wxGenericDirCtrl_GetFilePath(obj.ptr))
 end
 
-function get_file_paths!(obj::wxGenericDirCtrl, paths::Union{wxArrayString, Nothing})
+function get_file_paths!(obj::wxGenericDirCtrl, paths::Union{wxArrayStringBase, Nothing})
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     KwxFFI.wxGenericDirCtrl_GetFilePaths(obj.ptr, paths_ptr)
     nothing
@@ -71,7 +71,7 @@ function get_path(obj::wxGenericDirCtrl)
     return _wx_take_wxstring(KwxFFI.wxGenericDirCtrl_GetPath(obj.ptr))
 end
 
-function get_paths!(obj::wxGenericDirCtrl, paths::Union{wxArrayString, Nothing})
+function get_paths!(obj::wxGenericDirCtrl, paths::Union{wxArrayStringBase, Nothing})
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     KwxFFI.wxGenericDirCtrl_GetPaths(obj.ptr, paths_ptr)
     nothing
@@ -96,7 +96,7 @@ function select_path!(obj::wxGenericDirCtrl, path::AbstractString, select::Bool)
     nothing
 end
 
-function select_paths!(obj::wxGenericDirCtrl, paths::Union{wxArrayString, Nothing})
+function select_paths!(obj::wxGenericDirCtrl, paths::Union{wxArrayStringBase, Nothing})
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     KwxFFI.wxGenericDirCtrl_SelectPaths(obj.ptr, paths_ptr)
     nothing
@@ -150,5 +150,23 @@ end
 function get_path_for_item(obj::wxGenericDirCtrl, item::Union{wxTreeItemId, Nothing})
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_take_wxstring(KwxFFI.wxGenericDirCtrl_GetPathForItem(obj.ptr, item_ptr))
+end
+
+function get_root_id(obj::wxGenericDirCtrl)
+    return _wx_wrap(wxTreeItemId, KwxFFI.wxGenericDirCtrl_GetRootId(obj.ptr); owned = true)
+end
+
+function get_show_hidden(obj::wxGenericDirCtrl)
+    return KwxFFI.wxGenericDirCtrl_GetShowHidden(obj.ptr) != 0
+end
+
+function init!(obj::wxGenericDirCtrl)
+    KwxFFI.wxGenericDirCtrl_Init(obj.ptr)
+    nothing
+end
+
+function setup_sections!(obj::wxGenericDirCtrl)
+    KwxFFI.wxGenericDirCtrl_SetupSections(obj.ptr)
+    nothing
 end
 

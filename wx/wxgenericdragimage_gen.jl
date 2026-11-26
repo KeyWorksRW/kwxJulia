@@ -23,3 +23,15 @@ function update_backing_from_window(obj::wxGenericDragImage, windowDC::Union{wxD
     return KwxFFI.wxGenericDragImage_UpdateBackingFromWindow(obj.ptr, windowDC_ptr, destDC_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(xdest), Cint(ydest), Cint(destWidth), Cint(destHeight)) != 0
 end
 
+function end_drag(obj::wxGenericDragImage)
+    return KwxFFI.wxGenericDragImage_EndDrag(obj.ptr) != 0
+end
+
+function hide(obj::wxGenericDragImage)
+    return KwxFFI.wxGenericDragImage_Hide(obj.ptr) != 0
+end
+
+function Base.show(obj::wxGenericDragImage)
+    return KwxFFI.wxGenericDragImage_Show(obj.ptr) != 0
+end
+

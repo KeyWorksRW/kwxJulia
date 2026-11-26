@@ -12,3 +12,7 @@ function wxDataViewProgressRenderer(label::AbstractString, variantType::Abstract
     return obj
 end
 
+function wxDataViewProgressRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewProgressRenderer_GetDefaultType())
+end
+

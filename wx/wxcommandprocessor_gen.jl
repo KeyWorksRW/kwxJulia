@@ -51,8 +51,9 @@ function set_menu_strings!(obj::wxCommandProcessor)
     nothing
 end
 
-function submit(obj::wxCommandProcessor, command::Ptr{Cvoid}, storeIt::Integer)
-    return Int(KwxFFI.wxCommandProcessor_Submit(obj.ptr, command, Cint(storeIt)))
+function submit(obj::wxCommandProcessor, command::Union{wxCommandBase, Nothing}, storeIt::Integer)
+    command_ptr = isnothing(command) ? C_NULL : command.ptr
+    return Int(KwxFFI.wxCommandProcessor_Submit(obj.ptr, command_ptr, Cint(storeIt)))
 end
 
 function undo(obj::wxCommandProcessor)

@@ -37,6 +37,6 @@ function set_failure_message!(obj::wxPGValidationInfo, message::AbstractString)
 end
 
 function get_value(obj::wxPGValidationInfo)
-    return _wx_wrap(wxVariant, KwxFFI.wxPGValidationInfo_GetValue(obj.ptr))
+    return _wx_wrap(wxVariant, KwxFFI.wxPGValidationInfo_GetValue(obj.ptr); owned = true)
 end
 

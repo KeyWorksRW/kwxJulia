@@ -7,6 +7,10 @@ function wxStopWatch()
     return obj
 end
 
+function time_in_micro(obj::wxStopWatch)
+    return Int64(KwxFFI.wxStopWatch_TimeInMicro(obj.ptr))
+end
+
 function Base.delete!(obj::wxStopWatch)
     KwxFFI.wxStopWatch_Delete(obj.ptr)
     obj.ptr = C_NULL

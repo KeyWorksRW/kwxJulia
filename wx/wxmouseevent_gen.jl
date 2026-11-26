@@ -177,3 +177,102 @@ function shift_down(obj::wxMouseEvent)
     return KwxFFI.wxMouseEvent_ShiftDown(obj.ptr) != 0
 end
 
+function get_position_long!(obj::wxMouseEvent, x::Ref{Clong}, y::Ref{Clong})
+    GC.@preserve x y KwxFFI.wxMouseEvent_GetPositionLong(obj.ptr, Base.unsafe_convert(Ptr{Clong}, x), Base.unsafe_convert(Ptr{Clong}, y))
+    nothing
+end
+
+function cmd_down(obj::wxMouseEvent)
+    return KwxFFI.wxMouseEvent_CmdDown(obj.ptr) != 0
+end
+
+function get_click_count(obj::wxMouseEvent)
+    return Int(KwxFFI.wxMouseEvent_GetClickCount(obj.ptr))
+end
+
+function get_columns_per_action(obj::wxMouseEvent)
+    return Int(KwxFFI.wxMouseEvent_GetColumnsPerAction(obj.ptr))
+end
+
+function get_lines_per_action(obj::wxMouseEvent)
+    return Int(KwxFFI.wxMouseEvent_GetLinesPerAction(obj.ptr))
+end
+
+function get_magnification(obj::wxMouseEvent)
+    return Float32(KwxFFI.wxMouseEvent_GetMagnification(obj.ptr))
+end
+
+function has_any_modifiers(obj::wxMouseEvent)
+    return KwxFFI.wxMouseEvent_HasAnyModifiers(obj.ptr) != 0
+end
+
+function has_modifiers(obj::wxMouseEvent)
+    return KwxFFI.wxMouseEvent_HasModifiers(obj.ptr) != 0
+end
+
+function is_page_scroll(obj::wxMouseEvent)
+    return KwxFFI.wxMouseEvent_IsPageScroll(obj.ptr) != 0
+end
+
+function is_synthesized(obj::wxMouseEvent)
+    return KwxFFI.wxMouseEvent_IsSynthesized(obj.ptr) != 0
+end
+
+function magnify(obj::wxMouseEvent)
+    return KwxFFI.wxMouseEvent_Magnify(obj.ptr) != 0
+end
+
+function raw_control_down(obj::wxMouseEvent)
+    return KwxFFI.wxMouseEvent_RawControlDown(obj.ptr) != 0
+end
+
+function set_alt_down!(obj::wxMouseEvent, down::Bool)
+    KwxFFI.wxMouseEvent_SetAltDown(obj.ptr, Cint(down))
+    nothing
+end
+
+function set_aux1down!(obj::wxMouseEvent, down::Bool)
+    KwxFFI.wxMouseEvent_SetAux1Down(obj.ptr, Cint(down))
+    nothing
+end
+
+function set_aux2down!(obj::wxMouseEvent, down::Bool)
+    KwxFFI.wxMouseEvent_SetAux2Down(obj.ptr, Cint(down))
+    nothing
+end
+
+function set_control_down!(obj::wxMouseEvent, down::Bool)
+    KwxFFI.wxMouseEvent_SetControlDown(obj.ptr, Cint(down))
+    nothing
+end
+
+function set_left_down!(obj::wxMouseEvent, down::Bool)
+    KwxFFI.wxMouseEvent_SetLeftDown(obj.ptr, Cint(down))
+    nothing
+end
+
+function set_meta_down!(obj::wxMouseEvent, down::Bool)
+    KwxFFI.wxMouseEvent_SetMetaDown(obj.ptr, Cint(down))
+    nothing
+end
+
+function set_middle_down!(obj::wxMouseEvent, down::Bool)
+    KwxFFI.wxMouseEvent_SetMiddleDown(obj.ptr, Cint(down))
+    nothing
+end
+
+function set_raw_control_down!(obj::wxMouseEvent, down::Bool)
+    KwxFFI.wxMouseEvent_SetRawControlDown(obj.ptr, Cint(down))
+    nothing
+end
+
+function set_right_down!(obj::wxMouseEvent, down::Bool)
+    KwxFFI.wxMouseEvent_SetRightDown(obj.ptr, Cint(down))
+    nothing
+end
+
+function set_shift_down!(obj::wxMouseEvent, down::Bool)
+    KwxFFI.wxMouseEvent_SetShiftDown(obj.ptr, Cint(down))
+    nothing
+end
+

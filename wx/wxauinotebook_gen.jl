@@ -333,3 +333,12 @@ function find_tab_index(obj::wxAuiNotebookBase, page::Union{wxWindow, Nothing})
     return Int(KwxFFI.wxAuiNotebook_FindTabIndex(obj.ptr, page_ptr))
 end
 
+function get_aui_manager(obj::wxAuiNotebookBase)
+    return _wx_wrap(wxAuiManager, KwxFFI.wxAuiNotebook_GetAuiManager(obj.ptr))
+end
+
+function set_focus_ignoring_children!(obj::wxAuiNotebookBase)
+    KwxFFI.wxAuiNotebook_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+

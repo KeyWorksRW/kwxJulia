@@ -89,3 +89,15 @@ function set_style!(obj::wxBrush, style::Integer)
     nothing
 end
 
+function is_hatch(obj::wxBrush)
+    return KwxFFI.wxBrush_IsHatch(obj.ptr) != 0
+end
+
+function is_transparent(obj::wxBrush)
+    return KwxFFI.wxBrush_IsTransparent(obj.ptr) != 0
+end
+
+function is_non_transparent(obj::wxBrush)
+    return KwxFFI.wxBrush_IsNonTransparent(obj.ptr) != 0
+end
+

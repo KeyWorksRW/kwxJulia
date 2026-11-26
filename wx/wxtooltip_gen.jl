@@ -55,3 +55,13 @@ function set_tip!(obj::wxToolTip, tip::AbstractString)
     nothing
 end
 
+function wxToolTip_SetDarkOrLightMode()
+    KwxFFI.wxToolTip_SetDarkOrLightMode()
+    nothing
+end
+
+function wxToolTip_UpdateVisibility()
+    KwxFFI.wxToolTip_UpdateVisibility()
+    nothing
+end
+

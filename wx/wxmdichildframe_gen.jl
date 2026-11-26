@@ -23,3 +23,7 @@ function get_mdi_parent(obj::wxMDIChildFrameBase)
     return _wx_wrap(wxMDIParentFrame, KwxFFI.wxMDIChildFrame_GetMDIParent(obj.ptr))
 end
 
+function get_mdi_parent_frame(obj::wxMDIChildFrameBase)
+    return _wx_wrap(wxMDIParentFrame, KwxFFI.wxMDIChildFrame_GetMDIParentFrame(obj.ptr))
+end
+

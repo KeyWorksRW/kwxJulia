@@ -89,3 +89,46 @@ function set_on_exit!(obj::wxThread, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function get_kind(obj::wxThread)
+    return Int(KwxFFI.wxThread_GetKind(obj.ptr))
+end
+
+function is_detached(obj::wxThread)
+    return KwxFFI.wxThread_IsDetached(obj.ptr) != 0
+end
+
+function kill(obj::wxThread)
+    return Int(KwxFFI.wxThread_Kill(obj.ptr))
+end
+
+function msw_get_handle(obj::wxThread)
+    return KwxFFI.wxThread_MSWGetHandle(obj.ptr)
+end
+
+function wxThread_IsMain()
+    return KwxFFI.wxThread_IsMain() != 0
+end
+
+function wxThread_SetConcurrency(level::Integer)
+    return KwxFFI.wxThread_SetConcurrency(Csize_t(level)) != 0
+end
+
+function wxThread_SetNameForCurrent(name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        KwxFFI.wxThread_SetNameForCurrent(name_ws.ptr) != 0
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function wxThread_This()
+    return _wx_wrap(wxThread, KwxFFI.wxThread_This())
+end
+
+function wxThread_Yield()
+    KwxFFI.wxThread_Yield()
+    nothing
+end
+

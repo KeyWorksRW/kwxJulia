@@ -14,15 +14,13 @@ function wxOwnerDrawnComboBox(parent::Union{wxWindow, Nothing}, id::Integer, val
     return obj
 end
 
-function wxOwnerDrawnComboBox(parent::Union{wxWindow, Nothing}, id::Integer, value::AbstractString, x::Integer, y::Integer, width::Integer, height::Integer, count::Integer, choices::AbstractString, style::Integer)
+function wxOwnerDrawnComboBox(parent::Union{wxWindow, Nothing}, id::Integer, value::AbstractString, x::Integer, y::Integer, width::Integer, height::Integer, count::Integer, choices::Ptr{Cvoid}, style::Integer)
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     value_ws = wxString(value)
-    choices_ws = wxString(choices)
     ptr = try
-        KwxFFI.wxOwnerDrawnComboBox_CreateWithChoices(parent_ptr, Cint(id), value_ws.ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(count), choices_ws.ptr, Clong(style))
+        KwxFFI.wxOwnerDrawnComboBox_CreateWithChoices(parent_ptr, Cint(id), value_ws.ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(count), choices, Clong(style))
     finally
         Base.delete!(value_ws)
-        Base.delete!(choices_ws)
     end
     ptr == C_NULL && error("Failed to create wxOwnerDrawnComboBox")
     obj = wxOwnerDrawnComboBox(ptr, Any[], Any[])
@@ -146,5 +144,17 @@ function set_string_selection!(obj::wxOwnerDrawnComboBoxBase, str::AbstractStrin
         Base.delete!(str_ws)
     end
     nothing
+end
+
+function get_widest_item(obj::wxOwnerDrawnComboBoxBase)
+    return Int(KwxFFI.wxOwnerDrawnComboBox_GetWidestItem(obj.ptr))
+end
+
+function get_widest_item_width(obj::wxOwnerDrawnComboBoxBase)
+    return Int(KwxFFI.wxOwnerDrawnComboBox_GetWidestItemWidth(obj.ptr))
+end
+
+function is_sorted(obj::wxOwnerDrawnComboBoxBase)
+    return KwxFFI.wxOwnerDrawnComboBox_IsSorted(obj.ptr) != 0
 end
 

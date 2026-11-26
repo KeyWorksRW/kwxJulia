@@ -238,7 +238,7 @@ function auto_complete(obj::wxSearchCtrl, count::Integer, items::Ptr{Cvoid})
     return KwxFFI.wxTextEntry_AutoComplete(obj.ptr, Cint(count), items) != 0
 end
 
-function auto_complete_strings(obj::wxSearchCtrl, items::Union{wxArrayString, Nothing})
+function auto_complete_strings(obj::wxSearchCtrl, items::Union{wxArrayStringBase, Nothing})
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxTextEntry_AutoCompleteStrings(obj.ptr, items_ptr) != 0
 end

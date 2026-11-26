@@ -12,3 +12,7 @@ function is_popup(obj::wxMenuEvent)
     return KwxFFI.wxMenuEvent_IsPopup(obj.ptr) != 0
 end
 
+function get_menu_item(obj::wxMenuEvent)
+    return _wx_wrap(wxMenuItem, KwxFFI.wxMenuEvent_GetMenuItem(obj.ptr))
+end
+

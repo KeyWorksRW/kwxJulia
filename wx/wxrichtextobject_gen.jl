@@ -108,3 +108,139 @@ function Base.delete!(obj::wxRichTextObjectBase)
     nothing
 end
 
+function clone(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxRichTextObject, KwxFFI.wxRichTextObject_Clone(obj.ptr); owned = true)
+end
+
+function get_buffer(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxRichTextBuffer, KwxFFI.wxRichTextObject_GetBuffer(obj.ptr))
+end
+
+function get_descent(obj::wxRichTextObjectBase)
+    return Int(KwxFFI.wxRichTextObject_GetDescent(obj.ptr))
+end
+
+function set_descent!(obj::wxRichTextObjectBase, descent::Integer)
+    KwxFFI.wxRichTextObject_SetDescent(obj.ptr, Cint(descent))
+    nothing
+end
+
+function get_own_range(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxRichTextRange, KwxFFI.wxRichTextObject_GetOwnRange(obj.ptr))
+end
+
+function get_own_range_if_top_level(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxRichTextRange, KwxFFI.wxRichTextObject_GetOwnRangeIfTopLevel(obj.ptr); owned = true)
+end
+
+function wxRichTextObject_ConvertPixelsToTenthsMM(ppi::Integer, pixels::Integer, scale::Float64)
+    return Int(KwxFFI.wxRichTextObject_ConvertPixelsToTenthsMM(Cint(ppi), Cint(pixels), Cdouble(scale)))
+end
+
+function wxRichTextObject_ConvertTenthsMMToPixels(ppi::Integer, units::Integer, scale::Float64)
+    return Int(KwxFFI.wxRichTextObject_ConvertTenthsMMToPixels(Cint(ppi), Cint(units), Cdouble(scale)))
+end
+
+function accepts_focus(obj::wxRichTextObjectBase)
+    return KwxFFI.wxRichTextObject_AcceptsFocus(obj.ptr) != 0
+end
+
+function calculate_range!(obj::wxRichTextObjectBase, start::Integer, end_::Ref{Clong})
+    GC.@preserve end_ KwxFFI.wxRichTextObject_CalculateRange(obj.ptr, Clong(start), Base.unsafe_convert(Ptr{Clong}, end_))
+    nothing
+end
+
+function can_edit_properties(obj::wxRichTextObjectBase)
+    return KwxFFI.wxRichTextObject_CanEditProperties(obj.ptr) != 0
+end
+
+function get_absolute_position(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxPoint, KwxFFI.wxRichTextObject_GetAbsolutePosition(obj.ptr); owned = true)
+end
+
+function get_best_size(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxSize, KwxFFI.wxRichTextObject_GetBestSize(obj.ptr); owned = true)
+end
+
+function get_bottom_margin(obj::wxRichTextObjectBase)
+    return Int(KwxFFI.wxRichTextObject_GetBottomMargin(obj.ptr))
+end
+
+function get_cached_size(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxSize, KwxFFI.wxRichTextObject_GetCachedSize(obj.ptr); owned = true)
+end
+
+function get_container(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxRichTextParagraphLayoutBox, KwxFFI.wxRichTextObject_GetContainer(obj.ptr))
+end
+
+function get_float_direction(obj::wxRichTextObjectBase)
+    return Int(KwxFFI.wxRichTextObject_GetFloatDirection(obj.ptr))
+end
+
+function get_left_margin(obj::wxRichTextObjectBase)
+    return Int(KwxFFI.wxRichTextObject_GetLeftMargin(obj.ptr))
+end
+
+function get_max_size(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxSize, KwxFFI.wxRichTextObject_GetMaxSize(obj.ptr); owned = true)
+end
+
+function get_min_size(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxSize, KwxFFI.wxRichTextObject_GetMinSize(obj.ptr); owned = true)
+end
+
+function get_natural_size(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxTextAttrSize, KwxFFI.wxRichTextObject_GetNaturalSize(obj.ptr); owned = true)
+end
+
+function get_parent_container(obj::wxRichTextObjectBase)
+    return _wx_wrap(wxRichTextParagraphLayoutBox, KwxFFI.wxRichTextObject_GetParentContainer(obj.ptr))
+end
+
+function get_properties_menu_label(obj::wxRichTextObjectBase)
+    return _wx_take_cstring(KwxFFI.wxRichTextObject_GetPropertiesMenuLabel(obj.ptr))
+end
+
+function get_right_margin(obj::wxRichTextObjectBase)
+    return Int(KwxFFI.wxRichTextObject_GetRightMargin(obj.ptr))
+end
+
+function get_top_margin(obj::wxRichTextObjectBase)
+    return Int(KwxFFI.wxRichTextObject_GetTopMargin(obj.ptr))
+end
+
+function get_xml_node_name(obj::wxRichTextObjectBase)
+    return _wx_take_wxstring(KwxFFI.wxRichTextObject_GetXMLNodeName(obj.ptr))
+end
+
+function handles_child_selections(obj::wxRichTextObjectBase)
+    return KwxFFI.wxRichTextObject_HandlesChildSelections(obj.ptr) != 0
+end
+
+function is_atomic(obj::wxRichTextObjectBase)
+    return KwxFFI.wxRichTextObject_IsAtomic(obj.ptr) != 0
+end
+
+function is_floatable(obj::wxRichTextObjectBase)
+    return KwxFFI.wxRichTextObject_IsFloatable(obj.ptr) != 0
+end
+
+function is_floating(obj::wxRichTextObjectBase)
+    return KwxFFI.wxRichTextObject_IsFloating(obj.ptr) != 0
+end
+
+function set_margins!(obj::wxRichTextObjectBase, leftMargin::Integer, rightMargin::Integer, topMargin::Integer, bottomMargin::Integer)
+    KwxFFI.wxRichTextObject_SetMargins(obj.ptr, Cint(leftMargin), Cint(rightMargin), Cint(topMargin), Cint(bottomMargin))
+    nothing
+end
+
+function set_margins_ex!(obj::wxRichTextObjectBase, margin::Integer)
+    KwxFFI.wxRichTextObject_SetMarginsEx(obj.ptr, Cint(margin))
+    nothing
+end
+
+function uses_paragraph_attributes(obj::wxRichTextObjectBase)
+    return KwxFFI.wxRichTextObject_UsesParagraphAttributes(obj.ptr) != 0
+end
+

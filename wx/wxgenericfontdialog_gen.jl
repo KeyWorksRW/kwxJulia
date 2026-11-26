@@ -22,3 +22,8 @@ function Base.delete!(obj::wxGenericFontDialog)
     nothing
 end
 
+function initialize_font!(obj::wxGenericFontDialog)
+    KwxFFI.wxGenericFontDialog_InitializeFont(obj.ptr)
+    nothing
+end
+

@@ -14,7 +14,7 @@ function wxMultiChoiceProperty(label::AbstractString, name::AbstractString, coun
     return obj
 end
 
-function wxMultiChoiceProperty(label::AbstractString, name::AbstractString, value::Union{wxArrayString, Nothing})
+function wxMultiChoiceProperty(label::AbstractString, name::AbstractString, value::Union{wxArrayStringBase, Nothing})
     label_ws = wxString(label)
     name_ws = wxString(name)
     value_ptr = isnothing(value) ? C_NULL : value.ptr
@@ -29,7 +29,7 @@ function wxMultiChoiceProperty(label::AbstractString, name::AbstractString, valu
     return obj
 end
 
-function wxMultiChoiceProperty(label::AbstractString, name::AbstractString, choices::Union{wxPGChoices, Nothing}, value::Union{wxArrayString, Nothing})
+function wxMultiChoiceProperty(label::AbstractString, name::AbstractString, choices::Union{wxPGChoices, Nothing}, value::Union{wxArrayStringBase, Nothing})
     label_ws = wxString(label)
     name_ws = wxString(name)
     choices_ptr = isnothing(choices) ? C_NULL : choices.ptr
@@ -49,5 +49,9 @@ function Base.delete!(obj::wxMultiChoiceProperty)
     KwxFFI.wxMultiChoiceProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+function get_value_as_array_int(obj::wxMultiChoiceProperty)
+    return _wx_wrap(wxArrayInt, KwxFFI.wxMultiChoiceProperty_GetValueAsArrayInt(obj.ptr); owned = true)
 end
 

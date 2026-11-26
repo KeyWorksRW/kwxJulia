@@ -12,7 +12,7 @@ function wxMediaCtrl(parent::Ptr{Cvoid}, id::Integer, fileName::AbstractString, 
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxMediaCtrl")
-    obj = wxMediaCtrl(ptr)
+    obj = wxMediaCtrl(ptr, Any[], Any[])
     return obj
 end
 

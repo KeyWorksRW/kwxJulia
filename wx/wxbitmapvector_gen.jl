@@ -24,6 +24,6 @@ function add!(obj::wxBitmapVector, item::Union{wxBitmapBase, Nothing})
 end
 
 function item(obj::wxBitmapVector, index::Integer)
-    return _wx_wrap(wxBitmap, KwxFFI.wxBitmapVector_Item(obj.ptr, Cint(index)))
+    return _wx_wrap(wxBitmap, KwxFFI.wxBitmapVector_Item(obj.ptr, Cint(index)); owned = true)
 end
 

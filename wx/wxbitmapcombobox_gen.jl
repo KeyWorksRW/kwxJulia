@@ -238,7 +238,7 @@ function auto_complete(obj::wxBitmapComboBox, count::Integer, items::Ptr{Cvoid})
     return KwxFFI.wxTextEntry_AutoComplete(obj.ptr, Cint(count), items) != 0
 end
 
-function auto_complete_strings(obj::wxBitmapComboBox, items::Union{wxArrayString, Nothing})
+function auto_complete_strings(obj::wxBitmapComboBox, items::Union{wxArrayStringBase, Nothing})
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxTextEntry_AutoCompleteStrings(obj.ptr, items_ptr) != 0
 end
@@ -290,6 +290,10 @@ end
 
 function has_client_untyped_data(obj::wxBitmapComboBox)
     return KwxFFI.wxItemContainer_HasClientUntypedData(obj.ptr) != 0
+end
+
+function get_strings(obj::wxBitmapComboBox)
+    return _wx_wrap(wxArrayString, KwxFFI.wxItemContainer_GetStrings(obj.ptr); owned = true)
 end
 
 function get_count(obj::wxBitmapComboBox)
@@ -444,7 +448,7 @@ function insert_with_client_data!(obj::wxBitmapComboBox, item::AbstractString, b
 end
 
 function get_item_bitmap(obj::wxBitmapComboBox, index::Integer)
-    return _wx_wrap(wxBitmap, KwxFFI.wxBitmapComboBox_GetItemBitmap(obj.ptr, Cint(index)))
+    return _wx_wrap(wxBitmap, KwxFFI.wxBitmapComboBox_GetItemBitmap(obj.ptr, Cint(index)); owned = true)
 end
 
 function set_item_bitmap!(obj::wxBitmapComboBox, index::Integer, bitmap::Union{wxBitmapBase, Nothing})

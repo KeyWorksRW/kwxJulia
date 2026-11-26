@@ -21,6 +21,24 @@ function should_inherit_colours(obj::wxControl)
     return KwxFFI.wxControl_ShouldInheritColours(obj.ptr) != 0
 end
 
+function wxControl_GetLabelTextOf(label::AbstractString)
+    label_ws = wxString(label)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxControl_GetLabelTextOf(label_ws.ptr))
+    finally
+        Base.delete!(label_ws)
+    end
+    return _result
+end
+
+function get_subcontrols_count(obj::wxControl)
+    return Int(KwxFFI.wxControl_GetSubcontrolsCount(obj.ptr))
+end
+
+function get_subcontrol_at(obj::wxControl, index::Integer)
+    return Int(KwxFFI.wxControl_GetSubcontrolAt(obj.ptr, Cint(index)))
+end
+
 function command!(obj::wxControl, event::Union{wxEvent, Nothing})
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxControl_Command(obj.ptr, event_ptr)
@@ -82,6 +100,10 @@ end
 function get_size_from_text_size!(obj::wxControl, xlen::Integer, ylen::Integer, width::Ref{Int32}, height::Ref{Int32})
     GC.@preserve width height KwxFFI.wxControl_GetSizeFromTextSize(obj.ptr, Cint(xlen), Cint(ylen), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
+end
+
+function get_size_from_text_size_wh(obj::wxControl, xlen::Integer, ylen::Integer)
+    return _wx_wrap(wxSize, KwxFFI.wxControl_GetSizeFromTextSizeWH(obj.ptr, Cint(xlen), Cint(ylen)); owned = true)
 end
 
 function wxControl_RemoveMnemonics(str::AbstractString)

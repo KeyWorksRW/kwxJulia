@@ -9,6 +9,11 @@ function wxSplitterWindow(parent::Union{wxWindow, Nothing}, id::Integer, left::I
     return obj
 end
 
+function set_focus_ignoring_children!(obj::wxSplitterWindow)
+    KwxFFI.wxSplitterWindow_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
 function sash_hit_test(obj::wxSplitterWindow, x::Integer, y::Integer)
     return KwxFFI.wxSplitterWindow_SashHitTest(obj.ptr, Cint(x), Cint(y)) != 0
 end

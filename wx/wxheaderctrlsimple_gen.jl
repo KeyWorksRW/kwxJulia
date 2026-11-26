@@ -46,3 +46,8 @@ function show_sort_indicator!(obj::wxHeaderCtrlSimple, idx::Integer, ascending::
     nothing
 end
 
+function delete_all_columns!(obj::wxHeaderCtrlSimple)
+    KwxFFI.wxHeaderCtrlSimple_DeleteAllColumns(obj.ptr)
+    nothing
+end
+

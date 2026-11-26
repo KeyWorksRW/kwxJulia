@@ -90,3 +90,12 @@ function set_show_help!(obj::wxFontData, flag::Bool)
     nothing
 end
 
+function get_restrict_selection(obj::wxFontData)
+    return KwxFFI.wxFontData_GetRestrictSelection(obj.ptr) != 0
+end
+
+function restrict_selection!(obj::wxFontData, flags::Integer)
+    KwxFFI.wxFontData_RestrictSelection(obj.ptr, Cint(flags))
+    nothing
+end
+

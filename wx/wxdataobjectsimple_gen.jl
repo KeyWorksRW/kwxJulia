@@ -15,7 +15,7 @@ function Base.delete!(obj::wxDataObjectSimpleBase)
 end
 
 function get_format(obj::wxDataObjectSimpleBase)
-    return _wx_wrap(wxDataFormat, KwxFFI.wxDataObjectSimple_GetFormat(obj.ptr))
+    return _wx_wrap(wxDataFormat, KwxFFI.wxDataObjectSimple_GetFormat(obj.ptr); owned = true)
 end
 
 function set_format!(obj::wxDataObjectSimpleBase, format::Union{wxDataFormat, Nothing})

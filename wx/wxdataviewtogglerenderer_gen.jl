@@ -19,3 +19,7 @@ function show_as_radio!(obj::wxDataViewToggleRenderer, radio::Bool)
     nothing
 end
 
+function wxDataViewToggleRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewToggleRenderer_GetDefaultType())
+end
+

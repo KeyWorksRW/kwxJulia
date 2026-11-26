@@ -187,3 +187,7 @@ function set_no_conversion!(obj::wxXmlNode, no_conversion::Bool)
     nothing
 end
 
+function is_whitespace_only(obj::wxXmlNode)
+    return KwxFFI.wxXmlNode_IsWhitespaceOnly(obj.ptr) != 0
+end
+

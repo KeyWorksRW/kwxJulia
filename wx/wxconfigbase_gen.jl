@@ -16,6 +16,15 @@ function set!(obj::wxConfigBaseBase)
     nothing
 end
 
+function wxConfigBase_SetCurrent(config::Union{wxConfigBaseBase, Nothing})
+    config_ptr = isnothing(config) ? C_NULL : config.ptr
+    return _wx_wrap(wxConfigBase, KwxFFI.wxConfigBase_SetCurrent(config_ptr); owned = true)
+end
+
+function wxConfigBase_DetachCurrent()
+    return _wx_wrap(wxConfigBase, KwxFFI.wxConfigBase_DetachCurrent(); owned = true)
+end
+
 function wxConfigBase_DontCreateOnDemand()
     KwxFFI.wxConfigBase_DontCreateOnDemand()
     nothing
@@ -29,6 +38,173 @@ function read_long(obj::wxConfigBaseBase, key::AbstractString, def_val::Integer)
         Base.delete!(key_ws)
     end
     return _result
+end
+
+function read_as_bool(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Int32})
+    key_ws = wxString(key)
+    _result = try
+        GC.@preserve value KwxFFI.wxConfigBase_ReadAsBool(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cint}, value)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_as_bool_default(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Int32}, def_val::Bool)
+    key_ws = wxString(key)
+    _result = try
+        GC.@preserve value KwxFFI.wxConfigBase_ReadAsBoolDefault(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cint}, value), Cint(def_val)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_as_int(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Int32})
+    key_ws = wxString(key)
+    _result = try
+        GC.@preserve value KwxFFI.wxConfigBase_ReadAsInt(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cint}, value)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_as_int_default(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Int32}, def_val::Integer)
+    key_ws = wxString(key)
+    _result = try
+        GC.@preserve value KwxFFI.wxConfigBase_ReadAsIntDefault(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cint}, value), Cint(def_val)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_as_long_default(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Clong}, def_val::Integer)
+    key_ws = wxString(key)
+    _result = try
+        GC.@preserve value KwxFFI.wxConfigBase_ReadAsLongDefault(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Clong}, value), Clong(def_val)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_as_long(obj::wxConfigBaseBase, key::AbstractString, def_val::Integer)
+    key_ws = wxString(key)
+    _result = try
+        Int(KwxFFI.wxConfigBase_ReadAsLong(obj.ptr, key_ws.ptr, Clong(def_val)))
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_as_double(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Cdouble})
+    key_ws = wxString(key)
+    _result = try
+        GC.@preserve value KwxFFI.wxConfigBase_ReadAsDouble(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cdouble}, value)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_as_double_default(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Cdouble}, def_val::Float64)
+    key_ws = wxString(key)
+    _result = try
+        GC.@preserve value KwxFFI.wxConfigBase_ReadAsDoubleDefault(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cdouble}, value), Cdouble(def_val)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_as_long_long(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Clonglong})
+    key_ws = wxString(key)
+    _result = try
+        GC.@preserve value KwxFFI.wxConfigBase_ReadAsLongLong(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Clonglong}, value)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_as_long_long_default(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Clonglong}, def_val::Int64)
+    key_ws = wxString(key)
+    _result = try
+        GC.@preserve value KwxFFI.wxConfigBase_ReadAsLongLongDefault(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Clonglong}, value), Clonglong(def_val)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_as_string(obj::wxConfigBaseBase, key::AbstractString, def_val::AbstractString)
+    key_ws = wxString(key)
+    _result = try
+        _wx_take_cstring(GC.@preserve def_val KwxFFI.wxConfigBase_ReadAsString(obj.ptr, key_ws.ptr, Base.unsafe_convert(Cstring, def_val)))
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function read_with_default(obj::wxConfigBaseBase, key::AbstractString, def_val::AbstractString)
+    key_ws = wxString(key)
+    def_val_ws = wxString(def_val)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxConfigBase_ReadWithDefault(obj.ptr, key_ws.ptr, def_val_ws.ptr))
+    finally
+        Base.delete!(key_ws)
+        Base.delete!(def_val_ws)
+    end
+    return _result
+end
+
+function read_long_long(obj::wxConfigBaseBase, key::AbstractString, def_val::Int64)
+    key_ws = wxString(key)
+    _result = try
+        Int64(KwxFFI.wxConfigBase_ReadLongLong(obj.ptr, key_ws.ptr, Clonglong(def_val)))
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function write_u_long(obj::wxConfigBaseBase, key::AbstractString, value::Integer)
+    key_ws = wxString(key)
+    _result = try
+        KwxFFI.wxConfigBase_WriteULong(obj.ptr, key_ws.ptr, Culong(value)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function write_long_long(obj::wxConfigBaseBase, key::AbstractString, value::Int64)
+    key_ws = wxString(key)
+    _result = try
+        KwxFFI.wxConfigBase_WriteLongLong(obj.ptr, key_ws.ptr, Clonglong(value)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function write_u_long_long(obj::wxConfigBaseBase, key::AbstractString, value::Int64)
+    key_ws = wxString(key)
+    _result = try
+        KwxFFI.wxConfigBase_WriteULongLong(obj.ptr, key_ws.ptr, Clonglong(value)) != 0
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function un_share!(obj::wxConfigBaseBase)
+    KwxFFI.wxConfigBase_UnShare(obj.ptr)
+    nothing
 end
 
 function Base.read(obj::wxConfigBaseBase, key::AbstractString, pStr::Ptr{Cvoid})

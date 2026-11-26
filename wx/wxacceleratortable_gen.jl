@@ -23,7 +23,7 @@ function is_ok(obj::wxAcceleratorTable)
     return KwxFFI.wxAcceleratorTable_IsOk(obj.ptr) != 0
 end
 
-function get_entry(obj::wxAcceleratorTable, event::Union{wxKeyEvent, Nothing})
+function get_entry(obj::wxAcceleratorTable, event::Union{wxKeyEventBase, Nothing})
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return _wx_wrap(wxAcceleratorEntry, KwxFFI.wxAcceleratorTable_GetEntry(obj.ptr, event_ptr))
 end
@@ -32,5 +32,9 @@ function Base.delete!(obj::wxAcceleratorTable)
     KwxFFI.wxAcceleratorTable_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+function ok(obj::wxAcceleratorTable)
+    return KwxFFI.wxAcceleratorTable_Ok(obj.ptr) != 0
 end
 

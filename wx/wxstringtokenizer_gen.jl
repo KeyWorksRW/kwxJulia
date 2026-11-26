@@ -21,6 +21,28 @@ function wxStringTokenizer(str::AbstractString, delimiters::AbstractString, mode
     return obj
 end
 
+function wxStringTokenizer(src::Union{wxStringTokenizer, Nothing})
+    src_ptr = isnothing(src) ? C_NULL : src.ptr
+    ptr = KwxFFI.wxStringTokenizer_CreateFromTokenizer(src_ptr)
+    ptr == C_NULL && error("Failed to create wxStringTokenizer")
+    obj = wxStringTokenizer(ptr)
+    return obj
+end
+
+function wxStringTokenizer(to_tokenize::AbstractString, delims::AbstractString, ret_delim::Bool)
+    to_tokenize_ws = wxString(to_tokenize)
+    delims_ws = wxString(delims)
+    ptr = try
+        KwxFFI.wxStringTokenizer_CreateRetDelims(to_tokenize_ws.ptr, delims_ws.ptr, Cint(ret_delim))
+    finally
+        Base.delete!(to_tokenize_ws)
+        Base.delete!(delims_ws)
+    end
+    ptr == C_NULL && error("Failed to create wxStringTokenizer")
+    obj = wxStringTokenizer(ptr)
+    return obj
+end
+
 function Base.delete!(obj::wxStringTokenizer)
     KwxFFI.wxStringTokenizer_Delete(obj.ptr)
     obj.ptr = C_NULL
@@ -59,6 +81,15 @@ end
 
 function get_next_token(obj::wxStringTokenizer)
     return _wx_take_wxstring(KwxFFI.wxStringTokenizer_GetNextToken(obj.ptr))
+end
+
+function next_token(obj::wxStringTokenizer)
+    return _wx_take_cstring(KwxFFI.wxStringTokenizer_NextToken(obj.ptr))
+end
+
+function un_share!(obj::wxStringTokenizer)
+    KwxFFI.wxStringTokenizer_UnShare(obj.ptr)
+    nothing
 end
 
 function get_last_delimiter(obj::wxStringTokenizer)

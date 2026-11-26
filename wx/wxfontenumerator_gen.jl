@@ -14,9 +14,38 @@ function wxFontEnumerator()
     return obj
 end
 
+function wxFontEnumerator_GetFacenames(encoding::Integer, fixed_width_only::Bool)
+    return _wx_wrap(wxArrayString, KwxFFI.wxFontEnumerator_GetFacenames(Cint(encoding), Cint(fixed_width_only)); owned = true)
+end
+
 function Base.delete!(obj::wxFontEnumerator)
     KwxFFI.wxFontEnumerator_Delete(obj.ptr)
     obj.ptr = C_NULL
+    nothing
+end
+
+function set_on_facename!(obj::wxFontEnumerator, pFunction::Ptr{Cvoid})
+    KwxFFI.wxFontEnumerator_SetOnFacename(obj.ptr, pFunction)
+    nothing
+end
+
+function set_on_font_encoding!(obj::wxFontEnumerator, pFunction::Ptr{Cvoid})
+    KwxFFI.wxFontEnumerator_SetOnFontEncoding(obj.ptr, pFunction)
+    nothing
+end
+
+function set_on_facename_with_data!(obj::wxFontEnumerator, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    KwxFFI.wxFontEnumerator_SetOnFacenameWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
+function set_on_font_encoding_with_data!(obj::wxFontEnumerator, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    KwxFFI.wxFontEnumerator_SetOnFontEncodingWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
+function set_hook_result!(obj::wxFontEnumerator, keepGoing::Bool)
+    KwxFFI.wxFontEnumerator_SetHookResult(obj.ptr, Cint(keepGoing))
     nothing
 end
 
@@ -34,18 +63,65 @@ function enumerate_facenames(obj::wxFontEnumerator, encoding::Integer, fixedWidt
     return KwxFFI.wxFontEnumerator_EnumerateFacenames(obj.ptr, Cint(encoding), Cint(fixedWidthOnly)) != 0
 end
 
-function enumerate_facenames_to_array(obj::wxFontEnumerator, encoding::Integer, fixedWidthOnly::Bool, out::Union{wxArrayString, Nothing})
+function enumerate_facenames_to_array(obj::wxFontEnumerator, encoding::Integer, fixedWidthOnly::Bool, out::Union{wxArrayStringBase, Nothing})
     out_ptr = isnothing(out) ? C_NULL : out.ptr
     return Int(KwxFFI.wxFontEnumerator_EnumerateFacenamesToArray(obj.ptr, Cint(encoding), Cint(fixedWidthOnly), out_ptr))
 end
 
-function enumerate_encodings_to_array(obj::wxFontEnumerator, facename::AbstractString, out::Union{wxArrayString, Nothing})
+function enumerate_encodings_to_array(obj::wxFontEnumerator, facename::AbstractString, out::Union{wxArrayStringBase, Nothing})
     facename_ws = wxString(facename)
     out_ptr = isnothing(out) ? C_NULL : out.ptr
     _result = try
         Int(KwxFFI.wxFontEnumerator_EnumerateEncodingsToArray(obj.ptr, facename_ws.ptr, out_ptr))
     finally
         Base.delete!(facename_ws)
+    end
+    return _result
+end
+
+function wxFontEnumerator_GetEncodings(facename::AbstractString)
+    facename_ws = wxString(facename)
+    _result = try
+        _wx_wrap(wxArrayString, KwxFFI.wxFontEnumerator_GetEncodings(facename_ws.ptr); owned = true)
+    finally
+        Base.delete!(facename_ws)
+    end
+    return _result
+end
+
+function wxFontEnumerator_InvalidateCache()
+    KwxFFI.wxFontEnumerator_InvalidateCache()
+    nothing
+end
+
+function wxFontEnumerator_IsValidFacename(facename::AbstractString)
+    facename_ws = wxString(facename)
+    _result = try
+        KwxFFI.wxFontEnumerator_IsValidFacename(facename_ws.ptr) != 0
+    finally
+        Base.delete!(facename_ws)
+    end
+    return _result
+end
+
+function on_facename(obj::wxFontEnumerator, facename::AbstractString)
+    facename_ws = wxString(facename)
+    _result = try
+        KwxFFI.wxFontEnumerator_OnFacename(obj.ptr, facename_ws.ptr) != 0
+    finally
+        Base.delete!(facename_ws)
+    end
+    return _result
+end
+
+function on_font_encoding(obj::wxFontEnumerator, facename::AbstractString, encoding::AbstractString)
+    facename_ws = wxString(facename)
+    encoding_ws = wxString(encoding)
+    _result = try
+        KwxFFI.wxFontEnumerator_OnFontEncoding(obj.ptr, facename_ws.ptr, encoding_ws.ptr) != 0
+    finally
+        Base.delete!(facename_ws)
+        Base.delete!(encoding_ws)
     end
     return _result
 end

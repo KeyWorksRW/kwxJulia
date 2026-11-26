@@ -7,65 +7,65 @@ function wxFlexGridSizer(rows::Integer, cols::Integer, vgap::Integer, hgap::Inte
     return obj
 end
 
-function is_row_growable(obj::wxFlexGridSizer, idx::Integer)
+function is_row_growable(obj::wxFlexGridSizerBase, idx::Integer)
     return KwxFFI.wxFlexGridSizer_IsRowGrowable(obj.ptr, Csize_t(idx)) != 0
 end
 
-function is_col_growable(obj::wxFlexGridSizer, idx::Integer)
+function is_col_growable(obj::wxFlexGridSizerBase, idx::Integer)
     return KwxFFI.wxFlexGridSizer_IsColGrowable(obj.ptr, Csize_t(idx)) != 0
 end
 
-function set_flexible_direction!(obj::wxFlexGridSizer, direction::Integer)
+function set_flexible_direction!(obj::wxFlexGridSizerBase, direction::Integer)
     KwxFFI.wxFlexGridSizer_SetFlexibleDirection(obj.ptr, Cint(direction))
     nothing
 end
 
-function get_flexible_direction(obj::wxFlexGridSizer)
+function get_flexible_direction(obj::wxFlexGridSizerBase)
     return Int(KwxFFI.wxFlexGridSizer_GetFlexibleDirection(obj.ptr))
 end
 
-function set_non_flexible_grow_mode!(obj::wxFlexGridSizer, mode::Integer)
+function set_non_flexible_grow_mode!(obj::wxFlexGridSizerBase, mode::Integer)
     KwxFFI.wxFlexGridSizer_SetNonFlexibleGrowMode(obj.ptr, Cint(mode))
     nothing
 end
 
-function get_non_flexible_grow_mode(obj::wxFlexGridSizer)
+function get_non_flexible_grow_mode(obj::wxFlexGridSizerBase)
     return Int(KwxFFI.wxFlexGridSizer_GetNonFlexibleGrowMode(obj.ptr))
 end
 
-function get_row_heights(obj::wxFlexGridSizer, heights::Ptr{Cvoid})
+function get_row_heights(obj::wxFlexGridSizerBase, heights::Ptr{Cvoid})
     return Int(KwxFFI.wxFlexGridSizer_GetRowHeights(obj.ptr, heights))
 end
 
-function get_col_widths(obj::wxFlexGridSizer, widths::Ptr{Cvoid})
+function get_col_widths(obj::wxFlexGridSizerBase, widths::Ptr{Cvoid})
     return Int(KwxFFI.wxFlexGridSizer_GetColWidths(obj.ptr, widths))
 end
 
-function add_growable_col!(obj::wxFlexGridSizer, idx::Integer, proportion::Integer)
+function add_growable_col!(obj::wxFlexGridSizerBase, idx::Integer, proportion::Integer)
     KwxFFI.wxFlexGridSizer_AddGrowableCol(obj.ptr, Csize_t(idx), Cint(proportion))
     nothing
 end
 
-function add_growable_row!(obj::wxFlexGridSizer, idx::Integer, proportion::Integer)
+function add_growable_row!(obj::wxFlexGridSizerBase, idx::Integer, proportion::Integer)
     KwxFFI.wxFlexGridSizer_AddGrowableRow(obj.ptr, Csize_t(idx), Cint(proportion))
     nothing
 end
 
-function calc_min(obj::wxFlexGridSizer)
+function calc_min(obj::wxFlexGridSizerBase)
     return _wx_wrap(wxSize, KwxFFI.wxFlexGridSizer_CalcMin(obj.ptr); owned = true)
 end
 
-function recalc_sizes!(obj::wxFlexGridSizer)
+function recalc_sizes!(obj::wxFlexGridSizerBase)
     KwxFFI.wxFlexGridSizer_RecalcSizes(obj.ptr)
     nothing
 end
 
-function remove_growable_col!(obj::wxFlexGridSizer, idx::Integer)
+function remove_growable_col!(obj::wxFlexGridSizerBase, idx::Integer)
     KwxFFI.wxFlexGridSizer_RemoveGrowableCol(obj.ptr, Csize_t(idx))
     nothing
 end
 
-function remove_growable_row!(obj::wxFlexGridSizer, idx::Integer)
+function remove_growable_row!(obj::wxFlexGridSizerBase, idx::Integer)
     KwxFFI.wxFlexGridSizer_RemoveGrowableRow(obj.ptr, Csize_t(idx))
     nothing
 end

@@ -12,7 +12,7 @@ function init!(obj::wxPGArrayEditorDialog)
 end
 
 function get_dialog_value(obj::wxPGArrayEditorDialog)
-    return _wx_wrap(wxVariant, KwxFFI.wxPGArrayEditorDialog_GetDialogValue(obj.ptr))
+    return _wx_wrap(wxVariant, KwxFFI.wxPGArrayEditorDialog_GetDialogValue(obj.ptr); owned = true)
 end
 
 function enable_custom_new_action!(obj::wxPGArrayEditorDialog)

@@ -95,3 +95,21 @@ function set_sizing_info!(obj::wxAuiTabArtBase, width::Integer, height::Integer,
     nothing
 end
 
+function get_normal_font(obj::wxAuiTabArtBase)
+    return _wx_wrap(wxFont, KwxFFI.wxAuiTabArt_GetNormalFont(obj.ptr); owned = true)
+end
+
+function get_selected_font(obj::wxAuiTabArtBase)
+    return _wx_wrap(wxFont, KwxFFI.wxAuiTabArt_GetSelectedFont(obj.ptr); owned = true)
+end
+
+function update_colours_from_system!(obj::wxAuiTabArtBase)
+    KwxFFI.wxAuiTabArt_UpdateColoursFromSystem(obj.ptr)
+    nothing
+end
+
+function update_dpi!(obj::wxAuiTabArtBase)
+    KwxFFI.wxAuiTabArt_UpdateDpi(obj.ptr)
+    nothing
+end
+

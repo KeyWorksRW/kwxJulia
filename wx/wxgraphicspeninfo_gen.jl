@@ -8,9 +8,48 @@ function wxGraphicsPenInfo(colour::Union{wxColour, Nothing}, width::Float64, sty
     return obj
 end
 
+function wxGraphicsPenInfo()
+    ptr = KwxFFI.wxGraphicsPenInfo_CreateDefault()
+    ptr == C_NULL && error("Failed to create wxGraphicsPenInfo")
+    obj = wxGraphicsPenInfo(ptr)
+    return obj
+end
+
 function Base.delete!(obj::wxGraphicsPenInfo)
     KwxFFI.wxGraphicsPenInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
+    nothing
+end
+
+function set_colour!(obj::wxGraphicsPenInfo, colour::Union{wxColour, Nothing})
+    colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
+    KwxFFI.wxGraphicsPenInfo_SetColour(obj.ptr, colour_ptr)
+    nothing
+end
+
+function set_style!(obj::wxGraphicsPenInfo, style::Integer)
+    KwxFFI.wxGraphicsPenInfo_SetStyle(obj.ptr, Cint(style))
+    nothing
+end
+
+function set_stipple!(obj::wxGraphicsPenInfo, stipple::Union{wxBitmapBase, Nothing})
+    stipple_ptr = isnothing(stipple) ? C_NULL : stipple.ptr
+    KwxFFI.wxGraphicsPenInfo_SetStipple(obj.ptr, stipple_ptr)
+    nothing
+end
+
+function set_dashes!(obj::wxGraphicsPenInfo, nb_dashes::Integer, dash::Ptr{Cvoid})
+    KwxFFI.wxGraphicsPenInfo_SetDashes(obj.ptr, Cint(nb_dashes), dash)
+    nothing
+end
+
+function set_join!(obj::wxGraphicsPenInfo, join::Integer)
+    KwxFFI.wxGraphicsPenInfo_SetJoin(obj.ptr, Cint(join))
+    nothing
+end
+
+function set_cap!(obj::wxGraphicsPenInfo, cap::Integer)
+    KwxFFI.wxGraphicsPenInfo_SetCap(obj.ptr, Cint(cap))
     nothing
 end
 
@@ -43,5 +82,108 @@ function set_radial_gradient_stops!(obj::wxGraphicsPenInfo, startX::Float64, sta
     stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
     KwxFFI.wxGraphicsPenInfo_SetRadialGradientStops(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), stops_ptr)
     nothing
+end
+
+function join!(obj::wxGraphicsPenInfo, join::Integer)
+    KwxFFI.wxGraphicsPenInfo_Join(obj.ptr, Cint(join))
+    nothing
+end
+
+function linear_gradient!(obj::wxGraphicsPenInfo, x_start::Float64, y_start::Float64, x_end::Float64, y_end::Float64, start_colour::Union{wxColour, Nothing}, end_colour::Union{wxColour, Nothing})
+    start_colour_ptr = isnothing(start_colour) ? C_NULL : start_colour.ptr
+    end_colour_ptr = isnothing(end_colour) ? C_NULL : end_colour.ptr
+    KwxFFI.wxGraphicsPenInfo_LinearGradient(obj.ptr, Cdouble(x_start), Cdouble(y_start), Cdouble(x_end), Cdouble(y_end), start_colour_ptr, end_colour_ptr)
+    nothing
+end
+
+function linear_gradient_stops!(obj::wxGraphicsPenInfo, x_start::Float64, y_start::Float64, x_end::Float64, y_end::Float64, stops::Union{wxGraphicsGradientStops, Nothing})
+    stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
+    KwxFFI.wxGraphicsPenInfo_LinearGradientStops(obj.ptr, Cdouble(x_start), Cdouble(y_start), Cdouble(x_end), Cdouble(y_end), stops_ptr)
+    nothing
+end
+
+function radial_gradient!(obj::wxGraphicsPenInfo, start_x::Float64, start_y::Float64, end_x::Float64, end_y::Float64, radius::Float64, outer_colour::Union{wxColour, Nothing}, centre_colour::Union{wxColour, Nothing})
+    outer_colour_ptr = isnothing(outer_colour) ? C_NULL : outer_colour.ptr
+    centre_colour_ptr = isnothing(centre_colour) ? C_NULL : centre_colour.ptr
+    KwxFFI.wxGraphicsPenInfo_RadialGradient(obj.ptr, Cdouble(start_x), Cdouble(start_y), Cdouble(end_x), Cdouble(end_y), Cdouble(radius), outer_colour_ptr, centre_colour_ptr)
+    nothing
+end
+
+function radial_gradient_stops!(obj::wxGraphicsPenInfo, start_x::Float64, start_y::Float64, end_x::Float64, end_y::Float64, radius::Float64, stops::Union{wxGraphicsGradientStops, Nothing})
+    stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
+    KwxFFI.wxGraphicsPenInfo_RadialGradientStops(obj.ptr, Cdouble(start_x), Cdouble(start_y), Cdouble(end_x), Cdouble(end_y), Cdouble(radius), stops_ptr)
+    nothing
+end
+
+function get_cap(obj::wxGraphicsPenInfo)
+    return Int(KwxFFI.wxGraphicsPenInfo_GetCap(obj.ptr))
+end
+
+function get_colour(obj::wxGraphicsPenInfo)
+    return _wx_wrap(wxColour, KwxFFI.wxGraphicsPenInfo_GetColour(obj.ptr); owned = true)
+end
+
+function get_dash_count(obj::wxGraphicsPenInfo)
+    return Int(KwxFFI.wxGraphicsPenInfo_GetDashCount(obj.ptr))
+end
+
+function get_gradient_type(obj::wxGraphicsPenInfo)
+    return Int(KwxFFI.wxGraphicsPenInfo_GetGradientType(obj.ptr))
+end
+
+function get_join(obj::wxGraphicsPenInfo)
+    return Int(KwxFFI.wxGraphicsPenInfo_GetJoin(obj.ptr))
+end
+
+function get_stipple(obj::wxGraphicsPenInfo)
+    return _wx_wrap(wxBitmap, KwxFFI.wxGraphicsPenInfo_GetStipple(obj.ptr); owned = true)
+end
+
+function get_style(obj::wxGraphicsPenInfo)
+    return Int(KwxFFI.wxGraphicsPenInfo_GetStyle(obj.ptr))
+end
+
+function is_transparent(obj::wxGraphicsPenInfo)
+    return KwxFFI.wxGraphicsPenInfo_IsTransparent(obj.ptr) != 0
+end
+
+function get_width(obj::wxGraphicsPenInfo)
+    return Float64(KwxFFI.wxGraphicsPenInfo_GetWidth(obj.ptr))
+end
+
+function get_x1(obj::wxGraphicsPenInfo)
+    return Float64(KwxFFI.wxGraphicsPenInfo_GetX1(obj.ptr))
+end
+
+function get_y1(obj::wxGraphicsPenInfo)
+    return Float64(KwxFFI.wxGraphicsPenInfo_GetY1(obj.ptr))
+end
+
+function get_x2(obj::wxGraphicsPenInfo)
+    return Float64(KwxFFI.wxGraphicsPenInfo_GetX2(obj.ptr))
+end
+
+function get_y2(obj::wxGraphicsPenInfo)
+    return Float64(KwxFFI.wxGraphicsPenInfo_GetY2(obj.ptr))
+end
+
+function get_start_x(obj::wxGraphicsPenInfo)
+    return Float64(KwxFFI.wxGraphicsPenInfo_GetStartX(obj.ptr))
+end
+
+function get_start_y(obj::wxGraphicsPenInfo)
+    return Float64(KwxFFI.wxGraphicsPenInfo_GetStartY(obj.ptr))
+end
+
+function get_end_x(obj::wxGraphicsPenInfo)
+    return Float64(KwxFFI.wxGraphicsPenInfo_GetEndX(obj.ptr))
+end
+
+function get_end_y(obj::wxGraphicsPenInfo)
+    return Float64(KwxFFI.wxGraphicsPenInfo_GetEndY(obj.ptr))
+end
+
+function get_radius(obj::wxGraphicsPenInfo)
+    return Float64(KwxFFI.wxGraphicsPenInfo_GetRadius(obj.ptr))
 end
 

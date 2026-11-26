@@ -114,3 +114,7 @@ function set_text_colour!(obj::wxCalendarDateAttr, col::Union{wxColour, Nothing}
     nothing
 end
 
+function wxCalendarDateAttr_GetMark()
+    return _wx_wrap(wxCalendarDateAttr, KwxFFI.wxCalendarDateAttr_GetMark())
+end
+

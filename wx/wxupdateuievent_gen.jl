@@ -44,3 +44,56 @@ function set_text!(obj::wxUpdateUIEvent, text::AbstractString)
     nothing
 end
 
+function allow3rd_state!(obj::wxUpdateUIEvent, b::Bool)
+    KwxFFI.wxUpdateUIEvent_Allow3rdState(obj.ptr, Cint(b))
+    nothing
+end
+
+function disallow_check!(obj::wxUpdateUIEvent)
+    KwxFFI.wxUpdateUIEvent_DisallowCheck(obj.ptr)
+    nothing
+end
+
+function get3state_value(obj::wxUpdateUIEvent)
+    return Int(KwxFFI.wxUpdateUIEvent_Get3StateValue(obj.ptr))
+end
+
+function get_set_shown(obj::wxUpdateUIEvent)
+    return KwxFFI.wxUpdateUIEvent_GetSetShown(obj.ptr) != 0
+end
+
+function get_shown(obj::wxUpdateUIEvent)
+    return KwxFFI.wxUpdateUIEvent_GetShown(obj.ptr) != 0
+end
+
+function is3state(obj::wxUpdateUIEvent)
+    return KwxFFI.wxUpdateUIEvent_Is3State(obj.ptr) != 0
+end
+
+function is_checkable(obj::wxUpdateUIEvent)
+    return KwxFFI.wxUpdateUIEvent_IsCheckable(obj.ptr) != 0
+end
+
+function show!(obj::wxUpdateUIEvent, show::Bool)
+    KwxFFI.wxUpdateUIEvent_Show(obj.ptr, Cint(show))
+    nothing
+end
+
+function wxUpdateUIEvent_GetMode()
+    return Int(KwxFFI.wxUpdateUIEvent_GetMode())
+end
+
+function wxUpdateUIEvent_GetUpdateInterval()
+    return Int(KwxFFI.wxUpdateUIEvent_GetUpdateInterval())
+end
+
+function wxUpdateUIEvent_ResetUpdateTime()
+    KwxFFI.wxUpdateUIEvent_ResetUpdateTime()
+    nothing
+end
+
+function wxUpdateUIEvent_SetUpdateInterval(updateInterval::Integer)
+    KwxFFI.wxUpdateUIEvent_SetUpdateInterval(Clong(updateInterval))
+    nothing
+end
+

@@ -9,6 +9,11 @@ function wxSimplebook(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer,
     return obj
 end
 
+function set_focus_ignoring_children!(obj::wxSimplebook)
+    KwxFFI.wxSimplebook_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
 function add_page(obj::wxSimplebook, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)

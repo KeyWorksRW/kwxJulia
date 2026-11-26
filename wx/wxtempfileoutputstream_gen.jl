@@ -32,7 +32,7 @@ function Base.close(obj::wxTempFileOutputStream)
 end
 
 function get_length(obj::wxTempFileOutputStream)
-    return Int(KwxFFI.wxTempFileOutputStream_GetLength(obj.ptr))
+    return Int64(KwxFFI.wxTempFileOutputStream_GetLength(obj.ptr))
 end
 
 function is_seekable(obj::wxTempFileOutputStream)

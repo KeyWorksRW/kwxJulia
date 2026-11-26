@@ -33,3 +33,7 @@ function initialize!(obj::wxPreviewFrameBase)
     nothing
 end
 
+function get_control_bar(obj::wxPreviewFrameBase)
+    return _wx_wrap(wxPreviewControlBar, KwxFFI.wxPreviewFrame_GetControlBar(obj.ptr))
+end
+

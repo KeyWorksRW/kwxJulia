@@ -171,3 +171,36 @@ function is_ok(obj::wxXmlDocument)
     return KwxFFI.wxXmlDocument_IsOk(obj.ptr) != 0
 end
 
+function get_doctype_root_name(obj::wxXmlDocument)
+    return _wx_take_cstring(KwxFFI.wxXmlDocument_GetDoctypeRootName(obj.ptr))
+end
+
+function get_doctype_system_id(obj::wxXmlDocument)
+    return _wx_take_cstring(KwxFFI.wxXmlDocument_GetDoctypeSystemId(obj.ptr))
+end
+
+function get_doctype_public_id(obj::wxXmlDocument)
+    return _wx_take_cstring(KwxFFI.wxXmlDocument_GetDoctypePublicId(obj.ptr))
+end
+
+function get_doctype_string(obj::wxXmlDocument)
+    return _wx_take_cstring(KwxFFI.wxXmlDocument_GetDoctypeString(obj.ptr))
+end
+
+function get_eol(obj::wxXmlDocument)
+    return _wx_take_cstring(KwxFFI.wxXmlDocument_GetEOL(obj.ptr))
+end
+
+function detach_document_node(obj::wxXmlDocument)
+    return _wx_wrap(wxXmlNode, KwxFFI.wxXmlDocument_DetachDocumentNode(obj.ptr); owned = true)
+end
+
+function un_share!(obj::wxXmlDocument)
+    KwxFFI.wxXmlDocument_UnShare(obj.ptr)
+    nothing
+end
+
+function wxXmlDocument_GetLibraryVersionInfo()
+    return _wx_wrap(wxVersionInfo, KwxFFI.wxXmlDocument_GetLibraryVersionInfo(); owned = true)
+end
+

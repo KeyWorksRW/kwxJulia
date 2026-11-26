@@ -27,7 +27,7 @@ function get_filenames(obj::wxFileDataObject, list::Ptr{Cvoid}, capacity::Intege
     return Int(KwxFFI.FileDataObject_GetFilenames(obj.ptr, list, Cint(capacity)))
 end
 
-function get_filenames_array!(obj::wxFileDataObject, filenames::Union{wxArrayString, Nothing})
+function get_filenames_array!(obj::wxFileDataObject, filenames::Union{wxArrayStringBase, Nothing})
     filenames_ptr = isnothing(filenames) ? C_NULL : filenames.ptr
     KwxFFI.wxFileDataObject_GetFilenamesArray(obj.ptr, filenames_ptr)
     nothing

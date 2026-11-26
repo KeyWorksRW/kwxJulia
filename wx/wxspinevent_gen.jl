@@ -9,3 +9,12 @@ function set_position!(obj::wxSpinEvent, pos::Integer)
     nothing
 end
 
+function get_value(obj::wxSpinEvent)
+    return Int(KwxFFI.wxSpinEvent_GetValue(obj.ptr))
+end
+
+function set_value!(obj::wxSpinEvent, value::Integer)
+    KwxFFI.wxSpinEvent_SetValue(obj.ptr, Cint(value))
+    nothing
+end
+

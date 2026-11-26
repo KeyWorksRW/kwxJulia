@@ -42,3 +42,27 @@ function get_next(obj::wxArchiveClassFactory)
     return _wx_wrap(wxArchiveClassFactory, KwxFFI.wxArchiveClassFactory_GetNext(obj.ptr))
 end
 
+function new_stream(obj::wxArchiveClassFactory, stream::Union{wxOutputStreamBase, Nothing})
+    stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
+    return _wx_wrap(wxArchiveOutputStream, KwxFFI.wxArchiveClassFactory_NewStream(obj.ptr, stream_ptr); owned = true)
+end
+
+function push_front!(obj::wxArchiveClassFactory)
+    KwxFFI.wxArchiveClassFactory_PushFront(obj.ptr)
+    nothing
+end
+
+function remove!(obj::wxArchiveClassFactory)
+    KwxFFI.wxArchiveClassFactory_Remove(obj.ptr)
+    nothing
+end
+
+function un_share!(obj::wxArchiveClassFactory)
+    KwxFFI.wxArchiveClassFactory_UnShare(obj.ptr)
+    nothing
+end
+
+function get_class_info(obj::wxArchiveClassFactory)
+    return _wx_wrap(wxClassInfo, KwxFFI.wxArchiveClassFactory_GetClassInfo(obj.ptr))
+end
+

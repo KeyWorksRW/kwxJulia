@@ -4,3 +4,7 @@ function get_interval(obj::wxTimerEvent)
     return Int(KwxFFI.wxTimerEvent_GetInterval(obj.ptr))
 end
 
+function get_timer(obj::wxTimerEvent)
+    return _wx_wrap(wxTimer, KwxFFI.wxTimerEvent_GetTimer(obj.ptr))
+end
+

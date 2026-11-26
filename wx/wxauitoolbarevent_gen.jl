@@ -16,3 +16,13 @@ function get_tool_id(obj::wxAuiToolBarEvent)
     return Int(KwxFFI.wxAuiToolBarEvent_GetToolId(obj.ptr))
 end
 
+function set_drop_down_clicked!(obj::wxAuiToolBarEvent, c::Bool)
+    KwxFFI.wxAuiToolBarEvent_SetDropDownClicked(obj.ptr, Cint(c))
+    nothing
+end
+
+function set_tool_id!(obj::wxAuiToolBarEvent, toolId::Integer)
+    KwxFFI.wxAuiToolBarEvent_SetToolId(obj.ptr, Cint(toolId))
+    nothing
+end
+

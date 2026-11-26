@@ -61,3 +61,19 @@ function Base.delete!(obj::wxRichMessageDialog)
     nothing
 end
 
+function get_check_box_text(obj::wxRichMessageDialog)
+    return _wx_take_cstring(KwxFFI.wxRichMessageDialog_GetCheckBoxText(obj.ptr))
+end
+
+function get_detailed_text(obj::wxRichMessageDialog)
+    return _wx_take_cstring(KwxFFI.wxRichMessageDialog_GetDetailedText(obj.ptr))
+end
+
+function get_footer_icon(obj::wxRichMessageDialog)
+    return Int(KwxFFI.wxRichMessageDialog_GetFooterIcon(obj.ptr))
+end
+
+function get_footer_text(obj::wxRichMessageDialog)
+    return _wx_take_cstring(KwxFFI.wxRichMessageDialog_GetFooterText(obj.ptr))
+end
+

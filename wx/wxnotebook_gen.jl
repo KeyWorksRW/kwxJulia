@@ -81,7 +81,7 @@ function get_tab_orientation(obj::wxNotebook)
 end
 
 function get_theme_background_colour(obj::wxNotebook)
-    return _wx_wrap(wxColour, KwxFFI.wxNotebook_GetThemeBackgroundColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxNotebook_GetThemeBackgroundColour(obj.ptr); owned = true)
 end
 
 function send_page_changing_event(obj::wxNotebook, nPage::Integer)

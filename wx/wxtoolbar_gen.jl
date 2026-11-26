@@ -47,11 +47,25 @@ function get_direction(obj::wxToolBar)
 end
 
 function get_tool_by_pos(obj::wxToolBar, pos::Integer)
-    return KwxFFI.wxToolBar_GetToolByPos(obj.ptr, Cint(pos))
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_GetToolByPos(obj.ptr, Cint(pos)))
 end
 
 function set_rows!(obj::wxToolBar, nRows::Integer)
     KwxFFI.wxToolBar_SetRows(obj.ptr, Cint(nRows))
+    nothing
+end
+
+function on_left_click(obj::wxToolBar, toolid::Integer, toggleDown::Bool)
+    return KwxFFI.wxToolBar_OnLeftClick(obj.ptr, Cint(toolid), Cint(toggleDown)) != 0
+end
+
+function on_right_click!(obj::wxToolBar, toolid::Integer, x::Integer, y::Integer)
+    KwxFFI.wxToolBar_OnRightClick(obj.ptr, Cint(toolid), Clong(x), Clong(y))
+    nothing
+end
+
+function on_mouse_enter!(obj::wxToolBar, toolid::Integer)
+    KwxFFI.wxToolBar_OnMouseEnter(obj.ptr, Cint(toolid))
     nothing
 end
 
@@ -61,7 +75,7 @@ function add_control(obj::wxToolBar, ctrl::Union{wxControl, Nothing})
 end
 
 function add_separator(obj::wxToolBar)
-    return KwxFFI.wxToolBar_AddSeparator(obj.ptr)
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_AddSeparator(obj.ptr))
 end
 
 function add_tool(obj::wxToolBar, toolid::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, bmpDisabled::Union{wxBitmapBase, Nothing}, kind::Integer, shortHelp::AbstractString, longHelp::AbstractString, data::Union{wxObject, Nothing})
@@ -72,7 +86,7 @@ function add_tool(obj::wxToolBar, toolid::Integer, label::AbstractString, bitmap
     longHelp_ws = wxString(longHelp)
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     _result = try
-        KwxFFI.wxToolBar_AddTool(obj.ptr, Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, Cint(kind), shortHelp_ws.ptr, longHelp_ws.ptr, data_ptr)
+        _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_AddTool(obj.ptr, Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, Cint(kind), shortHelp_ws.ptr, longHelp_ws.ptr, data_ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(shortHelp_ws)
@@ -101,7 +115,7 @@ function enable_tool!(obj::wxToolBar, id::Integer, enable::Bool)
 end
 
 function get_margins(obj::wxToolBar)
-    return _wx_wrap(wxPoint, KwxFFI.wxToolBar_GetMargins(obj.ptr); owned = true)
+    return _wx_wrap(wxSize, KwxFFI.wxToolBar_GetMargins(obj.ptr); owned = true)
 end
 
 function get_tool_bitmap_size(obj::wxToolBar)
@@ -152,7 +166,7 @@ function realize(obj::wxToolBar)
 end
 
 function remove_tool(obj::wxToolBar, id::Integer)
-    return KwxFFI.wxToolBar_RemoveTool(obj.ptr, Cint(id))
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_RemoveTool(obj.ptr, Cint(id)))
 end
 
 function set_margins!(obj::wxToolBar, x::Integer, y::Integer)
@@ -239,11 +253,11 @@ function add_radio_tool!(obj::wxToolBar, toolid::Integer, label::AbstractString,
 end
 
 function add_stretchable_space(obj::wxToolBar)
-    return KwxFFI.wxToolBar_AddStretchableSpace(obj.ptr)
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_AddStretchableSpace(obj.ptr))
 end
 
 function insert_stretchable_space(obj::wxToolBar, pos::Integer)
-    return KwxFFI.wxToolBar_InsertStretchableSpace(obj.ptr, Csize_t(pos))
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_InsertStretchableSpace(obj.ptr, Csize_t(pos)))
 end
 
 function insert_tool!(obj::wxToolBar, pos::Integer, toolid::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, bmpDisabled::Union{wxBitmapBase, Nothing}, kind::Integer, shortHelp::AbstractString, longHelp::AbstractString)
@@ -276,7 +290,7 @@ function find_tool_for_position(obj::wxToolBar, x::Integer, y::Integer)
 end
 
 function find_by_id(obj::wxToolBar, id::Integer)
-    return KwxFFI.wxToolBar_FindById(obj.ptr, Cint(id))
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_FindById(obj.ptr, Cint(id)))
 end
 
 function get_tool_pos(obj::wxToolBar, id::Integer)

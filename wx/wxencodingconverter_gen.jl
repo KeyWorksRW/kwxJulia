@@ -28,15 +28,27 @@ function Base.delete!(obj::wxEncodingConverter)
     nothing
 end
 
-function get_all_equivalents(obj::wxEncodingConverter, enc::Integer, list::Ptr{Cvoid})
-    return Int(KwxFFI.wxEncodingConverter_GetAllEquivalents(obj.ptr, Cint(enc), list))
+function get_all_equivalents(obj::wxEncodingConverter, enc::Integer, list::Union{wxList, Nothing})
+    list_ptr = isnothing(list) ? C_NULL : list.ptr
+    return Int(KwxFFI.wxEncodingConverter_GetAllEquivalents(obj.ptr, Cint(enc), list_ptr))
 end
 
-function get_platform_equivalents(obj::wxEncodingConverter, enc::Integer, platform::Integer, list::Ptr{Cvoid})
-    return Int(KwxFFI.wxEncodingConverter_GetPlatformEquivalents(obj.ptr, Cint(enc), Cint(platform), list))
+function get_platform_equivalents(obj::wxEncodingConverter, enc::Integer, platform::Integer, list::Union{wxList, Nothing})
+    list_ptr = isnothing(list) ? C_NULL : list.ptr
+    return Int(KwxFFI.wxEncodingConverter_GetPlatformEquivalents(obj.ptr, Cint(enc), Cint(platform), list_ptr))
 end
 
 function init(obj::wxEncodingConverter, input_enc::Integer, output_enc::Integer, method::Integer)
     return Int(KwxFFI.wxEncodingConverter_Init(obj.ptr, Cint(input_enc), Cint(output_enc), Cint(method)))
+end
+
+function convert_utf8(obj::wxEncodingConverter, input::AbstractString)
+    input_ws = wxString(input)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxEncodingConverter_ConvertUtf8(obj.ptr, input_ws.ptr))
+    finally
+        Base.delete!(input_ws)
+    end
+    return _result
 end
 

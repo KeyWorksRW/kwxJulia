@@ -8,6 +8,52 @@ function wxDocument(pObject::Ptr{Cvoid}, parent::Union{wxDocumentBase, Nothing})
     return obj
 end
 
+function activate!(obj::wxDocumentBase)
+    KwxFFI.wxDocument_Activate(obj.ptr)
+    nothing
+end
+
+function get_document_name(obj::wxDocumentBase)
+    return _wx_take_cstring(KwxFFI.wxDocument_GetDocumentName(obj.ptr))
+end
+
+function get_document_saved(obj::wxDocumentBase)
+    return KwxFFI.wxDocument_GetDocumentSaved(obj.ptr) != 0
+end
+
+function get_title(obj::wxDocumentBase)
+    return _wx_take_cstring(KwxFFI.wxDocument_GetTitle(obj.ptr))
+end
+
+function is_child_document(obj::wxDocumentBase)
+    return KwxFFI.wxDocument_IsChildDocument(obj.ptr) != 0
+end
+
+function set_document_name!(obj::wxDocumentBase, name::AbstractString)
+    name_ws = wxString(name)
+    try
+        KwxFFI.wxDocument_SetDocumentName(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
+    nothing
+end
+
+function set_document_saved!(obj::wxDocumentBase, saved::Bool)
+    KwxFFI.wxDocument_SetDocumentSaved(obj.ptr, Cint(saved))
+    nothing
+end
+
+function set_title!(obj::wxDocumentBase, title::AbstractString)
+    title_ws = wxString(title)
+    try
+        KwxFFI.wxDocument_SetTitle(obj.ptr, title_ws.ptr)
+    finally
+        Base.delete!(title_ws)
+    end
+    nothing
+end
+
 function delete_contents(obj::wxDocumentBase)
     return KwxFFI.wxDocument_DeleteContents(obj.ptr) != 0
 end
@@ -157,6 +203,16 @@ function set_on_open_document_result!(obj::wxDocumentBase, result::Bool)
     nothing
 end
 
+function set_on_load_object_with_data!(obj::wxDocumentBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    KwxFFI.wxDocument_SetOnLoadObjectWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
+function set_on_save_object_with_data!(obj::wxDocumentBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    KwxFFI.wxDocument_SetOnSaveObjectWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
 function on_create_base(obj::wxDocumentBase, path::AbstractString, flags::Integer)
     path_ws = wxString(path)
     _result = try
@@ -184,5 +240,38 @@ end
 function modify_base!(obj::wxDocumentBase, modified::Bool)
     KwxFFI.wxDocument_ModifyBase(obj.ptr, Cint(modified))
     nothing
+end
+
+function on_create(obj::wxDocumentBase, path::AbstractString, flags::Integer)
+    path_ws = wxString(path)
+    _result = try
+        KwxFFI.wxDocument_OnCreate(obj.ptr, path_ws.ptr, Clong(flags)) != 0
+    finally
+        Base.delete!(path_ws)
+    end
+    return _result
+end
+
+function on_open_document(obj::wxDocumentBase, filename::AbstractString)
+    filename_ws = wxString(filename)
+    _result = try
+        KwxFFI.wxDocument_OnOpenDocument(obj.ptr, filename_ws.ptr) != 0
+    finally
+        Base.delete!(filename_ws)
+    end
+    return _result
+end
+
+function modify!(obj::wxDocumentBase, modified::Bool)
+    KwxFFI.wxDocument_Modify(obj.ptr, Cint(modified))
+    nothing
+end
+
+function load_object(obj::wxDocumentBase, stream::Ptr{Cvoid})
+    return KwxFFI.wxDocument_LoadObject(obj.ptr, stream)
+end
+
+function save_object(obj::wxDocumentBase, stream::Ptr{Cvoid})
+    return KwxFFI.wxDocument_SaveObject(obj.ptr, stream)
 end
 

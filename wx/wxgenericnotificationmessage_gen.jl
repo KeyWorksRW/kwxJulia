@@ -15,3 +15,8 @@ function wxGenericNotificationMessage(title::AbstractString, message::AbstractSt
     return obj
 end
 
+function wxGenericNotificationMessage_SetDefaultTimeout(timeout::Integer)
+    KwxFFI.wxGenericNotificationMessage_SetDefaultTimeout(Cint(timeout))
+    nothing
+end
+

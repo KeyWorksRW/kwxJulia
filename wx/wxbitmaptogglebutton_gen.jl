@@ -23,9 +23,8 @@ function set_value!(obj::wxBitmapToggleButton, state::Bool)
     nothing
 end
 
-function set_bitmap_label!(obj::wxBitmapToggleButton, bitmap::Union{wxBitmapBase, Nothing})
-    bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
-    KwxFFI.wxBitmapToggleButton_SetBitmapLabel(obj.ptr, bitmap_ptr)
+function set_bitmap_label!(obj::wxBitmapToggleButton, bitmap::Ptr{Cvoid})
+    KwxFFI.wxBitmapToggleButton_SetBitmapLabel(obj.ptr, bitmap)
     nothing
 end
 

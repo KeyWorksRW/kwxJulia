@@ -14,6 +14,22 @@ function wxTipWindow(parent::Union{wxWindow, Nothing}, text::AbstractString, max
     return obj
 end
 
+function wxTipWindow_New(parent::Union{wxWindow, Nothing}, text::AbstractString, maxLength::Integer, rectBound::Union{wxRect, Nothing})
+    parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
+    text_ws = wxString(text)
+    rectBound_ptr = isnothing(rectBound) ? C_NULL : rectBound.ptr
+    _result = try
+        _wx_wrap(wxTipWindow, KwxFFI.wxTipWindow_New(parent_ptr, text_ws.ptr, Cint(maxLength), rectBound_ptr))
+    finally
+        Base.delete!(text_ws)
+    end
+    return _result
+end
+
+function can_dismiss(obj::wxTipWindow)
+    return KwxFFI.wxTipWindow_CanDismiss(obj.ptr) != 0
+end
+
 function close!(obj::wxTipWindow)
     KwxFFI.wxTipWindow_Close(obj.ptr)
     nothing

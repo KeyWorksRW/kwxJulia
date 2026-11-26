@@ -54,6 +54,10 @@ function is_preview(obj::wxPrintoutBase)
     return KwxFFI.wxPrintout_IsPreview(obj.ptr) != 0
 end
 
+function on_begin_document(obj::wxPrintoutBase, startPage::Integer, endPage::Integer)
+    return KwxFFI.wxPrintout_OnBeginDocument(obj.ptr, Cint(startPage), Cint(endPage)) != 0
+end
+
 function wxPrintout_SetDC(pObject::Ptr{Cvoid}, dc::Ptr{Cvoid})
     KwxFFI.wxPrintout_SetDC(pObject, dc)
     nothing
@@ -76,6 +80,32 @@ end
 
 function wxPrintout_SetPPIScreen(pObject::Ptr{Cvoid}, x::Integer, y::Integer)
     KwxFFI.wxPrintout_SetPPIScreen(pObject, Cint(x), Cint(y))
+    nothing
+end
+
+function get_logical_page_rect(obj::wxPrintoutBase)
+    return _wx_wrap(wxRect, KwxFFI.wxPrintout_GetLogicalPageRect(obj.ptr); owned = true)
+end
+
+function get_logical_paper_rect(obj::wxPrintoutBase)
+    return _wx_wrap(wxRect, KwxFFI.wxPrintout_GetLogicalPaperRect(obj.ptr); owned = true)
+end
+
+function get_paper_rect_pixels(obj::wxPrintoutBase)
+    return _wx_wrap(wxRect, KwxFFI.wxPrintout_GetPaperRectPixels(obj.ptr); owned = true)
+end
+
+function get_preview(obj::wxPrintoutBase)
+    return _wx_wrap(wxPrintPreview, KwxFFI.wxPrintout_GetPreview(obj.ptr))
+end
+
+function map_screen_size_to_device!(obj::wxPrintoutBase)
+    KwxFFI.wxPrintout_MapScreenSizeToDevice(obj.ptr)
+    nothing
+end
+
+function map_screen_size_to_paper!(obj::wxPrintoutBase)
+    KwxFFI.wxPrintout_MapScreenSizeToPaper(obj.ptr)
     nothing
 end
 

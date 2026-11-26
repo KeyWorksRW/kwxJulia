@@ -15,6 +15,36 @@ function wxPrintDialogData(printData::Union{wxPrintData, Nothing})
     return obj
 end
 
+function get_enable_current_page(obj::wxPrintDialogData)
+    return KwxFFI.wxPrintDialogData_GetEnableCurrentPage(obj.ptr) != 0
+end
+
+function get_max_page_ranges(obj::wxPrintDialogData)
+    return Int(KwxFFI.wxPrintDialogData_GetMaxPageRanges(obj.ptr))
+end
+
+function get_specified_pages(obj::wxPrintDialogData)
+    return KwxFFI.wxPrintDialogData_GetSpecifiedPages(obj.ptr) != 0
+end
+
+function is_ok(obj::wxPrintDialogData)
+    return KwxFFI.wxPrintDialogData_IsOk(obj.ptr) != 0
+end
+
+function ok(obj::wxPrintDialogData)
+    return KwxFFI.wxPrintDialogData_Ok(obj.ptr) != 0
+end
+
+function set_current_page!(obj::wxPrintDialogData, flag::Bool)
+    KwxFFI.wxPrintDialogData_SetCurrentPage(obj.ptr, Cint(flag))
+    nothing
+end
+
+function set_max_page_ranges!(obj::wxPrintDialogData, max_page_ranges::Integer)
+    KwxFFI.wxPrintDialogData_SetMaxPageRanges(obj.ptr, Cint(max_page_ranges))
+    nothing
+end
+
 function assign!(obj::wxPrintDialogData, data::Union{wxPrintDialogData, Nothing})
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxPrintDialogData_Assign(obj.ptr, data_ptr)

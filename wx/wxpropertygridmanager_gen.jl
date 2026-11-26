@@ -225,7 +225,7 @@ end
 
 function get_property_value(obj::wxPropertyGridManager, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValue(obj.ptr, id_ptr))
+    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValue(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_string(obj::wxPropertyGridManager, id::Union{wxPGPropertyBase, Nothing})
@@ -469,7 +469,7 @@ function get_property_attribute(obj::wxPropertyGridManager, id::Union{wxPGProper
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     attrName_ws = wxString(attrName)
     _result = try
-        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyAttribute(obj.ptr, id_ptr, attrName_ws.ptr))
+        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyAttribute(obj.ptr, id_ptr, attrName_ws.ptr); owned = true)
     finally
         Base.delete!(attrName_ws)
     end
@@ -515,7 +515,7 @@ function get_property_values(obj::wxPropertyGridManager, listname::AbstractStrin
     listname_ws = wxString(listname)
     baseparent_ptr = isnothing(baseparent) ? C_NULL : baseparent.ptr
     _result = try
-        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValues(obj.ptr, listname_ws.ptr, baseparent_ptr, Cint(flags)))
+        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValues(obj.ptr, listname_ws.ptr, baseparent_ptr, Cint(flags)); owned = true)
     finally
         Base.delete!(listname_ws)
     end
@@ -551,12 +551,12 @@ end
 
 function get_property_background_colour(obj::wxPropertyGridManager, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyBackgroundColour(obj.ptr, id_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyBackgroundColour(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_text_colour(obj::wxPropertyGridManager, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyTextColour(obj.ptr, id_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyTextColour(obj.ptr, id_ptr); owned = true)
 end
 
 function set_property_max_length(obj::wxPropertyGridManager, id::Union{wxPGPropertyBase, Nothing}, maxLen::Integer)
@@ -581,17 +581,43 @@ end
 
 function get_property_value_as_array_string(obj::wxPropertyGridManager, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxArrayString, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayString(obj.ptr, id_ptr))
+    return _wx_wrap(wxArrayString, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayString(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_array_int(obj::wxPropertyGridManager, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxArrayInt, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayInt(obj.ptr, id_ptr))
+    return _wx_wrap(wxArrayInt, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayInt(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_date_time(obj::wxPropertyGridManager, id::Union{wxPGPropertyBase, Nothing})
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxDateTime, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsDateTime(obj.ptr, id_ptr))
+    return _wx_wrap(wxDateTime, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsDateTime(obj.ptr, id_ptr); owned = true)
+end
+
+function get_property_by_name_sub(obj::wxPropertyGridManager, name::AbstractString, subname::AbstractString)
+    name_ws = wxString(name)
+    subname_ws = wxString(subname)
+    _result = try
+        _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyByNameSub(obj.ptr, name_ws.ptr, subname_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+        Base.delete!(subname_ws)
+    end
+    return _result
+end
+
+function get_property_by_name_a(obj::wxPropertyGridManager, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyByNameA(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_v_iterator(obj::wxPropertyGridManager, flags::Integer)
+    return _wx_wrap(wxPGVIterator, KwxFFI.wxPropertyGridInterface_GetVIterator(obj.ptr, Cint(flags)); owned = true)
 end
 
 function add_page_object(obj::wxPropertyGridManager, label::AbstractString, bitmap::Union{wxBitmapBundle, Nothing}, page::Union{wxPropertyGridPageBase, Nothing})
@@ -616,6 +642,60 @@ function insert_page_object(obj::wxPropertyGridManager, index::Integer, label::A
         Base.delete!(label_ws)
     end
     return _result
+end
+
+function enable_categories(obj::wxPropertyGridManager, enable::Bool)
+    return KwxFFI.wxPropertyGridManager_EnableCategories(obj.ptr, Cint(enable)) != 0
+end
+
+function get_page_by_label(obj::wxPropertyGridManager, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxPropertyGridPage, KwxFFI.wxPropertyGridManager_GetPageByLabel(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_page_root(obj::wxPropertyGridManager, index::Integer)
+    return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridManager_GetPageRoot(obj.ptr, Cint(index)))
+end
+
+function get_selected_property(obj::wxPropertyGridManager)
+    return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridManager_GetSelectedProperty(obj.ptr))
+end
+
+function set_description!(obj::wxPropertyGridManager, label::AbstractString, content::AbstractString)
+    label_ws = wxString(label)
+    content_ws = wxString(content)
+    try
+        KwxFFI.wxPropertyGridManager_SetDescription(obj.ptr, label_ws.ptr, content_ws.ptr)
+    finally
+        Base.delete!(label_ws)
+        Base.delete!(content_ws)
+    end
+    nothing
+end
+
+function set_page_splitter_left!(obj::wxPropertyGridManager, page::Integer, sub_props::Bool)
+    KwxFFI.wxPropertyGridManager_SetPageSplitterLeft(obj.ptr, Cint(page), Cint(sub_props))
+    nothing
+end
+
+function set_page_splitter_position!(obj::wxPropertyGridManager, page::Integer, position::Integer, column::Integer)
+    KwxFFI.wxPropertyGridManager_SetPageSplitterPosition(obj.ptr, Cint(page), Cint(position), Cint(column))
+    nothing
+end
+
+function set_splitter_left!(obj::wxPropertyGridManager, sub_props::Bool, all_pages::Bool)
+    KwxFFI.wxPropertyGridManager_SetSplitterLeft(obj.ptr, Cint(sub_props), Cint(all_pages))
+    nothing
+end
+
+function set_splitter_position!(obj::wxPropertyGridManager, position::Integer, column::Integer)
+    KwxFFI.wxPropertyGridManager_SetSplitterPosition(obj.ptr, Cint(position), Cint(column))
+    nothing
 end
 
 function get_column_count(obj::wxPropertyGridManager, page::Integer)

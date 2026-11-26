@@ -112,3 +112,25 @@ function get_model(obj::wxDataViewEvent)
     return _wx_wrap(wxDataViewModel, KwxFFI.wxDataViewEvent_GetModel(obj.ptr))
 end
 
+function clone(obj::wxDataViewEvent)
+    return wxEvent(KwxFFI.wxDataViewEvent_Clone(obj.ptr))
+end
+
+function get_cache_from(obj::wxDataViewEvent)
+    return Int(KwxFFI.wxDataViewEvent_GetCacheFrom(obj.ptr))
+end
+
+function get_cache_to(obj::wxDataViewEvent)
+    return Int(KwxFFI.wxDataViewEvent_GetCacheTo(obj.ptr))
+end
+
+function set_cache!(obj::wxDataViewEvent, from::Integer, to::Integer)
+    KwxFFI.wxDataViewEvent_SetCache(obj.ptr, Cint(from), Cint(to))
+    nothing
+end
+
+function set_column!(obj::wxDataViewEvent, col::Integer)
+    KwxFFI.wxDataViewEvent_SetColumn(obj.ptr, Cint(col))
+    nothing
+end
+

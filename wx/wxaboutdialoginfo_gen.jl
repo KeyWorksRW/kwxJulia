@@ -17,7 +17,7 @@ function add_artist!(obj::wxAboutDialogInfo, artist::AbstractString)
     nothing
 end
 
-function set_doc_writers!(obj::wxAboutDialogInfo, docwriters::Union{wxArrayString, Nothing})
+function set_doc_writers!(obj::wxAboutDialogInfo, docwriters::Union{wxArrayStringBase, Nothing})
     docwriters_ptr = isnothing(docwriters) ? C_NULL : docwriters.ptr
     KwxFFI.wxAboutDialogInfo_SetDocWriters(obj.ptr, docwriters_ptr)
     nothing
@@ -197,5 +197,45 @@ function set_web_site!(obj::wxAboutDialogInfo, url::AbstractString, desc::Abstra
         Base.delete!(desc_ws)
     end
     nothing
+end
+
+function get_artists(obj::wxAboutDialogInfo)
+    return _wx_wrap(wxArrayString, KwxFFI.wxAboutDialogInfo_GetArtists(obj.ptr))
+end
+
+function get_copyright_to_display(obj::wxAboutDialogInfo)
+    return _wx_take_cstring(KwxFFI.wxAboutDialogInfo_GetCopyrightToDisplay(obj.ptr))
+end
+
+function get_description_and_credits(obj::wxAboutDialogInfo)
+    return _wx_take_cstring(KwxFFI.wxAboutDialogInfo_GetDescriptionAndCredits(obj.ptr))
+end
+
+function get_developers(obj::wxAboutDialogInfo)
+    return _wx_wrap(wxArrayString, KwxFFI.wxAboutDialogInfo_GetDevelopers(obj.ptr))
+end
+
+function get_doc_writers(obj::wxAboutDialogInfo)
+    return _wx_wrap(wxArrayString, KwxFFI.wxAboutDialogInfo_GetDocWriters(obj.ptr))
+end
+
+function get_translators(obj::wxAboutDialogInfo)
+    return _wx_wrap(wxArrayString, KwxFFI.wxAboutDialogInfo_GetTranslators(obj.ptr))
+end
+
+function has_copyright(obj::wxAboutDialogInfo)
+    return KwxFFI.wxAboutDialogInfo_HasCopyright(obj.ptr) != 0
+end
+
+function has_description(obj::wxAboutDialogInfo)
+    return KwxFFI.wxAboutDialogInfo_HasDescription(obj.ptr) != 0
+end
+
+function has_version(obj::wxAboutDialogInfo)
+    return KwxFFI.wxAboutDialogInfo_HasVersion(obj.ptr) != 0
+end
+
+function is_simple(obj::wxAboutDialogInfo)
+    return KwxFFI.wxAboutDialogInfo_IsSimple(obj.ptr) != 0
 end
 

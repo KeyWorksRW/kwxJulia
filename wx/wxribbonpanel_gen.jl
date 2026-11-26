@@ -15,6 +15,80 @@ function wxRibbonPanel(parent::Union{wxWindow, Nothing}, id::Integer, label::Abs
     return obj
 end
 
+function get_expanded_dummy(obj::wxRibbonPanel)
+    return _wx_wrap(wxRibbonPanel, KwxFFI.wxRibbonPanel_GetExpandedDummy(obj.ptr))
+end
+
+function get_expanded_panel(obj::wxRibbonPanel)
+    return _wx_wrap(wxRibbonPanel, KwxFFI.wxRibbonPanel_GetExpandedPanel(obj.ptr))
+end
+
+function get_flags(obj::wxRibbonPanel)
+    return Int(KwxFFI.wxRibbonPanel_GetFlags(obj.ptr))
+end
+
+function hide_if_expanded!(obj::wxRibbonPanel)
+    KwxFFI.wxRibbonPanel_HideIfExpanded(obj.ptr)
+    nothing
+end
+
+function has_ext_button(obj::wxRibbonPanel)
+    return KwxFFI.wxRibbonPanel_HasExtButton(obj.ptr) != 0
+end
+
+function set_key_tip!(obj::wxRibbonPanel, keytip::AbstractString)
+    keytip_ws = wxString(keytip)
+    try
+        KwxFFI.wxRibbonPanel_SetKeyTip(obj.ptr, keytip_ws.ptr)
+    finally
+        Base.delete!(keytip_ws)
+    end
+    nothing
+end
+
+function get_key_tip(obj::wxRibbonPanel)
+    return _wx_take_cstring(KwxFFI.wxRibbonPanel_GetKeyTip(obj.ptr))
+end
+
+function get_ext_button_key_tip(obj::wxRibbonPanel)
+    return _wx_take_cstring(KwxFFI.wxRibbonPanel_GetExtButtonKeyTip(obj.ptr))
+end
+
+function get_ext_button_rect!(obj::wxRibbonPanel, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    GC.@preserve x y width height KwxFFI.wxRibbonPanel_GetExtButtonRect(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function get_minimised_icon(obj::wxRibbonPanel)
+    return _wx_wrap(wxBitmap, KwxFFI.wxRibbonPanel_GetMinimisedIcon(obj.ptr); owned = true)
+end
+
+function get_minimised_icon_bundle(obj::wxRibbonPanel)
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxRibbonPanel_GetMinimisedIconBundle(obj.ptr); owned = true)
+end
+
+function has_focusable_items(obj::wxRibbonPanel)
+    return KwxFFI.wxRibbonPanel_HasFocusableItems(obj.ptr) != 0
+end
+
+function focus_first_item(obj::wxRibbonPanel)
+    return KwxFFI.wxRibbonPanel_FocusFirstItem(obj.ptr) != 0
+end
+
+function focus_last_item(obj::wxRibbonPanel)
+    return KwxFFI.wxRibbonPanel_FocusLastItem(obj.ptr) != 0
+end
+
+function clear_focused_item!(obj::wxRibbonPanel)
+    KwxFFI.wxRibbonPanel_ClearFocusedItem(obj.ptr)
+    nothing
+end
+
+function activate_focused_item!(obj::wxRibbonPanel, dropdown::Bool)
+    KwxFFI.wxRibbonPanel_ActivateFocusedItem(obj.ptr, Cint(dropdown))
+    nothing
+end
+
 function set_ext_button_key_tip!(obj::wxRibbonPanel, keytip::AbstractString)
     keytip_ws = wxString(keytip)
     try
@@ -65,7 +139,7 @@ function get_min_size(obj::wxRibbonPanel)
     return _wx_wrap(wxSize, KwxFFI.wxRibbonPanel_GetMinSize(obj.ptr); owned = true)
 end
 
-function set_art_provider!(obj::wxRibbonPanel, art::Union{wxRibbonArtProvider, Nothing})
+function set_art_provider!(obj::wxRibbonPanel, art::Union{wxRibbonArtProviderBase, Nothing})
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonPanel_SetArtProvider(obj.ptr, art_ptr)
     nothing

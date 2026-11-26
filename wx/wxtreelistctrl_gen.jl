@@ -32,6 +32,12 @@ function set_item_data!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing
     nothing
 end
 
+function set_item_comparator!(obj::wxTreeListCtrl, comparator::Union{wxTreeListItemComparator, Nothing})
+    comparator_ptr = isnothing(comparator) ? C_NULL : comparator.ptr
+    KwxFFI.wxTreeListCtrl_SetItemComparator(obj.ptr, comparator_ptr)
+    nothing
+end
+
 function append_column(obj::wxTreeListCtrl, title::AbstractString, width::Integer, align::Integer, flags::Integer)
     title_ws = wxString(title)
     _result = try
@@ -289,5 +295,22 @@ end
 
 function get_data_view(obj::wxTreeListCtrl)
     return _wx_wrap(wxDataViewCtrl, KwxFFI.wxTreeListCtrl_GetDataView(obj.ptr))
+end
+
+function get_image_count(obj::wxTreeListCtrl)
+    return Int(KwxFFI.wxTreeListCtrl_GetImageCount(obj.ptr))
+end
+
+function get_image_list(obj::wxTreeListCtrl)
+    return _wx_wrap(wxImageList, KwxFFI.wxTreeListCtrl_GetImageList(obj.ptr))
+end
+
+function has_images(obj::wxTreeListCtrl)
+    return KwxFFI.wxTreeListCtrl_HasImages(obj.ptr) != 0
+end
+
+function take_ownership!(obj::wxTreeListCtrl)
+    KwxFFI.wxTreeListCtrl_TakeOwnership(obj.ptr)
+    nothing
 end
 

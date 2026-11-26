@@ -14,6 +14,104 @@ function wxFontInfo()
     return obj
 end
 
+function all_flags!(obj::wxFontInfo, flags::Integer)
+    KwxFFI.wxFontInfo_AllFlags(obj.ptr, Cint(flags))
+    nothing
+end
+
+function anti_aliased!(obj::wxFontInfo, antiAliased::Bool)
+    KwxFFI.wxFontInfo_AntiAliased(obj.ptr, Cint(antiAliased))
+    nothing
+end
+
+function bold!(obj::wxFontInfo, bold::Bool)
+    KwxFFI.wxFontInfo_Bold(obj.ptr, Cint(bold))
+    nothing
+end
+
+function encoding!(obj::wxFontInfo, encoding::Integer)
+    KwxFFI.wxFontInfo_Encoding(obj.ptr, Cint(encoding))
+    nothing
+end
+
+function face_name!(obj::wxFontInfo, faceName::AbstractString)
+    faceName_ws = wxString(faceName)
+    try
+        KwxFFI.wxFontInfo_FaceName(obj.ptr, faceName_ws.ptr)
+    finally
+        Base.delete!(faceName_ws)
+    end
+    nothing
+end
+
+function family!(obj::wxFontInfo, family::Integer)
+    KwxFFI.wxFontInfo_Family(obj.ptr, Cint(family))
+    nothing
+end
+
+function italic!(obj::wxFontInfo, italic::Bool)
+    KwxFFI.wxFontInfo_Italic(obj.ptr, Cint(italic))
+    nothing
+end
+
+function light!(obj::wxFontInfo, light::Bool)
+    KwxFFI.wxFontInfo_Light(obj.ptr, Cint(light))
+    nothing
+end
+
+function slant!(obj::wxFontInfo, slant::Bool)
+    KwxFFI.wxFontInfo_Slant(obj.ptr, Cint(slant))
+    nothing
+end
+
+function style!(obj::wxFontInfo, style::Integer)
+    KwxFFI.wxFontInfo_Style(obj.ptr, Cint(style))
+    nothing
+end
+
+function strikethrough!(obj::wxFontInfo, strikethrough::Bool)
+    KwxFFI.wxFontInfo_Strikethrough(obj.ptr, Cint(strikethrough))
+    nothing
+end
+
+function underlined!(obj::wxFontInfo, underlined::Bool)
+    KwxFFI.wxFontInfo_Underlined(obj.ptr, Cint(underlined))
+    nothing
+end
+
+function weight!(obj::wxFontInfo, weight::Integer)
+    KwxFFI.wxFontInfo_Weight(obj.ptr, Cint(weight))
+    nothing
+end
+
+function get_pixel_size(obj::wxFontInfo)
+    return _wx_wrap(wxSize, KwxFFI.wxFontInfo_GetPixelSize(obj.ptr); owned = true)
+end
+
+function get_point_size(obj::wxFontInfo)
+    return Int(KwxFFI.wxFontInfo_GetPointSize(obj.ptr))
+end
+
+function get_weight(obj::wxFontInfo)
+    return Int(KwxFFI.wxFontInfo_GetWeight(obj.ptr))
+end
+
+function wxFontInfo_GetWeightClosestToNumericValue(numWeight::Integer)
+    return Int(KwxFFI.wxFontInfo_GetWeightClosestToNumericValue(Cint(numWeight)))
+end
+
+function has_face_name(obj::wxFontInfo)
+    return KwxFFI.wxFontInfo_HasFaceName(obj.ptr) != 0
+end
+
+function is_anti_aliased(obj::wxFontInfo)
+    return KwxFFI.wxFontInfo_IsAntiAliased(obj.ptr) != 0
+end
+
+function is_using_size_in_pixels(obj::wxFontInfo)
+    return KwxFFI.wxFontInfo_IsUsingSizeInPixels(obj.ptr) != 0
+end
+
 function Base.delete!(obj::wxFontInfo)
     KwxFFI.wxFontInfo_Delete(obj.ptr)
     obj.ptr = C_NULL

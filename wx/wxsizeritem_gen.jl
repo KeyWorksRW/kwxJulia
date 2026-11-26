@@ -22,6 +22,36 @@ function wxSizerItem(window::Ptr{Cvoid}, option::Integer, flag::Integer, border:
     return obj
 end
 
+function detach_window!(obj::wxSizerItemBase)
+    KwxFFI.wxSizerItem_DetachWindow(obj.ptr)
+    nothing
+end
+
+function get_id(obj::wxSizerItemBase)
+    return Int(KwxFFI.wxSizerItem_GetId(obj.ptr))
+end
+
+function set_id!(obj::wxSizerItemBase, id::Integer)
+    KwxFFI.wxSizerItem_SetId(obj.ptr, Cint(id))
+    nothing
+end
+
+function get_max_size(obj::wxSizerItemBase)
+    return _wx_wrap(wxSize, KwxFFI.wxSizerItem_GetMaxSize(obj.ptr); owned = true)
+end
+
+function get_max_size_with_border(obj::wxSizerItemBase)
+    return _wx_wrap(wxSize, KwxFFI.wxSizerItem_GetMaxSizeWithBorder(obj.ptr); owned = true)
+end
+
+function get_min_size_with_border(obj::wxSizerItemBase)
+    return _wx_wrap(wxSize, KwxFFI.wxSizerItem_GetMinSizeWithBorder(obj.ptr); owned = true)
+end
+
+function inform_first_direction(obj::wxSizerItemBase, direction::Integer, size::Integer, availableOtherDir::Integer)
+    return KwxFFI.wxSizerItem_InformFirstDirection(obj.ptr, Cint(direction), Cint(size), Cint(availableOtherDir)) != 0
+end
+
 function calc_min(obj::wxSizerItemBase)
     return _wx_wrap(wxSize, KwxFFI.wxSizerItem_CalcMin(obj.ptr); owned = true)
 end

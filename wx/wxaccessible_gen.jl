@@ -8,17 +8,17 @@ function wxAccessible(win::Union{wxWindow, Nothing}, pObject::Ptr{Cvoid})
     return obj
 end
 
-function Base.delete!(obj::wxAccessible)
+function Base.delete!(obj::wxAccessibleBase)
     KwxFFI.wxAccessible_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function get_window(obj::wxAccessible)
+function get_window(obj::wxAccessibleBase)
     return _wx_ref(wxWindow, KwxFFI.wxAccessible_GetWindow(obj.ptr))
 end
 
-function set_window!(obj::wxAccessible, win::Union{wxWindow, Nothing})
+function set_window!(obj::wxAccessibleBase, win::Union{wxWindow, Nothing})
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     KwxFFI.wxAccessible_SetWindow(obj.ptr, win_ptr)
     nothing
@@ -29,233 +29,247 @@ function wxAccessible_NotifyEvent(eventType::Integer, win::Union{wxWindow, Nothi
     return Int(KwxFFI.wxAccessible_NotifyEvent(Cint(eventType), win_ptr, Cint(objectType), Cint(objectId)))
 end
 
-function set_on_hit_test!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_hit_test!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnHitTest(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_location!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_location!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetLocation(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_navigate!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_navigate!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnNavigate(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_name!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_name!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetName(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_child_count!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_child_count!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetChildCount(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_child!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_child!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetChild(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_parent!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_parent!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetParent(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_do_default_action!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_do_default_action!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnDoDefaultAction(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_default_action!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_default_action!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetDefaultAction(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_description!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_description!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetDescription(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_help_text!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_help_text!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetHelpText(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_keyboard_shortcut!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_keyboard_shortcut!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetKeyboardShortcut(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_role!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_role!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetRole(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_state!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_state!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetState(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_value!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_value!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetValue(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_select!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_select!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnSelect(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_focus!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_focus!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetFocus(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_selections!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_selections!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetSelections(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_hit_test_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_hit_test_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnHitTestWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_location_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_location_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetLocationWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_navigate_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_navigate_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnNavigateWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_name_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_name_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetNameWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_child_count_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_child_count_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetChildCountWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_child_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_child_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetChildWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_parent_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_parent_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetParentWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_do_default_action_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_do_default_action_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnDoDefaultActionWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_default_action_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_default_action_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetDefaultActionWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_description_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_description_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetDescriptionWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_help_text_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_help_text_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetHelpTextWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_keyboard_shortcut_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_keyboard_shortcut_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetKeyboardShortcutWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_role_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_role_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetRoleWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_state_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_state_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetStateWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_value_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_value_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetValueWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_select_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_select_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnSelectWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_focus_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_focus_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetFocusWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_selections_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_selections_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetOnGetSelectionsWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_hook_result!(obj::wxAccessible, result::Integer)
+function set_hook_result!(obj::wxAccessibleBase, result::Integer)
     KwxFFI.wxAccessible_SetHookResult(obj.ptr, Cint(result))
     nothing
 end
 
-function set_hit_test_result!(obj::wxAccessible, childId::Integer, childObject::Ptr{Cvoid})
+function set_hit_test_result!(obj::wxAccessibleBase, childId::Integer, childObject::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetHitTestResult(obj.ptr, Cint(childId), childObject)
     nothing
 end
 
-function set_get_location_result!(obj::wxAccessible, x::Integer, y::Integer, width::Integer, height::Integer)
+function set_get_location_result!(obj::wxAccessibleBase, x::Integer, y::Integer, width::Integer, height::Integer)
     KwxFFI.wxAccessible_SetGetLocationResult(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 
-function set_navigate_result!(obj::wxAccessible, toId::Integer, toObject::Ptr{Cvoid})
+function set_navigate_result!(obj::wxAccessibleBase, toId::Integer, toObject::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetNavigateResult(obj.ptr, Cint(toId), toObject)
     nothing
 end
 
-function set_get_child_count_result!(obj::wxAccessible, childCount::Integer)
+function set_get_child_count_result!(obj::wxAccessibleBase, childCount::Integer)
     KwxFFI.wxAccessible_SetGetChildCountResult(obj.ptr, Cint(childCount))
     nothing
 end
 
-function set_get_child_result!(obj::wxAccessible, child::Ptr{Cvoid})
+function set_get_child_result!(obj::wxAccessibleBase, child::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetGetChildResult(obj.ptr, child)
     nothing
 end
 
-function set_get_parent_result!(obj::wxAccessible, parent::Ptr{Cvoid})
+function set_get_parent_result!(obj::wxAccessibleBase, parent::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetGetParentResult(obj.ptr, parent)
     nothing
 end
 
-function set_get_role_result!(obj::wxAccessible, role::Integer)
+function set_get_role_result!(obj::wxAccessibleBase, role::Integer)
     KwxFFI.wxAccessible_SetGetRoleResult(obj.ptr, Cint(role))
     nothing
 end
 
-function set_get_state_result!(obj::wxAccessible, state::Integer)
+function set_get_state_result!(obj::wxAccessibleBase, state::Integer)
     KwxFFI.wxAccessible_SetGetStateResult(obj.ptr, Cint(state))
     nothing
 end
 
-function set_get_focus_result!(obj::wxAccessible, childId::Integer, child::Ptr{Cvoid})
+function set_get_focus_result!(obj::wxAccessibleBase, childId::Integer, child::Ptr{Cvoid})
     KwxFFI.wxAccessible_SetGetFocusResult(obj.ptr, Cint(childId), child)
+    nothing
+end
+
+function get_name_override(obj::wxAccessibleBase)
+    return _wx_take_cstring(KwxFFI.wxAccessible_GetNameOverride(obj.ptr))
+end
+
+function set_name_override!(obj::wxAccessibleBase, name::AbstractString)
+    name_ws = wxString(name)
+    try
+        KwxFFI.wxAccessible_SetNameOverride(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
     nothing
 end
 

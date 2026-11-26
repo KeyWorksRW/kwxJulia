@@ -9,6 +9,42 @@ function wxRibbonToolBar(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
     return obj
 end
 
+function toggle_tool!(obj::wxRibbonToolBar, tool_id::Integer, checked::Bool)
+    KwxFFI.wxRibbonToolBar_ToggleTool(obj.ptr, Cint(tool_id), Cint(checked))
+    nothing
+end
+
+function get_tool_dropdown_rect!(obj::wxRibbonToolBar, tool_id::Integer, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    GC.@preserve x y width height KwxFFI.wxRibbonToolBar_GetToolDropdownRect(obj.ptr, Cint(tool_id), Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function has_focusable_items(obj::wxRibbonToolBar)
+    return KwxFFI.wxRibbonToolBar_HasFocusableItems(obj.ptr) != 0
+end
+
+function focus_first_item(obj::wxRibbonToolBar)
+    return KwxFFI.wxRibbonToolBar_FocusFirstItem(obj.ptr) != 0
+end
+
+function focus_last_item(obj::wxRibbonToolBar)
+    return KwxFFI.wxRibbonToolBar_FocusLastItem(obj.ptr) != 0
+end
+
+function focus_next_item(obj::wxRibbonToolBar, forward::Bool)
+    return KwxFFI.wxRibbonToolBar_FocusNextItem(obj.ptr, Cint(forward)) != 0
+end
+
+function clear_focused_item!(obj::wxRibbonToolBar)
+    KwxFFI.wxRibbonToolBar_ClearFocusedItem(obj.ptr)
+    nothing
+end
+
+function activate_focused_item!(obj::wxRibbonToolBar, dropdown::Bool)
+    KwxFFI.wxRibbonToolBar_ActivateFocusedItem(obj.ptr, Cint(dropdown))
+    nothing
+end
+
 function set_dropdown_key_tip!(obj::wxRibbonToolBar, tool_id::Integer, keytip::AbstractString)
     keytip_ws = wxString(keytip)
     try
@@ -34,7 +70,7 @@ function add_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{wxBitmap
     help_string_ws = wxString(help_string)
     bitmap_disabled_ptr = isnothing(bitmap_disabled) ? C_NULL : bitmap_disabled.ptr
     _result = try
-        KwxFFI.wxRibbonToolBar_AddTool(obj.ptr, Cint(tool_id), bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_disabled_ptr, client_data)
+        _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_AddTool(obj.ptr, Cint(tool_id), bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_disabled_ptr, client_data))
     finally
         Base.delete!(help_string_ws)
     end
@@ -45,7 +81,7 @@ function add_dropdown_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonToolBar_AddDropdownTool(obj.ptr, Cint(tool_id), bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_AddDropdownTool(obj.ptr, Cint(tool_id), bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(help_string_ws)
     end
@@ -56,7 +92,7 @@ function add_hybrid_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{w
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonToolBar_AddHybridTool(obj.ptr, Cint(tool_id), bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_AddHybridTool(obj.ptr, Cint(tool_id), bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(help_string_ws)
     end
@@ -67,7 +103,7 @@ function add_toggle_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{w
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonToolBar_AddToggleTool(obj.ptr, Cint(tool_id), bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_AddToggleTool(obj.ptr, Cint(tool_id), bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(help_string_ws)
     end
@@ -75,7 +111,7 @@ function add_toggle_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{w
 end
 
 function add_separator(obj::wxRibbonToolBar)
-    return KwxFFI.wxRibbonToolBar_AddSeparator(obj.ptr)
+    return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_AddSeparator(obj.ptr))
 end
 
 function insert_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString, kind::Integer, bitmap_disabled::Union{wxBitmapBase, Nothing}, client_data::Ptr{Cvoid})
@@ -83,7 +119,7 @@ function insert_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer, bitma
     help_string_ws = wxString(help_string)
     bitmap_disabled_ptr = isnothing(bitmap_disabled) ? C_NULL : bitmap_disabled.ptr
     _result = try
-        KwxFFI.wxRibbonToolBar_InsertTool(obj.ptr, Csize_t(pos), Cint(tool_id), bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_disabled_ptr, client_data)
+        _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_InsertTool(obj.ptr, Csize_t(pos), Cint(tool_id), bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_disabled_ptr, client_data))
     finally
         Base.delete!(help_string_ws)
     end
@@ -94,7 +130,7 @@ function insert_dropdown_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integ
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonToolBar_InsertDropdownTool(obj.ptr, Csize_t(pos), Cint(tool_id), bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_InsertDropdownTool(obj.ptr, Csize_t(pos), Cint(tool_id), bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(help_string_ws)
     end
@@ -105,7 +141,7 @@ function insert_hybrid_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonToolBar_InsertHybridTool(obj.ptr, Csize_t(pos), Cint(tool_id), bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_InsertHybridTool(obj.ptr, Csize_t(pos), Cint(tool_id), bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(help_string_ws)
     end
@@ -116,7 +152,7 @@ function insert_toggle_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonToolBar_InsertToggleTool(obj.ptr, Csize_t(pos), Cint(tool_id), bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_InsertToggleTool(obj.ptr, Csize_t(pos), Cint(tool_id), bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(help_string_ws)
     end
@@ -124,7 +160,7 @@ function insert_toggle_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer
 end
 
 function insert_separator(obj::wxRibbonToolBar, pos::Integer)
-    return KwxFFI.wxRibbonToolBar_InsertSeparator(obj.ptr, Csize_t(pos))
+    return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_InsertSeparator(obj.ptr, Csize_t(pos)))
 end
 
 function clear_tools!(obj::wxRibbonToolBar)
@@ -141,27 +177,28 @@ function delete_tool_by_pos(obj::wxRibbonToolBar, pos::Integer)
 end
 
 function find_by_id(obj::wxRibbonToolBar, tool_id::Integer)
-    return KwxFFI.wxRibbonToolBar_FindById(obj.ptr, Cint(tool_id))
+    return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_FindById(obj.ptr, Cint(tool_id)))
 end
 
 function get_tool_by_pos(obj::wxRibbonToolBar, pos::Integer)
-    return KwxFFI.wxRibbonToolBar_GetToolByPos(obj.ptr, Csize_t(pos))
+    return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_GetToolByPos(obj.ptr, Csize_t(pos)))
 end
 
 function get_tool_by_pos_coords(obj::wxRibbonToolBar, x::Integer, y::Integer)
-    return KwxFFI.wxRibbonToolBar_GetToolByPos_Coords(obj.ptr, Cint(x), Cint(y))
+    return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_GetToolByPos_Coords(obj.ptr, Cint(x), Cint(y)))
 end
 
 function get_tool_count(obj::wxRibbonToolBar)
     return KwxFFI.wxRibbonToolBar_GetToolCount(obj.ptr)
 end
 
-function get_tool_id(obj::wxRibbonToolBar, tool::Ptr{Cvoid})
-    return Int(KwxFFI.wxRibbonToolBar_GetToolId(obj.ptr, tool))
+function get_tool_id(obj::wxRibbonToolBar, tool::Union{wxRibbonToolBarToolBase, Nothing})
+    tool_ptr = isnothing(tool) ? C_NULL : tool.ptr
+    return Int(KwxFFI.wxRibbonToolBar_GetToolId(obj.ptr, tool_ptr))
 end
 
 function get_active_tool(obj::wxRibbonToolBar)
-    return KwxFFI.wxRibbonToolBar_GetActiveTool(obj.ptr)
+    return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_GetActiveTool(obj.ptr))
 end
 
 function get_tool_pos(obj::wxRibbonToolBar, tool_id::Integer)
@@ -235,7 +272,7 @@ function realize(obj::wxRibbonToolBar)
     return KwxFFI.wxRibbonToolBar_Realize(obj.ptr) != 0
 end
 
-function set_art_provider!(obj::wxRibbonToolBar, art::Union{wxRibbonArtProvider, Nothing})
+function set_art_provider!(obj::wxRibbonToolBar, art::Union{wxRibbonArtProviderBase, Nothing})
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonToolBar_SetArtProvider(obj.ptr, art_ptr)
     nothing

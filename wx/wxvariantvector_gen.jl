@@ -7,8 +7,9 @@ function wxVariantVector()
     return obj
 end
 
-function wxVariantVector_Delete(vec::Ptr{Cvoid})
-    KwxFFI.wxVariantVector_Delete(vec)
+function Base.delete!(obj::wxVariantVector)
+    KwxFFI.wxVariantVector_Delete(obj.ptr)
+    obj.ptr = C_NULL
     nothing
 end
 

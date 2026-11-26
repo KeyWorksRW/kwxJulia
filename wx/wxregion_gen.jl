@@ -14,6 +14,23 @@ function wxRegion(x::Integer, y::Integer, width::Integer, height::Integer)
     return obj
 end
 
+function wxRegion(bmp::Union{wxBitmapBase, Nothing}, transColour::Union{wxColour, Nothing}, tolerance::Integer)
+    bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
+    transColour_ptr = isnothing(transColour) ? C_NULL : transColour.ptr
+    ptr = KwxFFI.wxRegion_CreateFromBitmap(bmp_ptr, transColour_ptr, Cint(tolerance))
+    ptr == C_NULL && error("Failed to create wxRegion")
+    obj = wxRegion(ptr)
+    return obj
+end
+
+function wxRegion(bmp::Union{wxBitmapBase, Nothing})
+    bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
+    ptr = KwxFFI.wxRegion_CreateFromBitmapMask(bmp_ptr)
+    ptr == C_NULL && error("Failed to create wxRegion")
+    obj = wxRegion(ptr)
+    return obj
+end
+
 function assign!(obj::wxRegion, region::Union{wxRegion, Nothing})
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     KwxFFI.wxRegion_Assign(obj.ptr, region_ptr)
@@ -43,8 +60,12 @@ function is_empty(obj::wxRegion)
     return KwxFFI.wxRegion_IsEmpty(obj.ptr) != 0
 end
 
-function get_box!(obj::wxRegion, arg::Integer)
-    KwxFFI.wxRegion_GetBox(obj.ptr, Cint(arg))
+function offset(obj::wxRegion, x::Integer, y::Integer)
+    return KwxFFI.wxRegion_Offset(obj.ptr, Cint(x), Cint(y)) != 0
+end
+
+function get_box!(obj::wxRegion, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    GC.@preserve x y width height KwxFFI.wxRegion_GetBox(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y), Base.unsafe_convert(Ptr{Cint}, width), Base.unsafe_convert(Ptr{Cint}, height))
     nothing
 end
 
@@ -82,5 +103,13 @@ end
 function xor_region(obj::wxRegion, region::Union{wxRegion, Nothing})
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     return KwxFFI.wxRegion_XorRegion(obj.ptr, region_ptr) != 0
+end
+
+function convert_to_bitmap(obj::wxRegion)
+    return _wx_wrap(wxBitmap, KwxFFI.wxRegion_ConvertToBitmap(obj.ptr); owned = true)
+end
+
+function empty(obj::wxRegion)
+    return KwxFFI.wxRegion_Empty(obj.ptr) != 0
 end
 

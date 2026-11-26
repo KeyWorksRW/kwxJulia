@@ -133,7 +133,7 @@ end
 
 function get_item_icon(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
     item_ptr = isnothing(item) ? C_NULL : item.ptr
-    return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeCtrl_GetItemIcon(obj.ptr, item_ptr))
+    return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeCtrl_GetItemIcon(obj.ptr, item_ptr); owned = true)
 end
 
 function set_item_icon!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing}, icon::Union{wxBitmapBundle, Nothing})
@@ -145,7 +145,7 @@ end
 
 function get_item_expanded_icon(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
     item_ptr = isnothing(item) ? C_NULL : item.ptr
-    return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeCtrl_GetItemExpandedIcon(obj.ptr, item_ptr))
+    return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeCtrl_GetItemExpandedIcon(obj.ptr, item_ptr); owned = true)
 end
 
 function set_item_expanded_icon!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing}, icon::Union{wxBitmapBundle, Nothing})
@@ -222,6 +222,19 @@ end
 function set_images!(obj::wxDataViewTreeCtrl, images::Union{wxBitmapBundleArray, Nothing})
     images_ptr = isnothing(images) ? C_NULL : images.ptr
     KwxFFI.wxDataViewTreeCtrl_SetImages(obj.ptr, images_ptr)
+    nothing
+end
+
+function get_image_count(obj::wxDataViewTreeCtrl)
+    return Int(KwxFFI.wxDataViewTreeCtrl_GetImageCount(obj.ptr))
+end
+
+function has_images(obj::wxDataViewTreeCtrl)
+    return KwxFFI.wxDataViewTreeCtrl_HasImages(obj.ptr) != 0
+end
+
+function take_ownership!(obj::wxDataViewTreeCtrl)
+    KwxFFI.wxDataViewTreeCtrl_TakeOwnership(obj.ptr)
     nothing
 end
 

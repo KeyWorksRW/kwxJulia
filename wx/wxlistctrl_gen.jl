@@ -62,7 +62,7 @@ function get_item_ptr_data(obj::wxListCtrlBase, item::Integer)
 end
 
 function get_item_text_colour(obj::wxListCtrlBase, item::Integer)
-    return _wx_wrap(wxColour, KwxFFI.wxListCtrl_GetItemTextColour(obj.ptr, Clong(item)))
+    return _wx_wrap(wxColour, KwxFFI.wxListCtrl_GetItemTextColour(obj.ptr, Clong(item)); owned = true)
 end
 
 function set_item_text_colour!(obj::wxListCtrlBase, item::Integer, col::Union{wxColour, Nothing})
@@ -72,7 +72,7 @@ function set_item_text_colour!(obj::wxListCtrlBase, item::Integer, col::Union{wx
 end
 
 function get_item_background_colour(obj::wxListCtrlBase, item::Integer)
-    return _wx_wrap(wxColour, KwxFFI.wxListCtrl_GetItemBackgroundColour(obj.ptr, Clong(item)))
+    return _wx_wrap(wxColour, KwxFFI.wxListCtrl_GetItemBackgroundColour(obj.ptr, Clong(item)); owned = true)
 end
 
 function set_item_background_colour!(obj::wxListCtrlBase, item::Integer, col::Union{wxColour, Nothing})
@@ -122,7 +122,7 @@ function set_alternate_row_colour!(obj::wxListCtrlBase, colour::Union{wxColour, 
 end
 
 function get_alternate_row_colour(obj::wxListCtrlBase)
-    return _wx_wrap(wxColour, KwxFFI.wxListCtrl_GetAlternateRowColour(obj.ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxListCtrl_GetAlternateRowColour(obj.ptr); owned = true)
 end
 
 function extend_rules_and_alternate_colour!(obj::wxListCtrlBase, extend::Bool)
@@ -137,6 +137,52 @@ end
 
 function get_updated_ascending_sort_indicator(obj::wxListCtrlBase, col::Integer)
     return KwxFFI.wxListCtrl_GetUpdatedAscendingSortIndicator(obj.ptr, Cint(col)) != 0
+end
+
+function enable_system_theme!(obj::wxListCtrlBase, enable::Bool)
+    KwxFFI.wxListCtrl_EnableSystemTheme(obj.ptr, Cint(enable))
+    nothing
+end
+
+function is_system_theme_disabled(obj::wxListCtrlBase)
+    return KwxFFI.wxListCtrl_IsSystemThemeDisabled(obj.ptr) != 0
+end
+
+function get_columns_order(obj::wxListCtrlBase)
+    return _wx_wrap(wxArrayInt, KwxFFI.wxListCtrl_GetColumnsOrder(obj.ptr); owned = true)
+end
+
+function on_get_item_text(obj::wxListCtrlBase, item::Integer, column::Integer)
+    return _wx_take_cstring(KwxFFI.wxListCtrl_OnGetItemText(obj.ptr, Clong(item), Clong(column)))
+end
+
+function on_get_item_attr(obj::wxListCtrlBase, item::Integer)
+    return _wx_wrap(wxItemAttr, KwxFFI.wxListCtrl_OnGetItemAttr(obj.ptr, Clong(item)))
+end
+
+function on_get_item_is_checked(obj::wxListCtrlBase, item::Integer)
+    return KwxFFI.wxListCtrl_OnGetItemIsChecked(obj.ptr, Clong(item)) != 0
+end
+
+function on_get_item_column_image(obj::wxListCtrlBase, item::Integer, column::Integer)
+    return Int(KwxFFI.wxListCtrl_OnGetItemColumnImage(obj.ptr, Clong(item), Clong(column)))
+end
+
+function set_normal_images!(obj::wxListCtrlBase, images::Union{wxBitmapBundleArray, Nothing})
+    images_ptr = isnothing(images) ? C_NULL : images.ptr
+    KwxFFI.wxListCtrl_SetNormalImages(obj.ptr, images_ptr)
+    nothing
+end
+
+function set_small_images!(obj::wxListCtrlBase, images::Union{wxBitmapBundleArray, Nothing})
+    images_ptr = isnothing(images) ? C_NULL : images.ptr
+    KwxFFI.wxListCtrl_SetSmallImages(obj.ptr, images_ptr)
+    nothing
+end
+
+function set_columns_order(obj::wxListCtrlBase, order::Union{wxArrayInt, Nothing})
+    order_ptr = isnothing(order) ? C_NULL : order.ptr
+    return KwxFFI.wxListCtrl_SetColumnsOrder(obj.ptr, order_ptr) != 0
 end
 
 function arrange(obj::wxListCtrlBase, flag::Integer)
@@ -234,7 +280,7 @@ function get_item_data(obj::wxListCtrlBase, item::Integer)
 end
 
 function get_item_font(obj::wxListCtrlBase, item::Integer)
-    return _wx_wrap(wxFont, KwxFFI.wxListCtrl_GetItemFont(obj.ptr, Clong(item)))
+    return _wx_wrap(wxFont, KwxFFI.wxListCtrl_GetItemFont(obj.ptr, Clong(item)); owned = true)
 end
 
 function get_item_position(obj::wxListCtrlBase, item::Integer)

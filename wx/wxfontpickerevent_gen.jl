@@ -16,7 +16,7 @@ function Base.delete!(obj::wxFontPickerEvent)
 end
 
 function get_font(obj::wxFontPickerEvent)
-    return _wx_wrap(wxFont, KwxFFI.wxFontPickerEvent_GetFont(obj.ptr))
+    return _wx_wrap(wxFont, KwxFFI.wxFontPickerEvent_GetFont(obj.ptr); owned = true)
 end
 
 function set_font!(obj::wxFontPickerEvent, font::Union{wxFont, Nothing})

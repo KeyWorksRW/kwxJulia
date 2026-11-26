@@ -73,3 +73,7 @@ function set_properties!(obj::wxRichTextStyleDefinitionBase, props::Union{wxRich
     nothing
 end
 
+function clone(obj::wxRichTextStyleDefinitionBase)
+    return _wx_wrap(wxRichTextStyleDefinition, KwxFFI.wxRichTextStyleDefinition_Clone(obj.ptr); owned = true)
+end
+

@@ -14,7 +14,7 @@ function Base.delete!(obj::wxTreeItemData)
 end
 
 function get_id(obj::wxTreeItemData)
-    return _wx_wrap(wxTreeItemId, KwxFFI.wxTreeItemData_GetId(obj.ptr))
+    return _wx_wrap(wxTreeItemId, KwxFFI.wxTreeItemData_GetId(obj.ptr); owned = true)
 end
 
 function set_id!(obj::wxTreeItemData, id::Union{wxTreeItemId, Nothing})

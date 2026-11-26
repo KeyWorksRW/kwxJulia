@@ -7,3 +7,7 @@ function wxDataViewSpinRenderer(min::Integer, max::Integer, mode::Integer, align
     return obj
 end
 
+function wxDataViewSpinRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewSpinRenderer_GetDefaultType())
+end
+

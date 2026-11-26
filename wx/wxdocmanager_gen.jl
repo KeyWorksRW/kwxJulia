@@ -14,6 +14,38 @@ function wxDocManager()
     return obj
 end
 
+function find_document_by_path(obj::wxDocManager, path::AbstractString)
+    path_ws = wxString(path)
+    _result = try
+        _wx_wrap(wxDocument, KwxFFI.wxDocManager_FindDocumentByPath(obj.ptr, path_ws.ptr))
+    finally
+        Base.delete!(path_ws)
+    end
+    return _result
+end
+
+function get_any_usable_view(obj::wxDocManager)
+    return _wx_wrap(wxView, KwxFFI.wxDocManager_GetAnyUsableView(obj.ptr))
+end
+
+function get_last_directory(obj::wxDocManager)
+    return _wx_take_cstring(KwxFFI.wxDocManager_GetLastDirectory(obj.ptr))
+end
+
+function set_last_directory!(obj::wxDocManager, dir::AbstractString)
+    dir_ws = wxString(dir)
+    try
+        KwxFFI.wxDocManager_SetLastDirectory(obj.ptr, dir_ws.ptr)
+    finally
+        Base.delete!(dir_ws)
+    end
+    nothing
+end
+
+function get_documents_vector(obj::wxDocManager)
+    return _wx_wrap(kwxDocVector, KwxFFI.wxDocManager_GetDocumentsVector(obj.ptr); owned = true)
+end
+
 function Base.delete!(obj::wxDocManager)
     KwxFFI.wxDocManager_Delete(obj.ptr)
     obj.ptr = C_NULL

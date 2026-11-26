@@ -54,3 +54,14 @@ function Base.delete!(obj::wxCredentialEntryDialog)
     nothing
 end
 
+function get_credentials!(obj::wxCredentialEntryDialog, user_out::AbstractString, password_out::Union{wxSecretValue, Nothing})
+    user_out_ws = wxString(user_out)
+    password_out_ptr = isnothing(password_out) ? C_NULL : password_out.ptr
+    try
+        KwxFFI.wxCredentialEntryDialog_GetCredentials(obj.ptr, user_out_ws.ptr, password_out_ptr)
+    finally
+        Base.delete!(user_out_ws)
+    end
+    nothing
+end
+

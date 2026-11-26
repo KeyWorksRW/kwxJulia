@@ -108,3 +108,21 @@ function get_best_tab_ctrl_size(obj::wxAuiSimpleTabArt, window::Union{wxWindow, 
     return Int(KwxFFI.wxAuiSimpleTabArt_GetBestTabCtrlSize(obj.ptr, window_ptr, pages_ptr, Cint(width), Cint(height)))
 end
 
+function get_normal_font(obj::wxAuiSimpleTabArt)
+    return _wx_wrap(wxFont, KwxFFI.wxAuiSimpleTabArt_GetNormalFont(obj.ptr); owned = true)
+end
+
+function get_selected_font(obj::wxAuiSimpleTabArt)
+    return _wx_wrap(wxFont, KwxFFI.wxAuiSimpleTabArt_GetSelectedFont(obj.ptr); owned = true)
+end
+
+function update_colours_from_system!(obj::wxAuiSimpleTabArt)
+    KwxFFI.wxAuiSimpleTabArt_UpdateColoursFromSystem(obj.ptr)
+    nothing
+end
+
+function update_dpi!(obj::wxAuiSimpleTabArt)
+    KwxFFI.wxAuiSimpleTabArt_UpdateDpi(obj.ptr)
+    nothing
+end
+

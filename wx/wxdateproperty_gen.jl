@@ -21,3 +21,25 @@ function Base.delete!(obj::wxDateProperty)
     nothing
 end
 
+function get_date_picker_style(obj::wxDateProperty)
+    return Int(KwxFFI.wxDateProperty_GetDatePickerStyle(obj.ptr))
+end
+
+function get_date_value(obj::wxDateProperty)
+    return _wx_wrap(wxDateTime, KwxFFI.wxDateProperty_GetDateValue(obj.ptr); owned = true)
+end
+
+function get_format(obj::wxDateProperty)
+    return _wx_take_wxstring(KwxFFI.wxDateProperty_GetFormat(obj.ptr))
+end
+
+function set_format!(obj::wxDateProperty, format::AbstractString)
+    format_ws = wxString(format)
+    try
+        KwxFFI.wxDateProperty_SetFormat(obj.ptr, format_ws.ptr)
+    finally
+        Base.delete!(format_ws)
+    end
+    nothing
+end
+

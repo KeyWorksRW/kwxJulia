@@ -18,3 +18,21 @@ function Base.delete!(obj::wxRichTextPlainText)
     nothing
 end
 
+function get_text(obj::wxRichTextPlainText)
+    return _wx_take_cstring(KwxFFI.wxRichTextPlainText_GetText(obj.ptr))
+end
+
+function set_text!(obj::wxRichTextPlainText, text::AbstractString)
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxRichTextPlainText_SetText(obj.ptr, text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function get_first_line_break_position(obj::wxRichTextPlainText, pos::Integer)
+    return Int(KwxFFI.wxRichTextPlainText_GetFirstLineBreakPosition(obj.ptr, Clong(pos)))
+end
+

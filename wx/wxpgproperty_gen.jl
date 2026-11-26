@@ -6,7 +6,229 @@ function set_choices(obj::wxPGPropertyBase, choices::Union{wxPGChoices, Nothing}
 end
 
 function get_choices(obj::wxPGPropertyBase)
-    return _wx_wrap(wxPGChoices, KwxFFI.wxPGProperty_GetChoices(obj.ptr))
+    return _wx_wrap(wxPGChoices, KwxFFI.wxPGProperty_GetChoices(obj.ptr); owned = true)
+end
+
+function delete_children!(obj::wxPGPropertyBase)
+    KwxFFI.wxPGProperty_DeleteChildren(obj.ptr)
+    nothing
+end
+
+function fix_indices_of_children!(obj::wxPGPropertyBase, start_here::Integer)
+    KwxFFI.wxPGProperty_FixIndicesOfChildren(obj.ptr, Cuint(start_here))
+    nothing
+end
+
+function generate_composed_value(obj::wxPGPropertyBase)
+    return _wx_take_wxstring(KwxFFI.wxPGProperty_GenerateComposedValue(obj.ptr))
+end
+
+function get_attribute(obj::wxPGPropertyBase, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxVariant, KwxFFI.wxPGProperty_GetAttribute(obj.ptr, name_ws.ptr); owned = true)
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_attribute_str(obj::wxPGPropertyBase, name::AbstractString, default_value::AbstractString)
+    name_ws = wxString(name)
+    default_value_ws = wxString(default_value)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxPGProperty_GetAttributeStr(obj.ptr, name_ws.ptr, default_value_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+        Base.delete!(default_value_ws)
+    end
+    return _result
+end
+
+function get_attribute_as_double(obj::wxPGPropertyBase, name::AbstractString, default_value::Float64)
+    name_ws = wxString(name)
+    _result = try
+        Float64(KwxFFI.wxPGProperty_GetAttributeAsDouble(obj.ptr, name_ws.ptr, Cdouble(default_value)))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_attribute_as_long(obj::wxPGPropertyBase, name::AbstractString, default_value::Integer)
+    name_ws = wxString(name)
+    _result = try
+        Int(KwxFFI.wxPGProperty_GetAttributeAsLong(obj.ptr, name_ws.ptr, Clong(default_value)))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_attributes_as_list(obj::wxPGPropertyBase)
+    return _wx_wrap(wxVariant, KwxFFI.wxPGProperty_GetAttributesAsList(obj.ptr); owned = true)
+end
+
+function get_children_height(obj::wxPGPropertyBase, line_height::Integer, max_children::Integer)
+    return Int(KwxFFI.wxPGProperty_GetChildrenHeight(obj.ptr, Cint(line_height), Cint(max_children)))
+end
+
+function get_client_data(obj::wxPGPropertyBase)
+    return KwxFFI.wxPGProperty_GetClientData(obj.ptr)
+end
+
+function get_column_editor(obj::wxPGPropertyBase, column::Integer)
+    return _wx_wrap(wxPGEditor, KwxFFI.wxPGProperty_GetColumnEditor(obj.ptr, Cint(column)))
+end
+
+function get_common_value(obj::wxPGPropertyBase)
+    return Int(KwxFFI.wxPGProperty_GetCommonValue(obj.ptr))
+end
+
+function get_default_value(obj::wxPGPropertyBase)
+    return _wx_wrap(wxVariant, KwxFFI.wxPGProperty_GetDefaultValue(obj.ptr); owned = true)
+end
+
+function get_depth(obj::wxPGPropertyBase)
+    return KwxFFI.wxPGProperty_GetDepth(obj.ptr)
+end
+
+function get_editor_class(obj::wxPGPropertyBase)
+    return _wx_wrap(wxPGEditor, KwxFFI.wxPGProperty_GetEditorClass(obj.ptr))
+end
+
+function get_help_string(obj::wxPGPropertyBase)
+    return _wx_take_wxstring(KwxFFI.wxPGProperty_GetHelpString(obj.ptr))
+end
+
+function get_image_offset(obj::wxPGPropertyBase, image_width::Integer)
+    return Int(KwxFFI.wxPGProperty_GetImageOffset(obj.ptr, Cint(image_width)))
+end
+
+function get_item_at_y(obj::wxPGPropertyBase, y::Integer)
+    return _wx_wrap(wxPGProperty, KwxFFI.wxPGProperty_GetItemAtY(obj.ptr, Cuint(y)))
+end
+
+function get_item_at_y_with_line_height(obj::wxPGPropertyBase, y::Integer, line_height::Integer, next_item_y::Ref{Cuint})
+    return _wx_wrap(wxPGProperty, GC.@preserve next_item_y KwxFFI.wxPGProperty_GetItemAtYWithLineHeight(obj.ptr, Cuint(y), Cuint(line_height), Base.unsafe_convert(Ptr{Cuint}, next_item_y)))
+end
+
+function get_last_visible_sub_item(obj::wxPGPropertyBase)
+    return _wx_wrap(wxPGProperty, KwxFFI.wxPGProperty_GetLastVisibleSubItem(obj.ptr))
+end
+
+function get_max_length(obj::wxPGPropertyBase)
+    return Int(KwxFFI.wxPGProperty_GetMaxLength(obj.ptr))
+end
+
+function get_or_create_cell(obj::wxPGPropertyBase, column::Integer)
+    return _wx_wrap(wxPGCell, KwxFFI.wxPGProperty_GetOrCreateCell(obj.ptr, Cuint(column)))
+end
+
+function get_parent_state(obj::wxPGPropertyBase)
+    return _wx_wrap(wxPropertyGridPageState, KwxFFI.wxPGProperty_GetParentState(obj.ptr))
+end
+
+function get_property_by_name(obj::wxPGPropertyBase, name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxPGProperty, KwxFFI.wxPGProperty_GetPropertyByName(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_validator(obj::wxPGPropertyBase)
+    return _wx_wrap(wxValidator, KwxFFI.wxPGProperty_GetValidator(obj.ptr))
+end
+
+function get_value_image(obj::wxPGPropertyBase)
+    return _wx_wrap(wxBitmap, KwxFFI.wxPGProperty_GetValueImage(obj.ptr))
+end
+
+function get_value_plain(obj::wxPGPropertyBase)
+    return _wx_wrap(wxVariant, KwxFFI.wxPGProperty_GetValuePlain(obj.ptr); owned = true)
+end
+
+function has_visible_children(obj::wxPGPropertyBase)
+    return KwxFFI.wxPGProperty_HasVisibleChildren(obj.ptr) != 0
+end
+
+function is_root(obj::wxPGPropertyBase)
+    return KwxFFI.wxPGProperty_IsRoot(obj.ptr) != 0
+end
+
+function is_sub_property(obj::wxPGPropertyBase)
+    return KwxFFI.wxPGProperty_IsSubProperty(obj.ptr) != 0
+end
+
+function is_text_editable(obj::wxPGPropertyBase)
+    return KwxFFI.wxPGProperty_IsTextEditable(obj.ptr) != 0
+end
+
+function is_visible(obj::wxPGPropertyBase)
+    return KwxFFI.wxPGProperty_IsVisible(obj.ptr) != 0
+end
+
+function last(obj::wxPGPropertyBase)
+    return _wx_wrap(wxPGProperty, KwxFFI.wxPGProperty_Last(obj.ptr))
+end
+
+function recreate_editor(obj::wxPGPropertyBase)
+    return KwxFFI.wxPGProperty_RecreateEditor(obj.ptr) != 0
+end
+
+function set_common_value!(obj::wxPGPropertyBase, common_value::Integer)
+    KwxFFI.wxPGProperty_SetCommonValue(obj.ptr, Cint(common_value))
+    nothing
+end
+
+function set_editor!(obj::wxPGPropertyBase, editor_name::AbstractString)
+    editor_name_ws = wxString(editor_name)
+    try
+        KwxFFI.wxPGProperty_SetEditor(obj.ptr, editor_name_ws.ptr)
+    finally
+        Base.delete!(editor_name_ws)
+    end
+    nothing
+end
+
+function set_flags_from_string!(obj::wxPGPropertyBase, flags::AbstractString)
+    flags_ws = wxString(flags)
+    try
+        KwxFFI.wxPGProperty_SetFlagsFromString(obj.ptr, flags_ws.ptr)
+    finally
+        Base.delete!(flags_ws)
+    end
+    nothing
+end
+
+function set_max_length(obj::wxPGPropertyBase, max_length::Integer)
+    return KwxFFI.wxPGProperty_SetMaxLength(obj.ptr, Cint(max_length)) != 0
+end
+
+function set_modified_status!(obj::wxPGPropertyBase, modified::Bool)
+    KwxFFI.wxPGProperty_SetModifiedStatus(obj.ptr, Cint(modified))
+    nothing
+end
+
+function set_value_to_unspecified!(obj::wxPGPropertyBase)
+    KwxFFI.wxPGProperty_SetValueToUnspecified(obj.ptr)
+    nothing
+end
+
+function set_was_modified!(obj::wxPGPropertyBase, was_modified::Bool)
+    KwxFFI.wxPGProperty_SetWasModified(obj.ptr, Cint(was_modified))
+    nothing
+end
+
+function update_parent_values(obj::wxPGPropertyBase)
+    return _wx_wrap(wxPGProperty, KwxFFI.wxPGProperty_UpdateParentValues(obj.ptr))
+end
+
+function uses_auto_unspecified(obj::wxPGPropertyBase)
+    return KwxFFI.wxPGProperty_UsesAutoUnspecified(obj.ptr) != 0
 end
 
 function get_base_name(obj::wxPGPropertyBase)
@@ -43,7 +265,7 @@ function enable_common_value!(obj::wxPGPropertyBase, enable::Bool)
 end
 
 function get_cell(obj::wxPGPropertyBase, column::Integer)
-    return _wx_wrap(wxPGCell, KwxFFI.wxPGProperty_GetCell(obj.ptr, Cuint(column)))
+    return _wx_wrap(wxPGCell, KwxFFI.wxPGProperty_GetCell(obj.ptr, Cuint(column)); owned = true)
 end
 
 function get_displayed_string(obj::wxPGPropertyBase)
@@ -115,7 +337,7 @@ function get_y(obj::wxPGPropertyBase)
 end
 
 function get_value(obj::wxPGPropertyBase)
-    return _wx_wrap(wxVariant, KwxFFI.wxPGProperty_GetValue(obj.ptr))
+    return _wx_wrap(wxVariant, KwxFFI.wxPGProperty_GetValue(obj.ptr); owned = true)
 end
 
 function get_hint_text(obj::wxPGPropertyBase)
@@ -185,6 +407,12 @@ function set_name!(obj::wxPGPropertyBase, name::AbstractString)
     finally
         Base.delete!(name_ws)
     end
+    nothing
+end
+
+function set_value!(obj::wxPGPropertyBase, value::Union{wxVariant, Nothing})
+    value_ptr = isnothing(value) ? C_NULL : value.ptr
+    KwxFFI.wxPGProperty_SetValue(obj.ptr, value_ptr)
     nothing
 end
 

@@ -12,6 +12,13 @@ function wxFileOutputStream(ofileName::AbstractString)
     return obj
 end
 
+function wxFileOutputStream(file_descriptor::Integer)
+    ptr = KwxFFI.wxFileOutputStream_CreateFromFd(Cint(file_descriptor))
+    ptr == C_NULL && error("Failed to create wxFileOutputStream")
+    obj = wxFileOutputStream(ptr)
+    return obj
+end
+
 function Base.delete!(obj::wxFileOutputStream)
     KwxFFI.wxFileOutputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
@@ -20,5 +27,13 @@ end
 
 function is_ok(obj::wxFileOutputStream)
     return KwxFFI.wxFileOutputStream_IsOk(obj.ptr) != 0
+end
+
+function ok(obj::wxFileOutputStream)
+    return KwxFFI.wxFileOutputStream_Ok(obj.ptr) != 0
+end
+
+function get_file(obj::wxFileOutputStream)
+    return _wx_wrap(wxFile, KwxFFI.wxFileOutputStream_GetFile(obj.ptr))
 end
 

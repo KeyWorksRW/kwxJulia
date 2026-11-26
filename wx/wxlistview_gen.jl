@@ -65,13 +65,13 @@ function paint_combo_control!(obj::wxListView, dc::Union{wxDCBase, Nothing}, x::
     nothing
 end
 
-function on_combo_key_event!(obj::wxListView, event::Union{wxKeyEvent, Nothing})
+function on_combo_key_event!(obj::wxListView, event::Union{wxKeyEventBase, Nothing})
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxComboPopup_OnComboKeyEvent(obj.ptr, event_ptr)
     nothing
 end
 
-function on_combo_char_event!(obj::wxListView, event::Union{wxKeyEvent, Nothing})
+function on_combo_char_event!(obj::wxListView, event::Union{wxKeyEventBase, Nothing})
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxComboPopup_OnComboCharEvent(obj.ptr, event_ptr)
     nothing
