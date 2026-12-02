@@ -3,21 +3,27 @@
 function wxArrayVideoModes()
     ptr = KwxFFI.wxArrayVideoModes_Create()
     ptr == C_NULL && error("Failed to create wxArrayVideoModes")
-    obj = wxArrayVideoModes(ptr)
+    obj = _wx_attach_finalizer(wxArrayVideoModes(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxArrayVideoModes)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxArrayVideoModes_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxArrayVideoModes)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxArrayVideoModes_GetCount(obj.ptr))
 end
 
 function item(obj::wxArrayVideoModes, index::Integer)
+    obj.ptr == C_NULL && error("item called on a released object")
     return _wx_wrap(wxVideoMode, KwxFFI.wxArrayVideoModes_Item(obj.ptr, Cint(index)); owned = true)
 end
 

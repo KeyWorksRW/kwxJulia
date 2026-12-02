@@ -4,33 +4,39 @@ function wxScrollBar(parent::Union{wxWindow, Nothing}, id::Integer, left::Intege
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxScrollBar_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxScrollBar")
-    obj = wxScrollBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxScrollBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_page_size(obj::wxScrollBar)
+    obj.ptr == C_NULL && error("get_page_size called on a released object")
     return Int(KwxFFI.wxScrollBar_GetPageSize(obj.ptr))
 end
 
 function get_range(obj::wxScrollBar)
+    obj.ptr == C_NULL && error("get_range called on a released object")
     return Int(KwxFFI.wxScrollBar_GetRange(obj.ptr))
 end
 
 function get_thumb_position(obj::wxScrollBar)
+    obj.ptr == C_NULL && error("get_thumb_position called on a released object")
     return Int(KwxFFI.wxScrollBar_GetThumbPosition(obj.ptr))
 end
 
 function get_thumb_size(obj::wxScrollBar)
+    obj.ptr == C_NULL && error("get_thumb_size called on a released object")
     return Int(KwxFFI.wxScrollBar_GetThumbSize(obj.ptr))
 end
 
 function set_scrollbar!(obj::wxScrollBar, position::Integer, thumbSize::Integer, range::Integer, pageSize::Integer, refresh::Bool)
+    obj.ptr == C_NULL && error("set_scrollbar! called on a released object")
     KwxFFI.wxScrollBar_SetScrollbar(obj.ptr, Cint(position), Cint(thumbSize), Cint(range), Cint(pageSize), Cint(refresh))
     nothing
 end
 
 function set_thumb_position!(obj::wxScrollBar, viewStart::Integer)
+    obj.ptr == C_NULL && error("set_thumb_position! called on a released object")
     KwxFFI.wxScrollBar_SetThumbPosition(obj.ptr, Cint(viewStart))
     nothing
 end

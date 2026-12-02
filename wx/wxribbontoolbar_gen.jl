@@ -4,48 +4,57 @@ function wxRibbonToolBar(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxRibbonToolBar_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxRibbonToolBar")
-    obj = wxRibbonToolBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRibbonToolBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function toggle_tool!(obj::wxRibbonToolBar, tool_id::Integer, checked::Bool)
+    obj.ptr == C_NULL && error("toggle_tool! called on a released object")
     KwxFFI.wxRibbonToolBar_ToggleTool(obj.ptr, Cint(tool_id), Cint(checked))
     nothing
 end
 
 function get_tool_dropdown_rect!(obj::wxRibbonToolBar, tool_id::Integer, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_tool_dropdown_rect! called on a released object")
     GC.@preserve x y width height KwxFFI.wxRibbonToolBar_GetToolDropdownRect(obj.ptr, Cint(tool_id), Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function has_focusable_items(obj::wxRibbonToolBar)
+    obj.ptr == C_NULL && error("has_focusable_items called on a released object")
     return KwxFFI.wxRibbonToolBar_HasFocusableItems(obj.ptr) != 0
 end
 
 function focus_first_item(obj::wxRibbonToolBar)
+    obj.ptr == C_NULL && error("focus_first_item called on a released object")
     return KwxFFI.wxRibbonToolBar_FocusFirstItem(obj.ptr) != 0
 end
 
 function focus_last_item(obj::wxRibbonToolBar)
+    obj.ptr == C_NULL && error("focus_last_item called on a released object")
     return KwxFFI.wxRibbonToolBar_FocusLastItem(obj.ptr) != 0
 end
 
 function focus_next_item(obj::wxRibbonToolBar, forward::Bool)
+    obj.ptr == C_NULL && error("focus_next_item called on a released object")
     return KwxFFI.wxRibbonToolBar_FocusNextItem(obj.ptr, Cint(forward)) != 0
 end
 
 function clear_focused_item!(obj::wxRibbonToolBar)
+    obj.ptr == C_NULL && error("clear_focused_item! called on a released object")
     KwxFFI.wxRibbonToolBar_ClearFocusedItem(obj.ptr)
     nothing
 end
 
 function activate_focused_item!(obj::wxRibbonToolBar, dropdown::Bool)
+    obj.ptr == C_NULL && error("activate_focused_item! called on a released object")
     KwxFFI.wxRibbonToolBar_ActivateFocusedItem(obj.ptr, Cint(dropdown))
     nothing
 end
 
 function set_dropdown_key_tip!(obj::wxRibbonToolBar, tool_id::Integer, keytip::AbstractString)
+    obj.ptr == C_NULL && error("set_dropdown_key_tip! called on a released object")
     keytip_ws = wxString(keytip)
     try
         KwxFFI.wxRibbonToolBar_SetDropdownKeyTip(obj.ptr, Cint(tool_id), keytip_ws.ptr)
@@ -56,6 +65,7 @@ function set_dropdown_key_tip!(obj::wxRibbonToolBar, tool_id::Integer, keytip::A
 end
 
 function set_key_tip!(obj::wxRibbonToolBar, tool_id::Integer, keytip::AbstractString)
+    obj.ptr == C_NULL && error("set_key_tip! called on a released object")
     keytip_ws = wxString(keytip)
     try
         KwxFFI.wxRibbonToolBar_SetKeyTip(obj.ptr, Cint(tool_id), keytip_ws.ptr)
@@ -66,6 +76,7 @@ function set_key_tip!(obj::wxRibbonToolBar, tool_id::Integer, keytip::AbstractSt
 end
 
 function add_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString, kind::Integer, bitmap_disabled::Union{wxBitmapBase, Nothing}, client_data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("add_tool called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     bitmap_disabled_ptr = isnothing(bitmap_disabled) ? C_NULL : bitmap_disabled.ptr
@@ -78,6 +89,7 @@ function add_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{wxBitmap
 end
 
 function add_dropdown_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("add_dropdown_tool called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
@@ -89,6 +101,7 @@ function add_dropdown_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union
 end
 
 function add_hybrid_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("add_hybrid_tool called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
@@ -100,6 +113,7 @@ function add_hybrid_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{w
 end
 
 function add_toggle_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("add_toggle_tool called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
@@ -111,10 +125,12 @@ function add_toggle_tool(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{w
 end
 
 function add_separator(obj::wxRibbonToolBar)
+    obj.ptr == C_NULL && error("add_separator called on a released object")
     return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_AddSeparator(obj.ptr))
 end
 
 function insert_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString, kind::Integer, bitmap_disabled::Union{wxBitmapBase, Nothing}, client_data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("insert_tool called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     bitmap_disabled_ptr = isnothing(bitmap_disabled) ? C_NULL : bitmap_disabled.ptr
@@ -127,6 +143,7 @@ function insert_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer, bitma
 end
 
 function insert_dropdown_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("insert_dropdown_tool called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
@@ -138,6 +155,7 @@ function insert_dropdown_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integ
 end
 
 function insert_hybrid_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("insert_hybrid_tool called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
@@ -149,6 +167,7 @@ function insert_hybrid_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer
 end
 
 function insert_toggle_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("insert_toggle_tool called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
@@ -160,70 +179,86 @@ function insert_toggle_tool(obj::wxRibbonToolBar, pos::Integer, tool_id::Integer
 end
 
 function insert_separator(obj::wxRibbonToolBar, pos::Integer)
+    obj.ptr == C_NULL && error("insert_separator called on a released object")
     return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_InsertSeparator(obj.ptr, Csize_t(pos)))
 end
 
 function clear_tools!(obj::wxRibbonToolBar)
+    obj.ptr == C_NULL && error("clear_tools! called on a released object")
     KwxFFI.wxRibbonToolBar_ClearTools(obj.ptr)
     nothing
 end
 
 function delete_tool(obj::wxRibbonToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("delete_tool called on a released object")
     return KwxFFI.wxRibbonToolBar_DeleteTool(obj.ptr, Cint(tool_id)) != 0
 end
 
 function delete_tool_by_pos(obj::wxRibbonToolBar, pos::Integer)
+    obj.ptr == C_NULL && error("delete_tool_by_pos called on a released object")
     return KwxFFI.wxRibbonToolBar_DeleteToolByPos(obj.ptr, Csize_t(pos)) != 0
 end
 
 function find_by_id(obj::wxRibbonToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("find_by_id called on a released object")
     return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_FindById(obj.ptr, Cint(tool_id)))
 end
 
 function get_tool_by_pos(obj::wxRibbonToolBar, pos::Integer)
+    obj.ptr == C_NULL && error("get_tool_by_pos called on a released object")
     return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_GetToolByPos(obj.ptr, Csize_t(pos)))
 end
 
 function get_tool_by_pos_coords(obj::wxRibbonToolBar, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("get_tool_by_pos_coords called on a released object")
     return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_GetToolByPos_Coords(obj.ptr, Cint(x), Cint(y)))
 end
 
 function get_tool_count(obj::wxRibbonToolBar)
+    obj.ptr == C_NULL && error("get_tool_count called on a released object")
     return KwxFFI.wxRibbonToolBar_GetToolCount(obj.ptr)
 end
 
 function get_tool_id(obj::wxRibbonToolBar, tool::Union{wxRibbonToolBarToolBase, Nothing})
+    obj.ptr == C_NULL && error("get_tool_id called on a released object")
     tool_ptr = isnothing(tool) ? C_NULL : tool.ptr
     return Int(KwxFFI.wxRibbonToolBar_GetToolId(obj.ptr, tool_ptr))
 end
 
 function get_active_tool(obj::wxRibbonToolBar)
+    obj.ptr == C_NULL && error("get_active_tool called on a released object")
     return _wx_wrap(wxRibbonToolBarToolBase, KwxFFI.wxRibbonToolBar_GetActiveTool(obj.ptr))
 end
 
 function get_tool_pos(obj::wxRibbonToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_pos called on a released object")
     return Int(KwxFFI.wxRibbonToolBar_GetToolPos(obj.ptr, Cint(tool_id)))
 end
 
 function get_tool_rect!(obj::wxRibbonToolBar, tool_id::Integer, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_tool_rect! called on a released object")
     GC.@preserve x y width height KwxFFI.wxRibbonToolBar_GetToolRect(obj.ptr, Cint(tool_id), Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function enable_tool!(obj::wxRibbonToolBar, tool_id::Integer, enable::Bool)
+    obj.ptr == C_NULL && error("enable_tool! called on a released object")
     KwxFFI.wxRibbonToolBar_EnableTool(obj.ptr, Cint(tool_id), Cint(enable))
     nothing
 end
 
 function get_tool_enabled(obj::wxRibbonToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_enabled called on a released object")
     return KwxFFI.wxRibbonToolBar_GetToolEnabled(obj.ptr, Cint(tool_id)) != 0
 end
 
 function get_tool_help_string(obj::wxRibbonToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_help_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRibbonToolBar_GetToolHelpString(obj.ptr, Cint(tool_id)))
 end
 
 function set_tool_help_string!(obj::wxRibbonToolBar, tool_id::Integer, help_string::AbstractString)
+    obj.ptr == C_NULL && error("set_tool_help_string! called on a released object")
     help_string_ws = wxString(help_string)
     try
         KwxFFI.wxRibbonToolBar_SetToolHelpString(obj.ptr, Cint(tool_id), help_string_ws.ptr)
@@ -234,51 +269,61 @@ function set_tool_help_string!(obj::wxRibbonToolBar, tool_id::Integer, help_stri
 end
 
 function get_tool_kind(obj::wxRibbonToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_kind called on a released object")
     return Int(KwxFFI.wxRibbonToolBar_GetToolKind(obj.ptr, Cint(tool_id)))
 end
 
 function get_tool_state(obj::wxRibbonToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_state called on a released object")
     return KwxFFI.wxRibbonToolBar_GetToolState(obj.ptr, Cint(tool_id)) != 0
 end
 
 function set_tool_normal_bitmap!(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_tool_normal_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxRibbonToolBar_SetToolNormalBitmap(obj.ptr, Cint(tool_id), bitmap_ptr)
     nothing
 end
 
 function set_tool_disabled_bitmap!(obj::wxRibbonToolBar, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_tool_disabled_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxRibbonToolBar_SetToolDisabledBitmap(obj.ptr, Cint(tool_id), bitmap_ptr)
     nothing
 end
 
 function set_tool_client_data!(obj::wxRibbonToolBar, tool_id::Integer, clientData::Union{wxObject, Nothing})
+    obj.ptr == C_NULL && error("set_tool_client_data! called on a released object")
     clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
     KwxFFI.wxRibbonToolBar_SetToolClientData(obj.ptr, Cint(tool_id), clientData_ptr)
     nothing
 end
 
 function get_tool_client_data(obj::wxRibbonToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_client_data called on a released object")
     return _wx_ref(wxObject, KwxFFI.wxRibbonToolBar_GetToolClientData(obj.ptr, Cint(tool_id)))
 end
 
 function set_rows!(obj::wxRibbonToolBar, nMin::Integer, nMax::Integer)
+    obj.ptr == C_NULL && error("set_rows! called on a released object")
     KwxFFI.wxRibbonToolBar_SetRows(obj.ptr, Cint(nMin), Cint(nMax))
     nothing
 end
 
 function realize(obj::wxRibbonToolBar)
+    obj.ptr == C_NULL && error("realize called on a released object")
     return KwxFFI.wxRibbonToolBar_Realize(obj.ptr) != 0
 end
 
 function set_art_provider!(obj::wxRibbonToolBar, art::Union{wxRibbonArtProviderBase, Nothing})
+    obj.ptr == C_NULL && error("set_art_provider! called on a released object")
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonToolBar_SetArtProvider(obj.ptr, art_ptr)
     nothing
 end
 
 function get_art_provider(obj::wxRibbonToolBar)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
     return _wx_wrap(wxRibbonArtProvider, KwxFFI.wxRibbonToolBar_GetArtProvider(obj.ptr))
 end
 

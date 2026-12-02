@@ -3,7 +3,7 @@
 function wxTarEntry()
     ptr = KwxFFI.wxTarEntry_Create()
     ptr == C_NULL && error("Failed to create wxTarEntry")
-    obj = wxTarEntry(ptr)
+    obj = _wx_attach_finalizer(wxTarEntry(ptr), true)
     return obj
 end
 
@@ -15,81 +15,105 @@ function wxTarEntry(entry_name::AbstractString)
         Base.delete!(entry_name_ws)
     end
     ptr == C_NULL && error("Failed to create wxTarEntry")
-    obj = wxTarEntry(ptr)
+    obj = _wx_attach_finalizer(wxTarEntry(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTarEntry_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function clone(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return _wx_wrap(wxTarEntry, KwxFFI.wxTarEntry_Clone(obj.ptr); owned = true)
 end
 
 function get_name(obj::wxTarEntry, path_format::Integer)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTarEntry_GetName(obj.ptr, Cint(path_format)))
 end
 
 function get_internal_name(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_internal_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTarEntry_GetInternalName(obj.ptr))
 end
 
 function get_mode(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_mode called on a released object")
     return Int(KwxFFI.wxTarEntry_GetMode(obj.ptr))
 end
 
 function get_user_id(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_user_id called on a released object")
     return Int(KwxFFI.wxTarEntry_GetUserId(obj.ptr))
 end
 
 function get_group_id(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_group_id called on a released object")
     return Int(KwxFFI.wxTarEntry_GetGroupId(obj.ptr))
 end
 
 function get_size(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return Int64(KwxFFI.wxTarEntry_GetSize(obj.ptr))
 end
 
+if isdefined(Base, :get_offset)
 function Base.get_offset(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("Base.get_offset called on a released object")
     return Int64(KwxFFI.wxTarEntry_GetOffset(obj.ptr))
 end
 
+end
+
 function get_type_flag(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_type_flag called on a released object")
     return Int(KwxFFI.wxTarEntry_GetTypeFlag(obj.ptr))
 end
 
 function get_link_name(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_link_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTarEntry_GetLinkName(obj.ptr))
 end
 
 function get_user_name(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_user_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTarEntry_GetUserName(obj.ptr))
 end
 
 function get_group_name(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_group_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTarEntry_GetGroupName(obj.ptr))
 end
 
 function get_dev_major(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_dev_major called on a released object")
     return Int(KwxFFI.wxTarEntry_GetDevMajor(obj.ptr))
 end
 
 function get_dev_minor(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("get_dev_minor called on a released object")
     return Int(KwxFFI.wxTarEntry_GetDevMinor(obj.ptr))
 end
 
 function is_dir(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("is_dir called on a released object")
     return KwxFFI.wxTarEntry_IsDir(obj.ptr) != 0
 end
 
 function is_read_only(obj::wxTarEntry)
+    obj.ptr == C_NULL && error("is_read_only called on a released object")
     return KwxFFI.wxTarEntry_IsReadOnly(obj.ptr) != 0
 end
 
 function set_name!(obj::wxTarEntry, entry_name::AbstractString, path_format::Integer)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     entry_name_ws = wxString(entry_name)
     try
         KwxFFI.wxTarEntry_SetName(obj.ptr, entry_name_ws.ptr, Cint(path_format))
@@ -100,31 +124,37 @@ function set_name!(obj::wxTarEntry, entry_name::AbstractString, path_format::Int
 end
 
 function set_user_id!(obj::wxTarEntry, user_id::Integer)
+    obj.ptr == C_NULL && error("set_user_id! called on a released object")
     KwxFFI.wxTarEntry_SetUserId(obj.ptr, Cint(user_id))
     nothing
 end
 
 function set_group_id!(obj::wxTarEntry, group_id::Integer)
+    obj.ptr == C_NULL && error("set_group_id! called on a released object")
     KwxFFI.wxTarEntry_SetGroupId(obj.ptr, Cint(group_id))
     nothing
 end
 
 function set_mode!(obj::wxTarEntry, mode::Integer)
+    obj.ptr == C_NULL && error("set_mode! called on a released object")
     KwxFFI.wxTarEntry_SetMode(obj.ptr, Cint(mode))
     nothing
 end
 
 function set_size!(obj::wxTarEntry, size::Int64)
+    obj.ptr == C_NULL && error("set_size! called on a released object")
     KwxFFI.wxTarEntry_SetSize(obj.ptr, Clonglong(size))
     nothing
 end
 
 function set_type_flag!(obj::wxTarEntry, type_flag::Integer)
+    obj.ptr == C_NULL && error("set_type_flag! called on a released object")
     KwxFFI.wxTarEntry_SetTypeFlag(obj.ptr, Cint(type_flag))
     nothing
 end
 
 function set_link_name!(obj::wxTarEntry, link_name::AbstractString)
+    obj.ptr == C_NULL && error("set_link_name! called on a released object")
     link_name_ws = wxString(link_name)
     try
         KwxFFI.wxTarEntry_SetLinkName(obj.ptr, link_name_ws.ptr)
@@ -135,6 +165,7 @@ function set_link_name!(obj::wxTarEntry, link_name::AbstractString)
 end
 
 function set_user_name!(obj::wxTarEntry, user_name::AbstractString)
+    obj.ptr == C_NULL && error("set_user_name! called on a released object")
     user_name_ws = wxString(user_name)
     try
         KwxFFI.wxTarEntry_SetUserName(obj.ptr, user_name_ws.ptr)
@@ -145,6 +176,7 @@ function set_user_name!(obj::wxTarEntry, user_name::AbstractString)
 end
 
 function set_group_name!(obj::wxTarEntry, group_name::AbstractString)
+    obj.ptr == C_NULL && error("set_group_name! called on a released object")
     group_name_ws = wxString(group_name)
     try
         KwxFFI.wxTarEntry_SetGroupName(obj.ptr, group_name_ws.ptr)
@@ -155,21 +187,25 @@ function set_group_name!(obj::wxTarEntry, group_name::AbstractString)
 end
 
 function set_dev_major!(obj::wxTarEntry, dev_major::Integer)
+    obj.ptr == C_NULL && error("set_dev_major! called on a released object")
     KwxFFI.wxTarEntry_SetDevMajor(obj.ptr, Cint(dev_major))
     nothing
 end
 
 function set_dev_minor!(obj::wxTarEntry, dev_minor::Integer)
+    obj.ptr == C_NULL && error("set_dev_minor! called on a released object")
     KwxFFI.wxTarEntry_SetDevMinor(obj.ptr, Cint(dev_minor))
     nothing
 end
 
 function set_is_dir!(obj::wxTarEntry, is_dir::Bool)
+    obj.ptr == C_NULL && error("set_is_dir! called on a released object")
     KwxFFI.wxTarEntry_SetIsDir(obj.ptr, Cint(is_dir))
     nothing
 end
 
 function set_is_read_only!(obj::wxTarEntry, is_read_only::Bool)
+    obj.ptr == C_NULL && error("set_is_read_only! called on a released object")
     KwxFFI.wxTarEntry_SetIsReadOnly(obj.ptr, Cint(is_read_only))
     nothing
 end

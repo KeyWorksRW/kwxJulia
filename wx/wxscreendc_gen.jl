@@ -3,13 +3,17 @@
 function wxScreenDC()
     ptr = KwxFFI.wxScreenDC_Create()
     ptr == C_NULL && error("Failed to create wxScreenDC")
-    obj = wxScreenDC(ptr)
+    obj = _wx_attach_finalizer(wxScreenDC(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxScreenDC)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxScreenDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

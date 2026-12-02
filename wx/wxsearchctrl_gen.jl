@@ -9,22 +9,25 @@ function wxSearchCtrl(parent::Union{wxWindow, Nothing}, id::Integer, value::Abst
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxSearchCtrl")
-    obj = wxSearchCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSearchCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function convert_to_upper_case!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("convert_to_upper_case! called on a released object")
     KwxFFI.wxTextEntry_ConvertToUpperCase(obj.ptr)
     nothing
 end
 
 function forward_enable_text_changed_events!(obj::wxSearchCtrl, enable::Bool)
+    obj.ptr == C_NULL && error("forward_enable_text_changed_events! called on a released object")
     KwxFFI.wxTextEntry_ForwardEnableTextChangedEvents(obj.ptr, Cint(enable))
     nothing
 end
 
 function set_value!(obj::wxSearchCtrl, value::AbstractString)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxTextEntry_SetValue(obj.ptr, value_ws.ptr)
@@ -35,6 +38,7 @@ function set_value!(obj::wxSearchCtrl, value::AbstractString)
 end
 
 function change_value!(obj::wxSearchCtrl, value::AbstractString)
+    obj.ptr == C_NULL && error("change_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxTextEntry_ChangeValue(obj.ptr, value_ws.ptr)
@@ -45,18 +49,22 @@ function change_value!(obj::wxSearchCtrl, value::AbstractString)
 end
 
 function get_value(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextEntry_GetValue(obj.ptr))
 end
 
 function get_range(obj::wxSearchCtrl, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("get_range called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextEntry_GetRange(obj.ptr, Clong(from), Clong(to)))
 end
 
 function is_empty(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxTextEntry_IsEmpty(obj.ptr) != 0
 end
 
 function write_text!(obj::wxSearchCtrl, text::AbstractString)
+    obj.ptr == C_NULL && error("write_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxTextEntry_WriteText(obj.ptr, text_ws.ptr)
@@ -67,6 +75,7 @@ function write_text!(obj::wxSearchCtrl, text::AbstractString)
 end
 
 function append_text!(obj::wxSearchCtrl, text::AbstractString)
+    obj.ptr == C_NULL && error("append_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxTextEntry_AppendText(obj.ptr, text_ws.ptr)
@@ -76,7 +85,9 @@ function append_text!(obj::wxSearchCtrl, text::AbstractString)
     nothing
 end
 
+if isdefined(Base, :replace!)
 function Base.replace!(obj::wxSearchCtrl, from::Integer, to::Integer, value::AbstractString)
+    obj.ptr == C_NULL && error("Base.replace! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxTextEntry_Replace(obj.ptr, Clong(from), Clong(to), value_ws.ptr)
@@ -86,132 +97,165 @@ function Base.replace!(obj::wxSearchCtrl, from::Integer, to::Integer, value::Abs
     nothing
 end
 
+end
+
 function remove!(obj::wxSearchCtrl, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("remove! called on a released object")
     KwxFFI.wxTextEntry_Remove(obj.ptr, Clong(from), Clong(to))
     nothing
 end
 
 function clear!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxTextEntry_Clear(obj.ptr)
     nothing
 end
 
 function remove_selection!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("remove_selection! called on a released object")
     KwxFFI.wxTextEntry_RemoveSelection(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     KwxFFI.wxTextEntry_Copy(obj.ptr)
     nothing
 end
 
+end
+
 function cut!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("cut! called on a released object")
     KwxFFI.wxTextEntry_Cut(obj.ptr)
     nothing
 end
 
 function paste!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("paste! called on a released object")
     KwxFFI.wxTextEntry_Paste(obj.ptr)
     nothing
 end
 
 function can_copy(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("can_copy called on a released object")
     return KwxFFI.wxTextEntry_CanCopy(obj.ptr) != 0
 end
 
 function can_cut(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("can_cut called on a released object")
     return KwxFFI.wxTextEntry_CanCut(obj.ptr) != 0
 end
 
 function can_paste(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("can_paste called on a released object")
     return KwxFFI.wxTextEntry_CanPaste(obj.ptr) != 0
 end
 
 function undo!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("undo! called on a released object")
     KwxFFI.wxTextEntry_Undo(obj.ptr)
     nothing
 end
 
 function redo!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("redo! called on a released object")
     KwxFFI.wxTextEntry_Redo(obj.ptr)
     nothing
 end
 
 function can_undo(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("can_undo called on a released object")
     return KwxFFI.wxTextEntry_CanUndo(obj.ptr) != 0
 end
 
 function can_redo(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("can_redo called on a released object")
     return KwxFFI.wxTextEntry_CanRedo(obj.ptr) != 0
 end
 
 function set_insertion_point!(obj::wxSearchCtrl, pos::Integer)
+    obj.ptr == C_NULL && error("set_insertion_point! called on a released object")
     KwxFFI.wxTextEntry_SetInsertionPoint(obj.ptr, Clong(pos))
     nothing
 end
 
 function set_insertion_point_end!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("set_insertion_point_end! called on a released object")
     KwxFFI.wxTextEntry_SetInsertionPointEnd(obj.ptr)
     nothing
 end
 
 function get_insertion_point(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("get_insertion_point called on a released object")
     return Int(KwxFFI.wxTextEntry_GetInsertionPoint(obj.ptr))
 end
 
 function get_last_position(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("get_last_position called on a released object")
     return Int(KwxFFI.wxTextEntry_GetLastPosition(obj.ptr))
 end
 
 function set_selection!(obj::wxSearchCtrl, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxTextEntry_SetSelection(obj.ptr, Clong(from), Clong(to))
     nothing
 end
 
 function select_all!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("select_all! called on a released object")
     KwxFFI.wxTextEntry_SelectAll(obj.ptr)
     nothing
 end
 
 function select_none!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("select_none! called on a released object")
     KwxFFI.wxTextEntry_SelectNone(obj.ptr)
     nothing
 end
 
 function get_selection!(obj::wxSearchCtrl, from::Ref{Clong}, to::Ref{Clong})
+    obj.ptr == C_NULL && error("get_selection! called on a released object")
     GC.@preserve from to KwxFFI.wxTextEntry_GetSelection(obj.ptr, Base.unsafe_convert(Ptr{Clong}, from), Base.unsafe_convert(Ptr{Clong}, to))
     nothing
 end
 
 function has_selection(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("has_selection called on a released object")
     return KwxFFI.wxTextEntry_HasSelection(obj.ptr) != 0
 end
 
 function get_string_selection(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("get_string_selection called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextEntry_GetStringSelection(obj.ptr))
 end
 
 function is_editable(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("is_editable called on a released object")
     return KwxFFI.wxTextEntry_IsEditable(obj.ptr) != 0
 end
 
 function set_editable!(obj::wxSearchCtrl, editable::Bool)
+    obj.ptr == C_NULL && error("set_editable! called on a released object")
     KwxFFI.wxTextEntry_SetEditable(obj.ptr, Cint(editable))
     nothing
 end
 
 function set_max_length!(obj::wxSearchCtrl, len::Integer)
+    obj.ptr == C_NULL && error("set_max_length! called on a released object")
     KwxFFI.wxTextEntry_SetMaxLength(obj.ptr, Culong(len))
     nothing
 end
 
 function force_upper!(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("force_upper! called on a released object")
     KwxFFI.wxTextEntry_ForceUpper(obj.ptr)
     nothing
 end
 
 function set_hint(obj::wxSearchCtrl, hint::AbstractString)
+    obj.ptr == C_NULL && error("set_hint called on a released object")
     hint_ws = wxString(hint)
     _result = try
         KwxFFI.wxTextEntry_SetHint(obj.ptr, hint_ws.ptr) != 0
@@ -222,69 +266,91 @@ function set_hint(obj::wxSearchCtrl, hint::AbstractString)
 end
 
 function get_hint(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("get_hint called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextEntry_GetHint(obj.ptr))
 end
 
 function set_margins(obj::wxSearchCtrl, left::Integer, top::Integer)
+    obj.ptr == C_NULL && error("set_margins called on a released object")
     return KwxFFI.wxTextEntry_SetMargins(obj.ptr, Cint(left), Cint(top)) != 0
 end
 
 function get_margins!(obj::wxSearchCtrl, left::Ref{Int32}, top::Ref{Int32})
+    obj.ptr == C_NULL && error("get_margins! called on a released object")
     GC.@preserve left top KwxFFI.wxTextEntry_GetMargins(obj.ptr, Base.unsafe_convert(Ptr{Int32}, left), Base.unsafe_convert(Ptr{Int32}, top))
     nothing
 end
 
 function auto_complete(obj::wxSearchCtrl, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("auto_complete called on a released object")
     return KwxFFI.wxTextEntry_AutoComplete(obj.ptr, Cint(count), items) != 0
 end
 
 function auto_complete_strings(obj::wxSearchCtrl, items::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("auto_complete_strings called on a released object")
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxTextEntry_AutoCompleteStrings(obj.ptr, items_ptr) != 0
 end
 
 function auto_complete_file_names(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("auto_complete_file_names called on a released object")
     return KwxFFI.wxTextEntry_AutoCompleteFileNames(obj.ptr) != 0
 end
 
 function auto_complete_directories(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("auto_complete_directories called on a released object")
     return KwxFFI.wxTextEntry_AutoCompleteDirectories(obj.ptr) != 0
 end
 
 function auto_complete_completer(obj::wxSearchCtrl, completer::Union{wxTextCompleterSimpleBase, Nothing})
+    obj.ptr == C_NULL && error("auto_complete_completer called on a released object")
     completer_ptr = isnothing(completer) ? C_NULL : completer.ptr
     return KwxFFI.wxTextEntry_AutoCompleteCompleter(obj.ptr, completer_ptr) != 0
 end
 
+function set_completer!(obj::wxSearchCtrl, completer::Union{wxTextCompleterSimpleBase, Nothing})
+    obj.ptr == C_NULL && error("set_completer! called on a released object")
+    completer_ptr = isnothing(completer) ? C_NULL : completer.ptr
+    KwxFFI.wxTextEntry_SetCompleter(obj.ptr, completer_ptr)
+    nothing
+end
+
 function set_menu!(obj::wxSearchCtrl, menu::Union{wxMenu, Nothing})
+    obj.ptr == C_NULL && error("set_menu! called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     KwxFFI.wxSearchCtrl_SetMenu(obj.ptr, menu_ptr)
     nothing
 end
 
 function get_menu(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("get_menu called on a released object")
     return _wx_wrap(wxMenu, KwxFFI.wxSearchCtrl_GetMenu(obj.ptr))
 end
 
 function show_search_button!(obj::wxSearchCtrl, show::Bool)
+    obj.ptr == C_NULL && error("show_search_button! called on a released object")
     KwxFFI.wxSearchCtrl_ShowSearchButton(obj.ptr, Cint(show))
     nothing
 end
 
 function is_search_button_visible(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("is_search_button_visible called on a released object")
     return KwxFFI.wxSearchCtrl_IsSearchButtonVisible(obj.ptr) != 0
 end
 
 function show_cancel_button!(obj::wxSearchCtrl, show::Bool)
+    obj.ptr == C_NULL && error("show_cancel_button! called on a released object")
     KwxFFI.wxSearchCtrl_ShowCancelButton(obj.ptr, Cint(show))
     nothing
 end
 
 function is_cancel_button_visible(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("is_cancel_button_visible called on a released object")
     return KwxFFI.wxSearchCtrl_IsCancelButtonVisible(obj.ptr) != 0
 end
 
 function set_descriptive_text!(obj::wxSearchCtrl, text::AbstractString)
+    obj.ptr == C_NULL && error("set_descriptive_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxSearchCtrl_SetDescriptiveText(obj.ptr, text_ws.ptr)
@@ -295,6 +361,7 @@ function set_descriptive_text!(obj::wxSearchCtrl, text::AbstractString)
 end
 
 function get_descriptive_text(obj::wxSearchCtrl)
+    obj.ptr == C_NULL && error("get_descriptive_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSearchCtrl_GetDescriptiveText(obj.ptr))
 end
 

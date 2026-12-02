@@ -4,17 +4,19 @@ function wxSimplebook(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer,
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxSimplebook_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxSimplebook")
-    obj = wxSimplebook(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSimplebook(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_focus_ignoring_children!(obj::wxSimplebook)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
     KwxFFI.wxSimplebook_SetFocusIgnoringChildren(obj.ptr)
     nothing
 end
 
 function add_page(obj::wxSimplebook, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("add_page called on a released object")
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)
     _result = try
@@ -26,42 +28,52 @@ function add_page(obj::wxSimplebook, pPage::Union{wxWindow, Nothing}, strText::A
 end
 
 function change_selection(obj::wxSimplebook, nPage::Integer)
+    obj.ptr == C_NULL && error("change_selection called on a released object")
     return Int(KwxFFI.wxSimplebook_ChangeSelection(obj.ptr, Cint(nPage)))
 end
 
 function delete_all_pages(obj::wxSimplebook)
+    obj.ptr == C_NULL && error("delete_all_pages called on a released object")
     return KwxFFI.wxSimplebook_DeleteAllPages(obj.ptr) != 0
 end
 
 function delete_page(obj::wxSimplebook, nPage::Integer)
+    obj.ptr == C_NULL && error("delete_page called on a released object")
     return KwxFFI.wxSimplebook_DeletePage(obj.ptr, Cint(nPage)) != 0
 end
 
 function get_image_list(obj::wxSimplebook)
+    obj.ptr == C_NULL && error("get_image_list called on a released object")
     return _wx_wrap(wxImageList, KwxFFI.wxSimplebook_GetImageList(obj.ptr))
 end
 
 function get_page(obj::wxSimplebook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxSimplebook_GetPage(obj.ptr, Cint(nPage)))
 end
 
 function get_page_count(obj::wxSimplebook)
+    obj.ptr == C_NULL && error("get_page_count called on a released object")
     return Int(KwxFFI.wxSimplebook_GetPageCount(obj.ptr))
 end
 
 function get_page_image(obj::wxSimplebook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page_image called on a released object")
     return Int(KwxFFI.wxSimplebook_GetPageImage(obj.ptr, Cint(nPage)))
 end
 
 function get_page_text(obj::wxSimplebook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSimplebook_GetPageText(obj.ptr, Cint(nPage)))
 end
 
 function get_selection(obj::wxSimplebook)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxSimplebook_GetSelection(obj.ptr))
 end
 
 function insert_page(obj::wxSimplebook, nPage::Integer, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("insert_page called on a released object")
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)
     _result = try
@@ -73,20 +85,24 @@ function insert_page(obj::wxSimplebook, nPage::Integer, pPage::Union{wxWindow, N
 end
 
 function remove_page(obj::wxSimplebook, nPage::Integer)
+    obj.ptr == C_NULL && error("remove_page called on a released object")
     return KwxFFI.wxSimplebook_RemovePage(obj.ptr, Cint(nPage)) != 0
 end
 
 function set_image_list!(obj::wxSimplebook, imageList::Union{wxImageList, Nothing})
+    obj.ptr == C_NULL && error("set_image_list! called on a released object")
     imageList_ptr = isnothing(imageList) ? C_NULL : imageList.ptr
     KwxFFI.wxSimplebook_SetImageList(obj.ptr, imageList_ptr)
     nothing
 end
 
 function set_page_image(obj::wxSimplebook, nPage::Integer, nImage::Integer)
+    obj.ptr == C_NULL && error("set_page_image called on a released object")
     return KwxFFI.wxSimplebook_SetPageImage(obj.ptr, Cint(nPage), Cint(nImage)) != 0
 end
 
 function set_page_text(obj::wxSimplebook, nPage::Integer, strText::AbstractString)
+    obj.ptr == C_NULL && error("set_page_text called on a released object")
     strText_ws = wxString(strText)
     _result = try
         KwxFFI.wxSimplebook_SetPageText(obj.ptr, Cint(nPage), strText_ws.ptr) != 0
@@ -97,21 +113,25 @@ function set_page_text(obj::wxSimplebook, nPage::Integer, strText::AbstractStrin
 end
 
 function set_selection(obj::wxSimplebook, nPage::Integer)
+    obj.ptr == C_NULL && error("set_selection called on a released object")
     return Int(KwxFFI.wxSimplebook_SetSelection(obj.ptr, Cint(nPage)))
 end
 
 function show_new_page!(obj::wxSimplebook, page::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("show_new_page! called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     KwxFFI.wxSimplebook_ShowNewPage(obj.ptr, page_ptr)
     nothing
 end
 
 function set_effect!(obj::wxSimplebook, effect::Integer)
+    obj.ptr == C_NULL && error("set_effect! called on a released object")
     KwxFFI.wxSimplebook_SetEffect(obj.ptr, Cint(effect))
     nothing
 end
 
 function set_effect_timeout!(obj::wxSimplebook, timeout::Integer)
+    obj.ptr == C_NULL && error("set_effect_timeout! called on a released object")
     KwxFFI.wxSimplebook_SetEffectTimeout(obj.ptr, Cuint(timeout))
     nothing
 end

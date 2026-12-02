@@ -4,15 +4,17 @@ function wxDataViewChoiceRenderer(choices::Union{wxArrayStringBase, Nothing}, mo
     choices_ptr = isnothing(choices) ? C_NULL : choices.ptr
     ptr = KwxFFI.wxDataViewChoiceRenderer_Create(choices_ptr, Cint(mode), Cint(align))
     ptr == C_NULL && error("Failed to create wxDataViewChoiceRenderer")
-    obj = wxDataViewChoiceRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewChoiceRenderer(ptr), true)
     return obj
 end
 
 function get_choice(obj::wxDataViewChoiceRendererBase, index::Integer)
+    obj.ptr == C_NULL && error("get_choice called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDataViewChoiceRenderer_GetChoice(obj.ptr, Cint(index)))
 end
 
 function get_choices(obj::wxDataViewChoiceRendererBase)
+    obj.ptr == C_NULL && error("get_choices called on a released object")
     return _wx_wrap(wxArrayString, KwxFFI.wxDataViewChoiceRenderer_GetChoices(obj.ptr))
 end
 

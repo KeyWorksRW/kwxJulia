@@ -5,7 +5,7 @@ function wxStaticBitmap(parent::Union{wxWindow, Nothing}, id::Integer, bitmap::U
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxStaticBitmap_Create(parent_ptr, Cint(id), bitmap_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxStaticBitmap")
-    obj = wxStaticBitmap(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxStaticBitmap(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -14,69 +14,84 @@ function wxStaticBitmap(parent::Union{wxWindow, Nothing}, id::Integer, bitmap::P
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxStaticBitmap_CreateWithBundle(parent_ptr, Cint(id), bitmap, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxStaticBitmap")
-    obj = wxStaticBitmap(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxStaticBitmap(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxStaticBitmap)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxStaticBitmap_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_bitmap!(obj::wxStaticBitmap, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_bitmap! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxStaticBitmap_GetBitmap(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_icon!(obj::wxStaticBitmap, ref::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("get_icon! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxStaticBitmap_GetIcon(obj.ptr, ref_ptr)
     nothing
 end
 
 function set_bitmap!(obj::wxStaticBitmap, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxStaticBitmap_SetBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function set_icon!(obj::wxStaticBitmap, icon::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("set_icon! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxStaticBitmap_SetIcon(obj.ptr, icon_ptr)
     nothing
 end
 
 function set_scale_mode!(obj::wxStaticBitmap, scale_mode::Integer)
+    obj.ptr == C_NULL && error("set_scale_mode! called on a released object")
     KwxFFI.wxStaticBitmap_SetScaleMode(obj.ptr, Cint(scale_mode))
     nothing
 end
 
 function get_scale_mode(obj::wxStaticBitmap)
+    obj.ptr == C_NULL && error("get_scale_mode called on a released object")
     return Int(KwxFFI.wxStaticBitmap_GetScaleMode(obj.ptr))
 end
 
 function set_bitmap!(obj::wxStaticBitmap, bitmap::wxBitmapBundle)
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxStaticBitmapBase_SetBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function get_bitmap(obj::wxStaticBitmap)
+    obj.ptr == C_NULL && error("get_bitmap called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxStaticBitmapBase_GetBitmap(obj.ptr); owned = true)
 end
 
 function get_icon(obj::wxStaticBitmap)
+    obj.ptr == C_NULL && error("get_icon called on a released object")
     return _wx_wrap(wxIcon, KwxFFI.wxStaticBitmapBase_GetIcon(obj.ptr); owned = true)
 end
 
 function accepts_focus(obj::wxStaticBitmap)
+    obj.ptr == C_NULL && error("accepts_focus called on a released object")
     return KwxFFI.wxStaticBitmapBase_AcceptsFocus(obj.ptr) != 0
 end
 
 function has_transparent_background(obj::wxStaticBitmap)
+    obj.ptr == C_NULL && error("has_transparent_background called on a released object")
     return KwxFFI.wxStaticBitmapBase_HasTransparentBackground(obj.ptr) != 0
 end
 

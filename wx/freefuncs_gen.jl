@@ -431,6 +431,11 @@ function wxCheckCast(obj::Ptr{Cvoid}, class_info::Ptr{Cvoid})
         (Ptr{Cvoid}, Ptr{Cvoid}),
         obj, class_info)
 end
+function wxDynamicCast(obj::Ptr{Cvoid}, class_name::Cstring)
+    ccall((:wxDynamicCast, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Cstring),
+        obj, class_name)
+end
 wxGetApp() = ccall((:wxGetApp, libkwxFFI), Ptr{Cvoid}, ())
 wxInitAllImageHandlers() = ccall((:wxInitAllImageHandlers, libkwxFFI), Cvoid, ())
 function wxUnusedVar(value::Ptr{Cvoid})
@@ -664,6 +669,21 @@ function wxFloatingPointValidator_SetRange(validator::Ptr{Cvoid}, min::Cdouble, 
     ccall((:wxFloatingPointValidator_SetRange, libkwxFFI), Cvoid,
         (Ptr{Cvoid}, Cdouble, Cdouble),
         validator, min, max)
+end
+function wxFloatingPointValidatorFloat_Create(value::Ptr{Cvoid}, style::Cint)
+    ccall((:wxFloatingPointValidatorFloat_Create, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Cint),
+        value, style)
+end
+function wxFloatingPointValidatorFloat_SetPrecision(validator::Ptr{Cvoid}, precision::Cint)
+    ccall((:wxFloatingPointValidatorFloat_SetPrecision, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint),
+        validator, precision)
+end
+function wxFloatingPointValidatorFloat_SetFactor(validator::Ptr{Cvoid}, factor::Cdouble)
+    ccall((:wxFloatingPointValidatorFloat_SetFactor, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cdouble),
+        validator, factor)
 end
 wxMutexGuiEnter() = ccall((:wxMutexGuiEnter, libkwxFFI), Cvoid, ())
 wxMutexGuiLeave() = ccall((:wxMutexGuiLeave, libkwxFFI), Cvoid, ())

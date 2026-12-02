@@ -3,22 +3,28 @@
 function kwxLogGui_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxLogGui_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxLogGui")
-    obj = kwxLogGui(ptr)
+    obj = _wx_attach_finalizer(kwxLogGui(ptr), true)
     return obj
 end
 
 function set_on_do_show_single_log_message!(obj::kwxLogGui, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_show_single_log_message! called on a released object")
     KwxFFI.kwxLogGui_SetOnDoShowSingleLogMessage(obj.ptr, pFunction)
     nothing
 end
 
 function get_pending_style(obj::kwxLogGui)
+    obj.ptr == C_NULL && error("get_pending_style called on a released object")
     return Int(KwxFFI.kwxLogGui_GetPendingStyle(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxLogGui)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxLogGui_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

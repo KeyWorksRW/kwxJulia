@@ -4,13 +4,23 @@ function wxStreamToTextRedirector(textctrl::Union{wxTextCtrl, Nothing})
     textctrl_ptr = isnothing(textctrl) ? C_NULL : textctrl.ptr
     ptr = KwxFFI.wxStreamToTextRedirector_Create(textctrl_ptr)
     ptr == C_NULL && error("Failed to create wxStreamToTextRedirector")
-    obj = wxStreamToTextRedirector(ptr)
+    obj = _wx_attach_finalizer(wxStreamToTextRedirector(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxStreamToTextRedirector)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxStreamToTextRedirector_Delete(obj.ptr)
     obj.ptr = C_NULL
+    nothing
+end
+
+end
+
+function write_string!(obj::wxStreamToTextRedirector, buffer::AbstractString, len::Integer)
+    obj.ptr == C_NULL && error("write_string! called on a released object")
+    GC.@preserve buffer KwxFFI.wxStreamToTextRedirector_WriteString(obj.ptr, Base.unsafe_convert(Cstring, buffer), Cint(len))
     nothing
 end
 

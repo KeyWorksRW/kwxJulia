@@ -3,43 +3,51 @@
 function wxAuiDefaultToolBarArt()
     ptr = KwxFFI.wxAuiDefaultToolBarArt_Create()
     ptr == C_NULL && error("Failed to create wxAuiDefaultToolBarArt")
-    obj = wxAuiDefaultToolBarArt(ptr)
+    obj = _wx_attach_finalizer(wxAuiDefaultToolBarArt(ptr), true)
     return obj
 end
 
 function clone(obj::wxAuiDefaultToolBarArt)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return _wx_wrap(wxAuiToolBarArt, KwxFFI.wxAuiDefaultToolBarArt_Clone(obj.ptr))
 end
 
 function set_flags!(obj::wxAuiDefaultToolBarArt, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxAuiDefaultToolBarArt_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function get_flags(obj::wxAuiDefaultToolBarArt)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxAuiDefaultToolBarArt_GetFlags(obj.ptr))
 end
 
 function set_font!(obj::wxAuiDefaultToolBarArt, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxAuiDefaultToolBarArt_SetFont(obj.ptr, font_ptr)
     nothing
 end
 
 function get_font(obj::wxAuiDefaultToolBarArt)
+    obj.ptr == C_NULL && error("get_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxAuiDefaultToolBarArt_GetFont(obj.ptr); owned = true)
 end
 
 function set_text_orientation!(obj::wxAuiDefaultToolBarArt, orientation::Integer)
+    obj.ptr == C_NULL && error("set_text_orientation! called on a released object")
     KwxFFI.wxAuiDefaultToolBarArt_SetTextOrientation(obj.ptr, Cint(orientation))
     nothing
 end
 
 function get_text_orientation(obj::wxAuiDefaultToolBarArt)
+    obj.ptr == C_NULL && error("get_text_orientation called on a released object")
     return Int(KwxFFI.wxAuiDefaultToolBarArt_GetTextOrientation(obj.ptr))
 end
 
 function draw_background!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("draw_background! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
@@ -48,6 +56,7 @@ function draw_background!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothi
 end
 
 function draw_plain_background!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("draw_plain_background! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
@@ -56,6 +65,7 @@ function draw_plain_background!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase,
 end
 
 function draw_label!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, item::Union{wxAuiToolBarItem, Nothing}, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("draw_label! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
@@ -65,6 +75,7 @@ function draw_label!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, 
 end
 
 function draw_button!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, item::Union{wxAuiToolBarItem, Nothing}, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("draw_button! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
@@ -74,6 +85,7 @@ function draw_button!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing},
 end
 
 function draw_drop_down_button!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, item::Union{wxAuiToolBarItem, Nothing}, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("draw_drop_down_button! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
@@ -83,6 +95,7 @@ function draw_drop_down_button!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase,
 end
 
 function draw_control_label!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, item::Union{wxAuiToolBarItem, Nothing}, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("draw_control_label! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
@@ -92,6 +105,7 @@ function draw_control_label!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, No
 end
 
 function draw_separator!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("draw_separator! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
@@ -100,6 +114,7 @@ function draw_separator!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothin
 end
 
 function draw_gripper!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("draw_gripper! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
@@ -108,6 +123,7 @@ function draw_gripper!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}
 end
 
 function draw_overflow_button!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, rect::Union{wxRect, Nothing}, state::Integer)
+    obj.ptr == C_NULL && error("draw_overflow_button! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
@@ -116,6 +132,7 @@ function draw_overflow_button!(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, 
 end
 
 function get_label_size(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, item::Union{wxAuiToolBarItem, Nothing})
+    obj.ptr == C_NULL && error("get_label_size called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
@@ -123,6 +140,7 @@ function get_label_size(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing
 end
 
 function get_tool_size(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, item::Union{wxAuiToolBarItem, Nothing})
+    obj.ptr == C_NULL && error("get_tool_size called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
@@ -130,15 +148,18 @@ function get_tool_size(obj::wxAuiDefaultToolBarArt, dc::Union{wxDCBase, Nothing}
 end
 
 function get_element_size(obj::wxAuiDefaultToolBarArt, element::Integer)
+    obj.ptr == C_NULL && error("get_element_size called on a released object")
     return Int(KwxFFI.wxAuiDefaultToolBarArt_GetElementSize(obj.ptr, Cint(element)))
 end
 
 function set_element_size!(obj::wxAuiDefaultToolBarArt, element_id::Integer, size::Integer)
+    obj.ptr == C_NULL && error("set_element_size! called on a released object")
     KwxFFI.wxAuiDefaultToolBarArt_SetElementSize(obj.ptr, Cint(element_id), Cint(size))
     nothing
 end
 
 function show_drop_down(obj::wxAuiDefaultToolBarArt, window::Union{wxWindow, Nothing}, items::Union{wxAuiToolBarItemArray, Nothing})
+    obj.ptr == C_NULL && error("show_drop_down called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return Int(KwxFFI.wxAuiDefaultToolBarArt_ShowDropDown(obj.ptr, window_ptr, items_ptr))

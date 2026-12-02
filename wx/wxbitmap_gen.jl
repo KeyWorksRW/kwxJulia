@@ -4,42 +4,42 @@ function wxBitmap(image::Union{wxImage, Nothing}, depth::Integer)
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     ptr = KwxFFI.wxBitmap_CreateFromImage(image_ptr, Cint(depth))
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
 function wxBitmap(data::Ptr{Cvoid}, type_::Integer, width::Integer, height::Integer, depth::Integer)
     ptr = KwxFFI.wxBitmap_Create(data, Cint(type_), Cint(width), Cint(height), Cint(depth))
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
 function wxBitmap()
     ptr = KwxFFI.wxBitmap_CreateDefault()
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
 function wxBitmap(width::Integer, height::Integer, depth::Integer)
     ptr = KwxFFI.wxBitmap_CreateEmpty(Cint(width), Cint(height), Cint(depth))
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
 function wxBitmap_CreateFromXPM(data::Ptr{Cvoid})
     ptr = KwxFFI.wxBitmap_CreateFromXPM(data)
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
 function wxBitmap(xpm::AbstractString)
     ptr = GC.@preserve xpm KwxFFI.wxBitmap_CreateFromXPMString(Base.unsafe_convert(Cstring, xpm))
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
@@ -51,21 +51,21 @@ function wxBitmap(name::AbstractString, type_::Integer)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
 function wxBitmap(data::Ptr{Cvoid}, size::Integer, bitmap_type::Integer)
     ptr = KwxFFI.wxBitmap_CreateFromData(data, Csize_t(size), Cint(bitmap_type))
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
 function wxBitmap_CreateFromBase64(base64::Ptr{Cvoid}, len::Integer, bitmap_type::Integer)
     ptr = KwxFFI.wxBitmap_CreateFromBase64(base64, Csize_t(len), Cint(bitmap_type))
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
@@ -73,86 +73,103 @@ function wxBitmap(icon::Union{wxIcon, Nothing})
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     ptr = KwxFFI.wxBitmap_CreateFromIcon(icon_ptr)
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
 function wxBitmap_CreateFromXBMData(bits::Ptr{Cvoid}, width::Integer, height::Integer)
     ptr = KwxFFI.wxBitmap_CreateFromXBMData(bits, Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxBitmap")
-    obj = wxBitmap(ptr)
+    obj = _wx_attach_finalizer(wxBitmap(ptr), true)
     return obj
 end
 
 function init(obj::wxBitmapBase, width::Integer, height::Integer, depth::Integer)
+    obj.ptr == C_NULL && error("init called on a released object")
     return KwxFFI.wxBitmap_Init(obj.ptr, Cint(width), Cint(height), Cint(depth)) != 0
 end
 
 function get_size(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxBitmap_GetSize(obj.ptr); owned = true)
 end
 
 function set_scale_factor!(obj::wxBitmapBase, scale::Float64)
+    obj.ptr == C_NULL && error("set_scale_factor! called on a released object")
     KwxFFI.wxBitmap_SetScaleFactor(obj.ptr, Cdouble(scale))
     nothing
 end
 
 function get_scale_factor(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_scale_factor called on a released object")
     return Float64(KwxFFI.wxBitmap_GetScaleFactor(obj.ptr))
 end
 
 function get_dip_size(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_dip_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxBitmap_GetDIPSize(obj.ptr); owned = true)
 end
 
 function get_logical_size(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_logical_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxBitmap_GetLogicalSize(obj.ptr); owned = true)
 end
 
 function get_logical_width(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_logical_width called on a released object")
     return Float64(KwxFFI.wxBitmap_GetLogicalWidth(obj.ptr))
 end
 
 function get_logical_height(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_logical_height called on a released object")
     return Float64(KwxFFI.wxBitmap_GetLogicalHeight(obj.ptr))
 end
 
 function create_scaled(obj::wxBitmapBase, width::Integer, height::Integer, depth::Integer, scale::Float64)
+    obj.ptr == C_NULL && error("create_scaled called on a released object")
     return KwxFFI.wxBitmap_CreateScaled(obj.ptr, Cint(width), Cint(height), Cint(depth), Cdouble(scale)) != 0
 end
 
 function convert_to_image(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("convert_to_image called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxBitmap_ConvertToImage(obj.ptr); owned = true)
 end
 
 function convert_to_disabled(obj::wxBitmapBase, brightness::Integer)
+    obj.ptr == C_NULL && error("convert_to_disabled called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxBitmap_ConvertToDisabled(obj.ptr, Cchar(brightness)); owned = true)
 end
 
 function get_palette(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_palette called on a released object")
     return _wx_wrap(wxPalette, KwxFFI.wxBitmap_GetPalette(obj.ptr); owned = true)
 end
 
 function set_palette!(obj::wxBitmapBase, palette::Union{wxPalette, Nothing})
+    obj.ptr == C_NULL && error("set_palette! called on a released object")
     palette_ptr = isnothing(palette) ? C_NULL : palette.ptr
     KwxFFI.wxBitmap_SetPalette(obj.ptr, palette_ptr)
     nothing
 end
 
 function has_alpha(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("has_alpha called on a released object")
     return KwxFFI.wxBitmap_HasAlpha(obj.ptr) != 0
 end
 
 function use_alpha(obj::wxBitmapBase, use::Bool)
+    obj.ptr == C_NULL && error("use_alpha called on a released object")
     return KwxFFI.wxBitmap_UseAlpha(obj.ptr, Cint(use)) != 0
 end
 
 function reset_alpha!(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("reset_alpha! called on a released object")
     KwxFFI.wxBitmap_ResetAlpha(obj.ptr)
     nothing
 end
 
 function copy_from_icon(obj::wxBitmapBase, icon::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("copy_from_icon called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     return KwxFFI.wxBitmap_CopyFromIcon(obj.ptr, icon_ptr) != 0
 end
@@ -162,11 +179,13 @@ function wxBitmap_NewFromPNGData(data::Ptr{Cvoid}, size::Integer)
 end
 
 function rescale!(obj::wxBitmapBase, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("rescale! called on a released object")
     KwxFFI.wxBitmap_Rescale(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function create_with_logical_size(obj::wxBitmapBase, width::Integer, height::Integer, scale::Float64)
+    obj.ptr == C_NULL && error("create_with_logical_size called on a released object")
     return KwxFFI.wxBitmap_CreateWithLogicalSize(obj.ptr, Cint(width), Cint(height), Cdouble(scale)) != 0
 end
 
@@ -177,6 +196,7 @@ function wxBitmap_AddHandler(handler::Union{wxImageHandlerBase, Nothing})
 end
 
 function create_with_dip_size(obj::wxBitmapBase, sz::Union{wxSize, Nothing}, scale::Float64, depth::Integer)
+    obj.ptr == C_NULL && error("create_with_dip_size called on a released object")
     sz_ptr = isnothing(sz) ? C_NULL : sz.ptr
     return KwxFFI.wxBitmap_CreateWithDIPSize(obj.ptr, sz_ptr, Cdouble(scale), Cint(depth)) != 0
 end
@@ -186,13 +206,18 @@ function wxBitmap_CleanUpHandlers()
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxBitmap_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function find_handler_by_extension(obj::wxBitmapBase, type_::Integer)
+    obj.ptr == C_NULL && error("find_handler_by_extension called on a released object")
     return KwxFFI.wxBitmap_FindHandlerByExtension(obj.ptr, Cint(type_))
 end
 
@@ -211,24 +236,29 @@ function wxBitmap_FindHandlerByType(type_::Integer)
 end
 
 function get_depth(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_depth called on a released object")
     return Int(KwxFFI.wxBitmap_GetDepth(obj.ptr))
 end
 
 function get_height(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxBitmap_GetHeight(obj.ptr))
 end
 
 function get_mask(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_mask called on a released object")
     return _wx_wrap(wxMask, KwxFFI.wxBitmap_GetMask(obj.ptr))
 end
 
 function get_sub_bitmap!(obj::wxBitmapBase, x::Integer, y::Integer, width::Integer, height::Integer, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_sub_bitmap! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxBitmap_GetSubBitmap(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height), ref_ptr)
     nothing
 end
 
 function get_width(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxBitmap_GetWidth(obj.ptr))
 end
 
@@ -244,6 +274,7 @@ function wxBitmap_InsertHandler(handler::Union{wxEvtHandler, Nothing})
 end
 
 function load_file(obj::wxBitmapBase, name::AbstractString, type_::Integer)
+    obj.ptr == C_NULL && error("load_file called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.wxBitmap_LoadFile(obj.ptr, name_ws.ptr, Cint(type_)))
@@ -254,6 +285,7 @@ function load_file(obj::wxBitmapBase, name::AbstractString, type_::Integer)
 end
 
 function is_ok(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxBitmap_IsOk(obj.ptr) != 0
 end
 
@@ -268,6 +300,7 @@ function wxBitmap_RemoveHandler(name::AbstractString)
 end
 
 function save_file(obj::wxBitmapBase, name::AbstractString, type_::Integer, cmap::Union{wxPalette, Nothing})
+    obj.ptr == C_NULL && error("save_file called on a released object")
     name_ws = wxString(name)
     cmap_ptr = isnothing(cmap) ? C_NULL : cmap.ptr
     _result = try
@@ -279,28 +312,34 @@ function save_file(obj::wxBitmapBase, name::AbstractString, type_::Integer, cmap
 end
 
 function set_mask!(obj::wxBitmapBase, mask::Union{wxMask, Nothing})
+    obj.ptr == C_NULL && error("set_mask! called on a released object")
     mask_ptr = isnothing(mask) ? C_NULL : mask.ptr
     KwxFFI.wxBitmap_SetMask(obj.ptr, mask_ptr)
     nothing
 end
 
 function is_dib(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("is_dib called on a released object")
     return KwxFFI.wxBitmap_IsDIB(obj.ptr) != 0
 end
 
 function get_scaled_width(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_scaled_width called on a released object")
     return Float64(KwxFFI.wxBitmap_GetScaledWidth(obj.ptr))
 end
 
 function get_scaled_height(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_scaled_height called on a released object")
     return Float64(KwxFFI.wxBitmap_GetScaledHeight(obj.ptr))
 end
 
 function get_scaled_size(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_scaled_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxBitmap_GetScaledSize(obj.ptr); owned = true)
 end
 
 function get_selected_into(obj::wxBitmapBase)
+    obj.ptr == C_NULL && error("get_selected_into called on a released object")
     return _wx_wrap(wxDC, KwxFFI.wxBitmap_GetSelectedInto(obj.ptr))
 end
 

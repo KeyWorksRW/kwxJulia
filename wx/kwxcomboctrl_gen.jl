@@ -3,7 +3,7 @@
 function kwxComboCtrl_CreateDefault(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxComboCtrl_CreateDefault(pObject)
     ptr == C_NULL && error("Failed to create kwxComboCtrl")
-    obj = kwxComboCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxComboCtrl(ptr, Any[], Any[]), false)
     return obj
 end
 
@@ -16,12 +16,13 @@ function kwxComboCtrl(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}, id:
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create kwxComboCtrl")
-    obj = kwxComboCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxComboCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function create(obj::kwxComboCtrl, parent::Union{wxWindow, Nothing}, id::Integer, value::AbstractString, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer)
+    obj.ptr == C_NULL && error("create called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     value_ws = wxString(value)
     _result = try
@@ -33,21 +34,25 @@ function create(obj::kwxComboCtrl, parent::Union{wxWindow, Nothing}, id::Integer
 end
 
 function set_on_button_click!(obj::kwxComboCtrl, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_button_click! called on a released object")
     KwxFFI.kwxComboCtrl_SetOnButtonClick(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_animate_show!(obj::kwxComboCtrl, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_animate_show! called on a released object")
     KwxFFI.kwxComboCtrl_SetOnAnimateShow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_do_set_popup_control!(obj::kwxComboCtrl, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_set_popup_control! called on a released object")
     KwxFFI.kwxComboCtrl_SetOnDoSetPopupControl(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_do_show_popup!(obj::kwxComboCtrl, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_show_popup! called on a released object")
     KwxFFI.kwxComboCtrl_SetOnDoShowPopup(obj.ptr, pFunction)
     nothing
 end

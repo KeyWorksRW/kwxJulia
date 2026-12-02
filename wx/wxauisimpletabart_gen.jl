@@ -3,55 +3,64 @@
 function wxAuiSimpleTabArt()
     ptr = KwxFFI.wxAuiSimpleTabArt_Create()
     ptr == C_NULL && error("Failed to create wxAuiSimpleTabArt")
-    obj = wxAuiSimpleTabArt(ptr)
+    obj = _wx_attach_finalizer(wxAuiSimpleTabArt(ptr), true)
     return obj
 end
 
 function clone(obj::wxAuiSimpleTabArt)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return _wx_wrap(wxAuiTabArt, KwxFFI.wxAuiSimpleTabArt_Clone(obj.ptr))
 end
 
 function set_flags!(obj::wxAuiSimpleTabArt, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxAuiSimpleTabArt_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_sizing_info!(obj::wxAuiSimpleTabArt, width::Integer, height::Integer, tabCount::Integer)
+    obj.ptr == C_NULL && error("set_sizing_info! called on a released object")
     KwxFFI.wxAuiSimpleTabArt_SetSizingInfo(obj.ptr, Cint(width), Cint(height), Csize_t(tabCount))
     nothing
 end
 
 function set_normal_font!(obj::wxAuiSimpleTabArt, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_normal_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxAuiSimpleTabArt_SetNormalFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_selected_font!(obj::wxAuiSimpleTabArt, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_selected_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxAuiSimpleTabArt_SetSelectedFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_measuring_font!(obj::wxAuiSimpleTabArt, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_measuring_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxAuiSimpleTabArt_SetMeasuringFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_colour!(obj::wxAuiSimpleTabArt, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxAuiSimpleTabArt_SetColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_active_colour!(obj::wxAuiSimpleTabArt, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_active_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxAuiSimpleTabArt_SetActiveColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function draw_background!(obj::wxAuiSimpleTabArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("draw_background! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
@@ -60,6 +69,7 @@ function draw_background!(obj::wxAuiSimpleTabArt, dc::Union{wxDCBase, Nothing}, 
 end
 
 function draw_tab!(obj::wxAuiSimpleTabArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, pane::Union{wxAuiNotebookPage, Nothing}, inRect::Union{wxRect, Nothing}, closeButtonState::Integer, outTabRect::Union{wxRect, Nothing}, outButtonRect::Union{wxRect, Nothing}, xExtent::Ref{Int32})
+    obj.ptr == C_NULL && error("draw_tab! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     pane_ptr = isnothing(pane) ? C_NULL : pane.ptr
@@ -71,6 +81,7 @@ function draw_tab!(obj::wxAuiSimpleTabArt, dc::Union{wxDCBase, Nothing}, window:
 end
 
 function draw_button!(obj::wxAuiSimpleTabArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, inRect::Union{wxRect, Nothing}, bitmapId::Integer, buttonState::Integer, orientation::Integer, outRect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("draw_button! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     inRect_ptr = isnothing(inRect) ? C_NULL : inRect.ptr
@@ -80,10 +91,12 @@ function draw_button!(obj::wxAuiSimpleTabArt, dc::Union{wxDCBase, Nothing}, wind
 end
 
 function get_indent_size(obj::wxAuiSimpleTabArt)
+    obj.ptr == C_NULL && error("get_indent_size called on a released object")
     return Int(KwxFFI.wxAuiSimpleTabArt_GetIndentSize(obj.ptr))
 end
 
 function get_tab_size(obj::wxAuiSimpleTabArt, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing}, caption::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, active::Bool, closeButtonState::Integer, xExtent::Ref{Int32})
+    obj.ptr == C_NULL && error("get_tab_size called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     caption_ws = wxString(caption)
@@ -97,31 +110,37 @@ function get_tab_size(obj::wxAuiSimpleTabArt, dc::Union{wxDCBase, Nothing}, wind
 end
 
 function show_drop_down(obj::wxAuiSimpleTabArt, window::Union{wxWindow, Nothing}, items::Union{wxAuiNotebookPageArray, Nothing}, activeIdx::Integer)
+    obj.ptr == C_NULL && error("show_drop_down called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return Int(KwxFFI.wxAuiSimpleTabArt_ShowDropDown(obj.ptr, window_ptr, items_ptr, Cint(activeIdx)))
 end
 
 function get_best_tab_ctrl_size(obj::wxAuiSimpleTabArt, window::Union{wxWindow, Nothing}, pages::Union{wxAuiNotebookPageArray, Nothing}, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("get_best_tab_ctrl_size called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     pages_ptr = isnothing(pages) ? C_NULL : pages.ptr
     return Int(KwxFFI.wxAuiSimpleTabArt_GetBestTabCtrlSize(obj.ptr, window_ptr, pages_ptr, Cint(width), Cint(height)))
 end
 
 function get_normal_font(obj::wxAuiSimpleTabArt)
+    obj.ptr == C_NULL && error("get_normal_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxAuiSimpleTabArt_GetNormalFont(obj.ptr); owned = true)
 end
 
 function get_selected_font(obj::wxAuiSimpleTabArt)
+    obj.ptr == C_NULL && error("get_selected_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxAuiSimpleTabArt_GetSelectedFont(obj.ptr); owned = true)
 end
 
 function update_colours_from_system!(obj::wxAuiSimpleTabArt)
+    obj.ptr == C_NULL && error("update_colours_from_system! called on a released object")
     KwxFFI.wxAuiSimpleTabArt_UpdateColoursFromSystem(obj.ptr)
     nothing
 end
 
 function update_dpi!(obj::wxAuiSimpleTabArt)
+    obj.ptr == C_NULL && error("update_dpi! called on a released object")
     KwxFFI.wxAuiSimpleTabArt_UpdateDpi(obj.ptr)
     nothing
 end

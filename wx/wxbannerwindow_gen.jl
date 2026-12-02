@@ -4,18 +4,20 @@ function wxBannerWindow(parent::Union{wxWindow, Nothing}, id::Integer, dir::Inte
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxBannerWindow_Create(parent_ptr, Cint(id), Cint(dir), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxBannerWindow")
-    obj = wxBannerWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxBannerWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_bitmap!(obj::wxBannerWindow, bmp::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     KwxFFI.wxBannerWindow_SetBitmap(obj.ptr, bmp_ptr)
     nothing
 end
 
 function set_text!(obj::wxBannerWindow, title::AbstractString, message::AbstractString)
+    obj.ptr == C_NULL && error("set_text! called on a released object")
     title_ws = wxString(title)
     message_ws = wxString(message)
     try
@@ -28,6 +30,7 @@ function set_text!(obj::wxBannerWindow, title::AbstractString, message::Abstract
 end
 
 function set_gradient!(obj::wxBannerWindow, start::Union{wxColour, Nothing}, end_::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_gradient! called on a released object")
     start_ptr = isnothing(start) ? C_NULL : start.ptr
     end__ptr = isnothing(end_) ? C_NULL : end_.ptr
     KwxFFI.wxBannerWindow_SetGradient(obj.ptr, start_ptr, end__ptr)

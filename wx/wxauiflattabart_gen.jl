@@ -3,46 +3,57 @@
 function wxAuiFlatTabArt()
     ptr = KwxFFI.wxAuiFlatTabArt_Create()
     ptr == C_NULL && error("Failed to create wxAuiFlatTabArt")
-    obj = wxAuiFlatTabArt(ptr)
+    obj = _wx_attach_finalizer(wxAuiFlatTabArt(ptr), true)
     return obj
 end
 
 function clone(obj::wxAuiFlatTabArt)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return _wx_wrap(wxAuiTabArt, KwxFFI.wxAuiFlatTabArt_Clone(obj.ptr))
 end
 
 function set_colour!(obj::wxAuiFlatTabArt, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxAuiFlatTabArt_SetColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_active_colour!(obj::wxAuiFlatTabArt, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_active_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxAuiFlatTabArt_SetActiveColour(obj.ptr, colour_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiFlatTabArt)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiFlatTabArt_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_normal_font(obj::wxAuiFlatTabArt)
+    obj.ptr == C_NULL && error("get_normal_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxAuiFlatTabArt_GetNormalFont(obj.ptr); owned = true)
 end
 
 function get_selected_font(obj::wxAuiFlatTabArt)
+    obj.ptr == C_NULL && error("get_selected_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxAuiFlatTabArt_GetSelectedFont(obj.ptr); owned = true)
 end
 
 function update_colours_from_system!(obj::wxAuiFlatTabArt)
+    obj.ptr == C_NULL && error("update_colours_from_system! called on a released object")
     KwxFFI.wxAuiFlatTabArt_UpdateColoursFromSystem(obj.ptr)
     nothing
 end
 
 function update_dpi!(obj::wxAuiFlatTabArt)
+    obj.ptr == C_NULL && error("update_dpi! called on a released object")
     KwxFFI.wxAuiFlatTabArt_UpdateDpi(obj.ptr)
     nothing
 end

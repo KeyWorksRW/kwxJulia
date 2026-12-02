@@ -12,13 +12,17 @@ function wxLongStringProperty(label::AbstractString, name::AbstractString, value
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxLongStringProperty")
-    obj = wxLongStringProperty(ptr)
+    obj = _wx_attach_finalizer(wxLongStringProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxLongStringProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxLongStringProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

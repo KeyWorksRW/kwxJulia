@@ -3,88 +3,107 @@
 function wxSize(width::Integer, height::Integer)
     ptr = KwxFFI.wxSize_Create(Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxSize")
-    obj = wxSize(ptr)
+    obj = _wx_attach_finalizer(wxSize(ptr), true)
     return obj
 end
 
 function wxSize()
     ptr = KwxFFI.wxSize_CreateDefault()
     ptr == C_NULL && error("Failed to create wxSize")
-    obj = wxSize(ptr)
+    obj = _wx_attach_finalizer(wxSize(ptr), true)
     return obj
 end
 
 function inc_by!(obj::wxSize, dx::Integer, dy::Integer)
+    obj.ptr == C_NULL && error("inc_by! called on a released object")
     KwxFFI.wxSize_IncBy(obj.ptr, Cint(dx), Cint(dy))
     nothing
 end
 
 function inc_to!(obj::wxSize, sz::Union{wxSize, Nothing})
+    obj.ptr == C_NULL && error("inc_to! called on a released object")
     sz_ptr = isnothing(sz) ? C_NULL : sz.ptr
     KwxFFI.wxSize_IncTo(obj.ptr, sz_ptr)
     nothing
 end
 
 function is_fully_specified(obj::wxSize)
+    obj.ptr == C_NULL && error("is_fully_specified called on a released object")
     return KwxFFI.wxSize_IsFullySpecified(obj.ptr) != 0
 end
 
 function scale(obj::wxSize, xscale::Float64, yscale::Float64)
+    obj.ptr == C_NULL && error("scale called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxSize_Scale(obj.ptr, Cdouble(xscale), Cdouble(yscale)); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSize)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSize_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_height(obj::wxSize)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxSize_GetHeight(obj.ptr))
 end
 
 function get_width(obj::wxSize)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxSize_GetWidth(obj.ptr))
 end
 
 function set_height!(obj::wxSize, height::Integer)
+    obj.ptr == C_NULL && error("set_height! called on a released object")
     KwxFFI.wxSize_SetHeight(obj.ptr, Cint(height))
     nothing
 end
 
 function set_width!(obj::wxSize, width::Integer)
+    obj.ptr == C_NULL && error("set_width! called on a released object")
     KwxFFI.wxSize_SetWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function dec_by!(obj::wxSize, delta_x::Integer, delta_y::Integer)
+    obj.ptr == C_NULL && error("dec_by! called on a released object")
     KwxFFI.wxSize_DecBy(obj.ptr, Cint(delta_x), Cint(delta_y))
     nothing
 end
 
 function dec_by_amount!(obj::wxSize, amount::Integer)
+    obj.ptr == C_NULL && error("dec_by_amount! called on a released object")
     KwxFFI.wxSize_DecByAmount(obj.ptr, Cint(amount))
     nothing
 end
 
 function get_x(obj::wxSize)
+    obj.ptr == C_NULL && error("get_x called on a released object")
     return Int(KwxFFI.wxSize_GetX(obj.ptr))
 end
 
 function get_y(obj::wxSize)
+    obj.ptr == C_NULL && error("get_y called on a released object")
     return Int(KwxFFI.wxSize_GetY(obj.ptr))
 end
 
 function inc_by_amount!(obj::wxSize, amount::Integer)
+    obj.ptr == C_NULL && error("inc_by_amount! called on a released object")
     KwxFFI.wxSize_IncByAmount(obj.ptr, Cint(amount))
     nothing
 end
 
 function is_empty(obj::wxSize)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxSize_IsEmpty(obj.ptr) != 0
 end
 
 function set!(obj::wxSize, new_x::Integer, new_y::Integer)
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxSize_Set(obj.ptr, Cint(new_x), Cint(new_y))
     nothing
 end

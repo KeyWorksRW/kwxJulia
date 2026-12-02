@@ -3,7 +3,7 @@
 function wxSimpleHelpProvider()
     ptr = KwxFFI.wxSimpleHelpProvider_Create()
     ptr == C_NULL && error("Failed to create wxSimpleHelpProvider")
-    obj = wxSimpleHelpProvider(ptr)
+    obj = _wx_attach_finalizer(wxSimpleHelpProvider(ptr), true)
     return obj
 end
 

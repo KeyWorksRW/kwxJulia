@@ -3,7 +3,7 @@
 function wxAuiPaneInfo()
     ptr = KwxFFI.wxAuiPaneInfo_CreateDefault()
     ptr == C_NULL && error("Failed to create wxAuiPaneInfo")
-    obj = wxAuiPaneInfo(ptr)
+    obj = _wx_attach_finalizer(wxAuiPaneInfo(ptr), true)
     return obj
 end
 
@@ -11,83 +11,104 @@ function wxAuiPaneInfo(source::Union{wxAuiPaneInfo, Nothing})
     source_ptr = isnothing(source) ? C_NULL : source.ptr
     ptr = KwxFFI.wxAuiPaneInfo_Create(source_ptr)
     ptr == C_NULL && error("Failed to create wxAuiPaneInfo")
-    obj = wxAuiPaneInfo(ptr)
+    obj = _wx_attach_finalizer(wxAuiPaneInfo(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiPaneInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_name(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiPaneInfo_GetName(obj.ptr))
 end
 
 function get_caption(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_caption called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiPaneInfo_GetCaption(obj.ptr))
 end
 
 function get_window(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxAuiPaneInfo_GetWindow(obj.ptr))
 end
 
 function get_dock_direction(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_dock_direction called on a released object")
     return Int(KwxFFI.wxAuiPaneInfo_GetDockDirection(obj.ptr))
 end
 
 function get_dock_layer(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_dock_layer called on a released object")
     return Int(KwxFFI.wxAuiPaneInfo_GetDockLayer(obj.ptr))
 end
 
 function get_dock_row(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_dock_row called on a released object")
     return Int(KwxFFI.wxAuiPaneInfo_GetDockRow(obj.ptr))
 end
 
 function get_dock_pos(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_dock_pos called on a released object")
     return Int(KwxFFI.wxAuiPaneInfo_GetDockPos(obj.ptr))
 end
 
 function get_dock_proportion(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_dock_proportion called on a released object")
     return Int(KwxFFI.wxAuiPaneInfo_GetDockProportion(obj.ptr))
 end
 
 function get_dock_size(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_dock_size called on a released object")
     return Int(KwxFFI.wxAuiPaneInfo_GetDockSize(obj.ptr))
 end
 
 function get_floating_pos(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_floating_pos called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxAuiPaneInfo_GetFloatingPos(obj.ptr); owned = true)
 end
 
 function get_floating_size(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("get_floating_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxAuiPaneInfo_GetFloatingSize(obj.ptr); owned = true)
 end
 
 function is_maximized(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_maximized called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsMaximized(obj.ptr) != 0
 end
 
 function floating_client_size(obj::wxAuiPaneInfo, size::Union{wxSize, Nothing})
+    obj.ptr == C_NULL && error("floating_client_size called on a released object")
     size_ptr = isnothing(size) ? C_NULL : size.ptr
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_FloatingClientSize(obj.ptr, size_ptr))
 end
 
 function icon_min(obj::wxAuiPaneInfo, b::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("icon_min called on a released object")
     b_ptr = isnothing(b) ? C_NULL : b.ptr
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_IconMin(obj.ptr, b_ptr))
 end
 
 function bottom(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("bottom called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Bottom(obj.ptr))
 end
 
 function bottom_dockable(obj::wxAuiPaneInfo, enable::Bool)
+    obj.ptr == C_NULL && error("bottom_dockable called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_BottomDockable(obj.ptr, Cint(enable)))
 end
 
 function caption(obj::wxAuiPaneInfo, caption::AbstractString)
+    obj.ptr == C_NULL && error("caption called on a released object")
     caption_ws = wxString(caption)
     _result = try
         _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Caption(obj.ptr, caption_ws.ptr))
@@ -98,183 +119,231 @@ function caption(obj::wxAuiPaneInfo, caption::AbstractString)
 end
 
 function caption_visible(obj::wxAuiPaneInfo, visible::Bool)
+    obj.ptr == C_NULL && error("caption_visible called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_CaptionVisible(obj.ptr, Cint(visible)))
 end
 
 function close_button(obj::wxAuiPaneInfo, visible::Bool)
+    obj.ptr == C_NULL && error("close_button called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_CloseButton(obj.ptr, Cint(visible)))
 end
 
 function default_pane(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("default_pane called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_DefaultPane(obj.ptr))
 end
 
 function destroy_on_close(obj::wxAuiPaneInfo, enable::Bool)
+    obj.ptr == C_NULL && error("destroy_on_close called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_DestroyOnClose(obj.ptr, Cint(enable)))
 end
 
 function direction(obj::wxAuiPaneInfo, direction::Integer)
+    obj.ptr == C_NULL && error("direction called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Direction(obj.ptr, Cint(direction)))
 end
 
 function dock(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("dock called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Dock(obj.ptr))
 end
 
 function dock_fixed(obj::wxAuiPaneInfo, enable::Bool)
+    obj.ptr == C_NULL && error("dock_fixed called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_DockFixed(obj.ptr, Cint(enable)))
 end
 
 function dockable(obj::wxAuiPaneInfo, enable::Bool)
+    obj.ptr == C_NULL && error("dockable called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Dockable(obj.ptr, Cint(enable)))
 end
 
 function fixed(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("fixed called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Fixed(obj.ptr))
 end
 
+if isdefined(Base, :float)
 function Base.float(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("Base.float called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Float(obj.ptr))
 end
 
+end
+
 function floatable(obj::wxAuiPaneInfo, enable::Bool)
+    obj.ptr == C_NULL && error("floatable called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Floatable(obj.ptr, Cint(enable)))
 end
 
 function gripper(obj::wxAuiPaneInfo, visible::Bool)
+    obj.ptr == C_NULL && error("gripper called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Gripper(obj.ptr, Cint(visible)))
 end
 
 function gripper_top(obj::wxAuiPaneInfo, attop::Bool)
+    obj.ptr == C_NULL && error("gripper_top called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_GripperTop(obj.ptr, Cint(attop)))
 end
 
 function has_border(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("has_border called on a released object")
     return KwxFFI.wxAuiPaneInfo_HasBorder(obj.ptr) != 0
 end
 
 function has_caption(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("has_caption called on a released object")
     return KwxFFI.wxAuiPaneInfo_HasCaption(obj.ptr) != 0
 end
 
 function has_close_button(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("has_close_button called on a released object")
     return KwxFFI.wxAuiPaneInfo_HasCloseButton(obj.ptr) != 0
 end
 
 function has_flag(obj::wxAuiPaneInfo, flag::Integer)
+    obj.ptr == C_NULL && error("has_flag called on a released object")
     return KwxFFI.wxAuiPaneInfo_HasFlag(obj.ptr, Cint(flag)) != 0
 end
 
 function has_gripper(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("has_gripper called on a released object")
     return KwxFFI.wxAuiPaneInfo_HasGripper(obj.ptr) != 0
 end
 
 function has_gripper_top(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("has_gripper_top called on a released object")
     return KwxFFI.wxAuiPaneInfo_HasGripperTop(obj.ptr) != 0
 end
 
 function has_maximize_button(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("has_maximize_button called on a released object")
     return KwxFFI.wxAuiPaneInfo_HasMaximizeButton(obj.ptr) != 0
 end
 
 function has_minimize_button(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("has_minimize_button called on a released object")
     return KwxFFI.wxAuiPaneInfo_HasMinimizeButton(obj.ptr) != 0
 end
 
 function has_pin_button(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("has_pin_button called on a released object")
     return KwxFFI.wxAuiPaneInfo_HasPinButton(obj.ptr) != 0
 end
 
 function hide(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("hide called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Hide(obj.ptr))
 end
 
 function icon(obj::wxAuiPaneInfo, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("icon called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Icon(obj.ptr, bitmap_ptr))
 end
 
 function is_bottom_dockable(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_bottom_dockable called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsBottomDockable(obj.ptr) != 0
 end
 
 function is_dockable(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_dockable called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsDockable(obj.ptr) != 0
 end
 
 function is_docked(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_docked called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsDocked(obj.ptr) != 0
 end
 
 function is_fixed(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_fixed called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsFixed(obj.ptr) != 0
 end
 
 function is_floatable(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_floatable called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsFloatable(obj.ptr) != 0
 end
 
 function is_floating(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_floating called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsFloating(obj.ptr) != 0
 end
 
 function is_left_dockable(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_left_dockable called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsLeftDockable(obj.ptr) != 0
 end
 
 function is_movable(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_movable called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsMovable(obj.ptr) != 0
 end
 
 function is_ok(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsOk(obj.ptr) != 0
 end
 
 function is_resizable(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_resizable called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsResizable(obj.ptr) != 0
 end
 
 function is_right_dockable(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_right_dockable called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsRightDockable(obj.ptr) != 0
 end
 
 function is_shown(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_shown called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsShown(obj.ptr) != 0
 end
 
 function is_toolbar(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_toolbar called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsToolbar(obj.ptr) != 0
 end
 
 function is_top_dockable(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_top_dockable called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsTopDockable(obj.ptr) != 0
 end
 
 function layer(obj::wxAuiPaneInfo, layer::Integer)
+    obj.ptr == C_NULL && error("layer called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Layer(obj.ptr, Cint(layer)))
 end
 
 function left(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("left called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Left(obj.ptr))
 end
 
 function left_dockable(obj::wxAuiPaneInfo, enable::Bool)
+    obj.ptr == C_NULL && error("left_dockable called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_LeftDockable(obj.ptr, Cint(enable)))
 end
 
 function maximize_button(obj::wxAuiPaneInfo, visible::Bool)
+    obj.ptr == C_NULL && error("maximize_button called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_MaximizeButton(obj.ptr, Cint(visible)))
 end
 
 function minimize_button(obj::wxAuiPaneInfo, visible::Bool)
+    obj.ptr == C_NULL && error("minimize_button called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_MinimizeButton(obj.ptr, Cint(visible)))
 end
 
 function movable(obj::wxAuiPaneInfo, enable::Bool)
+    obj.ptr == C_NULL && error("movable called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Movable(obj.ptr, Cint(enable)))
 end
 
 function name(obj::wxAuiPaneInfo, name::AbstractString)
+    obj.ptr == C_NULL && error("name called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Name(obj.ptr, name_ws.ptr))
@@ -285,156 +354,202 @@ function name(obj::wxAuiPaneInfo, name::AbstractString)
 end
 
 function pane_border(obj::wxAuiPaneInfo, visible::Bool)
+    obj.ptr == C_NULL && error("pane_border called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_PaneBorder(obj.ptr, Cint(visible)))
 end
 
 function pin_button(obj::wxAuiPaneInfo, visible::Bool)
+    obj.ptr == C_NULL && error("pin_button called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_PinButton(obj.ptr, Cint(visible)))
 end
 
+if isdefined(Base, :position)
 function Base.position(obj::wxAuiPaneInfo, pos::Integer)
+    obj.ptr == C_NULL && error("Base.position called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Position(obj.ptr, Cint(pos)))
 end
 
+end
+
 function resizable(obj::wxAuiPaneInfo, resizable::Bool)
+    obj.ptr == C_NULL && error("resizable called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Resizable(obj.ptr, Cint(resizable)))
 end
 
 function right(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("right called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Right(obj.ptr))
 end
 
 function right_dockable(obj::wxAuiPaneInfo, enable::Bool)
+    obj.ptr == C_NULL && error("right_dockable called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_RightDockable(obj.ptr, Cint(enable)))
 end
 
 function row(obj::wxAuiPaneInfo, row::Integer)
+    obj.ptr == C_NULL && error("row called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Row(obj.ptr, Cint(row)))
 end
 
 function safe_set!(obj::wxAuiPaneInfo, source::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("safe_set! called on a released object")
     source_ptr = isnothing(source) ? C_NULL : source.ptr
     KwxFFI.wxAuiPaneInfo_SafeSet(obj.ptr, source_ptr)
     nothing
 end
 
 function set_flag(obj::wxAuiPaneInfo, flag::Integer, option_state::Bool)
+    obj.ptr == C_NULL && error("set_flag called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_SetFlag(obj.ptr, Cint(flag), Cint(option_state)))
 end
 
+if isdefined(Base, :show)
 function Base.show(obj::wxAuiPaneInfo, show::Bool)
+    obj.ptr == C_NULL && error("Base.show called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Show(obj.ptr, Cint(show)))
 end
 
+end
+
 function toolbar_pane(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("toolbar_pane called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_ToolbarPane(obj.ptr))
 end
 
 function top(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("top called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Top(obj.ptr))
 end
 
 function top_dockable(obj::wxAuiPaneInfo, enable::Bool)
+    obj.ptr == C_NULL && error("top_dockable called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_TopDockable(obj.ptr, Cint(enable)))
 end
 
 function window(obj::wxAuiPaneInfo, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("window called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Window(obj.ptr, window_ptr))
 end
 
+if isdefined(Base, :copy)
 function Base.copy(obj::wxAuiPaneInfo, source::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("Base.copy called on a released object")
     source_ptr = isnothing(source) ? C_NULL : source.ptr
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Copy(obj.ptr, source_ptr))
 end
 
+end
+
 function best_size(obj::wxAuiPaneInfo, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("best_size called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_BestSize(obj.ptr, Cint(width), Cint(height)))
 end
 
 function best_size_xy(obj::wxAuiPaneInfo, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("best_size_xy called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_BestSizeXY(obj.ptr, Cint(x), Cint(y)))
 end
 
 function centre(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("centre called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Centre(obj.ptr))
 end
 
 function center(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("center called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_Center(obj.ptr))
 end
 
 function centre_pane(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("centre_pane called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_CentrePane(obj.ptr))
 end
 
 function center_pane(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("center_pane called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_CenterPane(obj.ptr))
 end
 
 function floating_position(obj::wxAuiPaneInfo, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("floating_position called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_FloatingPosition(obj.ptr, Cint(x), Cint(y)))
 end
 
 function floating_position_xy(obj::wxAuiPaneInfo, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("floating_position_xy called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_FloatingPositionXY(obj.ptr, Cint(x), Cint(y)))
 end
 
 function floating_size(obj::wxAuiPaneInfo, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("floating_size called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_FloatingSize(obj.ptr, Cint(width), Cint(height)))
 end
 
 function floating_size_xy(obj::wxAuiPaneInfo, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("floating_size_xy called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_FloatingSizeXY(obj.ptr, Cint(x), Cint(y)))
 end
 
 function max_size(obj::wxAuiPaneInfo, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("max_size called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_MaxSize(obj.ptr, Cint(width), Cint(height)))
 end
 
 function max_size_xy(obj::wxAuiPaneInfo, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("max_size_xy called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_MaxSizeXY(obj.ptr, Cint(x), Cint(y)))
 end
 
 function min_size(obj::wxAuiPaneInfo, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("min_size called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_MinSize(obj.ptr, Cint(width), Cint(height)))
 end
 
 function min_size_xy(obj::wxAuiPaneInfo, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("min_size_xy called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_MinSizeXY(obj.ptr, Cint(x), Cint(y)))
 end
 
 function icon_bundle(obj::wxAuiPaneInfo, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("icon_bundle called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiPaneInfo_IconBundle(obj.ptr, bitmap_ptr))
 end
 
 function is_destroy_on_close(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_destroy_on_close called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsDestroyOnClose(obj.ptr) != 0
 end
 
 function is_horizontal(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_horizontal called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsHorizontal(obj.ptr) != 0
 end
 
 function is_valid(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_valid called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsValid(obj.ptr) != 0
 end
 
 function is_vertical(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_vertical called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsVertical(obj.ptr) != 0
 end
 
 function is_vertical_or_center(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("is_vertical_or_center called on a released object")
     return KwxFFI.wxAuiPaneInfo_IsVerticalOrCenter(obj.ptr) != 0
 end
 
 function maximize!(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("maximize! called on a released object")
     KwxFFI.wxAuiPaneInfo_Maximize(obj.ptr)
     nothing
 end
 
 function restore!(obj::wxAuiPaneInfo)
+    obj.ptr == C_NULL && error("restore! called on a released object")
     KwxFFI.wxAuiPaneInfo_Restore(obj.ptr)
     nothing
 end

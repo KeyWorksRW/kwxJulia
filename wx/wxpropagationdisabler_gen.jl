@@ -4,13 +4,17 @@ function wxPropagationDisabler(event::Union{wxEvent, Nothing})
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     ptr = KwxFFI.wxPropagationDisabler_Create(event_ptr)
     ptr == C_NULL && error("Failed to create wxPropagationDisabler")
-    obj = wxPropagationDisabler(ptr)
+    obj = _wx_attach_finalizer(wxPropagationDisabler(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPropagationDisabler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPropagationDisabler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

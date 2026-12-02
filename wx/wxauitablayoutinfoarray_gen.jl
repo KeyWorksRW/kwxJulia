@@ -3,27 +3,34 @@
 function wxAuiTabLayoutInfoArray()
     ptr = KwxFFI.wxAuiTabLayoutInfoArray_Create()
     ptr == C_NULL && error("Failed to create wxAuiTabLayoutInfoArray")
-    obj = wxAuiTabLayoutInfoArray(ptr)
+    obj = _wx_attach_finalizer(wxAuiTabLayoutInfoArray(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiTabLayoutInfoArray)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiTabLayoutInfoArray_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxAuiTabLayoutInfoArray)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxAuiTabLayoutInfoArray_GetCount(obj.ptr))
 end
 
 function add!(obj::wxAuiTabLayoutInfoArray, item::Union{wxAuiTabLayoutInfo, Nothing})
+    obj.ptr == C_NULL && error("add! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxAuiTabLayoutInfoArray_Add(obj.ptr, item_ptr)
     nothing
 end
 
 function item(obj::wxAuiTabLayoutInfoArray, index::Integer)
+    obj.ptr == C_NULL && error("item called on a released object")
     return _wx_wrap(wxAuiTabLayoutInfo, KwxFFI.wxAuiTabLayoutInfoArray_Item(obj.ptr, Cint(index)); owned = true)
 end
 

@@ -3,7 +3,7 @@
 function wxAuiToolBarItem()
     ptr = KwxFFI.wxAuiToolBarItem_CreateDefault()
     ptr == C_NULL && error("Failed to create wxAuiToolBarItem")
-    obj = wxAuiToolBarItem(ptr)
+    obj = _wx_attach_finalizer(wxAuiToolBarItem(ptr), true)
     return obj
 end
 
@@ -11,75 +11,95 @@ function wxAuiToolBarItem(source::Union{wxAuiToolBarItem, Nothing})
     source_ptr = isnothing(source) ? C_NULL : source.ptr
     ptr = KwxFFI.wxAuiToolBarItem_Create(source_ptr)
     ptr == C_NULL && error("Failed to create wxAuiToolBarItem")
-    obj = wxAuiToolBarItem(ptr)
+    obj = _wx_attach_finalizer(wxAuiToolBarItem(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiToolBarItem_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :copy)
 function Base.copy(obj::wxAuiToolBarItem, source::Union{wxAuiToolBarItem, Nothing})
+    obj.ptr == C_NULL && error("Base.copy called on a released object")
     source_ptr = isnothing(source) ? C_NULL : source.ptr
     return _wx_wrap(wxAuiToolBarItem, KwxFFI.wxAuiToolBarItem_Copy(obj.ptr, source_ptr); owned = true)
 end
 
+end
+
 function assign!(obj::wxAuiToolBarItem, source::Union{wxAuiToolBarItem, Nothing})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     source_ptr = isnothing(source) ? C_NULL : source.ptr
     KwxFFI.wxAuiToolBarItem_Assign(obj.ptr, source_ptr)
     nothing
 end
 
 function set_window!(obj::wxAuiToolBarItem, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_window! called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     KwxFFI.wxAuiToolBarItem_SetWindow(obj.ptr, window_ptr)
     nothing
 end
 
 function get_window(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxAuiToolBarItem_GetWindow(obj.ptr))
 end
 
 function set_id!(obj::wxAuiToolBarItem, new_id::Integer)
+    obj.ptr == C_NULL && error("set_id! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetId(obj.ptr, Cint(new_id))
     nothing
 end
 
 function get_id(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return Int(KwxFFI.wxAuiToolBarItem_GetId(obj.ptr))
 end
 
 function set_kind!(obj::wxAuiToolBarItem, new_kind::Integer)
+    obj.ptr == C_NULL && error("set_kind! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetKind(obj.ptr, Cint(new_kind))
     nothing
 end
 
 function get_kind(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_kind called on a released object")
     return Int(KwxFFI.wxAuiToolBarItem_GetKind(obj.ptr))
 end
 
 function set_state!(obj::wxAuiToolBarItem, new_state::Integer)
+    obj.ptr == C_NULL && error("set_state! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetState(obj.ptr, Cint(new_state))
     nothing
 end
 
 function get_state(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_state called on a released object")
     return Int(KwxFFI.wxAuiToolBarItem_GetState(obj.ptr))
 end
 
 function set_sizer_item!(obj::wxAuiToolBarItem, sizerItem::Union{wxSizerItemBase, Nothing})
+    obj.ptr == C_NULL && error("set_sizer_item! called on a released object")
     sizerItem_ptr = isnothing(sizerItem) ? C_NULL : sizerItem.ptr
     KwxFFI.wxAuiToolBarItem_SetSizerItem(obj.ptr, sizerItem_ptr)
     nothing
 end
 
 function get_sizer_item(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_sizer_item called on a released object")
     return _wx_wrap(wxSizerItem, KwxFFI.wxAuiToolBarItem_GetSizerItem(obj.ptr))
 end
 
 function set_label!(obj::wxAuiToolBarItem, label::AbstractString)
+    obj.ptr == C_NULL && error("set_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxAuiToolBarItem_SetLabel(obj.ptr, label_ws.ptr)
@@ -90,46 +110,54 @@ function set_label!(obj::wxAuiToolBarItem, label::AbstractString)
 end
 
 function get_label(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiToolBarItem_GetLabel(obj.ptr))
 end
 
 function set_bitmap!(obj::wxAuiToolBarItem, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxAuiToolBarItem_SetBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function get_bitmap!(obj::wxAuiToolBarItem, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_bitmap! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxAuiToolBarItem_GetBitmap(obj.ptr, ref_ptr)
     nothing
 end
 
 function set_disabled_bitmap!(obj::wxAuiToolBarItem, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_disabled_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxAuiToolBarItem_SetDisabledBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function get_disabled_bitmap!(obj::wxAuiToolBarItem, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_disabled_bitmap! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxAuiToolBarItem_GetDisabledBitmap(obj.ptr, ref_ptr)
     nothing
 end
 
 function set_hover_bitmap!(obj::wxAuiToolBarItem, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_hover_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxAuiToolBarItem_SetHoverBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function get_hover_bitmap!(obj::wxAuiToolBarItem, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_hover_bitmap! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxAuiToolBarItem_GetHoverBitmap(obj.ptr, ref_ptr)
     nothing
 end
 
 function set_short_help!(obj::wxAuiToolBarItem, helpString::AbstractString)
+    obj.ptr == C_NULL && error("set_short_help! called on a released object")
     helpString_ws = wxString(helpString)
     try
         KwxFFI.wxAuiToolBarItem_SetShortHelp(obj.ptr, helpString_ws.ptr)
@@ -140,10 +168,12 @@ function set_short_help!(obj::wxAuiToolBarItem, helpString::AbstractString)
 end
 
 function get_short_help(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_short_help called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiToolBarItem_GetShortHelp(obj.ptr))
 end
 
 function set_long_help!(obj::wxAuiToolBarItem, helpString::AbstractString)
+    obj.ptr == C_NULL && error("set_long_help! called on a released object")
     helpString_ws = wxString(helpString)
     try
         KwxFFI.wxAuiToolBarItem_SetLongHelp(obj.ptr, helpString_ws.ptr)
@@ -154,98 +184,120 @@ function set_long_help!(obj::wxAuiToolBarItem, helpString::AbstractString)
 end
 
 function get_long_help(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_long_help called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiToolBarItem_GetLongHelp(obj.ptr))
 end
 
 function set_min_size!(obj::wxAuiToolBarItem, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_min_size! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetMinSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function get_min_size(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_min_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxAuiToolBarItem_GetMinSize(obj.ptr); owned = true)
 end
 
 function set_spacer_pixels!(obj::wxAuiToolBarItem, spacerPixels::Integer)
+    obj.ptr == C_NULL && error("set_spacer_pixels! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetSpacerPixels(obj.ptr, Cint(spacerPixels))
     nothing
 end
 
 function get_spacer_pixels(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_spacer_pixels called on a released object")
     return Int(KwxFFI.wxAuiToolBarItem_GetSpacerPixels(obj.ptr))
 end
 
 function set_proportion!(obj::wxAuiToolBarItem, proportion::Integer)
+    obj.ptr == C_NULL && error("set_proportion! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetProportion(obj.ptr, Cint(proportion))
     nothing
 end
 
 function get_proportion(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_proportion called on a released object")
     return Int(KwxFFI.wxAuiToolBarItem_GetProportion(obj.ptr))
 end
 
 function set_active!(obj::wxAuiToolBarItem, enable::Bool)
+    obj.ptr == C_NULL && error("set_active! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetActive(obj.ptr, Cint(enable))
     nothing
 end
 
 function is_active(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("is_active called on a released object")
     return KwxFFI.wxAuiToolBarItem_IsActive(obj.ptr) != 0
 end
 
 function set_has_drop_down!(obj::wxAuiToolBarItem, enable::Bool)
+    obj.ptr == C_NULL && error("set_has_drop_down! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetHasDropDown(obj.ptr, Cint(enable))
     nothing
 end
 
 function has_drop_down(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("has_drop_down called on a released object")
     return KwxFFI.wxAuiToolBarItem_HasDropDown(obj.ptr) != 0
 end
 
 function set_sticky!(obj::wxAuiToolBarItem, enable::Bool)
+    obj.ptr == C_NULL && error("set_sticky! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetSticky(obj.ptr, Cint(enable))
     nothing
 end
 
 function is_sticky(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("is_sticky called on a released object")
     return KwxFFI.wxAuiToolBarItem_IsSticky(obj.ptr) != 0
 end
 
 function set_user_data!(obj::wxAuiToolBarItem, userData::Integer)
+    obj.ptr == C_NULL && error("set_user_data! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetUserData(obj.ptr, Clong(userData))
     nothing
 end
 
 function get_user_data(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_user_data called on a released object")
     return Int(KwxFFI.wxAuiToolBarItem_GetUserData(obj.ptr))
 end
 
 function set_alignment!(obj::wxAuiToolBarItem, alignment::Integer)
+    obj.ptr == C_NULL && error("set_alignment! called on a released object")
     KwxFFI.wxAuiToolBarItem_SetAlignment(obj.ptr, Cint(alignment))
     nothing
 end
 
 function get_alignment(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_alignment called on a released object")
     return Int(KwxFFI.wxAuiToolBarItem_GetAlignment(obj.ptr))
 end
 
 function can_be_toggled(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("can_be_toggled called on a released object")
     return KwxFFI.wxAuiToolBarItem_CanBeToggled(obj.ptr) != 0
 end
 
 function get_bitmap_bundle(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_bitmap_bundle called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxAuiToolBarItem_GetBitmapBundle(obj.ptr))
 end
 
 function get_disabled_bitmap_bundle(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_disabled_bitmap_bundle called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxAuiToolBarItem_GetDisabledBitmapBundle(obj.ptr))
 end
 
 function get_hover_bitmap_bundle(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_hover_bitmap_bundle called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxAuiToolBarItem_GetHoverBitmapBundle(obj.ptr))
 end
 
 function get_client_data(obj::wxAuiToolBarItem)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return _wx_ref(wxObject, KwxFFI.wxAuiToolBarItem_GetClientData(obj.ptr))
 end
 

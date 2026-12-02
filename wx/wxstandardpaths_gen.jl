@@ -5,62 +5,77 @@ function wxStandardPaths_Get()
 end
 
 function get_config_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_config_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetConfigDir(obj.ptr))
 end
 
 function get_user_config_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_user_config_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetUserConfigDir(obj.ptr))
 end
 
 function get_data_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_data_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetDataDir(obj.ptr))
 end
 
 function get_local_data_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_local_data_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetLocalDataDir(obj.ptr))
 end
 
 function get_user_data_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_user_data_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetUserDataDir(obj.ptr))
 end
 
 function get_user_local_data_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_user_local_data_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetUserLocalDataDir(obj.ptr))
 end
 
 function get_documents_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_documents_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetDocumentsDir(obj.ptr))
 end
 
 function get_app_documents_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_app_documents_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetAppDocumentsDir(obj.ptr))
 end
 
 function get_executable_path(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_executable_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetExecutablePath(obj.ptr))
 end
 
 function get_plugins_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_plugins_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetPluginsDir(obj.ptr))
 end
 
 function get_resources_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_resources_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetResourcesDir(obj.ptr))
 end
 
 function get_shared_libraries_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_shared_libraries_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetSharedLibrariesDir(obj.ptr))
 end
 
 function get_temp_dir(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_temp_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetTempDir(obj.ptr))
 end
 
 function get_user_dir(obj::wxStandardPaths, user_dir::Integer)
+    obj.ptr == C_NULL && error("get_user_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetUserDir(obj.ptr, Cint(user_dir)))
 end
 
 function get_localized_resources_dir(obj::wxStandardPaths, lang::AbstractString, category::Integer)
+    obj.ptr == C_NULL && error("get_localized_resources_dir called on a released object")
     lang_ws = wxString(lang)
     _result = try
         _wx_take_wxstring(KwxFFI.wxStandardPaths_GetLocalizedResourcesDir(obj.ptr, lang_ws.ptr, Cint(category)))
@@ -71,6 +86,7 @@ function get_localized_resources_dir(obj::wxStandardPaths, lang::AbstractString,
 end
 
 function append_app_info(obj::wxStandardPaths, dir::AbstractString)
+    obj.ptr == C_NULL && error("append_app_info called on a released object")
     dir_ws = wxString(dir)
     _result = try
         _wx_take_wxstring(KwxFFI.wxStandardPaths_AppendAppInfo(obj.ptr, dir_ws.ptr))
@@ -81,6 +97,7 @@ function append_app_info(obj::wxStandardPaths, dir::AbstractString)
 end
 
 function make_config_file_name(obj::wxStandardPaths, base_name::AbstractString, convention::Integer)
+    obj.ptr == C_NULL && error("make_config_file_name called on a released object")
     base_name_ws = wxString(base_name)
     _result = try
         _wx_take_wxstring(KwxFFI.wxStandardPaths_MakeConfigFileName(obj.ptr, base_name_ws.ptr, Cint(convention)))
@@ -91,28 +108,34 @@ function make_config_file_name(obj::wxStandardPaths, base_name::AbstractString, 
 end
 
 function get_file_layout(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_file_layout called on a released object")
     return Int(KwxFFI.wxStandardPaths_GetFileLayout(obj.ptr))
 end
 
 function set_file_layout!(obj::wxStandardPaths, layout::Integer)
+    obj.ptr == C_NULL && error("set_file_layout! called on a released object")
     KwxFFI.wxStandardPaths_SetFileLayout(obj.ptr, Cint(layout))
     nothing
 end
 
 function use_app_info!(obj::wxStandardPaths, info::Integer)
+    obj.ptr == C_NULL && error("use_app_info! called on a released object")
     KwxFFI.wxStandardPaths_UseAppInfo(obj.ptr, Cint(info))
     nothing
 end
 
 function uses_app_info(obj::wxStandardPaths, info::Integer)
+    obj.ptr == C_NULL && error("uses_app_info called on a released object")
     return KwxFFI.wxStandardPaths_UsesAppInfo(obj.ptr, Cint(info)) != 0
 end
 
 function get_install_prefix(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("get_install_prefix called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPaths_GetInstallPrefix(obj.ptr))
 end
 
 function set_install_prefix!(obj::wxStandardPaths, prefix::AbstractString)
+    obj.ptr == C_NULL && error("set_install_prefix! called on a released object")
     prefix_ws = wxString(prefix)
     try
         KwxFFI.wxStandardPaths_SetInstallPrefix(obj.ptr, prefix_ws.ptr)
@@ -123,6 +146,7 @@ function set_install_prefix!(obj::wxStandardPaths, prefix::AbstractString)
 end
 
 function ignore_app_sub_dir!(obj::wxStandardPaths, subdir_pattern::AbstractString)
+    obj.ptr == C_NULL && error("ignore_app_sub_dir! called on a released object")
     subdir_pattern_ws = wxString(subdir_pattern)
     try
         KwxFFI.wxStandardPaths_IgnoreAppSubDir(obj.ptr, subdir_pattern_ws.ptr)
@@ -133,11 +157,13 @@ function ignore_app_sub_dir!(obj::wxStandardPaths, subdir_pattern::AbstractStrin
 end
 
 function ignore_app_build_sub_dirs!(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("ignore_app_build_sub_dirs! called on a released object")
     KwxFFI.wxStandardPaths_IgnoreAppBuildSubDirs(obj.ptr)
     nothing
 end
 
 function dont_ignore_app_sub_dir!(obj::wxStandardPaths)
+    obj.ptr == C_NULL && error("dont_ignore_app_sub_dir! called on a released object")
     KwxFFI.wxStandardPaths_DontIgnoreAppSubDir(obj.ptr)
     nothing
 end

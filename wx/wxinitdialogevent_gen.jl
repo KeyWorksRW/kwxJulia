@@ -3,13 +3,17 @@
 function wxInitDialogEvent(id::Integer)
     ptr = KwxFFI.wxInitDialogEvent_Create(Cint(id))
     ptr == C_NULL && error("Failed to create wxInitDialogEvent")
-    obj = wxInitDialogEvent(ptr)
+    obj = _wx_attach_finalizer(wxInitDialogEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxInitDialogEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxInitDialogEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

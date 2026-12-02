@@ -8,7 +8,7 @@ function wxDataViewProgressRenderer(label::AbstractString, variantType::Abstract
         Base.delete!(label_ws)
     end
     ptr == C_NULL && error("Failed to create wxDataViewProgressRenderer")
-    obj = wxDataViewProgressRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewProgressRenderer(ptr), true)
     return obj
 end
 

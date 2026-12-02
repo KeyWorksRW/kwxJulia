@@ -3,161 +3,192 @@
 function wxDataViewVirtualListModel(pObject::Ptr{Cvoid}, initialSize::Integer)
     ptr = KwxFFI.wxDataViewVirtualListModel_Create(pObject, Cuint(initialSize))
     ptr == C_NULL && error("Failed to create wxDataViewVirtualListModel")
-    obj = wxDataViewVirtualListModel(ptr)
+    obj = _wx_attach_finalizer(wxDataViewVirtualListModel(ptr), true)
     return obj
 end
 
 function set_on_get_value_by_row_with_data!(obj::wxDataViewVirtualListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_value_by_row_with_data! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetOnGetValueByRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_set_value_by_row_with_data!(obj::wxDataViewVirtualListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_set_value_by_row_with_data! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetOnSetValueByRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_row_with_data!(obj::wxDataViewVirtualListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_row_with_data! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetOnGetRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_count_with_data!(obj::wxDataViewVirtualListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_count_with_data! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetOnGetCountWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_attr_by_row_with_data!(obj::wxDataViewVirtualListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_attr_by_row_with_data! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetOnGetAttrByRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_is_enabled_by_row_with_data!(obj::wxDataViewVirtualListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_enabled_by_row_with_data! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetOnIsEnabledByRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_compare_with_data!(obj::wxDataViewVirtualListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_compare_with_data! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetOnCompareWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_has_default_compare_with_data!(obj::wxDataViewVirtualListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_has_default_compare_with_data! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetOnHasDefaultCompareWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function get_pending_column(obj::wxDataViewVirtualListModel)
+    obj.ptr == C_NULL && error("get_pending_column called on a released object")
     return KwxFFI.wxDataViewVirtualListModel_GetPendingColumn(obj.ptr)
 end
 
 function get_pending_row(obj::wxDataViewVirtualListModel)
+    obj.ptr == C_NULL && error("get_pending_row called on a released object")
     return KwxFFI.wxDataViewVirtualListModel_GetPendingRow(obj.ptr)
 end
 
 function get_pending_ascending(obj::wxDataViewVirtualListModel)
+    obj.ptr == C_NULL && error("get_pending_ascending called on a released object")
     return KwxFFI.wxDataViewVirtualListModel_GetPendingAscending(obj.ptr) != 0
 end
 
 function set_get_value_by_row_result!(obj::wxDataViewVirtualListModel, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("set_get_value_by_row_result! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxDataViewVirtualListModel_SetGetValueByRowResult(obj.ptr, value_ptr)
     nothing
 end
 
 function set_set_value_by_row_result!(obj::wxDataViewVirtualListModel, result::Bool)
+    obj.ptr == C_NULL && error("set_set_value_by_row_result! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetSetValueByRowResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_row_result!(obj::wxDataViewVirtualListModel, row::Integer)
+    obj.ptr == C_NULL && error("set_get_row_result! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetGetRowResult(obj.ptr, Cuint(row))
     nothing
 end
 
 function set_get_count_result!(obj::wxDataViewVirtualListModel, count::Integer)
+    obj.ptr == C_NULL && error("set_get_count_result! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetGetCountResult(obj.ptr, Cuint(count))
     nothing
 end
 
 function set_get_attr_by_row_result!(obj::wxDataViewVirtualListModel, result::Bool)
+    obj.ptr == C_NULL && error("set_get_attr_by_row_result! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetGetAttrByRowResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_attr_by_row_attr!(obj::wxDataViewVirtualListModel, attr::Union{wxDataViewItemAttr, Nothing})
+    obj.ptr == C_NULL && error("set_get_attr_by_row_attr! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxDataViewVirtualListModel_SetGetAttrByRowAttr(obj.ptr, attr_ptr)
     nothing
 end
 
 function set_is_enabled_by_row_result!(obj::wxDataViewVirtualListModel, result::Bool)
+    obj.ptr == C_NULL && error("set_is_enabled_by_row_result! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetIsEnabledByRowResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_compare_result!(obj::wxDataViewVirtualListModel, result::Integer)
+    obj.ptr == C_NULL && error("set_compare_result! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetCompareResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_has_default_compare_result!(obj::wxDataViewVirtualListModel, result::Bool)
+    obj.ptr == C_NULL && error("set_has_default_compare_result! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_SetHasDefaultCompareResult(obj.ptr, Cint(result))
     nothing
 end
 
 function row_prepended!(obj::wxDataViewVirtualListModel)
+    obj.ptr == C_NULL && error("row_prepended! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_RowPrepended(obj.ptr)
     nothing
 end
 
 function row_inserted!(obj::wxDataViewVirtualListModel, before::Integer)
+    obj.ptr == C_NULL && error("row_inserted! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_RowInserted(obj.ptr, Cuint(before))
     nothing
 end
 
 function row_appended!(obj::wxDataViewVirtualListModel)
+    obj.ptr == C_NULL && error("row_appended! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_RowAppended(obj.ptr)
     nothing
 end
 
 function row_deleted!(obj::wxDataViewVirtualListModel, row::Integer)
+    obj.ptr == C_NULL && error("row_deleted! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_RowDeleted(obj.ptr, Cuint(row))
     nothing
 end
 
 function rows_deleted!(obj::wxDataViewVirtualListModel, rows::Union{wxArrayInt, Nothing})
+    obj.ptr == C_NULL && error("rows_deleted! called on a released object")
     rows_ptr = isnothing(rows) ? C_NULL : rows.ptr
     KwxFFI.wxDataViewVirtualListModel_RowsDeleted(obj.ptr, rows_ptr)
     nothing
 end
 
 function row_changed!(obj::wxDataViewVirtualListModel, row::Integer)
+    obj.ptr == C_NULL && error("row_changed! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_RowChanged(obj.ptr, Cuint(row))
     nothing
 end
 
 function row_value_changed!(obj::wxDataViewVirtualListModel, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("row_value_changed! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_RowValueChanged(obj.ptr, Cuint(row), Cuint(col))
     nothing
 end
 
 function reset!(obj::wxDataViewVirtualListModel, newSize::Integer)
+    obj.ptr == C_NULL && error("reset! called on a released object")
     KwxFFI.wxDataViewVirtualListModel_Reset(obj.ptr, Cuint(newSize))
     nothing
 end
 
 function get_item!(obj::wxDataViewVirtualListModel, row::Integer, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item! called on a released object")
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxDataViewVirtualListModel_GetItem(obj.ptr, Cuint(row), result_ptr)
     nothing
 end
 
 function get_count(obj::wxDataViewVirtualListModel)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return KwxFFI.wxDataViewVirtualListModel_GetCount(obj.ptr)
 end
 
 function is_enabled_by_row(obj::wxDataViewVirtualListModel, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("is_enabled_by_row called on a released object")
     return KwxFFI.wxDataViewVirtualListModel_IsEnabledByRow(obj.ptr, Cuint(row), Cuint(col)) != 0
 end
 

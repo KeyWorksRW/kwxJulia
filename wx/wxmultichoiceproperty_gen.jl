@@ -10,7 +10,7 @@ function wxMultiChoiceProperty(label::AbstractString, name::AbstractString, coun
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxMultiChoiceProperty")
-    obj = wxMultiChoiceProperty(ptr)
+    obj = _wx_attach_finalizer(wxMultiChoiceProperty(ptr), true)
     return obj
 end
 
@@ -25,7 +25,7 @@ function wxMultiChoiceProperty(label::AbstractString, name::AbstractString, valu
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxMultiChoiceProperty")
-    obj = wxMultiChoiceProperty(ptr)
+    obj = _wx_attach_finalizer(wxMultiChoiceProperty(ptr), true)
     return obj
 end
 
@@ -41,17 +41,22 @@ function wxMultiChoiceProperty(label::AbstractString, name::AbstractString, choi
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxMultiChoiceProperty")
-    obj = wxMultiChoiceProperty(ptr)
+    obj = _wx_attach_finalizer(wxMultiChoiceProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMultiChoiceProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMultiChoiceProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_value_as_array_int(obj::wxMultiChoiceProperty)
+    obj.ptr == C_NULL && error("get_value_as_array_int called on a released object")
     return _wx_wrap(wxArrayInt, KwxFFI.wxMultiChoiceProperty_GetValueAsArrayInt(obj.ptr); owned = true)
 end
 

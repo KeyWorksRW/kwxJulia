@@ -3,148 +3,184 @@
 function wxPrintData()
     ptr = KwxFFI.wxPrintData_Create()
     ptr == C_NULL && error("Failed to create wxPrintData")
-    obj = wxPrintData(ptr)
+    obj = _wx_attach_finalizer(wxPrintData(ptr), true)
     return obj
 end
 
 function get_bin(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_bin called on a released object")
     return Int(KwxFFI.wxPrintData_GetBin(obj.ptr))
 end
 
 function get_media(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_media called on a released object")
     return Int(KwxFFI.wxPrintData_GetMedia(obj.ptr))
 end
 
 function get_priv_data_len(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_priv_data_len called on a released object")
     return Int(KwxFFI.wxPrintData_GetPrivDataLen(obj.ptr))
 end
 
 function is_ok(obj::wxPrintData)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxPrintData_IsOk(obj.ptr) != 0
 end
 
 function is_orientation_reversed(obj::wxPrintData)
+    obj.ptr == C_NULL && error("is_orientation_reversed called on a released object")
     return KwxFFI.wxPrintData_IsOrientationReversed(obj.ptr) != 0
 end
 
 function ok(obj::wxPrintData)
+    obj.ptr == C_NULL && error("ok called on a released object")
     return KwxFFI.wxPrintData_Ok(obj.ptr) != 0
 end
 
 function set_media!(obj::wxPrintData, media::Integer)
+    obj.ptr == C_NULL && error("set_media! called on a released object")
     KwxFFI.wxPrintData_SetMedia(obj.ptr, Cint(media))
     nothing
 end
 
 function set_orientation_reversed!(obj::wxPrintData, reversed::Bool)
+    obj.ptr == C_NULL && error("set_orientation_reversed! called on a released object")
     KwxFFI.wxPrintData_SetOrientationReversed(obj.ptr, Cint(reversed))
     nothing
 end
 
 function assign!(obj::wxPrintData, data::Union{wxPrintData, Nothing})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxPrintData_Assign(obj.ptr, data_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPrintData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPrintData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_collate(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_collate called on a released object")
     return KwxFFI.wxPrintData_GetCollate(obj.ptr) != 0
 end
 
 function get_colour(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_colour called on a released object")
     return KwxFFI.wxPrintData_GetColour(obj.ptr) != 0
 end
 
 function get_duplex(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_duplex called on a released object")
     return Int(KwxFFI.wxPrintData_GetDuplex(obj.ptr))
 end
 
 function get_filename(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_filename called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPrintData_GetFilename(obj.ptr))
 end
 
 function get_font_metric_path(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_font_metric_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPrintData_GetFontMetricPath(obj.ptr))
 end
 
 function get_no_copies(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_no_copies called on a released object")
     return Int(KwxFFI.wxPrintData_GetNoCopies(obj.ptr))
 end
 
 function get_orientation(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_orientation called on a released object")
     return Int(KwxFFI.wxPrintData_GetOrientation(obj.ptr))
 end
 
 function get_paper_id(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_paper_id called on a released object")
     return Int(KwxFFI.wxPrintData_GetPaperId(obj.ptr))
 end
 
 function get_paper_size(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_paper_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxPrintData_GetPaperSize(obj.ptr); owned = true)
 end
 
 function get_preview_command(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_preview_command called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPrintData_GetPreviewCommand(obj.ptr))
 end
 
 function get_print_mode(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_print_mode called on a released object")
     return Int(KwxFFI.wxPrintData_GetPrintMode(obj.ptr))
 end
 
 function get_printer_command(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_printer_command called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPrintData_GetPrinterCommand(obj.ptr))
 end
 
 function get_printer_name(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_printer_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPrintData_GetPrinterName(obj.ptr))
 end
 
 function get_printer_options(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_printer_options called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPrintData_GetPrinterOptions(obj.ptr))
 end
 
 function get_printer_scale_x(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_printer_scale_x called on a released object")
     return Float64(KwxFFI.wxPrintData_GetPrinterScaleX(obj.ptr))
 end
 
 function get_printer_scale_y(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_printer_scale_y called on a released object")
     return Float64(KwxFFI.wxPrintData_GetPrinterScaleY(obj.ptr))
 end
 
 function get_printer_translate_x(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_printer_translate_x called on a released object")
     return Int(KwxFFI.wxPrintData_GetPrinterTranslateX(obj.ptr))
 end
 
 function get_printer_translate_y(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_printer_translate_y called on a released object")
     return Int(KwxFFI.wxPrintData_GetPrinterTranslateY(obj.ptr))
 end
 
 function get_quality(obj::wxPrintData)
+    obj.ptr == C_NULL && error("get_quality called on a released object")
     return Int(KwxFFI.wxPrintData_GetQuality(obj.ptr))
 end
 
 function set_collate!(obj::wxPrintData, flag::Bool)
+    obj.ptr == C_NULL && error("set_collate! called on a released object")
     KwxFFI.wxPrintData_SetCollate(obj.ptr, Cint(flag))
     nothing
 end
 
 function set_colour!(obj::wxPrintData, colour::Bool)
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     KwxFFI.wxPrintData_SetColour(obj.ptr, Cint(colour))
     nothing
 end
 
 function set_duplex!(obj::wxPrintData, duplex::Integer)
+    obj.ptr == C_NULL && error("set_duplex! called on a released object")
     KwxFFI.wxPrintData_SetDuplex(obj.ptr, Cint(duplex))
     nothing
 end
 
 function set_filename!(obj::wxPrintData, filename::AbstractString)
+    obj.ptr == C_NULL && error("set_filename! called on a released object")
     filename_ws = wxString(filename)
     try
         KwxFFI.wxPrintData_SetFilename(obj.ptr, filename_ws.ptr)
@@ -155,6 +191,7 @@ function set_filename!(obj::wxPrintData, filename::AbstractString)
 end
 
 function set_font_metric_path!(obj::wxPrintData, path::AbstractString)
+    obj.ptr == C_NULL && error("set_font_metric_path! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxPrintData_SetFontMetricPath(obj.ptr, path_ws.ptr)
@@ -165,43 +202,51 @@ function set_font_metric_path!(obj::wxPrintData, path::AbstractString)
 end
 
 function set_no_copies!(obj::wxPrintData, value::Integer)
+    obj.ptr == C_NULL && error("set_no_copies! called on a released object")
     KwxFFI.wxPrintData_SetNoCopies(obj.ptr, Cint(value))
     nothing
 end
 
 function set_orientation!(obj::wxPrintData, orient::Integer)
+    obj.ptr == C_NULL && error("set_orientation! called on a released object")
     KwxFFI.wxPrintData_SetOrientation(obj.ptr, Cint(orient))
     nothing
 end
 
 function set_paper_id!(obj::wxPrintData, sizeId::Integer)
+    obj.ptr == C_NULL && error("set_paper_id! called on a released object")
     KwxFFI.wxPrintData_SetPaperId(obj.ptr, Cint(sizeId))
     nothing
 end
 
 function set_paper_size!(obj::wxPrintData, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_paper_size! called on a released object")
     KwxFFI.wxPrintData_SetPaperSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_preview_command!(obj::wxPrintData, command::Union{wxCommandBase, Nothing})
+    obj.ptr == C_NULL && error("set_preview_command! called on a released object")
     command_ptr = isnothing(command) ? C_NULL : command.ptr
     KwxFFI.wxPrintData_SetPreviewCommand(obj.ptr, command_ptr)
     nothing
 end
 
 function set_print_mode!(obj::wxPrintData, printMode::Integer)
+    obj.ptr == C_NULL && error("set_print_mode! called on a released object")
     KwxFFI.wxPrintData_SetPrintMode(obj.ptr, Cint(printMode))
     nothing
 end
 
 function set_printer_command!(obj::wxPrintData, command::Union{wxCommandBase, Nothing})
+    obj.ptr == C_NULL && error("set_printer_command! called on a released object")
     command_ptr = isnothing(command) ? C_NULL : command.ptr
     KwxFFI.wxPrintData_SetPrinterCommand(obj.ptr, command_ptr)
     nothing
 end
 
 function set_printer_name!(obj::wxPrintData, name::AbstractString)
+    obj.ptr == C_NULL && error("set_printer_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxPrintData_SetPrinterName(obj.ptr, name_ws.ptr)
@@ -212,6 +257,7 @@ function set_printer_name!(obj::wxPrintData, name::AbstractString)
 end
 
 function set_printer_options!(obj::wxPrintData, options::AbstractString)
+    obj.ptr == C_NULL && error("set_printer_options! called on a released object")
     options_ws = wxString(options)
     try
         KwxFFI.wxPrintData_SetPrinterOptions(obj.ptr, options_ws.ptr)
@@ -222,36 +268,43 @@ function set_printer_options!(obj::wxPrintData, options::AbstractString)
 end
 
 function set_printer_scale_x!(obj::wxPrintData, x::Float64)
+    obj.ptr == C_NULL && error("set_printer_scale_x! called on a released object")
     KwxFFI.wxPrintData_SetPrinterScaleX(obj.ptr, Cdouble(x))
     nothing
 end
 
 function set_printer_scale_y!(obj::wxPrintData, y::Float64)
+    obj.ptr == C_NULL && error("set_printer_scale_y! called on a released object")
     KwxFFI.wxPrintData_SetPrinterScaleY(obj.ptr, Cdouble(y))
     nothing
 end
 
 function set_printer_scaling!(obj::wxPrintData, x::Float64, y::Float64)
+    obj.ptr == C_NULL && error("set_printer_scaling! called on a released object")
     KwxFFI.wxPrintData_SetPrinterScaling(obj.ptr, Cdouble(x), Cdouble(y))
     nothing
 end
 
 function set_printer_translate_x!(obj::wxPrintData, x::Integer)
+    obj.ptr == C_NULL && error("set_printer_translate_x! called on a released object")
     KwxFFI.wxPrintData_SetPrinterTranslateX(obj.ptr, Cint(x))
     nothing
 end
 
 function set_printer_translate_y!(obj::wxPrintData, y::Integer)
+    obj.ptr == C_NULL && error("set_printer_translate_y! called on a released object")
     KwxFFI.wxPrintData_SetPrinterTranslateY(obj.ptr, Cint(y))
     nothing
 end
 
 function set_printer_translation!(obj::wxPrintData, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_printer_translation! called on a released object")
     KwxFFI.wxPrintData_SetPrinterTranslation(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function set_quality!(obj::wxPrintData, quality::Integer)
+    obj.ptr == C_NULL && error("set_quality! called on a released object")
     KwxFFI.wxPrintData_SetQuality(obj.ptr, Cint(quality))
     nothing
 end

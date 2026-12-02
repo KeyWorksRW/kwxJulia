@@ -4,13 +4,17 @@ function wxWindowDisabler(winToSkip::Union{wxWindow, Nothing})
     winToSkip_ptr = isnothing(winToSkip) ? C_NULL : winToSkip.ptr
     ptr = KwxFFI.wxWindowDisabler_Create(winToSkip_ptr)
     ptr == C_NULL && error("Failed to create wxWindowDisabler")
-    obj = wxWindowDisabler(ptr)
+    obj = _wx_attach_finalizer(wxWindowDisabler(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxWindowDisabler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxWindowDisabler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

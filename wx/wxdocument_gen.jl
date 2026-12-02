@@ -4,32 +4,38 @@ function wxDocument(pObject::Ptr{Cvoid}, parent::Union{wxDocumentBase, Nothing})
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxDocument_CreateWithParent(pObject, parent_ptr)
     ptr == C_NULL && error("Failed to create wxDocument")
-    obj = wxDocument(ptr)
+    obj = _wx_attach_finalizer(wxDocument(ptr), true)
     return obj
 end
 
 function activate!(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("activate! called on a released object")
     KwxFFI.wxDocument_Activate(obj.ptr)
     nothing
 end
 
 function get_document_name(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("get_document_name called on a released object")
     return _wx_take_cstring(KwxFFI.wxDocument_GetDocumentName(obj.ptr))
 end
 
 function get_document_saved(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("get_document_saved called on a released object")
     return KwxFFI.wxDocument_GetDocumentSaved(obj.ptr) != 0
 end
 
 function get_title(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_cstring(KwxFFI.wxDocument_GetTitle(obj.ptr))
 end
 
 function is_child_document(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("is_child_document called on a released object")
     return KwxFFI.wxDocument_IsChildDocument(obj.ptr) != 0
 end
 
 function set_document_name!(obj::wxDocumentBase, name::AbstractString)
+    obj.ptr == C_NULL && error("set_document_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxDocument_SetDocumentName(obj.ptr, name_ws.ptr)
@@ -40,11 +46,13 @@ function set_document_name!(obj::wxDocumentBase, name::AbstractString)
 end
 
 function set_document_saved!(obj::wxDocumentBase, saved::Bool)
+    obj.ptr == C_NULL && error("set_document_saved! called on a released object")
     KwxFFI.wxDocument_SetDocumentSaved(obj.ptr, Cint(saved))
     nothing
 end
 
 function set_title!(obj::wxDocumentBase, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxDocument_SetTitle(obj.ptr, title_ws.ptr)
@@ -55,26 +63,32 @@ function set_title!(obj::wxDocumentBase, title::AbstractString)
 end
 
 function delete_contents(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("delete_contents called on a released object")
     return KwxFFI.wxDocument_DeleteContents(obj.ptr) != 0
 end
 
 function get_command_processor(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("get_command_processor called on a released object")
     return _wx_wrap(wxCommandProcessor, KwxFFI.wxDocument_GetCommandProcessor(obj.ptr))
 end
 
 function get_filename(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("get_filename called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDocument_GetFilename(obj.ptr))
 end
 
 function get_first_view(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("get_first_view called on a released object")
     return _wx_wrap(wxView, KwxFFI.wxDocument_GetFirstView(obj.ptr))
 end
 
 function is_modified(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("is_modified called on a released object")
     return KwxFFI.wxDocument_IsModified(obj.ptr) != 0
 end
 
 function set_filename!(obj::wxDocumentBase, filename::AbstractString, notifyViews::Bool)
+    obj.ptr == C_NULL && error("set_filename! called on a released object")
     filename_ws = wxString(filename)
     try
         KwxFFI.wxDocument_SetFilename(obj.ptr, filename_ws.ptr, Cint(notifyViews))
@@ -85,135 +99,166 @@ function set_filename!(obj::wxDocumentBase, filename::AbstractString, notifyView
 end
 
 function update_all_views!(obj::wxDocumentBase, sender::Ptr{Cvoid}, hint::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("update_all_views! called on a released object")
     KwxFFI.wxDocument_UpdateAllViews(obj.ptr, sender, hint)
     nothing
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxDocument_Close(obj.ptr) != 0
 end
 
+end
+
 function save(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("save called on a released object")
     return KwxFFI.wxDocument_Save(obj.ptr) != 0
 end
 
 function save_as(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("save_as called on a released object")
     return KwxFFI.wxDocument_SaveAs(obj.ptr) != 0
 end
 
 function revert(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("revert called on a released object")
     return KwxFFI.wxDocument_Revert(obj.ptr) != 0
 end
 
 function already_saved(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("already_saved called on a released object")
     return KwxFFI.wxDocument_AlreadySaved(obj.ptr) != 0
 end
 
 function can_close(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("can_close called on a released object")
     return KwxFFI.wxDocument_CanClose(obj.ptr) != 0
 end
 
 function set_on_do_open_document!(obj::wxDocumentBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_open_document! called on a released object")
     KwxFFI.wxDocument_SetOnDoOpenDocument(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_do_save_document!(obj::wxDocumentBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_save_document! called on a released object")
     KwxFFI.wxDocument_SetOnDoSaveDocument(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_class_info!(obj::wxDocumentBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_class_info! called on a released object")
     KwxFFI.wxDocument_SetOnGetClassInfo(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_is_modified!(obj::wxDocumentBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_modified! called on a released object")
     KwxFFI.wxDocument_SetOnIsModified(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_modify!(obj::wxDocumentBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_modify! called on a released object")
     KwxFFI.wxDocument_SetOnModify(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_create!(obj::wxDocumentBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_create! called on a released object")
     KwxFFI.wxDocument_SetOnOnCreate(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_open_document!(obj::wxDocumentBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_open_document! called on a released object")
     KwxFFI.wxDocument_SetOnOnOpenDocument(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_do_open_document_with_data!(obj::wxDocumentBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_open_document_with_data! called on a released object")
     KwxFFI.wxDocument_SetOnDoOpenDocumentWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_do_open_document_result!(obj::wxDocumentBase, result::Bool)
+    obj.ptr == C_NULL && error("set_do_open_document_result! called on a released object")
     KwxFFI.wxDocument_SetDoOpenDocumentResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_on_do_save_document_with_data!(obj::wxDocumentBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_save_document_with_data! called on a released object")
     KwxFFI.wxDocument_SetOnDoSaveDocumentWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_do_save_document_result!(obj::wxDocumentBase, result::Bool)
+    obj.ptr == C_NULL && error("set_do_save_document_result! called on a released object")
     KwxFFI.wxDocument_SetDoSaveDocumentResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_on_is_modified_with_data!(obj::wxDocumentBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_modified_with_data! called on a released object")
     KwxFFI.wxDocument_SetOnIsModifiedWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_is_modified_result!(obj::wxDocumentBase, result::Bool)
+    obj.ptr == C_NULL && error("set_is_modified_result! called on a released object")
     KwxFFI.wxDocument_SetIsModifiedResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_on_modify_with_data!(obj::wxDocumentBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_modify_with_data! called on a released object")
     KwxFFI.wxDocument_SetOnModifyWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_on_create_with_data!(obj::wxDocumentBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_create_with_data! called on a released object")
     KwxFFI.wxDocument_SetOnOnCreateWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_create_result!(obj::wxDocumentBase, result::Bool)
+    obj.ptr == C_NULL && error("set_on_create_result! called on a released object")
     KwxFFI.wxDocument_SetOnCreateResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_on_on_open_document_with_data!(obj::wxDocumentBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_open_document_with_data! called on a released object")
     KwxFFI.wxDocument_SetOnOnOpenDocumentWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_open_document_result!(obj::wxDocumentBase, result::Bool)
+    obj.ptr == C_NULL && error("set_on_open_document_result! called on a released object")
     KwxFFI.wxDocument_SetOnOpenDocumentResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_on_load_object_with_data!(obj::wxDocumentBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_load_object_with_data! called on a released object")
     KwxFFI.wxDocument_SetOnLoadObjectWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_save_object_with_data!(obj::wxDocumentBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_save_object_with_data! called on a released object")
     KwxFFI.wxDocument_SetOnSaveObjectWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function on_create_base(obj::wxDocumentBase, path::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("on_create_base called on a released object")
     path_ws = wxString(path)
     _result = try
         KwxFFI.wxDocument_OnCreateBase(obj.ptr, path_ws.ptr, Clong(flags)) != 0
@@ -224,6 +269,7 @@ function on_create_base(obj::wxDocumentBase, path::AbstractString, flags::Intege
 end
 
 function on_open_document_base(obj::wxDocumentBase, filename::AbstractString)
+    obj.ptr == C_NULL && error("on_open_document_base called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxDocument_OnOpenDocumentBase(obj.ptr, filename_ws.ptr) != 0
@@ -234,15 +280,18 @@ function on_open_document_base(obj::wxDocumentBase, filename::AbstractString)
 end
 
 function is_modified_base(obj::wxDocumentBase)
+    obj.ptr == C_NULL && error("is_modified_base called on a released object")
     return KwxFFI.wxDocument_IsModifiedBase(obj.ptr) != 0
 end
 
 function modify_base!(obj::wxDocumentBase, modified::Bool)
+    obj.ptr == C_NULL && error("modify_base! called on a released object")
     KwxFFI.wxDocument_ModifyBase(obj.ptr, Cint(modified))
     nothing
 end
 
 function on_create(obj::wxDocumentBase, path::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("on_create called on a released object")
     path_ws = wxString(path)
     _result = try
         KwxFFI.wxDocument_OnCreate(obj.ptr, path_ws.ptr, Clong(flags)) != 0
@@ -253,6 +302,7 @@ function on_create(obj::wxDocumentBase, path::AbstractString, flags::Integer)
 end
 
 function on_open_document(obj::wxDocumentBase, filename::AbstractString)
+    obj.ptr == C_NULL && error("on_open_document called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxDocument_OnOpenDocument(obj.ptr, filename_ws.ptr) != 0
@@ -263,15 +313,18 @@ function on_open_document(obj::wxDocumentBase, filename::AbstractString)
 end
 
 function modify!(obj::wxDocumentBase, modified::Bool)
+    obj.ptr == C_NULL && error("modify! called on a released object")
     KwxFFI.wxDocument_Modify(obj.ptr, Cint(modified))
     nothing
 end
 
 function load_object(obj::wxDocumentBase, stream::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("load_object called on a released object")
     return KwxFFI.wxDocument_LoadObject(obj.ptr, stream)
 end
 
 function save_object(obj::wxDocumentBase, stream::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("save_object called on a released object")
     return KwxFFI.wxDocument_SaveObject(obj.ptr, stream)
 end
 

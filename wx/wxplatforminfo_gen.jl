@@ -3,14 +3,18 @@
 function wxPlatformInfo()
     ptr = KwxFFI.wxPlatformInfo_Create()
     ptr == C_NULL && error("Failed to create wxPlatformInfo")
-    obj = wxPlatformInfo(ptr)
+    obj = _wx_attach_finalizer(wxPlatformInfo(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPlatformInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxPlatformInfo_Get()
@@ -90,113 +94,140 @@ function wxPlatformInfo_GetOperatingSystemDirectory()
 end
 
 function get_os_major_version(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_os_major_version called on a released object")
     return Int(KwxFFI.wxPlatformInfo_GetOSMajorVersion(obj.ptr))
 end
 
 function get_os_minor_version(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_os_minor_version called on a released object")
     return Int(KwxFFI.wxPlatformInfo_GetOSMinorVersion(obj.ptr))
 end
 
 function get_os_micro_version(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_os_micro_version called on a released object")
     return Int(KwxFFI.wxPlatformInfo_GetOSMicroVersion(obj.ptr))
 end
 
 function get_toolkit_major_version(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_toolkit_major_version called on a released object")
     return Int(KwxFFI.wxPlatformInfo_GetToolkitMajorVersion(obj.ptr))
 end
 
 function get_toolkit_minor_version(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_toolkit_minor_version called on a released object")
     return Int(KwxFFI.wxPlatformInfo_GetToolkitMinorVersion(obj.ptr))
 end
 
 function get_toolkit_micro_version(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_toolkit_micro_version called on a released object")
     return Int(KwxFFI.wxPlatformInfo_GetToolkitMicroVersion(obj.ptr))
 end
 
 function get_operating_system_id(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_operating_system_id called on a released object")
     return Int(KwxFFI.wxPlatformInfo_GetOperatingSystemId(obj.ptr))
 end
 
 function get_port_id(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_port_id called on a released object")
     return Int(KwxFFI.wxPlatformInfo_GetPortId(obj.ptr))
 end
 
 function get_bitness(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_bitness called on a released object")
     return Int(KwxFFI.wxPlatformInfo_GetBitness(obj.ptr))
 end
 
 function get_endianness(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_endianness called on a released object")
     return Int(KwxFFI.wxPlatformInfo_GetEndianness(obj.ptr))
 end
 
 function get_platform_description(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_platform_description called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetPlatformDescription(obj.ptr))
 end
 
 function get_operating_system_family_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_operating_system_family_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetOperatingSystemFamilyName(obj.ptr))
 end
 
 function get_operating_system_id_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_operating_system_id_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetOperatingSystemIdName(obj.ptr))
 end
 
 function get_port_id_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_port_id_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetPortIdName(obj.ptr))
 end
 
 function get_port_id_short_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_port_id_short_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetPortIdShortName(obj.ptr))
 end
 
 function get_bitness_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_bitness_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetBitnessName(obj.ptr))
 end
 
 function get_endianness_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_endianness_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetEndiannessName(obj.ptr))
 end
 
 function get_cpu_architecture_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_cpu_architecture_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetCpuArchitectureName(obj.ptr))
 end
 
 function get_native_cpu_architecture_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_native_cpu_architecture_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetNativeCpuArchitectureName(obj.ptr))
 end
 
 function get_operating_system_description(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_operating_system_description called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetOperatingSystemDescription(obj.ptr))
 end
 
 function get_desktop_environment(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_desktop_environment called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatformInfo_GetDesktopEnvironment(obj.ptr))
 end
 
 function is_ok(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxPlatformInfo_IsOk(obj.ptr) != 0
 end
 
 function is_using_universal_widgets(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("is_using_universal_widgets called on a released object")
     return KwxFFI.wxPlatformInfo_IsUsingUniversalWidgets(obj.ptr) != 0
 end
 
 function set_os_version!(obj::wxPlatformInfo, major::Integer, minor::Integer, micro::Integer)
+    obj.ptr == C_NULL && error("set_os_version! called on a released object")
     KwxFFI.wxPlatformInfo_SetOSVersion(obj.ptr, Cint(major), Cint(minor), Cint(micro))
     nothing
 end
 
 function set_toolkit_version!(obj::wxPlatformInfo, major::Integer, minor::Integer, micro::Integer)
+    obj.ptr == C_NULL && error("set_toolkit_version! called on a released object")
     KwxFFI.wxPlatformInfo_SetToolkitVersion(obj.ptr, Cint(major), Cint(minor), Cint(micro))
     nothing
 end
 
 function set_operating_system_id!(obj::wxPlatformInfo, os_id::Integer)
+    obj.ptr == C_NULL && error("set_operating_system_id! called on a released object")
     KwxFFI.wxPlatformInfo_SetOperatingSystemId(obj.ptr, Cint(os_id))
     nothing
 end
 
 function set_operating_system_description!(obj::wxPlatformInfo, description::AbstractString)
+    obj.ptr == C_NULL && error("set_operating_system_description! called on a released object")
     description_ws = wxString(description)
     try
         KwxFFI.wxPlatformInfo_SetOperatingSystemDescription(obj.ptr, description_ws.ptr)
@@ -207,21 +238,25 @@ function set_operating_system_description!(obj::wxPlatformInfo, description::Abs
 end
 
 function set_port_id!(obj::wxPlatformInfo, port_id::Integer)
+    obj.ptr == C_NULL && error("set_port_id! called on a released object")
     KwxFFI.wxPlatformInfo_SetPortId(obj.ptr, Cint(port_id))
     nothing
 end
 
 function set_bitness!(obj::wxPlatformInfo, bitness::Integer)
+    obj.ptr == C_NULL && error("set_bitness! called on a released object")
     KwxFFI.wxPlatformInfo_SetBitness(obj.ptr, Cint(bitness))
     nothing
 end
 
 function set_endianness!(obj::wxPlatformInfo, endianness::Integer)
+    obj.ptr == C_NULL && error("set_endianness! called on a released object")
     KwxFFI.wxPlatformInfo_SetEndianness(obj.ptr, Cint(endianness))
     nothing
 end
 
 function set_cpu_architecture_name!(obj::wxPlatformInfo, cpu_architecture::AbstractString)
+    obj.ptr == C_NULL && error("set_cpu_architecture_name! called on a released object")
     cpu_architecture_ws = wxString(cpu_architecture)
     try
         KwxFFI.wxPlatformInfo_SetCpuArchitectureName(obj.ptr, cpu_architecture_ws.ptr)
@@ -232,6 +267,7 @@ function set_cpu_architecture_name!(obj::wxPlatformInfo, cpu_architecture::Abstr
 end
 
 function set_native_cpu_architecture_name!(obj::wxPlatformInfo, cpu_architecture::AbstractString)
+    obj.ptr == C_NULL && error("set_native_cpu_architecture_name! called on a released object")
     cpu_architecture_ws = wxString(cpu_architecture)
     try
         KwxFFI.wxPlatformInfo_SetNativeCpuArchitectureName(obj.ptr, cpu_architecture_ws.ptr)
@@ -242,6 +278,7 @@ function set_native_cpu_architecture_name!(obj::wxPlatformInfo, cpu_architecture
 end
 
 function set_desktop_environment!(obj::wxPlatformInfo, desktop_environment::AbstractString)
+    obj.ptr == C_NULL && error("set_desktop_environment! called on a released object")
     desktop_environment_ws = wxString(desktop_environment)
     try
         KwxFFI.wxPlatformInfo_SetDesktopEnvironment(obj.ptr, desktop_environment_ws.ptr)
@@ -252,34 +289,42 @@ function set_desktop_environment!(obj::wxPlatformInfo, desktop_environment::Abst
 end
 
 function check_os_version(obj::wxPlatformInfo, major::Integer, minor::Integer, micro::Integer)
+    obj.ptr == C_NULL && error("check_os_version called on a released object")
     return KwxFFI.wxPlatformInfo_CheckOSVersion(obj.ptr, Cint(major), Cint(minor), Cint(micro)) != 0
 end
 
 function check_toolkit_version(obj::wxPlatformInfo, major::Integer, minor::Integer, micro::Integer)
+    obj.ptr == C_NULL && error("check_toolkit_version called on a released object")
     return KwxFFI.wxPlatformInfo_CheckToolkitVersion(obj.ptr, Cint(major), Cint(minor), Cint(micro)) != 0
 end
 
 function get_linux_distribution_info_id(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_linux_distribution_info_id called on a released object")
     return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoId(obj.ptr))
 end
 
 function get_linux_distribution_info_release(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_linux_distribution_info_release called on a released object")
     return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoRelease(obj.ptr))
 end
 
 function get_linux_distribution_info_code_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_linux_distribution_info_code_name called on a released object")
     return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoCodeName(obj.ptr))
 end
 
 function get_linux_distribution_info_description(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_linux_distribution_info_description called on a released object")
     return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoDescription(obj.ptr))
 end
 
 function get_linux_distribution_info_parent_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_linux_distribution_info_parent_name called on a released object")
     return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoParentName(obj.ptr))
 end
 
 function get_linux_distribution_info_parent_code_name(obj::wxPlatformInfo)
+    obj.ptr == C_NULL && error("get_linux_distribution_info_parent_code_name called on a released object")
     return _wx_take_cstring(KwxFFI.wxPlatformInfo_GetLinuxDistributionInfoParentCodeName(obj.ptr))
 end
 

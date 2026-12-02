@@ -3,7 +3,7 @@
 function wxPGCell()
     ptr = KwxFFI.wxPGCell_Create()
     ptr == C_NULL && error("Failed to create wxPGCell")
-    obj = wxPGCell(ptr)
+    obj = _wx_attach_finalizer(wxPGCell(ptr), true)
     return obj
 end
 
@@ -15,36 +15,45 @@ function wxPGCell(text::AbstractString)
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxPGCell")
-    obj = wxPGCell(ptr)
+    obj = _wx_attach_finalizer(wxPGCell(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPGCellBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPGCell_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function has_text(obj::wxPGCellBase)
+    obj.ptr == C_NULL && error("has_text called on a released object")
     return KwxFFI.wxPGCell_HasText(obj.ptr) != 0
 end
 
 function is_invalid(obj::wxPGCellBase)
+    obj.ptr == C_NULL && error("is_invalid called on a released object")
     return KwxFFI.wxPGCell_IsInvalid(obj.ptr) != 0
 end
 
 function set_empty_data!(obj::wxPGCellBase)
+    obj.ptr == C_NULL && error("set_empty_data! called on a released object")
     KwxFFI.wxPGCell_SetEmptyData(obj.ptr)
     nothing
 end
 
 function merge_from!(obj::wxPGCellBase, srcCell::Union{wxPGCellBase, Nothing})
+    obj.ptr == C_NULL && error("merge_from! called on a released object")
     srcCell_ptr = isnothing(srcCell) ? C_NULL : srcCell.ptr
     KwxFFI.wxPGCell_MergeFrom(obj.ptr, srcCell_ptr)
     nothing
 end
 
 function set_text!(obj::wxPGCellBase, text::AbstractString)
+    obj.ptr == C_NULL && error("set_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxPGCell_SetText(obj.ptr, text_ws.ptr)
@@ -55,46 +64,55 @@ function set_text!(obj::wxPGCellBase, text::AbstractString)
 end
 
 function set_bitmap!(obj::wxPGCellBase, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxPGCell_SetBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function set_fg_col!(obj::wxPGCellBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_fg_col! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPGCell_SetFgCol(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_bg_col!(obj::wxPGCellBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_bg_col! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPGCell_SetBgCol(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_font!(obj::wxPGCellBase, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxPGCell_SetFont(obj.ptr, font_ptr)
     nothing
 end
 
 function get_text(obj::wxPGCellBase)
+    obj.ptr == C_NULL && error("get_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPGCell_GetText(obj.ptr))
 end
 
 function get_bitmap(obj::wxPGCellBase)
+    obj.ptr == C_NULL && error("get_bitmap called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxPGCell_GetBitmap(obj.ptr); owned = true)
 end
 
 function get_fg_col(obj::wxPGCellBase)
+    obj.ptr == C_NULL && error("get_fg_col called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxPGCell_GetFgCol(obj.ptr); owned = true)
 end
 
 function get_bg_col(obj::wxPGCellBase)
+    obj.ptr == C_NULL && error("get_bg_col called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxPGCell_GetBgCol(obj.ptr); owned = true)
 end
 
 function get_font(obj::wxPGCellBase)
+    obj.ptr == C_NULL && error("get_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxPGCell_GetFont(obj.ptr); owned = true)
 end
 

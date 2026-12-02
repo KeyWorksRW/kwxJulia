@@ -3,14 +3,18 @@
 function wxVariantVector()
     ptr = KwxFFI.wxVariantVector_Create()
     ptr == C_NULL && error("Failed to create wxVariantVector")
-    obj = wxVariantVector(ptr)
+    obj = _wx_attach_finalizer(wxVariantVector(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxVariantVector)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxVariantVector_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxVariantVector_Add(vec::Ptr{Cvoid}, value::Union{wxVariant, Nothing})

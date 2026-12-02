@@ -3,25 +3,32 @@
 function wxDialUpEvent(isConnected::Bool, isOwnEvent::Bool)
     ptr = KwxFFI.wxDialUpEvent_Create(Cint(isConnected), Cint(isOwnEvent))
     ptr == C_NULL && error("Failed to create wxDialUpEvent")
-    obj = wxDialUpEvent(ptr)
+    obj = _wx_attach_finalizer(wxDialUpEvent(ptr), true)
     return obj
 end
 
 function is_connected_event(obj::wxDialUpEvent)
+    obj.ptr == C_NULL && error("is_connected_event called on a released object")
     return KwxFFI.wxDialUpEvent_IsConnectedEvent(obj.ptr) != 0
 end
 
 function is_own_event(obj::wxDialUpEvent)
+    obj.ptr == C_NULL && error("is_own_event called on a released object")
     return KwxFFI.wxDialUpEvent_IsOwnEvent(obj.ptr) != 0
 end
 
 function clone(obj::wxDialUpEvent)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return wxEvent(KwxFFI.wxDialUpEvent_Clone(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDialUpEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDialUpEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

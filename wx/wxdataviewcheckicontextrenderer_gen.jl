@@ -3,18 +3,19 @@
 function wxDataViewCheckIconTextRenderer()
     ptr = KwxFFI.wxDataViewCheckIconTextRenderer_CreateDefault()
     ptr == C_NULL && error("Failed to create wxDataViewCheckIconTextRenderer")
-    obj = wxDataViewCheckIconTextRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewCheckIconTextRenderer(ptr), true)
     return obj
 end
 
 function wxDataViewCheckIconTextRenderer(mode::Integer, align::Integer)
     ptr = KwxFFI.wxDataViewCheckIconTextRenderer_Create(Cint(mode), Cint(align))
     ptr == C_NULL && error("Failed to create wxDataViewCheckIconTextRenderer")
-    obj = wxDataViewCheckIconTextRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewCheckIconTextRenderer(ptr), true)
     return obj
 end
 
 function allow3rd_state_for_user!(obj::wxDataViewCheckIconTextRenderer, allow::Bool)
+    obj.ptr == C_NULL && error("allow3rd_state_for_user! called on a released object")
     KwxFFI.wxDataViewCheckIconTextRenderer_Allow3rdStateForUser(obj.ptr, Cint(allow))
     nothing
 end

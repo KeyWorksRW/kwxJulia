@@ -5,21 +5,24 @@ function wxGenericAboutDialog(info::Union{wxAboutDialogInfo, Nothing}, parent::U
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxGenericAboutDialog_Create(info_ptr, parent_ptr)
     ptr == C_NULL && error("Failed to create wxGenericAboutDialog")
-    obj = wxGenericAboutDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericAboutDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function add_control(obj::wxGenericAboutDialog, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("add_control called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return KwxFFI.wxGenericAboutDialog_AddControl(obj.ptr, win_ptr) != 0
 end
 
 function get_custom_control_parent(obj::wxGenericAboutDialog)
+    obj.ptr == C_NULL && error("get_custom_control_parent called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGenericAboutDialog_GetCustomControlParent(obj.ptr))
 end
 
 function add_text(obj::wxGenericAboutDialog, text::AbstractString)
+    obj.ptr == C_NULL && error("add_text called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxGenericAboutDialog_AddText(obj.ptr, text_ws.ptr) != 0
@@ -30,12 +33,17 @@ function add_text(obj::wxGenericAboutDialog, text::AbstractString)
 end
 
 function show_modal(obj::wxGenericAboutDialog)
+    obj.ptr == C_NULL && error("show_modal called on a released object")
     return Int(KwxFFI.wxGenericAboutDialog_ShowModal(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGenericAboutDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGenericAboutDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

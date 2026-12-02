@@ -4,7 +4,7 @@ function kwxAlphaPixelData(bitmap::Union{wxBitmapBase, Nothing})
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.kwxAlphaPixelData_Create(bitmap_ptr)
     ptr == C_NULL && error("Failed to create kwxAlphaPixelData")
-    obj = kwxAlphaPixelData(ptr)
+    obj = _wx_attach_finalizer(kwxAlphaPixelData(ptr), true)
     return obj
 end
 
@@ -12,77 +12,95 @@ function kwxAlphaPixelData(bitmap::Union{wxBitmapBase, Nothing}, x::Integer, y::
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.kwxAlphaPixelData_CreateRect(bitmap_ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create kwxAlphaPixelData")
-    obj = kwxAlphaPixelData(ptr)
+    obj = _wx_attach_finalizer(kwxAlphaPixelData(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxAlphaPixelData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxAlphaPixelData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_ok(obj::kwxAlphaPixelData)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.kwxAlphaPixelData_IsOk(obj.ptr) != 0
 end
 
 function reset!(obj::kwxAlphaPixelData)
+    obj.ptr == C_NULL && error("reset! called on a released object")
     KwxFFI.kwxAlphaPixelData_Reset(obj.ptr)
     nothing
 end
 
 function next_pixel!(obj::kwxAlphaPixelData)
+    obj.ptr == C_NULL && error("next_pixel! called on a released object")
     KwxFFI.kwxAlphaPixelData_NextPixel(obj.ptr)
     nothing
 end
 
 function next_row!(obj::kwxAlphaPixelData)
+    obj.ptr == C_NULL && error("next_row! called on a released object")
     KwxFFI.kwxAlphaPixelData_NextRow(obj.ptr)
     nothing
 end
 
 function offset_x!(obj::kwxAlphaPixelData, x::Integer)
+    obj.ptr == C_NULL && error("offset_x! called on a released object")
     KwxFFI.kwxAlphaPixelData_OffsetX(obj.ptr, Cint(x))
     nothing
 end
 
 function offset_y!(obj::kwxAlphaPixelData, y::Integer)
+    obj.ptr == C_NULL && error("offset_y! called on a released object")
     KwxFFI.kwxAlphaPixelData_OffsetY(obj.ptr, Cint(y))
     nothing
 end
 
 function get_red(obj::kwxAlphaPixelData)
+    obj.ptr == C_NULL && error("get_red called on a released object")
     return KwxFFI.kwxAlphaPixelData_GetRed(obj.ptr)
 end
 
 function set_red!(obj::kwxAlphaPixelData, value::Integer)
+    obj.ptr == C_NULL && error("set_red! called on a released object")
     KwxFFI.kwxAlphaPixelData_SetRed(obj.ptr, Cuchar(value))
     nothing
 end
 
 function get_green(obj::kwxAlphaPixelData)
+    obj.ptr == C_NULL && error("get_green called on a released object")
     return KwxFFI.kwxAlphaPixelData_GetGreen(obj.ptr)
 end
 
 function set_green!(obj::kwxAlphaPixelData, value::Integer)
+    obj.ptr == C_NULL && error("set_green! called on a released object")
     KwxFFI.kwxAlphaPixelData_SetGreen(obj.ptr, Cuchar(value))
     nothing
 end
 
 function get_blue(obj::kwxAlphaPixelData)
+    obj.ptr == C_NULL && error("get_blue called on a released object")
     return KwxFFI.kwxAlphaPixelData_GetBlue(obj.ptr)
 end
 
 function set_blue!(obj::kwxAlphaPixelData, value::Integer)
+    obj.ptr == C_NULL && error("set_blue! called on a released object")
     KwxFFI.kwxAlphaPixelData_SetBlue(obj.ptr, Cuchar(value))
     nothing
 end
 
 function get_alpha(obj::kwxAlphaPixelData)
+    obj.ptr == C_NULL && error("get_alpha called on a released object")
     return KwxFFI.kwxAlphaPixelData_GetAlpha(obj.ptr)
 end
 
 function set_alpha!(obj::kwxAlphaPixelData, value::Integer)
+    obj.ptr == C_NULL && error("set_alpha! called on a released object")
     KwxFFI.kwxAlphaPixelData_SetAlpha(obj.ptr, Cuchar(value))
     nothing
 end

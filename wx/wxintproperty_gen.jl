@@ -10,17 +10,22 @@ function wxIntProperty(label::AbstractString, name::AbstractString, value::Integ
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxIntProperty")
-    obj = wxIntProperty(ptr)
+    obj = _wx_attach_finalizer(wxIntProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxIntProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxIntProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_spin_step_value(obj::wxIntProperty, step_scale::Integer)
+    obj.ptr == C_NULL && error("add_spin_step_value called on a released object")
     return _wx_wrap(wxVariant, KwxFFI.wxIntProperty_AddSpinStepValue(obj.ptr, Clong(step_scale)); owned = true)
 end
 
@@ -29,6 +34,7 @@ function wxIntProperty_GetClassValidator()
 end
 
 function use_spin_motion(obj::wxIntProperty)
+    obj.ptr == C_NULL && error("use_spin_motion called on a released object")
     return KwxFFI.wxIntProperty_UseSpinMotion(obj.ptr) != 0
 end
 

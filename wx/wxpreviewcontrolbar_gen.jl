@@ -4,37 +4,46 @@ function wxPreviewControlBar(preview::Ptr{Cvoid}, buttons::Integer, parent::Unio
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxPreviewControlBar_Create(preview, Cint(buttons), parent_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxPreviewControlBar")
-    obj = wxPreviewControlBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPreviewControlBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPreviewControlBarBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPreviewControlBar_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function create_buttons!(obj::wxPreviewControlBarBase)
+    obj.ptr == C_NULL && error("create_buttons! called on a released object")
     KwxFFI.wxPreviewControlBar_CreateButtons(obj.ptr)
     nothing
 end
 
 function set_page_info!(obj::wxPreviewControlBarBase, minPage::Integer, maxPage::Integer)
+    obj.ptr == C_NULL && error("set_page_info! called on a released object")
     KwxFFI.wxPreviewControlBar_SetPageInfo(obj.ptr, Cint(minPage), Cint(maxPage))
     nothing
 end
 
 function set_zoom_control!(obj::wxPreviewControlBarBase, zoom::Integer)
+    obj.ptr == C_NULL && error("set_zoom_control! called on a released object")
     KwxFFI.wxPreviewControlBar_SetZoomControl(obj.ptr, Cint(zoom))
     nothing
 end
 
 function get_zoom_control(obj::wxPreviewControlBarBase)
+    obj.ptr == C_NULL && error("get_zoom_control called on a released object")
     return Int(KwxFFI.wxPreviewControlBar_GetZoomControl(obj.ptr))
 end
 
 function get_print_preview(obj::wxPreviewControlBarBase)
+    obj.ptr == C_NULL && error("get_print_preview called on a released object")
     return KwxFFI.wxPreviewControlBar_GetPrintPreview(obj.ptr)
 end
 

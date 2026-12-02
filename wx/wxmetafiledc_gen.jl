@@ -8,14 +8,14 @@ function wxMetafileDC(filePath::AbstractString)
         Base.delete!(filePath_ws)
     end
     ptr == C_NULL && error("Failed to create wxMetafileDC")
-    obj = wxMetafileDC(ptr)
+    obj = _wx_attach_finalizer(wxMetafileDC(ptr), true)
     return obj
 end
 
 function wxMetafileDC()
     ptr = KwxFFI.wxMetafileDC_CreateDefault()
     ptr == C_NULL && error("Failed to create wxMetafileDC")
-    obj = wxMetafileDC(ptr)
+    obj = _wx_attach_finalizer(wxMetafileDC(ptr), true)
     return obj
 end
 
@@ -27,17 +27,25 @@ function wxMetafileDC(filePath::AbstractString, xext::Integer, yext::Integer, xo
         Base.delete!(filePath_ws)
     end
     ptr == C_NULL && error("Failed to create wxMetafileDC")
-    obj = wxMetafileDC(ptr)
+    obj = _wx_attach_finalizer(wxMetafileDC(ptr), true)
     return obj
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxMetafileDC)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return _wx_wrap(wxMetafile, KwxFFI.wxMetafileDC_Close(obj.ptr); owned = true)
 end
 
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMetafileDC)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMetafileDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

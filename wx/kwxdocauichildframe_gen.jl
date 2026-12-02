@@ -11,16 +11,18 @@ function kwxDocAuiChildFrame(doc::Union{wxDocumentBase, Nothing}, view::Union{wx
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create kwxDocAuiChildFrame")
-    obj = kwxDocAuiChildFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxDocAuiChildFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_document(obj::kwxDocAuiChildFrame)
+    obj.ptr == C_NULL && error("get_document called on a released object")
     return _wx_wrap(wxDocument, KwxFFI.kwxDocAuiChildFrame_GetDocument(obj.ptr))
 end
 
 function get_view(obj::kwxDocAuiChildFrame)
+    obj.ptr == C_NULL && error("get_view called on a released object")
     return _wx_wrap(wxView, KwxFFI.kwxDocAuiChildFrame_GetView(obj.ptr))
 end
 

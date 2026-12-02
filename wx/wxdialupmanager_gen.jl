@@ -3,26 +3,33 @@
 function wxDialUpManager()
     ptr = KwxFFI.wxDialUpManager_Create()
     ptr == C_NULL && error("Failed to create wxDialUpManager")
-    obj = wxDialUpManager(ptr)
+    obj = _wx_attach_finalizer(wxDialUpManager(ptr), true)
     return obj
 end
 
 function is_ok(obj::wxDialUpManager)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxDialUpManager_IsOk(obj.ptr) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDialUpManager)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDialUpManager_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_isp_names(obj::wxDialUpManager, names::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("get_isp_names called on a released object")
     names_ptr = isnothing(names) ? C_NULL : names.ptr
     return KwxFFI.wxDialUpManager_GetISPNames(obj.ptr, names_ptr)
 end
 
 function dial(obj::wxDialUpManager, nameOfISP::AbstractString, username::AbstractString, password::AbstractString, async::Bool)
+    obj.ptr == C_NULL && error("dial called on a released object")
     nameOfISP_ws = wxString(nameOfISP)
     username_ws = wxString(username)
     password_ws = wxString(password)
@@ -37,40 +44,49 @@ function dial(obj::wxDialUpManager, nameOfISP::AbstractString, username::Abstrac
 end
 
 function is_dialing(obj::wxDialUpManager)
+    obj.ptr == C_NULL && error("is_dialing called on a released object")
     return KwxFFI.wxDialUpManager_IsDialing(obj.ptr) != 0
 end
 
 function cancel_dialing(obj::wxDialUpManager)
+    obj.ptr == C_NULL && error("cancel_dialing called on a released object")
     return KwxFFI.wxDialUpManager_CancelDialing(obj.ptr) != 0
 end
 
 function hang_up(obj::wxDialUpManager)
+    obj.ptr == C_NULL && error("hang_up called on a released object")
     return KwxFFI.wxDialUpManager_HangUp(obj.ptr) != 0
 end
 
 function is_always_online(obj::wxDialUpManager)
+    obj.ptr == C_NULL && error("is_always_online called on a released object")
     return KwxFFI.wxDialUpManager_IsAlwaysOnline(obj.ptr) != 0
 end
 
 function is_online(obj::wxDialUpManager)
+    obj.ptr == C_NULL && error("is_online called on a released object")
     return KwxFFI.wxDialUpManager_IsOnline(obj.ptr) != 0
 end
 
 function set_online_status!(obj::wxDialUpManager, isOnline::Bool)
+    obj.ptr == C_NULL && error("set_online_status! called on a released object")
     KwxFFI.wxDialUpManager_SetOnlineStatus(obj.ptr, Cint(isOnline))
     nothing
 end
 
 function enable_auto_check_online_status(obj::wxDialUpManager, nSeconds::Integer)
+    obj.ptr == C_NULL && error("enable_auto_check_online_status called on a released object")
     return KwxFFI.wxDialUpManager_EnableAutoCheckOnlineStatus(obj.ptr, Csize_t(nSeconds)) != 0
 end
 
 function disable_auto_check_online_status!(obj::wxDialUpManager)
+    obj.ptr == C_NULL && error("disable_auto_check_online_status! called on a released object")
     KwxFFI.wxDialUpManager_DisableAutoCheckOnlineStatus(obj.ptr)
     nothing
 end
 
 function set_well_known_host!(obj::wxDialUpManager, hostname::AbstractString, portno::Integer)
+    obj.ptr == C_NULL && error("set_well_known_host! called on a released object")
     hostname_ws = wxString(hostname)
     try
         KwxFFI.wxDialUpManager_SetWellKnownHost(obj.ptr, hostname_ws.ptr, Cint(portno))
@@ -81,6 +97,7 @@ function set_well_known_host!(obj::wxDialUpManager, hostname::AbstractString, po
 end
 
 function set_connect_command!(obj::wxDialUpManager, commandDial::AbstractString, commandHangup::AbstractString)
+    obj.ptr == C_NULL && error("set_connect_command! called on a released object")
     commandDial_ws = wxString(commandDial)
     commandHangup_ws = wxString(commandHangup)
     try

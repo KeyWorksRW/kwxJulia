@@ -4,7 +4,7 @@ function wxDataViewChoiceByIndexRenderer(choices::Union{wxArrayStringBase, Nothi
     choices_ptr = isnothing(choices) ? C_NULL : choices.ptr
     ptr = KwxFFI.wxDataViewChoiceByIndexRenderer_Create(choices_ptr, Cint(mode), Cint(align))
     ptr == C_NULL && error("Failed to create wxDataViewChoiceByIndexRenderer")
-    obj = wxDataViewChoiceByIndexRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewChoiceByIndexRenderer(ptr), true)
     return obj
 end
 

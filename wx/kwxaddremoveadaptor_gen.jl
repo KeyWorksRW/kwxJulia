@@ -3,54 +3,66 @@
 function kwxAddRemoveAdaptor_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxAddRemoveAdaptor_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxAddRemoveAdaptor")
-    obj = kwxAddRemoveAdaptor(ptr)
+    obj = _wx_attach_finalizer(kwxAddRemoveAdaptor(ptr), true)
     return obj
 end
 
 function set_on_get_items_ctrl!(obj::kwxAddRemoveAdaptor, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_items_ctrl! called on a released object")
     KwxFFI.kwxAddRemoveAdaptor_SetOnGetItemsCtrl(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_can_add!(obj::kwxAddRemoveAdaptor, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_can_add! called on a released object")
     KwxFFI.kwxAddRemoveAdaptor_SetOnCanAdd(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_can_remove!(obj::kwxAddRemoveAdaptor, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_can_remove! called on a released object")
     KwxFFI.kwxAddRemoveAdaptor_SetOnCanRemove(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_add!(obj::kwxAddRemoveAdaptor, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_add! called on a released object")
     KwxFFI.kwxAddRemoveAdaptor_SetOnAdd(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_remove!(obj::kwxAddRemoveAdaptor, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_remove! called on a released object")
     KwxFFI.kwxAddRemoveAdaptor_SetOnRemove(obj.ptr, pFunction)
     nothing
 end
 
 function set_items_ctrl!(obj::kwxAddRemoveAdaptor, ctrl::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_items_ctrl! called on a released object")
     ctrl_ptr = isnothing(ctrl) ? C_NULL : ctrl.ptr
     KwxFFI.kwxAddRemoveAdaptor_SetItemsCtrl(obj.ptr, ctrl_ptr)
     nothing
 end
 
 function set_can_add!(obj::kwxAddRemoveAdaptor, value::Bool)
+    obj.ptr == C_NULL && error("set_can_add! called on a released object")
     KwxFFI.kwxAddRemoveAdaptor_SetCanAdd(obj.ptr, Cint(value))
     nothing
 end
 
 function set_can_remove!(obj::kwxAddRemoveAdaptor, value::Bool)
+    obj.ptr == C_NULL && error("set_can_remove! called on a released object")
     KwxFFI.kwxAddRemoveAdaptor_SetCanRemove(obj.ptr, Cint(value))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxAddRemoveAdaptor)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxAddRemoveAdaptor_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

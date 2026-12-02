@@ -3,26 +3,30 @@
 function kwxGridCellActivatableEditorHook_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxGridCellActivatableEditorHook_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxGridCellActivatableEditorHook")
-    obj = kwxGridCellActivatableEditorHook(ptr)
+    obj = _wx_attach_finalizer(kwxGridCellActivatableEditorHook(ptr), false)
     return obj
 end
 
 function set_on_try_activate!(obj::kwxGridCellActivatableEditorHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_try_activate! called on a released object")
     KwxFFI.kwxGridCellActivatableEditorHook_SetOnTryActivate(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_do_activate!(obj::kwxGridCellActivatableEditorHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_activate! called on a released object")
     KwxFFI.kwxGridCellActivatableEditorHook_SetOnDoActivate(obj.ptr, pFunction)
     nothing
 end
 
 function set_try_activate_result!(obj::kwxGridCellActivatableEditorHook, action::Integer)
+    obj.ptr == C_NULL && error("set_try_activate_result! called on a released object")
     KwxFFI.kwxGridCellActivatableEditorHook_SetTryActivateResult(obj.ptr, Cint(action))
     nothing
 end
 
 function set_try_activate_value!(obj::kwxGridCellActivatableEditorHook, value::AbstractString)
+    obj.ptr == C_NULL && error("set_try_activate_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.kwxGridCellActivatableEditorHook_SetTryActivateValue(obj.ptr, value_ws.ptr)

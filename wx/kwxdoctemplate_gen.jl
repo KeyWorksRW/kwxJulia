@@ -19,27 +19,31 @@ function kwxDocTemplate(pObject::Ptr{Cvoid}, manager::Union{wxDocManager, Nothin
         Base.delete!(viewTypeName_ws)
     end
     ptr == C_NULL && error("Failed to create kwxDocTemplate")
-    obj = kwxDocTemplate(ptr)
+    obj = _wx_attach_finalizer(kwxDocTemplate(ptr), true)
     return obj
 end
 
 function set_on_create_document!(obj::kwxDocTemplate, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_create_document! called on a released object")
     KwxFFI.kwxDocTemplate_SetOnCreateDocument(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_create_view!(obj::kwxDocTemplate, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_create_view! called on a released object")
     KwxFFI.kwxDocTemplate_SetOnCreateView(obj.ptr, pFunction)
     nothing
 end
 
 function set_created_document!(obj::kwxDocTemplate, doc::Union{wxDocumentBase, Nothing})
+    obj.ptr == C_NULL && error("set_created_document! called on a released object")
     doc_ptr = isnothing(doc) ? C_NULL : doc.ptr
     KwxFFI.kwxDocTemplate_SetCreatedDocument(obj.ptr, doc_ptr)
     nothing
 end
 
 function set_created_view!(obj::kwxDocTemplate, view::Union{wxViewBase, Nothing})
+    obj.ptr == C_NULL && error("set_created_view! called on a released object")
     view_ptr = isnothing(view) ? C_NULL : view.ptr
     KwxFFI.kwxDocTemplate_SetCreatedView(obj.ptr, view_ptr)
     nothing

@@ -3,7 +3,7 @@
 function wxPlatform()
     ptr = KwxFFI.wxPlatform_CreateDefault()
     ptr == C_NULL && error("Failed to create wxPlatform")
-    obj = wxPlatform(ptr)
+    obj = _wx_attach_finalizer(wxPlatform(ptr), true)
     return obj
 end
 
@@ -11,21 +11,21 @@ function wxPlatform(platform::Union{wxPlatform, Nothing})
     platform_ptr = isnothing(platform) ? C_NULL : platform.ptr
     ptr = KwxFFI.wxPlatform_Create(platform_ptr)
     ptr == C_NULL && error("Failed to create wxPlatform")
-    obj = wxPlatform(ptr)
+    obj = _wx_attach_finalizer(wxPlatform(ptr), true)
     return obj
 end
 
 function wxPlatform(defValue::Integer)
     ptr = KwxFFI.wxPlatform_Create2(Cint(defValue))
     ptr == C_NULL && error("Failed to create wxPlatform")
-    obj = wxPlatform(ptr)
+    obj = _wx_attach_finalizer(wxPlatform(ptr), true)
     return obj
 end
 
 function wxPlatform_Create3(defValue::Integer)
     ptr = KwxFFI.wxPlatform_Create3(Clong(defValue))
     ptr == C_NULL && error("Failed to create wxPlatform")
-    obj = wxPlatform(ptr)
+    obj = _wx_attach_finalizer(wxPlatform(ptr), true)
     return obj
 end
 
@@ -37,21 +37,25 @@ function wxPlatform(defValue::AbstractString)
         Base.delete!(defValue_ws)
     end
     ptr == C_NULL && error("Failed to create wxPlatform")
-    obj = wxPlatform(ptr)
+    obj = _wx_attach_finalizer(wxPlatform(ptr), true)
     return obj
 end
 
 function wxPlatform(defValue::Float64)
     ptr = KwxFFI.wxPlatform_Create5(Cdouble(defValue))
     ptr == C_NULL && error("Failed to create wxPlatform")
-    obj = wxPlatform(ptr)
+    obj = _wx_attach_finalizer(wxPlatform(ptr), true)
     return obj
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxPlatform, platform::Union{wxPlatform, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     platform_ptr = isnothing(platform) ? C_NULL : platform.ptr
     KwxFFI.wxPlatform_Copy(obj.ptr, platform_ptr)
     nothing
+end
+
 end
 
 function wxPlatform_If(platform::Integer, value::Integer)
@@ -63,14 +67,17 @@ function wxPlatform_IfNot(platform::Integer, value::Integer)
 end
 
 function else_if(obj::wxPlatform, platform::Integer, value::Integer)
+    obj.ptr == C_NULL && error("else_if called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIf(obj.ptr, Cint(platform), Clong(value)))
 end
 
 function else_if_not(obj::wxPlatform, platform::Integer, value::Integer)
+    obj.ptr == C_NULL && error("else_if_not called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIfNot(obj.ptr, Cint(platform), Clong(value)))
 end
 
 function else_(obj::wxPlatform, value::Integer)
+    obj.ptr == C_NULL && error("else_ called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_Else(obj.ptr, Clong(value)))
 end
 
@@ -83,14 +90,17 @@ function wxPlatform_IfNot2(platform::Integer, value::Integer)
 end
 
 function else_if2(obj::wxPlatform, platform::Integer, value::Integer)
+    obj.ptr == C_NULL && error("else_if2 called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIf2(obj.ptr, Cint(platform), Cint(value)))
 end
 
 function else_if_not2(obj::wxPlatform, platform::Integer, value::Integer)
+    obj.ptr == C_NULL && error("else_if_not2 called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIfNot2(obj.ptr, Cint(platform), Cint(value)))
 end
 
 function else2(obj::wxPlatform, value::Integer)
+    obj.ptr == C_NULL && error("else2 called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_Else2(obj.ptr, Cint(value)))
 end
 
@@ -103,14 +113,17 @@ function wxPlatform_IfNot3(platform::Integer, value::Float64)
 end
 
 function else_if3(obj::wxPlatform, platform::Integer, value::Float64)
+    obj.ptr == C_NULL && error("else_if3 called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIf3(obj.ptr, Cint(platform), Cdouble(value)))
 end
 
 function else_if_not3(obj::wxPlatform, platform::Integer, value::Float64)
+    obj.ptr == C_NULL && error("else_if_not3 called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIfNot3(obj.ptr, Cint(platform), Cdouble(value)))
 end
 
 function else3(obj::wxPlatform, value::Float64)
+    obj.ptr == C_NULL && error("else3 called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_Else3(obj.ptr, Cdouble(value)))
 end
 
@@ -135,6 +148,7 @@ function wxPlatform_IfNot4(platform::Integer, value::AbstractString)
 end
 
 function else_if4(obj::wxPlatform, platform::Integer, value::AbstractString)
+    obj.ptr == C_NULL && error("else_if4 called on a released object")
     value_ws = wxString(value)
     _result = try
         _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIf4(obj.ptr, Cint(platform), value_ws.ptr))
@@ -145,6 +159,7 @@ function else_if4(obj::wxPlatform, platform::Integer, value::AbstractString)
 end
 
 function else_if_not4(obj::wxPlatform, platform::Integer, value::AbstractString)
+    obj.ptr == C_NULL && error("else_if_not4 called on a released object")
     value_ws = wxString(value)
     _result = try
         _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIfNot4(obj.ptr, Cint(platform), value_ws.ptr))
@@ -155,6 +170,7 @@ function else_if_not4(obj::wxPlatform, platform::Integer, value::AbstractString)
 end
 
 function else4(obj::wxPlatform, value::AbstractString)
+    obj.ptr == C_NULL && error("else4 called on a released object")
     value_ws = wxString(value)
     _result = try
         _wx_wrap(wxPlatform, KwxFFI.wxPlatform_Else4(obj.ptr, value_ws.ptr))
@@ -165,14 +181,17 @@ function else4(obj::wxPlatform, value::AbstractString)
 end
 
 function get_integer(obj::wxPlatform)
+    obj.ptr == C_NULL && error("get_integer called on a released object")
     return Int(KwxFFI.wxPlatform_GetInteger(obj.ptr))
 end
 
 function get_string(obj::wxPlatform)
+    obj.ptr == C_NULL && error("get_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPlatform_GetString(obj.ptr))
 end
 
 function get_double(obj::wxPlatform)
+    obj.ptr == C_NULL && error("get_double called on a released object")
     return Float64(KwxFFI.wxPlatform_GetDouble(obj.ptr))
 end
 
@@ -209,14 +228,17 @@ function wxPlatform_IfNotStr(platform::Integer, value::AbstractString)
 end
 
 function else_if_not_int(obj::wxPlatform, platform::Integer, value::Integer)
+    obj.ptr == C_NULL && error("else_if_not_int called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIfNotInt(obj.ptr, Cint(platform), Cint(value)))
 end
 
 function else_if_not_double(obj::wxPlatform, platform::Integer, value::Float64)
+    obj.ptr == C_NULL && error("else_if_not_double called on a released object")
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIfNotDouble(obj.ptr, Cint(platform), Cdouble(value)))
 end
 
 function else_if_not_str(obj::wxPlatform, platform::Integer, value::AbstractString)
+    obj.ptr == C_NULL && error("else_if_not_str called on a released object")
     value_ws = wxString(value)
     _result = try
         _wx_wrap(wxPlatform, KwxFFI.wxPlatform_ElseIfNotStr(obj.ptr, Cint(platform), value_ws.ptr))

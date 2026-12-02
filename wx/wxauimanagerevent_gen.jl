@@ -3,63 +3,75 @@
 function wxAuiManagerEvent(type_::Integer)
     ptr = KwxFFI.wxAuiManagerEvent_Create(Cint(type_))
     ptr == C_NULL && error("Failed to create wxAuiManagerEvent")
-    obj = wxAuiManagerEvent(ptr)
+    obj = _wx_attach_finalizer(wxAuiManagerEvent(ptr), true)
     return obj
 end
 
 function can_veto(obj::wxAuiManagerEvent)
+    obj.ptr == C_NULL && error("can_veto called on a released object")
     return KwxFFI.wxAuiManagerEvent_CanVeto(obj.ptr) != 0
 end
 
 function get_button(obj::wxAuiManagerEvent)
+    obj.ptr == C_NULL && error("get_button called on a released object")
     return Int(KwxFFI.wxAuiManagerEvent_GetButton(obj.ptr))
 end
 
 function get_dc(obj::wxAuiManagerEvent)
+    obj.ptr == C_NULL && error("get_dc called on a released object")
     return _wx_wrap(wxDC, KwxFFI.wxAuiManagerEvent_GetDC(obj.ptr))
 end
 
 function get_veto(obj::wxAuiManagerEvent)
+    obj.ptr == C_NULL && error("get_veto called on a released object")
     return KwxFFI.wxAuiManagerEvent_GetVeto(obj.ptr) != 0
 end
 
 function get_manager(obj::wxAuiManagerEvent)
+    obj.ptr == C_NULL && error("get_manager called on a released object")
     return _wx_wrap(wxAuiManager, KwxFFI.wxAuiManagerEvent_GetManager(obj.ptr))
 end
 
 function get_pane(obj::wxAuiManagerEvent)
+    obj.ptr == C_NULL && error("get_pane called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiManagerEvent_GetPane(obj.ptr))
 end
 
 function set_button!(obj::wxAuiManagerEvent, button::Integer)
+    obj.ptr == C_NULL && error("set_button! called on a released object")
     KwxFFI.wxAuiManagerEvent_SetButton(obj.ptr, Cint(button))
     nothing
 end
 
 function set_can_veto!(obj::wxAuiManagerEvent, can_veto::Bool)
+    obj.ptr == C_NULL && error("set_can_veto! called on a released object")
     KwxFFI.wxAuiManagerEvent_SetCanVeto(obj.ptr, Cint(can_veto))
     nothing
 end
 
 function set_dc!(obj::wxAuiManagerEvent, paintDC::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("set_dc! called on a released object")
     paintDC_ptr = isnothing(paintDC) ? C_NULL : paintDC.ptr
     KwxFFI.wxAuiManagerEvent_SetDC(obj.ptr, paintDC_ptr)
     nothing
 end
 
 function set_manager!(obj::wxAuiManagerEvent, manager::Union{wxAuiManager, Nothing})
+    obj.ptr == C_NULL && error("set_manager! called on a released object")
     manager_ptr = isnothing(manager) ? C_NULL : manager.ptr
     KwxFFI.wxAuiManagerEvent_SetManager(obj.ptr, manager_ptr)
     nothing
 end
 
 function set_pane!(obj::wxAuiManagerEvent, pane::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("set_pane! called on a released object")
     pane_ptr = isnothing(pane) ? C_NULL : pane.ptr
     KwxFFI.wxAuiManagerEvent_SetPane(obj.ptr, pane_ptr)
     nothing
 end
 
 function veto!(obj::wxAuiManagerEvent, veto::Bool)
+    obj.ptr == C_NULL && error("veto! called on a released object")
     KwxFFI.wxAuiManagerEvent_Veto(obj.ptr, Cint(veto))
     nothing
 end

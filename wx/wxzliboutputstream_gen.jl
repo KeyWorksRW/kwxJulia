@@ -4,14 +4,18 @@ function wxZlibOutputStream(stream::Union{wxOutputStreamBase, Nothing}, level::I
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     ptr = KwxFFI.wxZlibOutputStream_Create(stream_ptr, Cint(level), Cint(flags))
     ptr == C_NULL && error("Failed to create wxZlibOutputStream")
-    obj = wxZlibOutputStream(ptr)
+    obj = _wx_attach_finalizer(wxZlibOutputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxZlibOutputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxZlibOutputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxZlibOutputStream_CanHandleGZip()
@@ -19,19 +23,26 @@ function wxZlibOutputStream_CanHandleGZip()
 end
 
 function set_dictionary(obj::wxZlibOutputStream, data::Ptr{Cvoid}, size::Integer)
+    obj.ptr == C_NULL && error("set_dictionary called on a released object")
     return KwxFFI.wxZlibOutputStream_SetDictionary(obj.ptr, data, Cint(size)) != 0
 end
 
 function sync!(obj::wxZlibOutputStream)
+    obj.ptr == C_NULL && error("sync! called on a released object")
     KwxFFI.wxZlibOutputStream_Sync(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxZlibOutputStream)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxZlibOutputStream_Close(obj.ptr) != 0
 end
 
+end
+
 function get_length(obj::wxZlibOutputStream)
+    obj.ptr == C_NULL && error("get_length called on a released object")
     return Int64(KwxFFI.wxZlibOutputStream_GetLength(obj.ptr))
 end
 

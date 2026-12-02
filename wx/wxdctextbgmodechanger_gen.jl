@@ -4,18 +4,23 @@ function wxDCTextBgModeChanger(dc::Union{wxDCBase, Nothing}, mode::Integer)
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxDCTextBgModeChanger_Create(dc_ptr, Cint(mode))
     ptr == C_NULL && error("Failed to create wxDCTextBgModeChanger")
-    obj = wxDCTextBgModeChanger(ptr)
+    obj = _wx_attach_finalizer(wxDCTextBgModeChanger(ptr), true)
     return obj
 end
 
 function set!(obj::wxDCTextBgModeChanger, mode::Integer)
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxDCTextBgModeChanger_Set(obj.ptr, Cint(mode))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDCTextBgModeChanger)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDCTextBgModeChanger_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

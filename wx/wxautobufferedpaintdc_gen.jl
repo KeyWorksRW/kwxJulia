@@ -4,13 +4,17 @@ function wxAutoBufferedPaintDC(window::Union{wxWindow, Nothing})
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     ptr = KwxFFI.wxAutoBufferedPaintDC_Create(window_ptr)
     ptr == C_NULL && error("Failed to create wxAutoBufferedPaintDC")
-    obj = wxAutoBufferedPaintDC(ptr)
+    obj = _wx_attach_finalizer(wxAutoBufferedPaintDC(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAutoBufferedPaintDC)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAutoBufferedPaintDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

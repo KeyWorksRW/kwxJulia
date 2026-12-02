@@ -11,7 +11,7 @@ function wxMenuItem(id::Integer, text::AbstractString, helpstr::AbstractString, 
         Base.delete!(helpstr_ws)
     end
     ptr == C_NULL && error("Failed to create wxMenuItem")
-    obj = wxMenuItem(ptr)
+    obj = _wx_attach_finalizer(wxMenuItem(ptr), false)
     return obj
 end
 
@@ -27,61 +27,71 @@ function wxMenuItem(parentMenu::Union{wxMenu, Nothing}, id::Integer, text::Abstr
         Base.delete!(helpstr_ws)
     end
     ptr == C_NULL && error("Failed to create wxMenuItem")
-    obj = wxMenuItem(ptr)
+    obj = _wx_attach_finalizer(wxMenuItem(ptr), false)
     return obj
 end
 
 function wxMenuItem()
     ptr = KwxFFI.wxMenuItem_CreateSeparator()
     ptr == C_NULL && error("Failed to create wxMenuItem")
-    obj = wxMenuItem(ptr)
+    obj = _wx_attach_finalizer(wxMenuItem(ptr), false)
     return obj
 end
 
 function wxMenuItem_Create()
     ptr = KwxFFI.wxMenuItem_Create()
     ptr == C_NULL && error("Failed to create wxMenuItem")
-    obj = wxMenuItem(ptr)
+    obj = _wx_attach_finalizer(wxMenuItem(ptr), false)
     return obj
 end
 
 function get_bitmap_checked(obj::wxMenuItem, checked::Bool)
+    obj.ptr == C_NULL && error("get_bitmap_checked called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxMenuItem_GetBitmapChecked(obj.ptr, Cint(checked)); owned = true)
 end
 
 function get_bitmap_bundle(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_bitmap_bundle called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxMenuItem_GetBitmapBundle(obj.ptr); owned = true)
 end
 
 function get_bitmap_bundle_checked(obj::wxMenuItem, checked::Bool)
+    obj.ptr == C_NULL && error("get_bitmap_bundle_checked called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxMenuItem_GetBitmapBundleChecked(obj.ptr, Cint(checked)); owned = true)
 end
 
 function get_disabled_bitmap(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_disabled_bitmap called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxMenuItem_GetDisabledBitmap(obj.ptr); owned = true)
 end
 
 function get_disabled_bitmap_bundle(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_disabled_bitmap_bundle called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxMenuItem_GetDisabledBitmapBundle(obj.ptr); owned = true)
 end
 
 function get_font(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxMenuItem_GetFont(obj.ptr))
 end
 
 function get_text_colour(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_text_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxMenuItem_GetTextColour(obj.ptr))
 end
 
 function get_background_colour(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_background_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxMenuItem_GetBackgroundColour(obj.ptr))
 end
 
 function get_margin_width(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_margin_width called on a released object")
     return Int(KwxFFI.wxMenuItem_GetMarginWidth(obj.ptr))
 end
 
 function set_margin_width!(obj::wxMenuItem, width::Integer)
+    obj.ptr == C_NULL && error("set_margin_width! called on a released object")
     KwxFFI.wxMenuItem_SetMarginWidth(obj.ptr, Cint(width))
     nothing
 end
@@ -91,19 +101,23 @@ function wxMenuItem_GetDefaultMarginWidth()
 end
 
 function measure_accel_width(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("measure_accel_width called on a released object")
     return Int(KwxFFI.wxMenuItem_MeasureAccelWidth(obj.ptr))
 end
 
 function is_owner_drawn(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("is_owner_drawn called on a released object")
     return KwxFFI.wxMenuItem_IsOwnerDrawn(obj.ptr) != 0
 end
 
 function set_owner_drawn!(obj::wxMenuItem, ownerDrawn::Bool)
+    obj.ptr == C_NULL && error("set_owner_drawn! called on a released object")
     KwxFFI.wxMenuItem_SetOwnerDrawn(obj.ptr, Cint(ownerDrawn))
     nothing
 end
 
 function get_name(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_cstring(KwxFFI.wxMenuItem_GetName(obj.ptr))
 end
 
@@ -118,28 +132,33 @@ function wxMenuItem_GetAccelFromString(label::AbstractString)
 end
 
 function clear_extra_accels!(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("clear_extra_accels! called on a released object")
     KwxFFI.wxMenuItem_ClearExtraAccels(obj.ptr)
     nothing
 end
 
 function set_font!(obj::wxMenuItem, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxMenuItem_SetFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_text_colour!(obj::wxMenuItem, text_colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_text_colour! called on a released object")
     text_colour_ptr = isnothing(text_colour) ? C_NULL : text_colour.ptr
     KwxFFI.wxMenuItem_SetTextColour(obj.ptr, text_colour_ptr)
     nothing
 end
 
 function check!(obj::wxMenuItem, check::Bool)
+    obj.ptr == C_NULL && error("check! called on a released object")
     KwxFFI.wxMenuItem_Check(obj.ptr, Cint(check))
     nothing
 end
 
 function set_bitmaps!(obj::wxMenuItem, bmpChecked::Union{wxBitmapBundle, Nothing}, bmpUnchecked::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_bitmaps! called on a released object")
     bmpChecked_ptr = isnothing(bmpChecked) ? C_NULL : bmpChecked.ptr
     bmpUnchecked_ptr = isnothing(bmpUnchecked) ? C_NULL : bmpUnchecked.ptr
     KwxFFI.wxMenuItem_SetBitmaps(obj.ptr, bmpChecked_ptr, bmpUnchecked_ptr)
@@ -147,31 +166,40 @@ function set_bitmaps!(obj::wxMenuItem, bmpChecked::Union{wxBitmapBundle, Nothing
 end
 
 function set_disabled_bitmap!(obj::wxMenuItem, bmpDisabled::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_disabled_bitmap! called on a released object")
     bmpDisabled_ptr = isnothing(bmpDisabled) ? C_NULL : bmpDisabled.ptr
     KwxFFI.wxMenuItem_SetDisabledBitmap(obj.ptr, bmpDisabled_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMenuItem_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function enable!(obj::wxMenuItem, enable::Bool)
+    obj.ptr == C_NULL && error("enable! called on a released object")
     KwxFFI.wxMenuItem_Enable(obj.ptr, Cint(enable))
     nothing
 end
 
 function get_help(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_help called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenuItem_GetHelp(obj.ptr))
 end
 
 function get_id(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return Int(KwxFFI.wxMenuItem_GetId(obj.ptr))
 end
 
 function get_item_label_text(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_item_label_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenuItem_GetItemLabelText(obj.ptr))
 end
 
@@ -180,43 +208,53 @@ function wxMenuItem_GetLabelText(text::Ptr{Cvoid})
 end
 
 function get_menu(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_menu called on a released object")
     return _wx_wrap(wxMenu, KwxFFI.wxMenuItem_GetMenu(obj.ptr))
 end
 
 function get_sub_menu(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_sub_menu called on a released object")
     return _wx_wrap(wxMenu, KwxFFI.wxMenuItem_GetSubMenu(obj.ptr))
 end
 
 function get_item_label(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_item_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenuItem_GetItemLabel(obj.ptr))
 end
 
 function is_checkable(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("is_checkable called on a released object")
     return KwxFFI.wxMenuItem_IsCheckable(obj.ptr) != 0
 end
 
 function is_checked(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("is_checked called on a released object")
     return KwxFFI.wxMenuItem_IsChecked(obj.ptr) != 0
 end
 
 function is_enabled(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("is_enabled called on a released object")
     return KwxFFI.wxMenuItem_IsEnabled(obj.ptr) != 0
 end
 
 function is_separator(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("is_separator called on a released object")
     return KwxFFI.wxMenuItem_IsSeparator(obj.ptr) != 0
 end
 
 function is_sub_menu(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("is_sub_menu called on a released object")
     return KwxFFI.wxMenuItem_IsSubMenu(obj.ptr) != 0
 end
 
 function set_checkable!(obj::wxMenuItem, checkable::Bool)
+    obj.ptr == C_NULL && error("set_checkable! called on a released object")
     KwxFFI.wxMenuItem_SetCheckable(obj.ptr, Cint(checkable))
     nothing
 end
 
 function set_help!(obj::wxMenuItem, str::AbstractString)
+    obj.ptr == C_NULL && error("set_help! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxMenuItem_SetHelp(obj.ptr, str_ws.ptr)
@@ -227,17 +265,20 @@ function set_help!(obj::wxMenuItem, str::AbstractString)
 end
 
 function set_id!(obj::wxMenuItem, id::Integer)
+    obj.ptr == C_NULL && error("set_id! called on a released object")
     KwxFFI.wxMenuItem_SetId(obj.ptr, Cint(id))
     nothing
 end
 
 function set_sub_menu!(obj::wxMenuItem, menu::Union{wxMenu, Nothing})
+    obj.ptr == C_NULL && error("set_sub_menu! called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     KwxFFI.wxMenuItem_SetSubMenu(obj.ptr, menu_ptr)
     nothing
 end
 
 function set_item_label!(obj::wxMenuItem, str::AbstractString)
+    obj.ptr == C_NULL && error("set_item_label! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxMenuItem_SetItemLabel(obj.ptr, str_ws.ptr)
@@ -248,33 +289,40 @@ function set_item_label!(obj::wxMenuItem, str::AbstractString)
 end
 
 function get_kind(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_kind called on a released object")
     return Int(KwxFFI.wxMenuItem_GetKind(obj.ptr))
 end
 
 function is_check(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("is_check called on a released object")
     return KwxFFI.wxMenuItem_IsCheck(obj.ptr) != 0
 end
 
 function is_radio(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("is_radio called on a released object")
     return KwxFFI.wxMenuItem_IsRadio(obj.ptr) != 0
 end
 
 function toggle!(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("toggle! called on a released object")
     KwxFFI.wxMenuItem_Toggle(obj.ptr)
     nothing
 end
 
 function set_bitmap!(obj::wxMenuItem, bmp::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     KwxFFI.wxMenuItem_SetBitmap(obj.ptr, bmp_ptr)
     nothing
 end
 
 function get_bitmap(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_bitmap called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxMenuItem_GetBitmap(obj.ptr); owned = true)
 end
 
 function get_accel(obj::wxMenuItem)
+    obj.ptr == C_NULL && error("get_accel called on a released object")
     return _wx_wrap(wxAcceleratorEntry, KwxFFI.wxMenuItem_GetAccel(obj.ptr))
 end
 

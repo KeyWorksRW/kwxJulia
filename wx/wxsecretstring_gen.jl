@@ -3,7 +3,7 @@
 function wxSecretString()
     ptr = KwxFFI.wxSecretString_CreateDefault()
     ptr == C_NULL && error("Failed to create wxSecretString")
-    obj = wxSecretString(ptr)
+    obj = _wx_attach_finalizer(wxSecretString(ptr), true)
     return obj
 end
 
@@ -15,7 +15,7 @@ function wxSecretString(value::AbstractString)
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxSecretString")
-    obj = wxSecretString(ptr)
+    obj = _wx_attach_finalizer(wxSecretString(ptr), true)
     return obj
 end
 
@@ -23,7 +23,7 @@ function wxSecretString(value::Union{wxSecretValue, Nothing})
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     ptr = KwxFFI.wxSecretString_Create2(value_ptr)
     ptr == C_NULL && error("Failed to create wxSecretString")
-    obj = wxSecretString(ptr)
+    obj = _wx_attach_finalizer(wxSecretString(ptr), true)
     return obj
 end
 

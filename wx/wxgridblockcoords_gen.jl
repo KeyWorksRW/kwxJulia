@@ -3,86 +3,105 @@
 function wxGridBlockCoords()
     ptr = KwxFFI.wxGridBlockCoords_CreateDefault()
     ptr == C_NULL && error("Failed to create wxGridBlockCoords")
-    obj = wxGridBlockCoords(ptr)
+    obj = _wx_attach_finalizer(wxGridBlockCoords(ptr), true)
     return obj
 end
 
 function wxGridBlockCoords(topRow::Integer, leftCol::Integer, bottomRow::Integer, rightCol::Integer)
     ptr = KwxFFI.wxGridBlockCoords_Create(Cint(topRow), Cint(leftCol), Cint(bottomRow), Cint(rightCol))
     ptr == C_NULL && error("Failed to create wxGridBlockCoords")
-    obj = wxGridBlockCoords(ptr)
+    obj = _wx_attach_finalizer(wxGridBlockCoords(ptr), true)
     return obj
 end
 
 function get_top_row(obj::wxGridBlockCoords)
+    obj.ptr == C_NULL && error("get_top_row called on a released object")
     return Int(KwxFFI.wxGridBlockCoords_GetTopRow(obj.ptr))
 end
 
 function set_top_row!(obj::wxGridBlockCoords, row::Integer)
+    obj.ptr == C_NULL && error("set_top_row! called on a released object")
     KwxFFI.wxGridBlockCoords_SetTopRow(obj.ptr, Cint(row))
     nothing
 end
 
 function get_left_col(obj::wxGridBlockCoords)
+    obj.ptr == C_NULL && error("get_left_col called on a released object")
     return Int(KwxFFI.wxGridBlockCoords_GetLeftCol(obj.ptr))
 end
 
 function set_left_col!(obj::wxGridBlockCoords, col::Integer)
+    obj.ptr == C_NULL && error("set_left_col! called on a released object")
     KwxFFI.wxGridBlockCoords_SetLeftCol(obj.ptr, Cint(col))
     nothing
 end
 
 function get_bottom_row(obj::wxGridBlockCoords)
+    obj.ptr == C_NULL && error("get_bottom_row called on a released object")
     return Int(KwxFFI.wxGridBlockCoords_GetBottomRow(obj.ptr))
 end
 
 function set_bottom_row!(obj::wxGridBlockCoords, row::Integer)
+    obj.ptr == C_NULL && error("set_bottom_row! called on a released object")
     KwxFFI.wxGridBlockCoords_SetBottomRow(obj.ptr, Cint(row))
     nothing
 end
 
 function get_right_col(obj::wxGridBlockCoords)
+    obj.ptr == C_NULL && error("get_right_col called on a released object")
     return Int(KwxFFI.wxGridBlockCoords_GetRightCol(obj.ptr))
 end
 
 function set_right_col!(obj::wxGridBlockCoords, col::Integer)
+    obj.ptr == C_NULL && error("set_right_col! called on a released object")
     KwxFFI.wxGridBlockCoords_SetRightCol(obj.ptr, Cint(col))
     nothing
 end
 
 function get_top_left(obj::wxGridBlockCoords)
+    obj.ptr == C_NULL && error("get_top_left called on a released object")
     return _wx_wrap(wxGridCellCoords, KwxFFI.wxGridBlockCoords_GetTopLeft(obj.ptr); owned = true)
 end
 
 function get_bottom_right(obj::wxGridBlockCoords)
+    obj.ptr == C_NULL && error("get_bottom_right called on a released object")
     return _wx_wrap(wxGridCellCoords, KwxFFI.wxGridBlockCoords_GetBottomRight(obj.ptr); owned = true)
 end
 
 function canonicalize(obj::wxGridBlockCoords)
+    obj.ptr == C_NULL && error("canonicalize called on a released object")
     return _wx_wrap(wxGridBlockCoords, KwxFFI.wxGridBlockCoords_Canonicalize(obj.ptr); owned = true)
 end
 
 function intersects(obj::wxGridBlockCoords, other::Union{wxGridBlockCoords, Nothing})
+    obj.ptr == C_NULL && error("intersects called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxGridBlockCoords_Intersects(obj.ptr, other_ptr) != 0
 end
 
+if isdefined(Base, :contains)
 function Base.contains(obj::wxGridBlockCoords, cell::Union{wxGridCellCoords, Nothing})
+    obj.ptr == C_NULL && error("Base.contains called on a released object")
     cell_ptr = isnothing(cell) ? C_NULL : cell.ptr
     return KwxFFI.wxGridBlockCoords_Contains(obj.ptr, cell_ptr) != 0
 end
 
+end
+
 function contains2(obj::wxGridBlockCoords, other::Union{wxGridBlockCoords, Nothing})
+    obj.ptr == C_NULL && error("contains2 called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxGridBlockCoords_Contains2(obj.ptr, other_ptr) != 0
 end
 
 function difference(obj::wxGridBlockCoords, other::Union{wxGridBlockCoords, Nothing}, splitOrientation::Integer)
+    obj.ptr == C_NULL && error("difference called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxGridBlockCoords_Difference(obj.ptr, other_ptr, Cint(splitOrientation))
 end
 
 function sym_difference(obj::wxGridBlockCoords, other::Union{wxGridBlockCoords, Nothing})
+    obj.ptr == C_NULL && error("sym_difference called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxGridBlockCoords_SymDifference(obj.ptr, other_ptr)
 end

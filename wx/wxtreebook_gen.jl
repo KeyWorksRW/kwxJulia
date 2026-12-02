@@ -4,17 +4,19 @@ function wxTreebook(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxTreebook_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxTreebook")
-    obj = wxTreebook(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxTreebook(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_focus_ignoring_children!(obj::wxTreebook)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
     KwxFFI.wxTreebook_SetFocusIgnoringChildren(obj.ptr)
     nothing
 end
 
 function add_page(obj::wxTreebook, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("add_page called on a released object")
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)
     _result = try
@@ -26,6 +28,7 @@ function add_page(obj::wxTreebook, pPage::Union{wxWindow, Nothing}, strText::Abs
 end
 
 function add_sub_page(obj::wxTreebook, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("add_sub_page called on a released object")
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)
     _result = try
@@ -37,60 +40,74 @@ function add_sub_page(obj::wxTreebook, pPage::Union{wxWindow, Nothing}, strText:
 end
 
 function advance_selection!(obj::wxTreebook, bForward::Bool)
+    obj.ptr == C_NULL && error("advance_selection! called on a released object")
     KwxFFI.wxTreebook_AdvanceSelection(obj.ptr, Cint(bForward))
     nothing
 end
 
 function delete_all_pages(obj::wxTreebook)
+    obj.ptr == C_NULL && error("delete_all_pages called on a released object")
     return KwxFFI.wxTreebook_DeleteAllPages(obj.ptr) != 0
 end
 
 function delete_page(obj::wxTreebook, nPage::Integer)
+    obj.ptr == C_NULL && error("delete_page called on a released object")
     return KwxFFI.wxTreebook_DeletePage(obj.ptr, Cint(nPage)) != 0
 end
 
 function expand_node!(obj::wxTreebook, nPage::Integer, expand::Bool)
+    obj.ptr == C_NULL && error("expand_node! called on a released object")
     KwxFFI.wxTreebook_ExpandNode(obj.ptr, Cint(nPage), Cint(expand))
     nothing
 end
 
 function get_image_list(obj::wxTreebook)
+    obj.ptr == C_NULL && error("get_image_list called on a released object")
     return _wx_wrap(wxImageList, KwxFFI.wxTreebook_GetImageList(obj.ptr))
 end
 
 function get_page(obj::wxTreebook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxTreebook_GetPage(obj.ptr, Cint(nPage)))
 end
 
 function get_page_count(obj::wxTreebook)
+    obj.ptr == C_NULL && error("get_page_count called on a released object")
     return Int(KwxFFI.wxTreebook_GetPageCount(obj.ptr))
 end
 
 function get_page_image(obj::wxTreebook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page_image called on a released object")
     return Int(KwxFFI.wxTreebook_GetPageImage(obj.ptr, Cint(nPage)))
 end
 
 function get_page_parent(obj::wxTreebook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page_parent called on a released object")
     return Int(KwxFFI.wxTreebook_GetPageParent(obj.ptr, Cint(nPage)))
 end
 
 function get_page_text(obj::wxTreebook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTreebook_GetPageText(obj.ptr, Cint(nPage)))
 end
 
 function get_selection(obj::wxTreebook)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxTreebook_GetSelection(obj.ptr))
 end
 
 function get_tree_ctrl(obj::wxTreebook)
+    obj.ptr == C_NULL && error("get_tree_ctrl called on a released object")
     return _wx_wrap(wxTreeCtrl, KwxFFI.wxTreebook_GetTreeCtrl(obj.ptr))
 end
 
 function hit_test(obj::wxTreebook, x::Integer, y::Integer, flags::Ref{Clong})
+    obj.ptr == C_NULL && error("hit_test called on a released object")
     return Int(GC.@preserve flags KwxFFI.wxTreebook_HitTest(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Clong}, flags)))
 end
 
 function insert_page(obj::wxTreebook, nPage::Integer, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("insert_page called on a released object")
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)
     _result = try
@@ -102,6 +119,7 @@ function insert_page(obj::wxTreebook, nPage::Integer, pPage::Union{wxWindow, Not
 end
 
 function insert_sub_page(obj::wxTreebook, nPage::Integer, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("insert_sub_page called on a released object")
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)
     _result = try
@@ -113,28 +131,34 @@ function insert_sub_page(obj::wxTreebook, nPage::Integer, pPage::Union{wxWindow,
 end
 
 function is_node_expanded(obj::wxTreebook, nPage::Integer)
+    obj.ptr == C_NULL && error("is_node_expanded called on a released object")
     return KwxFFI.wxTreebook_IsNodeExpanded(obj.ptr, Cint(nPage)) != 0
 end
 
 function collapse_node(obj::wxTreebook, nPage::Integer)
+    obj.ptr == C_NULL && error("collapse_node called on a released object")
     return KwxFFI.wxTreebook_CollapseNode(obj.ptr, Cint(nPage)) != 0
 end
 
 function remove_page(obj::wxTreebook, nPage::Integer)
+    obj.ptr == C_NULL && error("remove_page called on a released object")
     return KwxFFI.wxTreebook_RemovePage(obj.ptr, Cint(nPage)) != 0
 end
 
 function set_image_list!(obj::wxTreebook, imageList::Union{wxImageList, Nothing})
+    obj.ptr == C_NULL && error("set_image_list! called on a released object")
     imageList_ptr = isnothing(imageList) ? C_NULL : imageList.ptr
     KwxFFI.wxTreebook_SetImageList(obj.ptr, imageList_ptr)
     nothing
 end
 
 function set_page_image(obj::wxTreebook, nPage::Integer, nImage::Integer)
+    obj.ptr == C_NULL && error("set_page_image called on a released object")
     return KwxFFI.wxTreebook_SetPageImage(obj.ptr, Cint(nPage), Cint(nImage)) != 0
 end
 
 function set_page_text(obj::wxTreebook, nPage::Integer, strText::AbstractString)
+    obj.ptr == C_NULL && error("set_page_text called on a released object")
     strText_ws = wxString(strText)
     _result = try
         KwxFFI.wxTreebook_SetPageText(obj.ptr, Cint(nPage), strText_ws.ptr) != 0
@@ -145,6 +169,7 @@ function set_page_text(obj::wxTreebook, nPage::Integer, strText::AbstractString)
 end
 
 function set_selection(obj::wxTreebook, nPage::Integer)
+    obj.ptr == C_NULL && error("set_selection called on a released object")
     return Int(KwxFFI.wxTreebook_SetSelection(obj.ptr, Cint(nPage)))
 end
 

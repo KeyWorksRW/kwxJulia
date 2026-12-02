@@ -4,30 +4,38 @@ function wxSimpleHtmlListBox(parent::Union{wxWindow, Nothing}, id::Integer, x::I
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxSimpleHtmlListBox_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxSimpleHtmlListBox")
-    obj = wxSimpleHtmlListBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSimpleHtmlListBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function clear!(obj::wxSimpleHtmlListBox)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxSimpleHtmlListBox_Clear(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSimpleHtmlListBox, index::Integer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSimpleHtmlListBox_Delete(obj.ptr, Cint(index))
     nothing
 end
 
+end
+
 function get_count(obj::wxSimpleHtmlListBox)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxSimpleHtmlListBox_GetCount(obj.ptr))
 end
 
 function get_string(obj::wxSimpleHtmlListBox, index::Integer)
+    obj.ptr == C_NULL && error("get_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSimpleHtmlListBox_GetString(obj.ptr, Cint(index)))
 end
 
 function set_string!(obj::wxSimpleHtmlListBox, index::Integer, str::AbstractString)
+    obj.ptr == C_NULL && error("set_string! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxSimpleHtmlListBox_SetString(obj.ptr, Cint(index), str_ws.ptr)
@@ -38,15 +46,18 @@ function set_string!(obj::wxSimpleHtmlListBox, index::Integer, str::AbstractStri
 end
 
 function get_selection(obj::wxSimpleHtmlListBox)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxSimpleHtmlListBox_GetSelection(obj.ptr))
 end
 
 function set_selection!(obj::wxSimpleHtmlListBox, index::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxSimpleHtmlListBox_SetSelection(obj.ptr, Cint(index))
     nothing
 end
 
 function append(obj::wxSimpleHtmlListBox, item::AbstractString)
+    obj.ptr == C_NULL && error("append called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxSimpleHtmlListBox_Append(obj.ptr, item_ws.ptr))
@@ -57,6 +68,7 @@ function append(obj::wxSimpleHtmlListBox, item::AbstractString)
 end
 
 function append_data(obj::wxSimpleHtmlListBox, item::AbstractString, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_data called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxSimpleHtmlListBox_AppendData(obj.ptr, item_ws.ptr, data))
@@ -67,6 +79,7 @@ function append_data(obj::wxSimpleHtmlListBox, item::AbstractString, data::Ptr{C
 end
 
 function insert(obj::wxSimpleHtmlListBox, item::AbstractString, pos::Integer)
+    obj.ptr == C_NULL && error("insert called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxSimpleHtmlListBox_Insert(obj.ptr, item_ws.ptr, Cint(pos)))
@@ -77,6 +90,7 @@ function insert(obj::wxSimpleHtmlListBox, item::AbstractString, pos::Integer)
 end
 
 function insert_data(obj::wxSimpleHtmlListBox, item::AbstractString, pos::Integer, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("insert_data called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxSimpleHtmlListBox_InsertData(obj.ptr, item_ws.ptr, Cint(pos), data))
@@ -87,6 +101,7 @@ function insert_data(obj::wxSimpleHtmlListBox, item::AbstractString, pos::Intege
 end
 
 function find_string(obj::wxSimpleHtmlListBox, str::AbstractString, caseSensitive::Bool)
+    obj.ptr == C_NULL && error("find_string called on a released object")
     str_ws = wxString(str)
     _result = try
         Int(KwxFFI.wxSimpleHtmlListBox_FindString(obj.ptr, str_ws.ptr, Cint(caseSensitive)))
@@ -97,23 +112,28 @@ function find_string(obj::wxSimpleHtmlListBox, str::AbstractString, caseSensitiv
 end
 
 function get_client_data(obj::wxSimpleHtmlListBox, index::Integer)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return KwxFFI.wxSimpleHtmlListBox_GetClientData(obj.ptr, Cint(index))
 end
 
 function set_client_data!(obj::wxSimpleHtmlListBox, index::Integer, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_client_data! called on a released object")
     KwxFFI.wxSimpleHtmlListBox_SetClientData(obj.ptr, Cint(index), data)
     nothing
 end
 
 function is_empty(obj::wxSimpleHtmlListBox)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxSimpleHtmlListBox_IsEmpty(obj.ptr) != 0
 end
 
 function get_item_count(obj::wxSimpleHtmlListBox)
+    obj.ptr == C_NULL && error("get_item_count called on a released object")
     return KwxFFI.wxSimpleHtmlListBox_GetItemCount(obj.ptr)
 end
 
 function get_strings(obj::wxSimpleHtmlListBox)
+    obj.ptr == C_NULL && error("get_strings called on a released object")
     return _wx_wrap(wxArrayString, KwxFFI.wxSimpleHtmlListBox_GetStrings(obj.ptr); owned = true)
 end
 

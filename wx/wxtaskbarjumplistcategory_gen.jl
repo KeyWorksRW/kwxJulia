@@ -9,47 +9,58 @@ function wxTaskBarJumpListCategory(parent::Union{wxTaskBarJumpList, Nothing}, ti
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxTaskBarJumpListCategory")
-    obj = wxTaskBarJumpListCategory(ptr)
+    obj = _wx_attach_finalizer(wxTaskBarJumpListCategory(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTaskBarJumpListCategory)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTaskBarJumpListCategory_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function append(obj::wxTaskBarJumpListCategory, item::Union{wxTaskBarJumpListItem, Nothing})
+    obj.ptr == C_NULL && error("append called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxTaskBarJumpListItem, KwxFFI.wxTaskBarJumpListCategory_Append(obj.ptr, item_ptr))
 end
 
 function delete_by_item!(obj::wxTaskBarJumpListCategory, item::Union{wxTaskBarJumpListItem, Nothing})
+    obj.ptr == C_NULL && error("delete_by_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTaskBarJumpListCategory_DeleteByItem(obj.ptr, item_ptr)
     nothing
 end
 
 function remove(obj::wxTaskBarJumpListCategory, item::Union{wxTaskBarJumpListItem, Nothing})
+    obj.ptr == C_NULL && error("remove called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxTaskBarJumpListItem, KwxFFI.wxTaskBarJumpListCategory_Remove(obj.ptr, item_ptr))
 end
 
 function find_item_by_position(obj::wxTaskBarJumpListCategory, pos::Integer)
+    obj.ptr == C_NULL && error("find_item_by_position called on a released object")
     return _wx_wrap(wxTaskBarJumpListItem, KwxFFI.wxTaskBarJumpListCategory_FindItemByPosition(obj.ptr, Csize_t(pos)))
 end
 
 function insert(obj::wxTaskBarJumpListCategory, pos::Integer, item::Union{wxTaskBarJumpListItem, Nothing})
+    obj.ptr == C_NULL && error("insert called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxTaskBarJumpListItem, KwxFFI.wxTaskBarJumpListCategory_Insert(obj.ptr, Csize_t(pos), item_ptr))
 end
 
 function prepend(obj::wxTaskBarJumpListCategory, item::Union{wxTaskBarJumpListItem, Nothing})
+    obj.ptr == C_NULL && error("prepend called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxTaskBarJumpListItem, KwxFFI.wxTaskBarJumpListCategory_Prepend(obj.ptr, item_ptr))
 end
 
 function set_title!(obj::wxTaskBarJumpListCategory, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxTaskBarJumpListCategory_SetTitle(obj.ptr, title_ws.ptr)
@@ -60,10 +71,12 @@ function set_title!(obj::wxTaskBarJumpListCategory, title::AbstractString)
 end
 
 function get_title(obj::wxTaskBarJumpListCategory)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTaskBarJumpListCategory_GetTitle(obj.ptr))
 end
 
 function get_items(obj::wxTaskBarJumpListCategory)
+    obj.ptr == C_NULL && error("get_items called on a released object")
     return KwxFFI.wxTaskBarJumpListCategory_GetItems(obj.ptr)
 end
 

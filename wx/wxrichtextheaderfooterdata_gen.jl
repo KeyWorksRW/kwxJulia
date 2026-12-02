@@ -3,17 +3,22 @@
 function wxRichTextHeaderFooterData()
     ptr = KwxFFI.wxRichTextHeaderFooterData_Create()
     ptr == C_NULL && error("Failed to create wxRichTextHeaderFooterData")
-    obj = wxRichTextHeaderFooterData(ptr)
+    obj = _wx_attach_finalizer(wxRichTextHeaderFooterData(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextHeaderFooterData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextHeaderFooterData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_header_text!(obj::wxRichTextHeaderFooterData, text::AbstractString, page::Integer, location::Integer)
+    obj.ptr == C_NULL && error("set_header_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxRichTextHeaderFooterData_SetHeaderText(obj.ptr, text_ws.ptr, Cint(page), Cint(location))
@@ -24,10 +29,12 @@ function set_header_text!(obj::wxRichTextHeaderFooterData, text::AbstractString,
 end
 
 function get_header_text(obj::wxRichTextHeaderFooterData, page::Integer, location::Integer)
+    obj.ptr == C_NULL && error("get_header_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextHeaderFooterData_GetHeaderText(obj.ptr, Cint(page), Cint(location)))
 end
 
 function set_footer_text!(obj::wxRichTextHeaderFooterData, text::AbstractString, page::Integer, location::Integer)
+    obj.ptr == C_NULL && error("set_footer_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxRichTextHeaderFooterData_SetFooterText(obj.ptr, text_ws.ptr, Cint(page), Cint(location))
@@ -38,10 +45,12 @@ function set_footer_text!(obj::wxRichTextHeaderFooterData, text::AbstractString,
 end
 
 function get_footer_text(obj::wxRichTextHeaderFooterData, page::Integer, location::Integer)
+    obj.ptr == C_NULL && error("get_footer_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextHeaderFooterData_GetFooterText(obj.ptr, Cint(page), Cint(location)))
 end
 
 function set_text!(obj::wxRichTextHeaderFooterData, text::AbstractString, headerFooter::Integer, page::Integer, location::Integer)
+    obj.ptr == C_NULL && error("set_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxRichTextHeaderFooterData_SetText(obj.ptr, text_ws.ptr, Cint(headerFooter), Cint(page), Cint(location))
@@ -52,55 +61,66 @@ function set_text!(obj::wxRichTextHeaderFooterData, text::AbstractString, header
 end
 
 function get_text(obj::wxRichTextHeaderFooterData, headerFooter::Integer, page::Integer, location::Integer)
+    obj.ptr == C_NULL && error("get_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextHeaderFooterData_GetText(obj.ptr, Cint(headerFooter), Cint(page), Cint(location)))
 end
 
 function set_margins!(obj::wxRichTextHeaderFooterData, headerMargin::Integer, footerMargin::Integer)
+    obj.ptr == C_NULL && error("set_margins! called on a released object")
     KwxFFI.wxRichTextHeaderFooterData_SetMargins(obj.ptr, Cint(headerMargin), Cint(footerMargin))
     nothing
 end
 
 function get_header_margin(obj::wxRichTextHeaderFooterData)
+    obj.ptr == C_NULL && error("get_header_margin called on a released object")
     return Int(KwxFFI.wxRichTextHeaderFooterData_GetHeaderMargin(obj.ptr))
 end
 
 function get_footer_margin(obj::wxRichTextHeaderFooterData)
+    obj.ptr == C_NULL && error("get_footer_margin called on a released object")
     return Int(KwxFFI.wxRichTextHeaderFooterData_GetFooterMargin(obj.ptr))
 end
 
 function set_show_on_first_page!(obj::wxRichTextHeaderFooterData, showOnFirstPage::Bool)
+    obj.ptr == C_NULL && error("set_show_on_first_page! called on a released object")
     KwxFFI.wxRichTextHeaderFooterData_SetShowOnFirstPage(obj.ptr, Cint(showOnFirstPage))
     nothing
 end
 
 function get_show_on_first_page(obj::wxRichTextHeaderFooterData)
+    obj.ptr == C_NULL && error("get_show_on_first_page called on a released object")
     return KwxFFI.wxRichTextHeaderFooterData_GetShowOnFirstPage(obj.ptr) != 0
 end
 
 function clear!(obj::wxRichTextHeaderFooterData)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxRichTextHeaderFooterData_Clear(obj.ptr)
     nothing
 end
 
 function set_font!(obj::wxRichTextHeaderFooterData, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxRichTextHeaderFooterData_SetFont(obj.ptr, font_ptr)
     nothing
 end
 
 function get_font!(obj::wxRichTextHeaderFooterData, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxRichTextHeaderFooterData_GetFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_text_colour!(obj::wxRichTextHeaderFooterData, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichTextHeaderFooterData_SetTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function get_text_colour!(obj::wxRichTextHeaderFooterData, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichTextHeaderFooterData_GetTextColour(obj.ptr, colour_ptr)
     nothing

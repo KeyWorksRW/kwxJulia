@@ -3,7 +3,7 @@
 function wxThread(pObject::Ptr{Cvoid}, entryFunc::Ptr{Cvoid}, flags::Integer)
     ptr = KwxFFI.wxThread_Create(pObject, entryFunc, Cint(flags))
     ptr == C_NULL && error("Failed to create wxThread")
-    obj = wxThread(ptr)
+    obj = _wx_attach_finalizer(wxThread(ptr), true)
     return obj
 end
 
@@ -20,6 +20,7 @@ function wxThread_GetMainId()
 end
 
 function is_paused(obj::wxThread)
+    obj.ptr == C_NULL && error("is_paused called on a released object")
     return KwxFFI.wxThread_IsPaused(obj.ptr) != 0
 end
 
@@ -28,80 +29,113 @@ function wxThread_Sleep(milliseconds::Integer)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxThread)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxThread_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function start(obj::wxThread)
+    obj.ptr == C_NULL && error("start called on a released object")
     return Int(KwxFFI.wxThread_Start(obj.ptr))
 end
 
+if isdefined(Base, :run)
 function Base.run(obj::wxThread)
+    obj.ptr == C_NULL && error("Base.run called on a released object")
     return Int(KwxFFI.wxThread_Run(obj.ptr))
 end
 
+end
+
+if isdefined(Base, :wait)
 function Base.wait(obj::wxThread)
+    obj.ptr == C_NULL && error("Base.wait called on a released object")
     return KwxFFI.wxThread_Wait(obj.ptr)
 end
 
+end
+
+if isdefined(Base, :pause)
 function Base.pause(obj::wxThread)
+    obj.ptr == C_NULL && error("Base.pause called on a released object")
     return Int(KwxFFI.wxThread_Pause(obj.ptr))
 end
 
+end
+
 function resume(obj::wxThread)
+    obj.ptr == C_NULL && error("resume called on a released object")
     return Int(KwxFFI.wxThread_Resume(obj.ptr))
 end
 
 function is_alive(obj::wxThread)
+    obj.ptr == C_NULL && error("is_alive called on a released object")
     return KwxFFI.wxThread_IsAlive(obj.ptr) != 0
 end
 
 function is_running(obj::wxThread)
+    obj.ptr == C_NULL && error("is_running called on a released object")
     return KwxFFI.wxThread_IsRunning(obj.ptr) != 0
 end
 
 function test_destroy(obj::wxThread)
+    obj.ptr == C_NULL && error("test_destroy called on a released object")
     return KwxFFI.wxThread_TestDestroy(obj.ptr) != 0
 end
 
 function get_id(obj::wxThread)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return KwxFFI.wxThread_GetId(obj.ptr)
 end
 
 function set_priority!(obj::wxThread, priority::Integer)
+    obj.ptr == C_NULL && error("set_priority! called on a released object")
     KwxFFI.wxThread_SetPriority(obj.ptr, Cint(priority))
     nothing
 end
 
 function get_priority(obj::wxThread)
+    obj.ptr == C_NULL && error("get_priority called on a released object")
     return Int(KwxFFI.wxThread_GetPriority(obj.ptr))
 end
 
 function set_on_test_destroy!(obj::wxThread, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_test_destroy! called on a released object")
     KwxFFI.wxThread_SetOnTestDestroy(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_exit!(obj::wxThread, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_exit! called on a released object")
     KwxFFI.wxThread_SetOnExit(obj.ptr, pFunction)
     nothing
 end
 
 function get_kind(obj::wxThread)
+    obj.ptr == C_NULL && error("get_kind called on a released object")
     return Int(KwxFFI.wxThread_GetKind(obj.ptr))
 end
 
 function is_detached(obj::wxThread)
+    obj.ptr == C_NULL && error("is_detached called on a released object")
     return KwxFFI.wxThread_IsDetached(obj.ptr) != 0
 end
 
-function kill(obj::wxThread)
+if isdefined(Base, :kill)
+function Base.kill(obj::wxThread)
+    obj.ptr == C_NULL && error("Base.kill called on a released object")
     return Int(KwxFFI.wxThread_Kill(obj.ptr))
 end
 
+end
+
 function msw_get_handle(obj::wxThread)
+    obj.ptr == C_NULL && error("msw_get_handle called on a released object")
     return KwxFFI.wxThread_MSWGetHandle(obj.ptr)
 end
 

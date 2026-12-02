@@ -3,18 +3,19 @@
 function wxDataViewTextRenderer()
     ptr = KwxFFI.wxDataViewTextRenderer_CreateDefault()
     ptr == C_NULL && error("Failed to create wxDataViewTextRenderer")
-    obj = wxDataViewTextRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewTextRenderer(ptr), true)
     return obj
 end
 
 function wxDataViewTextRenderer(variantType::AbstractString, mode::Integer, align::Integer)
     ptr = GC.@preserve variantType KwxFFI.wxDataViewTextRenderer_Create(Base.unsafe_convert(Cstring, variantType), Cint(mode), Cint(align))
     ptr == C_NULL && error("Failed to create wxDataViewTextRenderer")
-    obj = wxDataViewTextRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewTextRenderer(ptr), true)
     return obj
 end
 
 function enable_markup!(obj::wxDataViewTextRenderer, enable::Bool)
+    obj.ptr == C_NULL && error("enable_markup! called on a released object")
     KwxFFI.wxDataViewTextRenderer_EnableMarkup(obj.ptr, Cint(enable))
     nothing
 end

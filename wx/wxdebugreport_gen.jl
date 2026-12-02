@@ -3,30 +3,38 @@
 function wxDebugReport()
     ptr = KwxFFI.wxDebugReport_Create()
     ptr == C_NULL && error("Failed to create wxDebugReport")
-    obj = wxDebugReport(ptr)
+    obj = _wx_attach_finalizer(wxDebugReport(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDebugReport_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_directory(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("get_directory called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDebugReport_GetDirectory(obj.ptr))
 end
 
 function is_ok(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxDebugReport_IsOk(obj.ptr) != 0
 end
 
 function reset!(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("reset! called on a released object")
     KwxFFI.wxDebugReport_Reset(obj.ptr)
     nothing
 end
 
 function add_file!(obj::wxDebugReportBase, filename::AbstractString, description::AbstractString)
+    obj.ptr == C_NULL && error("add_file! called on a released object")
     filename_ws = wxString(filename)
     description_ws = wxString(description)
     try
@@ -39,6 +47,7 @@ function add_file!(obj::wxDebugReportBase, filename::AbstractString, description
 end
 
 function add_text(obj::wxDebugReportBase, filename::AbstractString, text::AbstractString, description::AbstractString)
+    obj.ptr == C_NULL && error("add_text called on a released object")
     filename_ws = wxString(filename)
     text_ws = wxString(text)
     description_ws = wxString(description)
@@ -53,55 +62,68 @@ function add_text(obj::wxDebugReportBase, filename::AbstractString, text::Abstra
 end
 
 function add_context(obj::wxDebugReportBase, ctx::Integer)
+    obj.ptr == C_NULL && error("add_context called on a released object")
     return KwxFFI.wxDebugReport_AddContext(obj.ptr, Cint(ctx)) != 0
 end
 
 function add_current_context(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("add_current_context called on a released object")
     return KwxFFI.wxDebugReport_AddCurrentContext(obj.ptr) != 0
 end
 
 function add_exception_context(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("add_exception_context called on a released object")
     return KwxFFI.wxDebugReport_AddExceptionContext(obj.ptr) != 0
 end
 
 function add_dump(obj::wxDebugReportBase, ctx::Integer)
+    obj.ptr == C_NULL && error("add_dump called on a released object")
     return KwxFFI.wxDebugReport_AddDump(obj.ptr, Cint(ctx)) != 0
 end
 
 function add_current_dump(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("add_current_dump called on a released object")
     return KwxFFI.wxDebugReport_AddCurrentDump(obj.ptr) != 0
 end
 
 function add_exception_dump(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("add_exception_dump called on a released object")
     return KwxFFI.wxDebugReport_AddExceptionDump(obj.ptr) != 0
 end
 
 function add_all!(obj::wxDebugReportBase, context::Integer)
+    obj.ptr == C_NULL && error("add_all! called on a released object")
     KwxFFI.wxDebugReport_AddAll(obj.ptr, Cint(context))
     nothing
 end
 
 function process(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("process called on a released object")
     return KwxFFI.wxDebugReport_Process(obj.ptr) != 0
 end
 
 function get_report_name(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("get_report_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDebugReport_GetReportName(obj.ptr))
 end
 
 function get_files_count(obj::wxDebugReportBase)
+    obj.ptr == C_NULL && error("get_files_count called on a released object")
     return KwxFFI.wxDebugReport_GetFilesCount(obj.ptr)
 end
 
 function get_file_name(obj::wxDebugReportBase, index::Integer)
+    obj.ptr == C_NULL && error("get_file_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDebugReport_GetFileName(obj.ptr, Csize_t(index)))
 end
 
 function get_file_description(obj::wxDebugReportBase, index::Integer)
+    obj.ptr == C_NULL && error("get_file_description called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDebugReport_GetFileDescription(obj.ptr, Csize_t(index)))
 end
 
 function remove_file!(obj::wxDebugReportBase, name::AbstractString)
+    obj.ptr == C_NULL && error("remove_file! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxDebugReport_RemoveFile(obj.ptr, name_ws.ptr)

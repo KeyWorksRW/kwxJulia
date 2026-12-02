@@ -3,15 +3,17 @@
 function wxFileDialogChoice_Create(impl::Ptr{Cvoid})
     ptr = KwxFFI.wxFileDialogChoice_Create(impl)
     ptr == C_NULL && error("Failed to create wxFileDialogChoice")
-    obj = wxFileDialogChoice(ptr)
+    obj = _wx_attach_finalizer(wxFileDialogChoice(ptr), true)
     return obj
 end
 
 function get_selection(obj::wxFileDialogChoice)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxFileDialogChoice_GetSelection(obj.ptr))
 end
 
 function set_selection!(obj::wxFileDialogChoice, n::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxFileDialogChoice_SetSelection(obj.ptr, Cint(n))
     nothing
 end

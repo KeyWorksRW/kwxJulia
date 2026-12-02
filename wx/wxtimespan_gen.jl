@@ -3,59 +3,64 @@
 function wxTimeSpan(hours::Integer, minutes::Integer)
     ptr = KwxFFI.wxTimeSpan_Create(Cint(hours), Cint(minutes))
     ptr == C_NULL && error("Failed to create wxTimeSpan")
-    obj = wxTimeSpan(ptr)
+    obj = _wx_attach_finalizer(wxTimeSpan(ptr), true)
     return obj
 end
 
 function wxTimeSpan(hours::Integer)
     ptr = KwxFFI.wxTimeSpan_CreateFromHours(Cint(hours))
     ptr == C_NULL && error("Failed to create wxTimeSpan")
-    obj = wxTimeSpan(ptr)
+    obj = _wx_attach_finalizer(wxTimeSpan(ptr), true)
     return obj
 end
 
 function wxTimeSpan_CreateFromMinutes(minutes::Integer)
     ptr = KwxFFI.wxTimeSpan_CreateFromMinutes(Cint(minutes))
     ptr == C_NULL && error("Failed to create wxTimeSpan")
-    obj = wxTimeSpan(ptr)
+    obj = _wx_attach_finalizer(wxTimeSpan(ptr), true)
     return obj
 end
 
 function wxTimeSpan_CreateFromSeconds(seconds::Integer)
     ptr = KwxFFI.wxTimeSpan_CreateFromSeconds(Cint(seconds))
     ptr == C_NULL && error("Failed to create wxTimeSpan")
-    obj = wxTimeSpan(ptr)
+    obj = _wx_attach_finalizer(wxTimeSpan(ptr), true)
     return obj
 end
 
 function wxTimeSpan_CreateFromMilliseconds(milliseconds::Integer)
     ptr = KwxFFI.wxTimeSpan_CreateFromMilliseconds(Cint(milliseconds))
     ptr == C_NULL && error("Failed to create wxTimeSpan")
-    obj = wxTimeSpan(ptr)
+    obj = _wx_attach_finalizer(wxTimeSpan(ptr), true)
     return obj
 end
 
 function wxTimeSpan_CreateFromDays(days::Integer)
     ptr = KwxFFI.wxTimeSpan_CreateFromDays(Cint(days))
     ptr == C_NULL && error("Failed to create wxTimeSpan")
-    obj = wxTimeSpan(ptr)
+    obj = _wx_attach_finalizer(wxTimeSpan(ptr), true)
     return obj
 end
 
 function wxTimeSpan_CreateFromWeeks(weeks::Integer)
     ptr = KwxFFI.wxTimeSpan_CreateFromWeeks(Cint(weeks))
     ptr == C_NULL && error("Failed to create wxTimeSpan")
-    obj = wxTimeSpan(ptr)
+    obj = _wx_attach_finalizer(wxTimeSpan(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTimeSpan_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add!(obj::wxTimeSpan, diff::Union{wxTimeSpan, Nothing}, ref::Union{wxTimeSpan, Nothing})
+    obj.ptr == C_NULL && error("add! called on a released object")
     diff_ptr = isnothing(diff) ? C_NULL : diff.ptr
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxTimeSpan_Add(obj.ptr, diff_ptr, ref_ptr)
@@ -63,12 +68,14 @@ function add!(obj::wxTimeSpan, diff::Union{wxTimeSpan, Nothing}, ref::Union{wxTi
 end
 
 function add_in_place!(obj::wxTimeSpan, diff::Union{wxTimeSpan, Nothing})
+    obj.ptr == C_NULL && error("add_in_place! called on a released object")
     diff_ptr = isnothing(diff) ? C_NULL : diff.ptr
     KwxFFI.wxTimeSpan_AddInPlace(obj.ptr, diff_ptr)
     nothing
 end
 
 function subtract!(obj::wxTimeSpan, diff::Union{wxTimeSpan, Nothing}, ref::Union{wxTimeSpan, Nothing})
+    obj.ptr == C_NULL && error("subtract! called on a released object")
     diff_ptr = isnothing(diff) ? C_NULL : diff.ptr
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxTimeSpan_Subtract(obj.ptr, diff_ptr, ref_ptr)
@@ -76,95 +83,115 @@ function subtract!(obj::wxTimeSpan, diff::Union{wxTimeSpan, Nothing}, ref::Union
 end
 
 function subtract_in_place!(obj::wxTimeSpan, diff::Union{wxTimeSpan, Nothing})
+    obj.ptr == C_NULL && error("subtract_in_place! called on a released object")
     diff_ptr = isnothing(diff) ? C_NULL : diff.ptr
     KwxFFI.wxTimeSpan_SubtractInPlace(obj.ptr, diff_ptr)
     nothing
 end
 
 function multiply!(obj::wxTimeSpan, factor::Integer, ref::Union{wxTimeSpan, Nothing})
+    obj.ptr == C_NULL && error("multiply! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxTimeSpan_Multiply(obj.ptr, Cint(factor), ref_ptr)
     nothing
 end
 
 function multiply_in_place!(obj::wxTimeSpan, factor::Integer)
+    obj.ptr == C_NULL && error("multiply_in_place! called on a released object")
     KwxFFI.wxTimeSpan_MultiplyInPlace(obj.ptr, Cint(factor))
     nothing
 end
 
 function negate!(obj::wxTimeSpan, ref::Union{wxTimeSpan, Nothing})
+    obj.ptr == C_NULL && error("negate! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxTimeSpan_Negate(obj.ptr, ref_ptr)
     nothing
 end
 
 function negate_in_place!(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("negate_in_place! called on a released object")
     KwxFFI.wxTimeSpan_NegateInPlace(obj.ptr)
     nothing
 end
 
 function abs!(obj::wxTimeSpan, ref::Union{wxTimeSpan, Nothing})
+    obj.ptr == C_NULL && error("abs! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxTimeSpan_Abs(obj.ptr, ref_ptr)
     nothing
 end
 
 function is_null(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("is_null called on a released object")
     return KwxFFI.wxTimeSpan_IsNull(obj.ptr) != 0
 end
 
 function is_positive(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("is_positive called on a released object")
     return KwxFFI.wxTimeSpan_IsPositive(obj.ptr) != 0
 end
 
 function is_negative(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("is_negative called on a released object")
     return KwxFFI.wxTimeSpan_IsNegative(obj.ptr) != 0
 end
 
 function is_equal_to(obj::wxTimeSpan, other::Union{wxTimeSpan, Nothing})
+    obj.ptr == C_NULL && error("is_equal_to called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxTimeSpan_IsEqualTo(obj.ptr, other_ptr) != 0
 end
 
 function is_longer_than(obj::wxTimeSpan, other::Union{wxTimeSpan, Nothing})
+    obj.ptr == C_NULL && error("is_longer_than called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxTimeSpan_IsLongerThan(obj.ptr, other_ptr) != 0
 end
 
 function is_shorter_than(obj::wxTimeSpan, other::Union{wxTimeSpan, Nothing})
+    obj.ptr == C_NULL && error("is_shorter_than called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxTimeSpan_IsShorterThan(obj.ptr, other_ptr) != 0
 end
 
 function get_weeks(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("get_weeks called on a released object")
     return Int(KwxFFI.wxTimeSpan_GetWeeks(obj.ptr))
 end
 
 function get_days(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("get_days called on a released object")
     return Int(KwxFFI.wxTimeSpan_GetDays(obj.ptr))
 end
 
 function get_hours(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("get_hours called on a released object")
     return Int(KwxFFI.wxTimeSpan_GetHours(obj.ptr))
 end
 
 function get_minutes(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("get_minutes called on a released object")
     return Int(KwxFFI.wxTimeSpan_GetMinutes(obj.ptr))
 end
 
 function get_seconds(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("get_seconds called on a released object")
     return Int(KwxFFI.wxTimeSpan_GetSeconds(obj.ptr))
 end
 
 function get_milliseconds(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("get_milliseconds called on a released object")
     return Int(KwxFFI.wxTimeSpan_GetMilliseconds(obj.ptr))
 end
 
 function get_value(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return Int(KwxFFI.wxTimeSpan_GetValue(obj.ptr))
 end
 
 function format(obj::wxTimeSpan, format::AbstractString)
+    obj.ptr == C_NULL && error("format called on a released object")
     format_ws = wxString(format)
     _result = try
         _wx_take_wxstring(KwxFFI.wxTimeSpan_Format(obj.ptr, format_ws.ptr))
@@ -215,6 +242,7 @@ function wxTimeSpan_Weeks(weeks::Integer)
 end
 
 function neg!(obj::wxTimeSpan)
+    obj.ptr == C_NULL && error("neg! called on a released object")
     KwxFFI.wxTimeSpan_Neg(obj.ptr)
     nothing
 end

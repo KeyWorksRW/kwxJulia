@@ -4,7 +4,7 @@ function kwxPreviewControlBar(preview::Ptr{Cvoid}, buttons::Integer, parent::Uni
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxPreviewControlBar_Create(preview, Cint(buttons), parent_ptr, title, Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create kwxPreviewControlBar")
-    obj = kwxPreviewControlBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxPreviewControlBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end

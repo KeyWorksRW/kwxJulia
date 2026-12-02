@@ -10,24 +10,29 @@ function wxSingleInstanceChecker(pObject::Ptr{Cvoid}, name::AbstractString, path
         Base.delete!(path_ws)
     end
     ptr == C_NULL && error("Failed to create wxSingleInstanceChecker")
-    obj = wxSingleInstanceChecker(ptr)
+    obj = _wx_attach_finalizer(wxSingleInstanceChecker(ptr), true)
     return obj
 end
 
 function wxSingleInstanceChecker()
     ptr = KwxFFI.wxSingleInstanceChecker_CreateDefault()
     ptr == C_NULL && error("Failed to create wxSingleInstanceChecker")
-    obj = wxSingleInstanceChecker(ptr)
+    obj = _wx_attach_finalizer(wxSingleInstanceChecker(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSingleInstanceChecker)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSingleInstanceChecker_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_another_running(obj::wxSingleInstanceChecker)
+    obj.ptr == C_NULL && error("is_another_running called on a released object")
     return KwxFFI.wxSingleInstanceChecker_IsAnotherRunning(obj.ptr) != 0
 end
 

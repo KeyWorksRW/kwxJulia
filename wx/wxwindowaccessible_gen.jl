@@ -4,16 +4,18 @@ function wxWindowAccessible(win::Union{wxWindow, Nothing})
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.wxWindowAccessible_Create(win_ptr)
     ptr == C_NULL && error("Failed to create wxWindowAccessible")
-    obj = wxWindowAccessible(ptr)
+    obj = _wx_attach_finalizer(wxWindowAccessible(ptr), true)
     return obj
 end
 
 function get_location(obj::wxWindowAccessible, rect::Union{wxRect, Nothing}, elementId::Integer)
+    obj.ptr == C_NULL && error("get_location called on a released object")
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
     return Int(KwxFFI.wxWindowAccessible_GetLocation(obj.ptr, rect_ptr, Cint(elementId)))
 end
 
 function get_name(obj::wxWindowAccessible, childId::Integer, name::AbstractString)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.wxWindowAccessible_GetName(obj.ptr, Cint(childId), name_ws.ptr))
@@ -24,14 +26,17 @@ function get_name(obj::wxWindowAccessible, childId::Integer, name::AbstractStrin
 end
 
 function get_child_count(obj::wxWindowAccessible, childCount::Ref{Int32})
+    obj.ptr == C_NULL && error("get_child_count called on a released object")
     return Int(GC.@preserve childCount KwxFFI.wxWindowAccessible_GetChildCount(obj.ptr, Base.unsafe_convert(Ptr{Cint}, childCount)))
 end
 
 function do_default_action(obj::wxWindowAccessible, childId::Integer)
+    obj.ptr == C_NULL && error("do_default_action called on a released object")
     return Int(KwxFFI.wxWindowAccessible_DoDefaultAction(obj.ptr, Cint(childId)))
 end
 
 function get_default_action(obj::wxWindowAccessible, childId::Integer, actionName::AbstractString)
+    obj.ptr == C_NULL && error("get_default_action called on a released object")
     actionName_ws = wxString(actionName)
     _result = try
         Int(KwxFFI.wxWindowAccessible_GetDefaultAction(obj.ptr, Cint(childId), actionName_ws.ptr))
@@ -42,6 +47,7 @@ function get_default_action(obj::wxWindowAccessible, childId::Integer, actionNam
 end
 
 function get_description(obj::wxWindowAccessible, childId::Integer, description::AbstractString)
+    obj.ptr == C_NULL && error("get_description called on a released object")
     description_ws = wxString(description)
     _result = try
         Int(KwxFFI.wxWindowAccessible_GetDescription(obj.ptr, Cint(childId), description_ws.ptr))
@@ -52,6 +58,7 @@ function get_description(obj::wxWindowAccessible, childId::Integer, description:
 end
 
 function get_help_text(obj::wxWindowAccessible, childId::Integer, helpText::AbstractString)
+    obj.ptr == C_NULL && error("get_help_text called on a released object")
     helpText_ws = wxString(helpText)
     _result = try
         Int(KwxFFI.wxWindowAccessible_GetHelpText(obj.ptr, Cint(childId), helpText_ws.ptr))
@@ -62,6 +69,7 @@ function get_help_text(obj::wxWindowAccessible, childId::Integer, helpText::Abst
 end
 
 function get_keyboard_shortcut(obj::wxWindowAccessible, childId::Integer, shortcut::AbstractString)
+    obj.ptr == C_NULL && error("get_keyboard_shortcut called on a released object")
     shortcut_ws = wxString(shortcut)
     _result = try
         Int(KwxFFI.wxWindowAccessible_GetKeyboardShortcut(obj.ptr, Cint(childId), shortcut_ws.ptr))
@@ -72,14 +80,17 @@ function get_keyboard_shortcut(obj::wxWindowAccessible, childId::Integer, shortc
 end
 
 function get_role(obj::wxWindowAccessible, childId::Integer, role::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_role called on a released object")
     return Int(KwxFFI.wxWindowAccessible_GetRole(obj.ptr, Cint(childId), role))
 end
 
 function get_state(obj::wxWindowAccessible, childId::Integer, state::Ref{Clong})
+    obj.ptr == C_NULL && error("get_state called on a released object")
     return Int(GC.@preserve state KwxFFI.wxWindowAccessible_GetState(obj.ptr, Cint(childId), Base.unsafe_convert(Ptr{Clong}, state)))
 end
 
 function get_value(obj::wxWindowAccessible, childId::Integer, strValue::AbstractString)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     strValue_ws = wxString(strValue)
     _result = try
         Int(KwxFFI.wxWindowAccessible_GetValue(obj.ptr, Cint(childId), strValue_ws.ptr))
@@ -90,10 +101,12 @@ function get_value(obj::wxWindowAccessible, childId::Integer, strValue::Abstract
 end
 
 function select(obj::wxWindowAccessible, childId::Integer, selectFlags::Integer)
+    obj.ptr == C_NULL && error("select called on a released object")
     return Int(KwxFFI.wxWindowAccessible_Select(obj.ptr, Cint(childId), Cint(selectFlags)))
 end
 
 function get_selections(obj::wxWindowAccessible, selections::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("get_selections called on a released object")
     selections_ptr = isnothing(selections) ? C_NULL : selections.ptr
     return Int(KwxFFI.wxWindowAccessible_GetSelections(obj.ptr, selections_ptr))
 end

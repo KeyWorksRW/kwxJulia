@@ -3,17 +3,22 @@
 function wxMemoryInputStream(data::Ptr{Cvoid}, len::Integer)
     ptr = KwxFFI.wxMemoryInputStream_Create(data, Cint(len))
     ptr == C_NULL && error("Failed to create wxMemoryInputStream")
-    obj = wxMemoryInputStream(ptr)
+    obj = _wx_attach_finalizer(wxMemoryInputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMemoryInputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMemoryInputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_input_stream_buffer(obj::wxMemoryInputStream)
+    obj.ptr == C_NULL && error("get_input_stream_buffer called on a released object")
     return _wx_wrap(wxStreamBuffer, KwxFFI.wxMemoryInputStream_GetInputStreamBuffer(obj.ptr))
 end
 

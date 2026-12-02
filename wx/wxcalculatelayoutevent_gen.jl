@@ -3,24 +3,28 @@
 function wxCalculateLayoutEvent(id::Integer)
     ptr = KwxFFI.wxCalculateLayoutEvent_Create(Cint(id))
     ptr == C_NULL && error("Failed to create wxCalculateLayoutEvent")
-    obj = wxCalculateLayoutEvent(ptr)
+    obj = _wx_attach_finalizer(wxCalculateLayoutEvent(ptr), true)
     return obj
 end
 
 function get_flags(obj::wxCalculateLayoutEvent)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxCalculateLayoutEvent_GetFlags(obj.ptr))
 end
 
 function get_rect(obj::wxCalculateLayoutEvent)
+    obj.ptr == C_NULL && error("get_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxCalculateLayoutEvent_GetRect(obj.ptr); owned = true)
 end
 
 function set_flags!(obj::wxCalculateLayoutEvent, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxCalculateLayoutEvent_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_rect!(obj::wxCalculateLayoutEvent, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_rect! called on a released object")
     KwxFFI.wxCalculateLayoutEvent_SetRect(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end

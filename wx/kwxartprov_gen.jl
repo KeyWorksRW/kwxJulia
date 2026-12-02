@@ -3,39 +3,49 @@
 function kwxArtProv(pObject::Ptr{Cvoid}, callback::Ptr{Cvoid})
     ptr = KwxFFI.kwxArtProv_Create(pObject, callback)
     ptr == C_NULL && error("Failed to create kwxArtProv")
-    obj = kwxArtProv(ptr)
+    obj = _wx_attach_finalizer(kwxArtProv(ptr), true)
     return obj
 end
 
 function release!(obj::kwxArtProv)
+    obj.ptr == C_NULL && error("release! called on a released object")
     KwxFFI.kwxArtProv_Release(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :push!)
 function Base.push!(obj::kwxArtProv)
+    obj.ptr == C_NULL && error("Base.push! called on a released object")
     KwxFFI.kwxArtProv_Push(obj.ptr)
     nothing
 end
 
+end
+
 function push_back!(obj::kwxArtProv)
+    obj.ptr == C_NULL && error("push_back! called on a released object")
     KwxFFI.kwxArtProv_PushBack(obj.ptr)
     nothing
 end
 
 function set_on_create_bitmap_with_data!(obj::kwxArtProv, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_create_bitmap_with_data! called on a released object")
     KwxFFI.kwxArtProv_SetOnCreateBitmapWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function get_requested_width(obj::kwxArtProv)
+    obj.ptr == C_NULL && error("get_requested_width called on a released object")
     return Int(KwxFFI.kwxArtProv_GetRequestedWidth(obj.ptr))
 end
 
 function get_requested_height(obj::kwxArtProv)
+    obj.ptr == C_NULL && error("get_requested_height called on a released object")
     return Int(KwxFFI.kwxArtProv_GetRequestedHeight(obj.ptr))
 end
 
 function set_create_bitmap_result!(obj::kwxArtProv, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_create_bitmap_result! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.kwxArtProv_SetCreateBitmapResult(obj.ptr, bitmap_ptr)
     nothing

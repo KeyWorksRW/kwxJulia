@@ -3,11 +3,12 @@
 function wxDelegateRendererNative()
     ptr = KwxFFI.wxDelegateRendererNative_Create()
     ptr == C_NULL && error("Failed to create wxDelegateRendererNative")
-    obj = wxDelegateRendererNative(ptr)
+    obj = _wx_attach_finalizer(wxDelegateRendererNative(ptr), true)
     return obj
 end
 
 function draw_header_button(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer, sortArrow::Integer, params::Union{wxHeaderButtonParams, Nothing})
+    obj.ptr == C_NULL && error("draw_header_button called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     params_ptr = isnothing(params) ? C_NULL : params.ptr
@@ -15,6 +16,7 @@ function draw_header_button(obj::wxDelegateRendererNative, win::Union{wxWindow, 
 end
 
 function draw_header_button_contents(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer, sortArrow::Integer, params::Union{wxHeaderButtonParams, Nothing})
+    obj.ptr == C_NULL && error("draw_header_button_contents called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     params_ptr = isnothing(params) ? C_NULL : params.ptr
@@ -22,16 +24,19 @@ function draw_header_button_contents(obj::wxDelegateRendererNative, win::Union{w
 end
 
 function get_header_button_height(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("get_header_button_height called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return Int(KwxFFI.wxDelegateRendererNative_GetHeaderButtonHeight(obj.ptr, win_ptr))
 end
 
 function get_header_button_margin(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("get_header_button_margin called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return Int(KwxFFI.wxDelegateRendererNative_GetHeaderButtonMargin(obj.ptr, win_ptr))
 end
 
 function draw_tree_item_button!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_tree_item_button! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawTreeItemButton(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -39,6 +44,7 @@ function draw_tree_item_button!(obj::wxDelegateRendererNative, win::Union{wxWind
 end
 
 function draw_splitter_border!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_splitter_border! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawSplitterBorder(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -46,6 +52,7 @@ function draw_splitter_border!(obj::wxDelegateRendererNative, win::Union{wxWindo
 end
 
 function draw_splitter_sash!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, width::Integer, height::Integer, position::Integer, orient::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_splitter_sash! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawSplitterSash(obj.ptr, win_ptr, dc_ptr, Cint(width), Cint(height), Cint(position), Cint(orient), Cint(flags))
@@ -53,6 +60,7 @@ function draw_splitter_sash!(obj::wxDelegateRendererNative, win::Union{wxWindow,
 end
 
 function draw_combo_box_drop_button!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_combo_box_drop_button! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawComboBoxDropButton(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -60,6 +68,7 @@ function draw_combo_box_drop_button!(obj::wxDelegateRendererNative, win::Union{w
 end
 
 function draw_drop_arrow!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_drop_arrow! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawDropArrow(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -67,6 +76,7 @@ function draw_drop_arrow!(obj::wxDelegateRendererNative, win::Union{wxWindow, No
 end
 
 function draw_check_box!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_check_box! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawCheckBox(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -74,6 +84,7 @@ function draw_check_box!(obj::wxDelegateRendererNative, win::Union{wxWindow, Not
 end
 
 function draw_check_mark!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_check_mark! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawCheckMark(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -81,21 +92,25 @@ function draw_check_mark!(obj::wxDelegateRendererNative, win::Union{wxWindow, No
 end
 
 function get_check_box_size(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("get_check_box_size called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return _wx_wrap(wxSize, KwxFFI.wxDelegateRendererNative_GetCheckBoxSize(obj.ptr, win_ptr, Cint(flags)); owned = true)
 end
 
 function get_check_mark_size(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("get_check_mark_size called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return _wx_wrap(wxSize, KwxFFI.wxDelegateRendererNative_GetCheckMarkSize(obj.ptr, win_ptr); owned = true)
 end
 
 function get_expander_size(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("get_expander_size called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return _wx_wrap(wxSize, KwxFFI.wxDelegateRendererNative_GetExpanderSize(obj.ptr, win_ptr); owned = true)
 end
 
 function draw_push_button!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_push_button! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawPushButton(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -103,6 +118,7 @@ function draw_push_button!(obj::wxDelegateRendererNative, win::Union{wxWindow, N
 end
 
 function draw_collapse_button!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_collapse_button! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawCollapseButton(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -110,11 +126,13 @@ function draw_collapse_button!(obj::wxDelegateRendererNative, win::Union{wxWindo
 end
 
 function get_collapse_button_size(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_collapse_button_size called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return _wx_wrap(wxSize, KwxFFI.wxDelegateRendererNative_GetCollapseButtonSize(obj.ptr, win_ptr, dc); owned = true)
 end
 
 function draw_item_selection_rect!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_item_selection_rect! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawItemSelectionRect(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -122,6 +140,7 @@ function draw_item_selection_rect!(obj::wxDelegateRendererNative, win::Union{wxW
 end
 
 function draw_focus_rect!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_focus_rect! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawFocusRect(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -129,6 +148,7 @@ function draw_focus_rect!(obj::wxDelegateRendererNative, win::Union{wxWindow, No
 end
 
 function draw_choice!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_choice! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawChoice(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -136,6 +156,7 @@ function draw_choice!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothin
 end
 
 function draw_combo_box!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_combo_box! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawComboBox(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -143,6 +164,7 @@ function draw_combo_box!(obj::wxDelegateRendererNative, win::Union{wxWindow, Not
 end
 
 function draw_text_ctrl!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_text_ctrl! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawTextCtrl(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -150,6 +172,7 @@ function draw_text_ctrl!(obj::wxDelegateRendererNative, win::Union{wxWindow, Not
 end
 
 function draw_radio_bitmap!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_radio_bitmap! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawRadioBitmap(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags))
@@ -157,6 +180,7 @@ function draw_radio_bitmap!(obj::wxDelegateRendererNative, win::Union{wxWindow, 
 end
 
 function draw_title_bar_bitmap!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, button::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_title_bar_bitmap! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawTitleBarBitmap(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(button), Cint(flags))
@@ -164,6 +188,7 @@ function draw_title_bar_bitmap!(obj::wxDelegateRendererNative, win::Union{wxWind
 end
 
 function draw_gauge!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, value::Integer, max::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("draw_gauge! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxDelegateRendererNative_DrawGauge(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(value), Cint(max), Cint(flags))
@@ -171,6 +196,7 @@ function draw_gauge!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing
 end
 
 function draw_item_text!(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, text::AbstractString, left::Integer, top::Integer, width::Integer, height::Integer, align::Integer, flags::Integer, ellipsizeMode::Integer)
+    obj.ptr == C_NULL && error("draw_item_text! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     text_ws = wxString(text)
@@ -183,11 +209,13 @@ function draw_item_text!(obj::wxDelegateRendererNative, win::Union{wxWindow, Not
 end
 
 function get_splitter_params(obj::wxDelegateRendererNative, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("get_splitter_params called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return KwxFFI.wxDelegateRendererNative_GetSplitterParams(obj.ptr, win_ptr)
 end
 
 function get_version(obj::wxDelegateRendererNative)
+    obj.ptr == C_NULL && error("get_version called on a released object")
     return _wx_wrap(wxRendererVersion, KwxFFI.wxDelegateRendererNative_GetVersion(obj.ptr); owned = true)
 end
 

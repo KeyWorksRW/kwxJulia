@@ -4,53 +4,65 @@ function kwxPopupTransientWindow(pObject::Ptr{Cvoid}, parent::Union{wxWindow, No
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxPopupTransientWindow_Create(pObject, parent_ptr, Cint(style))
     ptr == C_NULL && error("Failed to create kwxPopupTransientWindow")
-    obj = kwxPopupTransientWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxPopupTransientWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxPopupTransientWindow)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxPopupTransientWindow_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_popup!(obj::kwxPopupTransientWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_popup! called on a released object")
     KwxFFI.kwxPopupTransientWindow_SetOnPopup(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_show!(obj::kwxPopupTransientWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_show! called on a released object")
     KwxFFI.kwxPopupTransientWindow_SetOnShow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_process_left_down!(obj::kwxPopupTransientWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_process_left_down! called on a released object")
     KwxFFI.kwxPopupTransientWindow_SetOnProcessLeftDown(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_dismiss!(obj::kwxPopupTransientWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_dismiss! called on a released object")
     KwxFFI.kwxPopupTransientWindow_SetOnOnDismiss(obj.ptr, pFunction)
     nothing
 end
 
 function call_base_popup!(obj::kwxPopupTransientWindow, focus::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("call_base_popup! called on a released object")
     focus_ptr = isnothing(focus) ? C_NULL : focus.ptr
     KwxFFI.kwxPopupTransientWindow_CallBasePopup(obj.ptr, focus_ptr)
     nothing
 end
 
 function call_base_show(obj::kwxPopupTransientWindow, show::Bool)
+    obj.ptr == C_NULL && error("call_base_show called on a released object")
     return KwxFFI.kwxPopupTransientWindow_CallBaseShow(obj.ptr, Cint(show)) != 0
 end
 
 function call_base_process_left_down(obj::kwxPopupTransientWindow, event::Union{wxMouseEvent, Nothing})
+    obj.ptr == C_NULL && error("call_base_process_left_down called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return KwxFFI.kwxPopupTransientWindow_CallBaseProcessLeftDown(obj.ptr, event_ptr) != 0
 end
 
 function call_base_on_dismiss!(obj::kwxPopupTransientWindow)
+    obj.ptr == C_NULL && error("call_base_on_dismiss! called on a released object")
     KwxFFI.kwxPopupTransientWindow_CallBaseOnDismiss(obj.ptr)
     nothing
 end

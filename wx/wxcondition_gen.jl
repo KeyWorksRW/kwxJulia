@@ -3,40 +3,53 @@
 function wxCondition_Create(mutex::Ptr{Cvoid})
     ptr = KwxFFI.wxCondition_Create(mutex)
     ptr == C_NULL && error("Failed to create wxCondition")
-    obj = wxCondition(ptr)
+    obj = _wx_attach_finalizer(wxCondition(ptr), true)
     return obj
 end
 
 function is_ok(obj::wxCondition)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxCondition_IsOk(obj.ptr) != 0
 end
 
 function wait_timeout(obj::wxCondition, milliseconds::Integer)
+    obj.ptr == C_NULL && error("wait_timeout called on a released object")
     return Int(KwxFFI.wxCondition_WaitTimeout(obj.ptr, Cint(milliseconds)))
 end
 
+if isdefined(Base, :broadcast!)
 function Base.broadcast!(obj::wxCondition)
+    obj.ptr == C_NULL && error("Base.broadcast! called on a released object")
     KwxFFI.wxCondition_Broadcast(obj.ptr)
     nothing
 end
 
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCondition)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCondition_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function signal!(obj::wxCondition)
+    obj.ptr == C_NULL && error("signal! called on a released object")
     KwxFFI.wxCondition_Signal(obj.ptr)
     nothing
 end
 
 function wait!(obj::wxCondition)
+    obj.ptr == C_NULL && error("wait! called on a released object")
     KwxFFI.wxCondition_Wait(obj.ptr)
     nothing
 end
 
 function wait_for(obj::wxCondition, sec::Integer, nsec::Integer)
+    obj.ptr == C_NULL && error("wait_for called on a released object")
     return Int(KwxFFI.wxCondition_WaitFor(obj.ptr, Cint(sec), Cint(nsec)))
 end
 

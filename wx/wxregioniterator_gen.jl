@@ -3,7 +3,7 @@
 function wxRegionIterator()
     ptr = KwxFFI.wxRegionIterator_Create()
     ptr == C_NULL && error("Failed to create wxRegionIterator")
-    obj = wxRegionIterator(ptr)
+    obj = _wx_attach_finalizer(wxRegionIterator(ptr), true)
     return obj
 end
 
@@ -11,61 +11,76 @@ function wxRegionIterator(region::Union{wxRegion, Nothing})
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     ptr = KwxFFI.wxRegionIterator_CreateFromRegion(region_ptr)
     ptr == C_NULL && error("Failed to create wxRegionIterator")
-    obj = wxRegionIterator(ptr)
+    obj = _wx_attach_finalizer(wxRegionIterator(ptr), true)
     return obj
 end
 
 function get_rect(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("get_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxRegionIterator_GetRect(obj.ptr); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRegionIterator_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_height(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxRegionIterator_GetHeight(obj.ptr))
 end
 
 function get_width(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxRegionIterator_GetWidth(obj.ptr))
 end
 
 function get_x(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("get_x called on a released object")
     return Int(KwxFFI.wxRegionIterator_GetX(obj.ptr))
 end
 
 function get_y(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("get_y called on a released object")
     return Int(KwxFFI.wxRegionIterator_GetY(obj.ptr))
 end
 
 function have_rects(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("have_rects called on a released object")
     return KwxFFI.wxRegionIterator_HaveRects(obj.ptr) != 0
 end
 
 function next!(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("next! called on a released object")
     KwxFFI.wxRegionIterator_Next(obj.ptr)
     nothing
 end
 
 function reset!(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("reset! called on a released object")
     KwxFFI.wxRegionIterator_Reset(obj.ptr)
     nothing
 end
 
 function reset_to_region!(obj::wxRegionIterator, region::Union{wxRegion, Nothing})
+    obj.ptr == C_NULL && error("reset_to_region! called on a released object")
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     KwxFFI.wxRegionIterator_ResetToRegion(obj.ptr, region_ptr)
     nothing
 end
 
 function get_w(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("get_w called on a released object")
     return Int(KwxFFI.wxRegionIterator_GetW(obj.ptr))
 end
 
 function get_h(obj::wxRegionIterator)
+    obj.ptr == C_NULL && error("get_h called on a released object")
     return Int(KwxFFI.wxRegionIterator_GetH(obj.ptr))
 end
 

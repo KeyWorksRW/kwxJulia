@@ -3,28 +3,28 @@
 function wxBitmapBundle(data::Ptr{Cvoid}, size::Integer, bitmap_type::Integer)
     ptr = KwxFFI.wxBitmapBundle_CreateFromData(data, Csize_t(size), Cint(bitmap_type))
     ptr == C_NULL && error("Failed to create wxBitmapBundle")
-    obj = wxBitmapBundle(ptr)
+    obj = _wx_attach_finalizer(wxBitmapBundle(ptr), true)
     return obj
 end
 
 function wxBitmapBundle()
     ptr = KwxFFI.wxBitmapBundle_CreateDefault()
     ptr == C_NULL && error("Failed to create wxBitmapBundle")
-    obj = wxBitmapBundle(ptr)
+    obj = _wx_attach_finalizer(wxBitmapBundle(ptr), true)
     return obj
 end
 
 function wxBitmapBundle_CreateFromBase64(base64::Ptr{Cvoid}, len::Integer, bitmap_type::Integer)
     ptr = KwxFFI.wxBitmapBundle_CreateFromBase64(base64, Csize_t(len), Cint(bitmap_type))
     ptr == C_NULL && error("Failed to create wxBitmapBundle")
-    obj = wxBitmapBundle(ptr)
+    obj = _wx_attach_finalizer(wxBitmapBundle(ptr), true)
     return obj
 end
 
 function wxBitmapBundle(base64::Ptr{Cvoid}, len::Integer, default_w::Integer, default_h::Integer)
     ptr = KwxFFI.wxBitmapBundle_CreateFromSVGBase64(base64, Csize_t(len), Cint(default_w), Cint(default_h))
     ptr == C_NULL && error("Failed to create wxBitmapBundle")
-    obj = wxBitmapBundle(ptr)
+    obj = _wx_attach_finalizer(wxBitmapBundle(ptr), true)
     return obj
 end
 
@@ -32,10 +32,14 @@ function wxBitmapBundle_FromSVG(data::AbstractString, width::Integer, height::In
     return _wx_wrap(wxBitmapBundle, GC.@preserve data KwxFFI.wxBitmapBundle_FromSVG(Base.unsafe_convert(Cstring, data), Cint(width), Cint(height)); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBitmapBundle)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxBitmapBundle_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxBitmapBundle_FromResources(name::AbstractString)
@@ -54,18 +58,22 @@ function wxBitmapBundle_FromBitmaps(bitmaps::Union{wxBitmapVector, Nothing})
 end
 
 function get_bitmap(obj::wxBitmapBundle, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("get_bitmap called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxBitmapBundle_GetBitmap(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function get_icon(obj::wxBitmapBundle, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("get_icon called on a released object")
     return _wx_wrap(wxIcon, KwxFFI.wxBitmapBundle_GetIcon(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function get_default_size(obj::wxBitmapBundle)
+    obj.ptr == C_NULL && error("get_default_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxBitmapBundle_GetDefaultSize(obj.ptr); owned = true)
 end
 
 function is_ok(obj::wxBitmapBundle)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxBitmapBundle_IsOk(obj.ptr) != 0
 end
 
@@ -80,6 +88,7 @@ function wxBitmapBundle_FromSVGFile(file::AbstractString, width::Integer, height
 end
 
 function clear!(obj::wxBitmapBundle)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxBitmapBundle_Clear(obj.ptr)
     nothing
 end
@@ -109,14 +118,21 @@ function wxBitmapBundle_FromFilesPath(path::AbstractString, filename::AbstractSt
 end
 
 function get_impl(obj::wxBitmapBundle)
+    obj.ptr == C_NULL && error("get_impl called on a released object")
     return _wx_wrap(wxBitmapBundleImpl, KwxFFI.wxBitmapBundle_GetImpl(obj.ptr))
 end
 
 function get_preferred_bitmap_size_at_scale(obj::wxBitmapBundle, scale::Float64)
+    obj.ptr == C_NULL && error("get_preferred_bitmap_size_at_scale called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxBitmapBundle_GetPreferredBitmapSizeAtScale(obj.ptr, Cdouble(scale)); owned = true)
 end
 
 function make_disabled(obj::wxBitmapBundle)
+    obj.ptr == C_NULL && error("make_disabled called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxBitmapBundle_MakeDisabled(obj.ptr); owned = true)
+end
+
+function wxBitmapBundle_FromImplFactory(callbacks::Ptr{Cvoid}, userData::Ptr{Cvoid})
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxBitmapBundle_FromImplFactory(callbacks, userData))
 end
 

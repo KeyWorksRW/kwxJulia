@@ -3,11 +3,12 @@
 function wxPathList()
     ptr = KwxFFI.wxPathList_Create()
     ptr == C_NULL && error("Failed to create wxPathList")
-    obj = wxPathList(ptr)
+    obj = _wx_attach_finalizer(wxPathList(ptr), true)
     return obj
 end
 
 function add(obj::wxPathList, path::AbstractString)
+    obj.ptr == C_NULL && error("add called on a released object")
     path_ws = wxString(path)
     _result = try
         KwxFFI.wxPathList_Add(obj.ptr, path_ws.ptr) != 0
@@ -18,6 +19,7 @@ function add(obj::wxPathList, path::AbstractString)
 end
 
 function find_valid_path(obj::wxPathList, filename::AbstractString)
+    obj.ptr == C_NULL && error("find_valid_path called on a released object")
     filename_ws = wxString(filename)
     _result = try
         _wx_take_wxstring(KwxFFI.wxPathList_FindValidPath(obj.ptr, filename_ws.ptr))
@@ -27,13 +29,18 @@ function find_valid_path(obj::wxPathList, filename::AbstractString)
     return _result
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPathList)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPathList_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_env_list!(obj::wxPathList, envVariable::AbstractString)
+    obj.ptr == C_NULL && error("add_env_list! called on a released object")
     envVariable_ws = wxString(envVariable)
     try
         KwxFFI.wxPathList_AddEnvList(obj.ptr, envVariable_ws.ptr)
@@ -44,6 +51,7 @@ function add_env_list!(obj::wxPathList, envVariable::AbstractString)
 end
 
 function ensure_file_accessible(obj::wxPathList, path::AbstractString)
+    obj.ptr == C_NULL && error("ensure_file_accessible called on a released object")
     path_ws = wxString(path)
     _result = try
         KwxFFI.wxPathList_EnsureFileAccessible(obj.ptr, path_ws.ptr) != 0
@@ -54,6 +62,7 @@ function ensure_file_accessible(obj::wxPathList, path::AbstractString)
 end
 
 function find_absolute_valid_path(obj::wxPathList, filename::AbstractString)
+    obj.ptr == C_NULL && error("find_absolute_valid_path called on a released object")
     filename_ws = wxString(filename)
     _result = try
         _wx_take_cstring(KwxFFI.wxPathList_FindAbsoluteValidPath(obj.ptr, filename_ws.ptr))

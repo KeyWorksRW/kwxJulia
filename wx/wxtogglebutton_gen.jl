@@ -9,20 +9,23 @@ function wxToggleButton(parent::Union{wxWindow, Nothing}, id::Integer, label::Ab
         Base.delete!(label_ws)
     end
     ptr == C_NULL && error("Failed to create wxToggleButton")
-    obj = wxToggleButton(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxToggleButton(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function enable(obj::wxToggleButtonBase, enable::Bool)
+    obj.ptr == C_NULL && error("enable called on a released object")
     return KwxFFI.wxToggleButton_Enable(obj.ptr, Cint(enable)) != 0
 end
 
 function get_value(obj::wxToggleButtonBase)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return KwxFFI.wxToggleButton_GetValue(obj.ptr) != 0
 end
 
 function set_label!(obj::wxToggleButtonBase, label::AbstractString)
+    obj.ptr == C_NULL && error("set_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxToggleButton_SetLabel(obj.ptr, label_ws.ptr)
@@ -33,6 +36,7 @@ function set_label!(obj::wxToggleButtonBase, label::AbstractString)
 end
 
 function set_value!(obj::wxToggleButtonBase, state::Bool)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxToggleButton_SetValue(obj.ptr, Cint(state))
     nothing
 end

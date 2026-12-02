@@ -4,103 +4,124 @@ function wxRibbonBar(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, 
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxRibbonBar_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxRibbonBar")
-    obj = wxRibbonBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRibbonBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function are_key_tips_shown(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("are_key_tips_shown called on a released object")
     return KwxFFI.wxRibbonBar_AreKeyTipsShown(obj.ptr) != 0
 end
 
 function show_key_tips(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("show_key_tips called on a released object")
     return KwxFFI.wxRibbonBar_ShowKeyTips(obj.ptr) != 0
 end
 
 function hide_key_tips!(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("hide_key_tips! called on a released object")
     KwxFFI.wxRibbonBar_HideKeyTips(obj.ptr)
     nothing
 end
 
 function set_key_tips_trigger_key!(obj::wxRibbonBar, key_code::Integer, modifiers::Integer)
+    obj.ptr == C_NULL && error("set_key_tips_trigger_key! called on a released object")
     KwxFFI.wxRibbonBar_SetKeyTipsTriggerKey(obj.ptr, Cint(key_code), Cint(modifiers))
     nothing
 end
 
 function add_key_tips_trigger_key!(obj::wxRibbonBar, key_code::Integer, modifiers::Integer)
+    obj.ptr == C_NULL && error("add_key_tips_trigger_key! called on a released object")
     KwxFFI.wxRibbonBar_AddKeyTipsTriggerKey(obj.ptr, Cint(key_code), Cint(modifiers))
     nothing
 end
 
 function clear_key_tips_trigger_keys!(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("clear_key_tips_trigger_keys! called on a released object")
     KwxFFI.wxRibbonBar_ClearKeyTipsTriggerKeys(obj.ptr)
     nothing
 end
 
 function get_display_mode(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("get_display_mode called on a released object")
     return Int(KwxFFI.wxRibbonBar_GetDisplayMode(obj.ptr))
 end
 
 function hide_panels!(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("hide_panels! called on a released object")
     KwxFFI.wxRibbonBar_HidePanels(obj.ptr)
     nothing
 end
 
 function is_page_shown(obj::wxRibbonBar, page::Integer)
+    obj.ptr == C_NULL && error("is_page_shown called on a released object")
     return KwxFFI.wxRibbonBar_IsPageShown(obj.ptr, Csize_t(page)) != 0
 end
 
 function is_page_highlighted(obj::wxRibbonBar, page::Integer)
+    obj.ptr == C_NULL && error("is_page_highlighted called on a released object")
     return KwxFFI.wxRibbonBar_IsPageHighlighted(obj.ptr, Csize_t(page)) != 0
 end
 
 function remove_page_highlight!(obj::wxRibbonBar, page::Integer)
+    obj.ptr == C_NULL && error("remove_page_highlight! called on a released object")
     KwxFFI.wxRibbonBar_RemovePageHighlight(obj.ptr, Csize_t(page))
     nothing
 end
 
 function set_active_page_index(obj::wxRibbonBar, page::Integer)
+    obj.ptr == C_NULL && error("set_active_page_index called on a released object")
     return KwxFFI.wxRibbonBar_SetActivePageIndex(obj.ptr, Csize_t(page)) != 0
 end
 
 function show_backstage!(obj::wxRibbonBar, show::Bool)
+    obj.ptr == C_NULL && error("show_backstage! called on a released object")
     KwxFFI.wxRibbonBar_ShowBackstage(obj.ptr, Cint(show))
     nothing
 end
 
 function is_backstage_shown(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("is_backstage_shown called on a released object")
     return KwxFFI.wxRibbonBar_IsBackstageShown(obj.ptr) != 0
 end
 
 function style_backstage_tab!(obj::wxRibbonBar, style::Bool)
+    obj.ptr == C_NULL && error("style_backstage_tab! called on a released object")
     KwxFFI.wxRibbonBar_StyleBackstageTab(obj.ptr, Cint(style))
     nothing
 end
 
 function is_backstage_tab_styled(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("is_backstage_tab_styled called on a released object")
     return KwxFFI.wxRibbonBar_IsBackstageTabStyled(obj.ptr) != 0
 end
 
 function get_backstage_tab_colour(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("get_backstage_tab_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxRibbonBar_GetBackstageTabColour(obj.ptr); owned = true)
 end
 
 function update_backstage_colours!(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("update_backstage_colours! called on a released object")
     KwxFFI.wxRibbonBar_UpdateBackstageColours(obj.ptr)
     nothing
 end
 
 function get_backstage_page(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("get_backstage_page called on a released object")
     return _wx_wrap(wxRibbonPage, KwxFFI.wxRibbonBar_GetBackstagePage(obj.ptr))
 end
 
 function set_backstage_page!(obj::wxRibbonBar, page::Union{wxRibbonPage, Nothing})
+    obj.ptr == C_NULL && error("set_backstage_page! called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     KwxFFI.wxRibbonBar_SetBackstagePage(obj.ptr, page_ptr)
     nothing
 end
 
 function set_backstage!(obj::wxRibbonBar, backstage::Union{wxBackstage, Nothing}, content::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_backstage! called on a released object")
     backstage_ptr = isnothing(backstage) ? C_NULL : backstage.ptr
     content_ptr = isnothing(content) ? C_NULL : content.ptr
     KwxFFI.wxRibbonBar_SetBackstage(obj.ptr, backstage_ptr, content_ptr)
@@ -108,54 +129,66 @@ function set_backstage!(obj::wxRibbonBar, backstage::Union{wxBackstage, Nothing}
 end
 
 function is_toggle_button_hovered(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("is_toggle_button_hovered called on a released object")
     return KwxFFI.wxRibbonBar_IsToggleButtonHovered(obj.ptr) != 0
 end
 
 function is_help_button_hovered(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("is_help_button_hovered called on a released object")
     return KwxFFI.wxRibbonBar_IsHelpButtonHovered(obj.ptr) != 0
 end
 
 function is_tab_row_focused(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("is_tab_row_focused called on a released object")
     return KwxFFI.wxRibbonBar_IsTabRowFocused(obj.ptr) != 0
 end
 
 function hide_if_expanded!(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("hide_if_expanded! called on a released object")
     KwxFFI.wxRibbonBar_HideIfExpanded(obj.ptr)
     nothing
 end
 
 function has_focusable_items(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("has_focusable_items called on a released object")
     return KwxFFI.wxRibbonBar_HasFocusableItems(obj.ptr) != 0
 end
 
 function focus_first_item(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("focus_first_item called on a released object")
     return KwxFFI.wxRibbonBar_FocusFirstItem(obj.ptr) != 0
 end
 
 function focus_last_item(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("focus_last_item called on a released object")
     return KwxFFI.wxRibbonBar_FocusLastItem(obj.ptr) != 0
 end
 
 function clear_focused_item!(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("clear_focused_item! called on a released object")
     KwxFFI.wxRibbonBar_ClearFocusedItem(obj.ptr)
     nothing
 end
 
 function add_page_highlight!(obj::wxRibbonBar, page::Integer, highlight::Bool)
+    obj.ptr == C_NULL && error("add_page_highlight! called on a released object")
     KwxFFI.wxRibbonBar_AddPageHighlight(obj.ptr, Csize_t(page), Cint(highlight))
     nothing
 end
 
 function are_panels_shown(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("are_panels_shown called on a released object")
     return KwxFFI.wxRibbonBar_ArePanelsShown(obj.ptr) != 0
 end
 
 function hide_page!(obj::wxRibbonBar, page::Integer)
+    obj.ptr == C_NULL && error("hide_page! called on a released object")
     KwxFFI.wxRibbonBar_HidePage(obj.ptr, Csize_t(page))
     nothing
 end
 
 function set_help_button_key_tip!(obj::wxRibbonBar, keytip::AbstractString)
+    obj.ptr == C_NULL && error("set_help_button_key_tip! called on a released object")
     keytip_ws = wxString(keytip)
     try
         KwxFFI.wxRibbonBar_SetHelpButtonKeyTip(obj.ptr, keytip_ws.ptr)
@@ -166,6 +199,7 @@ function set_help_button_key_tip!(obj::wxRibbonBar, keytip::AbstractString)
 end
 
 function set_page_key_tip!(obj::wxRibbonBar, page::Integer, keytip::AbstractString)
+    obj.ptr == C_NULL && error("set_page_key_tip! called on a released object")
     keytip_ws = wxString(keytip)
     try
         KwxFFI.wxRibbonBar_SetPageKeyTip(obj.ptr, Csize_t(page), keytip_ws.ptr)
@@ -176,11 +210,13 @@ function set_page_key_tip!(obj::wxRibbonBar, page::Integer, keytip::AbstractStri
 end
 
 function set_tab_ctrl_margins!(obj::wxRibbonBar, left::Integer, right::Integer)
+    obj.ptr == C_NULL && error("set_tab_ctrl_margins! called on a released object")
     KwxFFI.wxRibbonBar_SetTabCtrlMargins(obj.ptr, Cint(left), Cint(right))
     nothing
 end
 
 function set_toggle_button_key_tip!(obj::wxRibbonBar, keytip::AbstractString)
+    obj.ptr == C_NULL && error("set_toggle_button_key_tip! called on a released object")
     keytip_ws = wxString(keytip)
     try
         KwxFFI.wxRibbonBar_SetToggleButtonKeyTip(obj.ptr, keytip_ws.ptr)
@@ -191,63 +227,76 @@ function set_toggle_button_key_tip!(obj::wxRibbonBar, keytip::AbstractString)
 end
 
 function show_page!(obj::wxRibbonBar, page::Integer, show::Bool)
+    obj.ptr == C_NULL && error("show_page! called on a released object")
     KwxFFI.wxRibbonBar_ShowPage(obj.ptr, Csize_t(page), Cint(show))
     nothing
 end
 
 function show_panels!(obj::wxRibbonBar, mode::Integer)
+    obj.ptr == C_NULL && error("show_panels! called on a released object")
     KwxFFI.wxRibbonBar_ShowPanels(obj.ptr, Cint(mode))
     nothing
 end
 
 function dismiss_expanded_panel!(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("dismiss_expanded_panel! called on a released object")
     KwxFFI.wxRibbonBar_DismissExpandedPanel(obj.ptr)
     nothing
 end
 
 function get_page(obj::wxRibbonBar, index::Integer)
+    obj.ptr == C_NULL && error("get_page called on a released object")
     return _wx_wrap(wxRibbonPage, KwxFFI.wxRibbonBar_GetPage(obj.ptr, Cint(index)))
 end
 
 function get_page_count(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("get_page_count called on a released object")
     return KwxFFI.wxRibbonBar_GetPageCount(obj.ptr)
 end
 
 function delete_page(obj::wxRibbonBar, index::Integer)
+    obj.ptr == C_NULL && error("delete_page called on a released object")
     return KwxFFI.wxRibbonBar_DeletePage(obj.ptr, Csize_t(index)) != 0
 end
 
 function clear_pages!(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("clear_pages! called on a released object")
     KwxFFI.wxRibbonBar_ClearPages(obj.ptr)
     nothing
 end
 
 function get_active_page(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("get_active_page called on a released object")
     return Int(KwxFFI.wxRibbonBar_GetActivePage(obj.ptr))
 end
 
 function set_active_page_by_index!(obj::wxRibbonBar, page::Integer)
+    obj.ptr == C_NULL && error("set_active_page_by_index! called on a released object")
     KwxFFI.wxRibbonBar_SetActivePage_ByIndex(obj.ptr, Csize_t(page))
     nothing
 end
 
 function set_active_page_by_ptr!(obj::wxRibbonBar, page::Union{wxRibbonPage, Nothing})
+    obj.ptr == C_NULL && error("set_active_page_by_ptr! called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     KwxFFI.wxRibbonBar_SetActivePage_ByPtr(obj.ptr, page_ptr)
     nothing
 end
 
 function realize(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("realize called on a released object")
     return KwxFFI.wxRibbonBar_Realize(obj.ptr) != 0
 end
 
 function set_art_provider!(obj::wxRibbonBar, art::Union{wxRibbonArtProviderBase, Nothing})
+    obj.ptr == C_NULL && error("set_art_provider! called on a released object")
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonBar_SetArtProvider(obj.ptr, art_ptr)
     nothing
 end
 
 function get_art_provider(obj::wxRibbonBar)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
     return _wx_wrap(wxRibbonArtProvider, KwxFFI.wxRibbonBar_GetArtProvider(obj.ptr))
 end
 

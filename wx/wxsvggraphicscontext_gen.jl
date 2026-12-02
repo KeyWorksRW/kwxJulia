@@ -4,7 +4,7 @@ function wxSVGGraphicsContext(dc::Union{wxSVGFileDC, Nothing})
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxSVGGraphicsContext_Create(dc_ptr)
     ptr == C_NULL && error("Failed to create wxSVGGraphicsContext")
-    obj = wxSVGGraphicsContext(ptr)
+    obj = _wx_attach_finalizer(wxSVGGraphicsContext(ptr), true)
     return obj
 end
 
@@ -18,7 +18,7 @@ function wxSVGGraphicsContext(fileName::AbstractString, width::Integer, height::
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxSVGGraphicsContext")
-    obj = wxSVGGraphicsContext(ptr)
+    obj = _wx_attach_finalizer(wxSVGGraphicsContext(ptr), true)
     return obj
 end
 
@@ -32,26 +32,33 @@ function wxSVGGraphicsContext(width::Integer, height::Integer, fileName::Abstrac
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxSVGGraphicsContext")
-    obj = wxSVGGraphicsContext(ptr)
+    obj = _wx_attach_finalizer(wxSVGGraphicsContext(ptr), true)
     return obj
 end
 
 function get_svg_document(obj::wxSVGGraphicsContext)
+    obj.ptr == C_NULL && error("get_svg_document called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGGraphicsContext_GetSVGDocument(obj.ptr))
 end
 
 function save(obj::wxSVGGraphicsContext)
+    obj.ptr == C_NULL && error("save called on a released object")
     return KwxFFI.wxSVGGraphicsContext_Save(obj.ptr) != 0
 end
 
 function set_bitmap_handler!(obj::wxSVGGraphicsContext, handler::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_bitmap_handler! called on a released object")
     KwxFFI.wxSVGGraphicsContext_SetBitmapHandler(obj.ptr, handler)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSVGGraphicsContext)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSVGGraphicsContext_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

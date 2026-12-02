@@ -8,7 +8,7 @@ function wxUILocale(tag::AbstractString)
         Base.delete!(tag_ws)
     end
     ptr == C_NULL && error("Failed to create wxUILocale")
-    obj = wxUILocale(ptr)
+    obj = _wx_attach_finalizer(wxUILocale(ptr), true)
     return obj
 end
 
@@ -30,10 +30,14 @@ function wxUILocale_GetCurrent()
     return _wx_wrap(wxUILocale, KwxFFI.wxUILocale_GetCurrent(); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxUILocale)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxUILocale_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxUILocale_UseLocaleName(locale_name::AbstractString)
@@ -47,54 +51,67 @@ function wxUILocale_UseLocaleName(locale_name::AbstractString)
 end
 
 function is_supported(obj::wxUILocale)
+    obj.ptr == C_NULL && error("is_supported called on a released object")
     return KwxFFI.wxUILocale_IsSupported(obj.ptr) != 0
 end
 
 function is_default(obj::wxUILocale)
+    obj.ptr == C_NULL && error("is_default called on a released object")
     return KwxFFI.wxUILocale_IsDefault(obj.ptr) != 0
 end
 
 function get_name(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxUILocale_GetName(obj.ptr))
 end
 
 function get_locale_tag(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_locale_tag called on a released object")
     return _wx_take_wxstring(KwxFFI.wxUILocale_GetLocaleTag(obj.ptr))
 end
 
 function get_localized_name(obj::wxUILocale, name::Integer, form::Integer)
+    obj.ptr == C_NULL && error("get_localized_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxUILocale_GetLocalizedName(obj.ptr, Cint(name), Cint(form)))
 end
 
 function get_month_name(obj::wxUILocale, month::Integer, form::Integer)
+    obj.ptr == C_NULL && error("get_month_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxUILocale_GetMonthName(obj.ptr, Cint(month), Cint(form)))
 end
 
 function get_week_day_name(obj::wxUILocale, weekday::Integer, form::Integer)
+    obj.ptr == C_NULL && error("get_week_day_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxUILocale_GetWeekDayName(obj.ptr, Cint(weekday), Cint(form)))
 end
 
 function get_layout_direction(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_layout_direction called on a released object")
     return Int(KwxFFI.wxUILocale_GetLayoutDirection(obj.ptr))
 end
 
 function get_currency_symbol(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_currency_symbol called on a released object")
     return _wx_take_wxstring(KwxFFI.wxUILocale_GetCurrencySymbol(obj.ptr))
 end
 
 function get_currency_code(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_currency_code called on a released object")
     return _wx_take_wxstring(KwxFFI.wxUILocale_GetCurrencyCode(obj.ptr))
 end
 
 function get_currency_symbol_position(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_currency_symbol_position called on a released object")
     return Int(KwxFFI.wxUILocale_GetCurrencySymbolPosition(obj.ptr))
 end
 
 function uses_metric_system(obj::wxUILocale)
+    obj.ptr == C_NULL && error("uses_metric_system called on a released object")
     return Int(KwxFFI.wxUILocale_UsesMetricSystem(obj.ptr))
 end
 
 function compare_strings(obj::wxUILocale, lhs::AbstractString, rhs::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("compare_strings called on a released object")
     lhs_ws = wxString(lhs)
     rhs_ws = wxString(rhs)
     _result = try
@@ -141,10 +158,12 @@ function wxUILocale_FindLanguageInfo(locale::AbstractString)
 end
 
 function get_locale_id_name(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_locale_id_name called on a released object")
     return _wx_take_cstring(KwxFFI.wxUILocale_GetLocaleIdName(obj.ptr))
 end
 
 function get_locale_id_tag(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_locale_id_tag called on a released object")
     return _wx_take_cstring(KwxFFI.wxUILocale_GetLocaleIdTag(obj.ptr))
 end
 
@@ -157,42 +176,52 @@ function wxUILocale_GetSystemLocaleIdTag()
 end
 
 function get_number_formatting_group_separator(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_number_formatting_group_separator called on a released object")
     return _wx_take_cstring(KwxFFI.wxUILocale_GetNumberFormattingGroupSeparator(obj.ptr))
 end
 
 function get_number_formatting_decimal_separator(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_number_formatting_decimal_separator called on a released object")
     return _wx_take_cstring(KwxFFI.wxUILocale_GetNumberFormattingDecimalSeparator(obj.ptr))
 end
 
 function get_number_formatting_fractional_digits(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_number_formatting_fractional_digits called on a released object")
     return Int(KwxFFI.wxUILocale_GetNumberFormattingFractionalDigits(obj.ptr))
 end
 
 function get_number_formatting_grouping_count(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_number_formatting_grouping_count called on a released object")
     return Int(KwxFFI.wxUILocale_GetNumberFormattingGroupingCount(obj.ptr))
 end
 
 function get_number_formatting_grouping_at(obj::wxUILocale, index::Integer)
+    obj.ptr == C_NULL && error("get_number_formatting_grouping_at called on a released object")
     return Int(KwxFFI.wxUILocale_GetNumberFormattingGroupingAt(obj.ptr, Cint(index)))
 end
 
 function get_currency_info_group_separator(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_currency_info_group_separator called on a released object")
     return _wx_take_cstring(KwxFFI.wxUILocale_GetCurrencyInfoGroupSeparator(obj.ptr))
 end
 
 function get_currency_info_decimal_separator(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_currency_info_decimal_separator called on a released object")
     return _wx_take_cstring(KwxFFI.wxUILocale_GetCurrencyInfoDecimalSeparator(obj.ptr))
 end
 
 function get_currency_info_fractional_digits(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_currency_info_fractional_digits called on a released object")
     return Int(KwxFFI.wxUILocale_GetCurrencyInfoFractionalDigits(obj.ptr))
 end
 
 function get_currency_info_grouping_count(obj::wxUILocale)
+    obj.ptr == C_NULL && error("get_currency_info_grouping_count called on a released object")
     return Int(KwxFFI.wxUILocale_GetCurrencyInfoGroupingCount(obj.ptr))
 end
 
 function get_currency_info_grouping_at(obj::wxUILocale, index::Integer)
+    obj.ptr == C_NULL && error("get_currency_info_grouping_at called on a released object")
     return Int(KwxFFI.wxUILocale_GetCurrencyInfoGroupingAt(obj.ptr, Cint(index)))
 end
 

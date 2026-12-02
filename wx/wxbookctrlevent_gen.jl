@@ -3,24 +3,28 @@
 function wxBookCtrlEvent(commandType::Integer, winid::Integer, nSel::Integer, nOldSel::Integer)
     ptr = KwxFFI.wxBookCtrlEvent_Create(Cint(commandType), Cint(winid), Cint(nSel), Cint(nOldSel))
     ptr == C_NULL && error("Failed to create wxBookCtrlEvent")
-    obj = wxBookCtrlEvent(ptr)
+    obj = _wx_attach_finalizer(wxBookCtrlEvent(ptr), true)
     return obj
 end
 
 function get_selection(obj::wxBookCtrlEventBase)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxBookCtrlEvent_GetSelection(obj.ptr))
 end
 
 function get_old_selection(obj::wxBookCtrlEventBase)
+    obj.ptr == C_NULL && error("get_old_selection called on a released object")
     return Int(KwxFFI.wxBookCtrlEvent_GetOldSelection(obj.ptr))
 end
 
 function set_old_selection!(obj::wxBookCtrlEventBase, nOldSel::Integer)
+    obj.ptr == C_NULL && error("set_old_selection! called on a released object")
     KwxFFI.wxBookCtrlEvent_SetOldSelection(obj.ptr, Cint(nOldSel))
     nothing
 end
 
 function set_selection!(obj::wxBookCtrlEventBase, nSel::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxBookCtrlEvent_SetSelection(obj.ptr, Cint(nSel))
     nothing
 end

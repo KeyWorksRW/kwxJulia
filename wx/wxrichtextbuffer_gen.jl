@@ -3,7 +3,7 @@
 function wxRichTextBuffer()
     ptr = KwxFFI.wxRichTextBuffer_Create()
     ptr == C_NULL && error("Failed to create wxRichTextBuffer")
-    obj = wxRichTextBuffer(ptr)
+    obj = _wx_attach_finalizer(wxRichTextBuffer(ptr), true)
     return obj
 end
 
@@ -70,13 +70,18 @@ function wxRichTextBuffer_FindDrawingHandler(name::AbstractString)
     return _result
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextBuffer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_paragraph!(obj::wxRichTextBuffer, text::AbstractString, paraStyle::Union{wxRichTextAttr, Nothing}, start::Ref{Clong}, end_::Ref{Clong})
+    obj.ptr == C_NULL && error("add_paragraph! called on a released object")
     text_ws = wxString(text)
     paraStyle_ptr = isnothing(paraStyle) ? C_NULL : paraStyle.ptr
     try
@@ -88,24 +93,29 @@ function add_paragraph!(obj::wxRichTextBuffer, text::AbstractString, paraStyle::
 end
 
 function delete_range(obj::wxRichTextBuffer, start::Integer, end_::Integer)
+    obj.ptr == C_NULL && error("delete_range called on a released object")
     return KwxFFI.wxRichTextBuffer_DeleteRange(obj.ptr, Clong(start), Clong(end_)) != 0
 end
 
 function get_range!(obj::wxRichTextBuffer, start::Ref{Clong}, end_::Ref{Clong})
+    obj.ptr == C_NULL && error("get_range! called on a released object")
     GC.@preserve start end_ KwxFFI.wxRichTextBuffer_GetRange(obj.ptr, Base.unsafe_convert(Ptr{Clong}, start), Base.unsafe_convert(Ptr{Clong}, end_))
     nothing
 end
 
 function get_text(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("get_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextBuffer_GetText(obj.ptr))
 end
 
 function clear!(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxRichTextBuffer_Clear(obj.ptr)
     nothing
 end
 
 function load_file(obj::wxRichTextBuffer, filename::AbstractString, type_::Integer)
+    obj.ptr == C_NULL && error("load_file called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxRichTextBuffer_LoadFile(obj.ptr, filename_ws.ptr, Cint(type_)) != 0
@@ -116,6 +126,7 @@ function load_file(obj::wxRichTextBuffer, filename::AbstractString, type_::Integ
 end
 
 function save_file(obj::wxRichTextBuffer, filename::AbstractString, type_::Integer)
+    obj.ptr == C_NULL && error("save_file called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxRichTextBuffer_SaveFile(obj.ptr, filename_ws.ptr, Cint(type_)) != 0
@@ -126,62 +137,75 @@ function save_file(obj::wxRichTextBuffer, filename::AbstractString, type_::Integ
 end
 
 function reset_and_clear_commands!(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("reset_and_clear_commands! called on a released object")
     KwxFFI.wxRichTextBuffer_ResetAndClearCommands(obj.ptr)
     nothing
 end
 
 function set_style_sheet!(obj::wxRichTextBuffer, styleSheet::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("set_style_sheet! called on a released object")
     styleSheet_ptr = isnothing(styleSheet) ? C_NULL : styleSheet.ptr
     KwxFFI.wxRichTextBuffer_SetStyleSheet(obj.ptr, styleSheet_ptr)
     nothing
 end
 
 function get_style_sheet(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("get_style_sheet called on a released object")
     return _wx_wrap(wxRichTextStyleSheet, KwxFFI.wxRichTextBuffer_GetStyleSheet(obj.ptr))
 end
 
 function set_style_sheet_and_notify(obj::wxRichTextBuffer, sheet::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("set_style_sheet_and_notify called on a released object")
     sheet_ptr = isnothing(sheet) ? C_NULL : sheet.ptr
     return KwxFFI.wxRichTextBuffer_SetStyleSheetAndNotify(obj.ptr, sheet_ptr) != 0
 end
 
 function push_style_sheet(obj::wxRichTextBuffer, styleSheet::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("push_style_sheet called on a released object")
     styleSheet_ptr = isnothing(styleSheet) ? C_NULL : styleSheet.ptr
     return KwxFFI.wxRichTextBuffer_PushStyleSheet(obj.ptr, styleSheet_ptr) != 0
 end
 
 function pop_style_sheet(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("pop_style_sheet called on a released object")
     return _wx_wrap(wxRichTextStyleSheet, KwxFFI.wxRichTextBuffer_PopStyleSheet(obj.ptr))
 end
 
 function set_handler_flags!(obj::wxRichTextBuffer, flags::Integer)
+    obj.ptr == C_NULL && error("set_handler_flags! called on a released object")
     KwxFFI.wxRichTextBuffer_SetHandlerFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function get_handler_flags(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("get_handler_flags called on a released object")
     return Int(KwxFFI.wxRichTextBuffer_GetHandlerFlags(obj.ptr))
 end
 
 function set_font_scale!(obj::wxRichTextBuffer, fontScale::Float64)
+    obj.ptr == C_NULL && error("set_font_scale! called on a released object")
     KwxFFI.wxRichTextBuffer_SetFontScale(obj.ptr, Cdouble(fontScale))
     nothing
 end
 
 function get_font_scale(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("get_font_scale called on a released object")
     return Float64(KwxFFI.wxRichTextBuffer_GetFontScale(obj.ptr))
 end
 
 function set_dimension_scale!(obj::wxRichTextBuffer, dimScale::Float64)
+    obj.ptr == C_NULL && error("set_dimension_scale! called on a released object")
     KwxFFI.wxRichTextBuffer_SetDimensionScale(obj.ptr, Cdouble(dimScale))
     nothing
 end
 
 function get_dimension_scale(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("get_dimension_scale called on a released object")
     return Float64(KwxFFI.wxRichTextBuffer_GetDimensionScale(obj.ptr))
 end
 
 function begin_batch_undo(obj::wxRichTextBuffer, cmdName::AbstractString)
+    obj.ptr == C_NULL && error("begin_batch_undo called on a released object")
     cmdName_ws = wxString(cmdName)
     _result = try
         KwxFFI.wxRichTextBuffer_BeginBatchUndo(obj.ptr, cmdName_ws.ptr) != 0
@@ -192,22 +216,27 @@ function begin_batch_undo(obj::wxRichTextBuffer, cmdName::AbstractString)
 end
 
 function end_batch_undo(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_batch_undo called on a released object")
     return KwxFFI.wxRichTextBuffer_EndBatchUndo(obj.ptr) != 0
 end
 
 function batching_undo(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("batching_undo called on a released object")
     return KwxFFI.wxRichTextBuffer_BatchingUndo(obj.ptr) != 0
 end
 
 function begin_suppress_undo(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("begin_suppress_undo called on a released object")
     return KwxFFI.wxRichTextBuffer_BeginSuppressUndo(obj.ptr) != 0
 end
 
 function end_suppress_undo(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_suppress_undo called on a released object")
     return KwxFFI.wxRichTextBuffer_EndSuppressUndo(obj.ptr) != 0
 end
 
 function suppressing_undo(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("suppressing_undo called on a released object")
     return KwxFFI.wxRichTextBuffer_SuppressingUndo(obj.ptr) != 0
 end
 
@@ -217,10 +246,12 @@ function wxRichTextBuffer_GetExtWildcard(combine::Bool, save::Bool, types::Union
 end
 
 function begin_bold(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("begin_bold called on a released object")
     return KwxFFI.wxRichTextBuffer_BeginBold(obj.ptr) != 0
 end
 
 function begin_character_style(obj::wxRichTextBuffer, characterStyle::AbstractString)
+    obj.ptr == C_NULL && error("begin_character_style called on a released object")
     characterStyle_ws = wxString(characterStyle)
     _result = try
         KwxFFI.wxRichTextBuffer_BeginCharacterStyle(obj.ptr, characterStyle_ws.ptr) != 0
@@ -231,22 +262,27 @@ function begin_character_style(obj::wxRichTextBuffer, characterStyle::AbstractSt
 end
 
 function begin_font_size(obj::wxRichTextBuffer, pointSize::Integer)
+    obj.ptr == C_NULL && error("begin_font_size called on a released object")
     return KwxFFI.wxRichTextBuffer_BeginFontSize(obj.ptr, Cint(pointSize)) != 0
 end
 
 function begin_italic(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("begin_italic called on a released object")
     return KwxFFI.wxRichTextBuffer_BeginItalic(obj.ptr) != 0
 end
 
 function begin_left_indent(obj::wxRichTextBuffer, leftIndent::Integer, leftSubIndent::Integer)
+    obj.ptr == C_NULL && error("begin_left_indent called on a released object")
     return KwxFFI.wxRichTextBuffer_BeginLeftIndent(obj.ptr, Cint(leftIndent), Cint(leftSubIndent)) != 0
 end
 
 function begin_line_spacing(obj::wxRichTextBuffer, lineSpacing::Integer)
+    obj.ptr == C_NULL && error("begin_line_spacing called on a released object")
     return KwxFFI.wxRichTextBuffer_BeginLineSpacing(obj.ptr, Cint(lineSpacing)) != 0
 end
 
 function begin_list_style(obj::wxRichTextBuffer, listStyle::AbstractString, level::Integer, number::Integer)
+    obj.ptr == C_NULL && error("begin_list_style called on a released object")
     listStyle_ws = wxString(listStyle)
     _result = try
         KwxFFI.wxRichTextBuffer_BeginListStyle(obj.ptr, listStyle_ws.ptr, Cint(level), Cint(number)) != 0
@@ -257,14 +293,17 @@ function begin_list_style(obj::wxRichTextBuffer, listStyle::AbstractString, leve
 end
 
 function begin_numbered_bullet(obj::wxRichTextBuffer, bulletNumber::Integer, leftIndent::Integer, leftSubIndent::Integer, bulletStyle::Integer)
+    obj.ptr == C_NULL && error("begin_numbered_bullet called on a released object")
     return KwxFFI.wxRichTextBuffer_BeginNumberedBullet(obj.ptr, Cint(bulletNumber), Cint(leftIndent), Cint(leftSubIndent), Cint(bulletStyle)) != 0
 end
 
 function begin_paragraph_spacing(obj::wxRichTextBuffer, before::Integer, after::Integer)
+    obj.ptr == C_NULL && error("begin_paragraph_spacing called on a released object")
     return KwxFFI.wxRichTextBuffer_BeginParagraphSpacing(obj.ptr, Cint(before), Cint(after)) != 0
 end
 
 function begin_paragraph_style(obj::wxRichTextBuffer, paragraphStyle::AbstractString)
+    obj.ptr == C_NULL && error("begin_paragraph_style called on a released object")
     paragraphStyle_ws = wxString(paragraphStyle)
     _result = try
         KwxFFI.wxRichTextBuffer_BeginParagraphStyle(obj.ptr, paragraphStyle_ws.ptr) != 0
@@ -275,10 +314,12 @@ function begin_paragraph_style(obj::wxRichTextBuffer, paragraphStyle::AbstractSt
 end
 
 function begin_right_indent(obj::wxRichTextBuffer, rightIndent::Integer)
+    obj.ptr == C_NULL && error("begin_right_indent called on a released object")
     return KwxFFI.wxRichTextBuffer_BeginRightIndent(obj.ptr, Cint(rightIndent)) != 0
 end
 
 function begin_standard_bullet(obj::wxRichTextBuffer, bulletName::AbstractString, leftIndent::Integer, leftSubIndent::Integer, bulletStyle::Integer)
+    obj.ptr == C_NULL && error("begin_standard_bullet called on a released object")
     bulletName_ws = wxString(bulletName)
     _result = try
         KwxFFI.wxRichTextBuffer_BeginStandardBullet(obj.ptr, bulletName_ws.ptr, Cint(leftIndent), Cint(leftSubIndent), Cint(bulletStyle)) != 0
@@ -289,6 +330,7 @@ function begin_standard_bullet(obj::wxRichTextBuffer, bulletName::AbstractString
 end
 
 function begin_symbol_bullet(obj::wxRichTextBuffer, symbol::AbstractString, leftIndent::Integer, leftSubIndent::Integer, bulletStyle::Integer)
+    obj.ptr == C_NULL && error("begin_symbol_bullet called on a released object")
     symbol_ws = wxString(symbol)
     _result = try
         KwxFFI.wxRichTextBuffer_BeginSymbolBullet(obj.ptr, symbol_ws.ptr, Cint(leftIndent), Cint(leftSubIndent), Cint(bulletStyle)) != 0
@@ -299,6 +341,7 @@ function begin_symbol_bullet(obj::wxRichTextBuffer, symbol::AbstractString, left
 end
 
 function begin_url(obj::wxRichTextBuffer, url::AbstractString, characterStyle::AbstractString)
+    obj.ptr == C_NULL && error("begin_url called on a released object")
     url_ws = wxString(url)
     characterStyle_ws = wxString(characterStyle)
     _result = try
@@ -311,134 +354,166 @@ function begin_url(obj::wxRichTextBuffer, url::AbstractString, characterStyle::A
 end
 
 function begin_underline(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("begin_underline called on a released object")
     return KwxFFI.wxRichTextBuffer_BeginUnderline(obj.ptr) != 0
 end
 
 function end_alignment(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_alignment called on a released object")
     return KwxFFI.wxRichTextBuffer_EndAlignment(obj.ptr) != 0
 end
 
 function end_bold(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_bold called on a released object")
     return KwxFFI.wxRichTextBuffer_EndBold(obj.ptr) != 0
 end
 
 function end_character_style(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_character_style called on a released object")
     return KwxFFI.wxRichTextBuffer_EndCharacterStyle(obj.ptr) != 0
 end
 
 function end_font(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_font called on a released object")
     return KwxFFI.wxRichTextBuffer_EndFont(obj.ptr) != 0
 end
 
 function end_font_size(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_font_size called on a released object")
     return KwxFFI.wxRichTextBuffer_EndFontSize(obj.ptr) != 0
 end
 
 function end_italic(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_italic called on a released object")
     return KwxFFI.wxRichTextBuffer_EndItalic(obj.ptr) != 0
 end
 
 function end_left_indent(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_left_indent called on a released object")
     return KwxFFI.wxRichTextBuffer_EndLeftIndent(obj.ptr) != 0
 end
 
 function end_line_spacing(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_line_spacing called on a released object")
     return KwxFFI.wxRichTextBuffer_EndLineSpacing(obj.ptr) != 0
 end
 
 function end_list_style(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_list_style called on a released object")
     return KwxFFI.wxRichTextBuffer_EndListStyle(obj.ptr) != 0
 end
 
 function end_numbered_bullet(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_numbered_bullet called on a released object")
     return KwxFFI.wxRichTextBuffer_EndNumberedBullet(obj.ptr) != 0
 end
 
 function end_paragraph_spacing(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_paragraph_spacing called on a released object")
     return KwxFFI.wxRichTextBuffer_EndParagraphSpacing(obj.ptr) != 0
 end
 
 function end_paragraph_style(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_paragraph_style called on a released object")
     return KwxFFI.wxRichTextBuffer_EndParagraphStyle(obj.ptr) != 0
 end
 
 function end_right_indent(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_right_indent called on a released object")
     return KwxFFI.wxRichTextBuffer_EndRightIndent(obj.ptr) != 0
 end
 
 function end_standard_bullet(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_standard_bullet called on a released object")
     return KwxFFI.wxRichTextBuffer_EndStandardBullet(obj.ptr) != 0
 end
 
 function end_symbol_bullet(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_symbol_bullet called on a released object")
     return KwxFFI.wxRichTextBuffer_EndSymbolBullet(obj.ptr) != 0
 end
 
 function end_text_colour(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_text_colour called on a released object")
     return KwxFFI.wxRichTextBuffer_EndTextColour(obj.ptr) != 0
 end
 
 function end_url(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_url called on a released object")
     return KwxFFI.wxRichTextBuffer_EndURL(obj.ptr) != 0
 end
 
 function end_underline(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_underline called on a released object")
     return KwxFFI.wxRichTextBuffer_EndUnderline(obj.ptr) != 0
 end
 
 function end_all_styles(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_all_styles called on a released object")
     return KwxFFI.wxRichTextBuffer_EndAllStyles(obj.ptr) != 0
 end
 
 function end_style(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("end_style called on a released object")
     return KwxFFI.wxRichTextBuffer_EndStyle(obj.ptr) != 0
 end
 
 function clear_style_stack!(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("clear_style_stack! called on a released object")
     KwxFFI.wxRichTextBuffer_ClearStyleStack(obj.ptr)
     nothing
 end
 
 function get_style_stack_size(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("get_style_stack_size called on a released object")
     return KwxFFI.wxRichTextBuffer_GetStyleStackSize(obj.ptr)
 end
 
 function clear_event_handlers!(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("clear_event_handlers! called on a released object")
     KwxFFI.wxRichTextBuffer_ClearEventHandlers(obj.ptr)
     nothing
 end
 
 function get_command_processor(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("get_command_processor called on a released object")
     return _wx_wrap(wxCommandProcessor, KwxFFI.wxRichTextBuffer_GetCommandProcessor(obj.ptr))
 end
 
 function get_scale(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("get_scale called on a released object")
     return Float64(KwxFFI.wxRichTextBuffer_GetScale(obj.ptr))
 end
 
 function set_scale!(obj::wxRichTextBuffer, scale::Float64)
+    obj.ptr == C_NULL && error("set_scale! called on a released object")
     KwxFFI.wxRichTextBuffer_SetScale(obj.ptr, Cdouble(scale))
     nothing
 end
 
 function is_dirty(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("is_dirty called on a released object")
     return KwxFFI.wxRichTextBuffer_IsDirty(obj.ptr) != 0
 end
 
 function is_modified(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("is_modified called on a released object")
     return KwxFFI.wxRichTextBuffer_IsModified(obj.ptr) != 0
 end
 
 function modify!(obj::wxRichTextBuffer, modify::Bool)
+    obj.ptr == C_NULL && error("modify! called on a released object")
     KwxFFI.wxRichTextBuffer_Modify(obj.ptr, Cint(modify))
     nothing
 end
 
 function can_paste_from_clipboard(obj::wxRichTextBuffer)
+    obj.ptr == C_NULL && error("can_paste_from_clipboard called on a released object")
     return KwxFFI.wxRichTextBuffer_CanPasteFromClipboard(obj.ptr) != 0
 end
 
 function paste_from_clipboard(obj::wxRichTextBuffer, position::Integer)
+    obj.ptr == C_NULL && error("paste_from_clipboard called on a released object")
     return KwxFFI.wxRichTextBuffer_PasteFromClipboard(obj.ptr, Clong(position)) != 0
 end
 

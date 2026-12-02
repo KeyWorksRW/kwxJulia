@@ -3,41 +3,52 @@
 function wxVirtualFileDataObject()
     ptr = KwxFFI.wxVirtualFileDataObject_Create()
     ptr == C_NULL && error("Failed to create wxVirtualFileDataObject")
-    obj = wxVirtualFileDataObject(ptr)
+    obj = _wx_attach_finalizer(wxVirtualFileDataObject(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxVirtualFileDataObject)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxVirtualFileDataObject_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxVirtualFileDataObject)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxVirtualFileDataObject_GetCount(obj.ptr))
 end
 
 function get_name(obj::wxVirtualFileDataObject, index::Integer)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVirtualFileDataObject_GetName(obj.ptr, Cint(index)))
 end
 
 function is_dir(obj::wxVirtualFileDataObject, index::Integer)
+    obj.ptr == C_NULL && error("is_dir called on a released object")
     return KwxFFI.wxVirtualFileDataObject_IsDir(obj.ptr, Cint(index)) != 0
 end
 
 function get_size(obj::wxVirtualFileDataObject, index::Integer)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return Int64(KwxFFI.wxVirtualFileDataObject_GetSize(obj.ptr, Cint(index)))
 end
 
 function get_modification_time(obj::wxVirtualFileDataObject, index::Integer)
+    obj.ptr == C_NULL && error("get_modification_time called on a released object")
     return _wx_wrap(wxDateTime, KwxFFI.wxVirtualFileDataObject_GetModificationTime(obj.ptr, Cint(index)); owned = true)
 end
 
 function open_stream(obj::wxVirtualFileDataObject, index::Integer)
+    obj.ptr == C_NULL && error("open_stream called on a released object")
     return _wx_wrap(wxInputStream, KwxFFI.wxVirtualFileDataObject_OpenStream(obj.ptr, Cint(index)); owned = true)
 end
 
 function save_to(obj::wxVirtualFileDataObject, index::Integer, path::AbstractString)
+    obj.ptr == C_NULL && error("save_to called on a released object")
     path_ws = wxString(path)
     _result = try
         KwxFFI.wxVirtualFileDataObject_SaveTo(obj.ptr, Cint(index), path_ws.ptr) != 0
@@ -48,6 +59,7 @@ function save_to(obj::wxVirtualFileDataObject, index::Integer, path::AbstractStr
 end
 
 function save_all(obj::wxVirtualFileDataObject, dir::AbstractString, paths::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("save_all called on a released object")
     dir_ws = wxString(dir)
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     _result = try
@@ -59,11 +71,13 @@ function save_all(obj::wxVirtualFileDataObject, dir::AbstractString, paths::Unio
 end
 
 function save_all_to_temp_dir(obj::wxVirtualFileDataObject, paths::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("save_all_to_temp_dir called on a released object")
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     return KwxFFI.wxVirtualFileDataObject_SaveAllToTempDir(obj.ptr, paths_ptr) != 0
 end
 
 function delete_all_temp_files(obj::wxVirtualFileDataObject)
+    obj.ptr == C_NULL && error("delete_all_temp_files called on a released object")
     return KwxFFI.wxVirtualFileDataObject_DeleteAllTempFiles(obj.ptr) != 0
 end
 

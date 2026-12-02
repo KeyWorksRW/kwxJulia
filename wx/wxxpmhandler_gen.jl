@@ -3,17 +3,19 @@
 function wxXPMHandler()
     ptr = KwxFFI.wxXPMHandler_CreateDefault()
     ptr == C_NULL && error("Failed to create wxXPMHandler")
-    obj = wxXPMHandler(ptr)
+    obj = _wx_attach_finalizer(wxXPMHandler(ptr), true)
     return obj
 end
 
 function load_file(obj::wxXPMHandler, image::Union{wxImage, Nothing}, stream::Union{wxInputStreamBase, Nothing}, verbose::Bool, index::Integer)
+    obj.ptr == C_NULL && error("load_file called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     return KwxFFI.wxXPMHandler_LoadFile(obj.ptr, image_ptr, stream_ptr, Cint(verbose), Cint(index)) != 0
 end
 
 function save_file(obj::wxXPMHandler, image::Union{wxImage, Nothing}, stream::Union{wxOutputStreamBase, Nothing}, verbose::Bool)
+    obj.ptr == C_NULL && error("save_file called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     return KwxFFI.wxXPMHandler_SaveFile(obj.ptr, image_ptr, stream_ptr, Cint(verbose)) != 0

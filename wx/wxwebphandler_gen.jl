@@ -3,7 +3,7 @@
 function wxWEBPHandler()
     ptr = KwxFFI.wxWEBPHandler_Create()
     ptr == C_NULL && error("Failed to create wxWEBPHandler")
-    obj = wxWEBPHandler(ptr)
+    obj = _wx_attach_finalizer(wxWEBPHandler(ptr), true)
     return obj
 end
 

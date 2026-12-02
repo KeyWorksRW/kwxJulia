@@ -3,58 +3,71 @@
 function kwxWizardPage_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxWizardPage_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxWizardPage")
-    obj = kwxWizardPage(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxWizardPage(ptr, Any[], Any[]), false)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxWizardPage)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxWizardPage_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function create2(obj::kwxWizardPage, parent::Union{wxWizard, Nothing}, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("create2 called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     return KwxFFI.kwxWizardPage_Create2(obj.ptr, parent_ptr, bitmap_ptr) != 0
 end
 
 function set_on_get_next!(obj::kwxWizardPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_next! called on a released object")
     KwxFFI.kwxWizardPage_SetOnGetNext(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_prev!(obj::kwxWizardPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_prev! called on a released object")
     KwxFFI.kwxWizardPage_SetOnGetPrev(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_data_from_window!(obj::kwxWizardPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_data_from_window! called on a released object")
     KwxFFI.kwxWizardPage_SetOnTransferDataFromWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_data_to_window!(obj::kwxWizardPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_data_to_window! called on a released object")
     KwxFFI.kwxWizardPage_SetOnTransferDataToWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_next_out!(obj::kwxWizardPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_next_out! called on a released object")
     KwxFFI.kwxWizardPage_SetOnGetNextOut(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_prev_out!(obj::kwxWizardPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_prev_out! called on a released object")
     KwxFFI.kwxWizardPage_SetOnGetPrevOut(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_data_from_window_out!(obj::kwxWizardPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_data_from_window_out! called on a released object")
     KwxFFI.kwxWizardPage_SetOnTransferDataFromWindowOut(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_data_to_window_out!(obj::kwxWizardPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_data_to_window_out! called on a released object")
     KwxFFI.kwxWizardPage_SetOnTransferDataToWindowOut(obj.ptr, pFunction)
     nothing
 end

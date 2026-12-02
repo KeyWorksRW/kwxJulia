@@ -10,94 +10,114 @@ function wxRibbonPage(parent::Union{wxRibbonBar, Nothing}, id::Integer, label::A
         Base.delete!(label_ws)
     end
     ptr == C_NULL && error("Failed to create wxRibbonPage")
-    obj = wxRibbonPage(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRibbonPage(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_icon(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("get_icon called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxRibbonPage_GetIcon(obj.ptr); owned = true)
 end
 
 function get_icon_bundle(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("get_icon_bundle called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxRibbonPage_GetIconBundle(obj.ptr); owned = true)
 end
 
 function get_major_axis(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("get_major_axis called on a released object")
     return Int(KwxFFI.wxRibbonPage_GetMajorAxis(obj.ptr))
 end
 
 function scroll_sections(obj::wxRibbonPage, sections::Integer)
+    obj.ptr == C_NULL && error("scroll_sections called on a released object")
     return KwxFFI.wxRibbonPage_ScrollSections(obj.ptr, Cint(sections)) != 0
 end
 
 function hide_if_expanded!(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("hide_if_expanded! called on a released object")
     KwxFFI.wxRibbonPage_HideIfExpanded(obj.ptr)
     nothing
 end
 
 function has_focusable_items(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("has_focusable_items called on a released object")
     return KwxFFI.wxRibbonPage_HasFocusableItems(obj.ptr) != 0
 end
 
 function focus_first_item(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("focus_first_item called on a released object")
     return KwxFFI.wxRibbonPage_FocusFirstItem(obj.ptr) != 0
 end
 
 function focus_last_item(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("focus_last_item called on a released object")
     return KwxFFI.wxRibbonPage_FocusLastItem(obj.ptr) != 0
 end
 
 function clear_focused_item!(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("clear_focused_item! called on a released object")
     KwxFFI.wxRibbonPage_ClearFocusedItem(obj.ptr)
     nothing
 end
 
 function get_panel(obj::wxRibbonPage, n::Integer)
+    obj.ptr == C_NULL && error("get_panel called on a released object")
     return KwxFFI.wxRibbonPage_GetPanel(obj.ptr, Cint(n))
 end
 
 function get_panel_count(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("get_panel_count called on a released object")
     return KwxFFI.wxRibbonPage_GetPanelCount(obj.ptr)
 end
 
 function set_size_with_scroll_button_adjustment!(obj::wxRibbonPage, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_size_with_scroll_button_adjustment! called on a released object")
     KwxFFI.wxRibbonPage_SetSizeWithScrollButtonAdjustment(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 
 function dismiss_expanded_panel!(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("dismiss_expanded_panel! called on a released object")
     KwxFFI.wxRibbonPage_DismissExpandedPanel(obj.ptr)
     nothing
 end
 
 function scroll_lines(obj::wxRibbonPage, lines::Integer)
+    obj.ptr == C_NULL && error("scroll_lines called on a released object")
     return KwxFFI.wxRibbonPage_ScrollLines(obj.ptr, Cint(lines)) != 0
 end
 
 function scroll_pixels(obj::wxRibbonPage, pixels::Integer)
+    obj.ptr == C_NULL && error("scroll_pixels called on a released object")
     return KwxFFI.wxRibbonPage_ScrollPixels(obj.ptr, Cint(pixels)) != 0
 end
 
 function get_label(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("get_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRibbonPage_GetLabel(obj.ptr))
 end
 
 function realize(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("realize called on a released object")
     return KwxFFI.wxRibbonPage_Realize(obj.ptr) != 0
 end
 
 function get_min_size(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("get_min_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxRibbonPage_GetMinSize(obj.ptr); owned = true)
 end
 
 function set_art_provider!(obj::wxRibbonPage, art::Union{wxRibbonArtProviderBase, Nothing})
+    obj.ptr == C_NULL && error("set_art_provider! called on a released object")
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonPage_SetArtProvider(obj.ptr, art_ptr)
     nothing
 end
 
 function get_art_provider(obj::wxRibbonPage)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
     return _wx_wrap(wxRibbonArtProvider, KwxFFI.wxRibbonPage_GetArtProvider(obj.ptr))
 end
 

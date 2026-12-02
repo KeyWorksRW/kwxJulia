@@ -3,88 +3,110 @@
 function wxHtmlCell()
     ptr = KwxFFI.wxHtmlCell_Create()
     ptr == C_NULL && error("Failed to create wxHtmlCell")
-    obj = wxHtmlCell(ptr)
+    obj = _wx_attach_finalizer(wxHtmlCell(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHtmlCell_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_parent!(obj::wxHtmlCellBase, parent::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_parent! called on a released object")
     KwxFFI.wxHtmlCell_SetParent(obj.ptr, parent)
     nothing
 end
 
 function get_parent(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_parent called on a released object")
     return KwxFFI.wxHtmlCell_GetParent(obj.ptr)
 end
 
 function get_pos_x(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_pos_x called on a released object")
     return Int(KwxFFI.wxHtmlCell_GetPosX(obj.ptr))
 end
 
 function get_pos_y(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_pos_y called on a released object")
     return Int(KwxFFI.wxHtmlCell_GetPosY(obj.ptr))
 end
 
 function get_width(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxHtmlCell_GetWidth(obj.ptr))
 end
 
 function get_max_total_width(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_max_total_width called on a released object")
     return Int(KwxFFI.wxHtmlCell_GetMaxTotalWidth(obj.ptr))
 end
 
 function get_height(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxHtmlCell_GetHeight(obj.ptr))
 end
 
 function get_descent(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_descent called on a released object")
     return Int(KwxFFI.wxHtmlCell_GetDescent(obj.ptr))
 end
 
 function set_can_live_on_pagebreak!(obj::wxHtmlCellBase, can::Bool)
+    obj.ptr == C_NULL && error("set_can_live_on_pagebreak! called on a released object")
     KwxFFI.wxHtmlCell_SetCanLiveOnPagebreak(obj.ptr, Cint(can))
     nothing
 end
 
 function is_linebreak_allowed(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("is_linebreak_allowed called on a released object")
     return KwxFFI.wxHtmlCell_IsLinebreakAllowed(obj.ptr) != 0
 end
 
 function is_terminal_cell(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("is_terminal_cell called on a released object")
     return KwxFFI.wxHtmlCell_IsTerminalCell(obj.ptr) != 0
 end
 
 function set_script_mode!(obj::wxHtmlCellBase, mode::Integer, previousBase::Integer)
+    obj.ptr == C_NULL && error("set_script_mode! called on a released object")
     KwxFFI.wxHtmlCell_SetScriptMode(obj.ptr, Cint(mode), Clong(previousBase))
     nothing
 end
 
 function get_script_mode(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_script_mode called on a released object")
     return Int(KwxFFI.wxHtmlCell_GetScriptMode(obj.ptr))
 end
 
 function get_script_baseline(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_script_baseline called on a released object")
     return Int(KwxFFI.wxHtmlCell_GetScriptBaseline(obj.ptr))
 end
 
 function is_formatting_cell(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("is_formatting_cell called on a released object")
     return KwxFFI.wxHtmlCell_IsFormattingCell(obj.ptr) != 0
 end
 
 function get_id(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlCell_GetId(obj.ptr))
 end
 
 function has_id(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("has_id called on a released object")
     return KwxFFI.wxHtmlCell_HasId(obj.ptr) != 0
 end
 
 function set_id!(obj::wxHtmlCellBase, id::AbstractString)
+    obj.ptr == C_NULL && error("set_id! called on a released object")
     id_ws = wxString(id)
     try
         KwxFFI.wxHtmlCell_SetId(obj.ptr, id_ws.ptr)
@@ -95,74 +117,94 @@ function set_id!(obj::wxHtmlCellBase, id::AbstractString)
 end
 
 function get_link(obj::wxHtmlCellBase, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("get_link called on a released object")
     return KwxFFI.wxHtmlCell_GetLink(obj.ptr, Cint(x), Cint(y))
 end
 
 function get_next(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_next called on a released object")
     return KwxFFI.wxHtmlCell_GetNext(obj.ptr)
 end
 
 function get_first_child(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_first_child called on a released object")
     return KwxFFI.wxHtmlCell_GetFirstChild(obj.ptr)
 end
 
 function set_pos!(obj::wxHtmlCellBase, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_pos! called on a released object")
     KwxFFI.wxHtmlCell_SetPos(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function set_link!(obj::wxHtmlCellBase, link::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_link! called on a released object")
     KwxFFI.wxHtmlCell_SetLink(obj.ptr, link)
     nothing
 end
 
 function set_next!(obj::wxHtmlCellBase, cell::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_next! called on a released object")
     KwxFFI.wxHtmlCell_SetNext(obj.ptr, cell)
     nothing
 end
 
 function layout!(obj::wxHtmlCellBase, width::Integer)
+    obj.ptr == C_NULL && error("layout! called on a released object")
     KwxFFI.wxHtmlCell_Layout(obj.ptr, Cint(width))
     nothing
 end
 
 function find_cell_by_pos(obj::wxHtmlCellBase, x::Integer, y::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("find_cell_by_pos called on a released object")
     return KwxFFI.wxHtmlCell_FindCellByPos(obj.ptr, Cint(x), Cint(y), Cuint(flags))
 end
 
 function get_abs_pos(obj::wxHtmlCellBase, rootCell::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_abs_pos called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxHtmlCell_GetAbsPos(obj.ptr, rootCell); owned = true)
 end
 
 function get_rect(obj::wxHtmlCellBase, rootCell::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxHtmlCell_GetRect(obj.ptr, rootCell); owned = true)
 end
 
 function get_root_cell(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_root_cell called on a released object")
     return KwxFFI.wxHtmlCell_GetRootCell(obj.ptr)
 end
 
 function get_first_terminal(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_first_terminal called on a released object")
     return KwxFFI.wxHtmlCell_GetFirstTerminal(obj.ptr)
 end
 
 function get_last_terminal(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_last_terminal called on a released object")
     return KwxFFI.wxHtmlCell_GetLastTerminal(obj.ptr)
 end
 
 function get_depth(obj::wxHtmlCellBase)
+    obj.ptr == C_NULL && error("get_depth called on a released object")
     return KwxFFI.wxHtmlCell_GetDepth(obj.ptr)
 end
 
 function is_before(obj::wxHtmlCellBase, cell::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("is_before called on a released object")
     return KwxFFI.wxHtmlCell_IsBefore(obj.ptr, cell) != 0
 end
 
 function convert_to_text(obj::wxHtmlCellBase, sel::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("convert_to_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlCell_ConvertToText(obj.ptr, sel))
 end
 
+if isdefined(Base, :dump)
 function Base.dump(obj::wxHtmlCellBase, indent::Integer)
+    obj.ptr == C_NULL && error("Base.dump called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlCell_Dump(obj.ptr, Cint(indent)))
+end
+
 end
 

@@ -3,17 +3,22 @@
 function wxIconizeEvent(winid::Integer, iconized::Bool)
     ptr = KwxFFI.wxIconizeEvent_Create(Cint(winid), Cint(iconized))
     ptr == C_NULL && error("Failed to create wxIconizeEvent")
-    obj = wxIconizeEvent(ptr)
+    obj = _wx_attach_finalizer(wxIconizeEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxIconizeEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxIconizeEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_iconized(obj::wxIconizeEvent)
+    obj.ptr == C_NULL && error("is_iconized called on a released object")
     return KwxFFI.wxIconizeEvent_IsIconized(obj.ptr) != 0
 end
 

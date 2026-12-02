@@ -8,15 +8,17 @@ function wxTextDataObject(text::AbstractString)
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxTextDataObject")
-    obj = wxTextDataObject(ptr)
+    obj = _wx_attach_finalizer(wxTextDataObject(ptr), true)
     return obj
 end
 
 function get_text(obj::wxTextDataObject)
+    obj.ptr == C_NULL && error("get_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextDataObject_GetText(obj.ptr))
 end
 
 function set_text!(obj::wxTextDataObject, text::AbstractString)
+    obj.ptr == C_NULL && error("set_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxTextDataObject_SetText(obj.ptr, text_ws.ptr)
@@ -26,9 +28,13 @@ function set_text!(obj::wxTextDataObject, text::AbstractString)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTextDataObject)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.TextDataObject_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

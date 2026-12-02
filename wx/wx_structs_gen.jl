@@ -776,6 +776,10 @@ mutable struct wxGridCellTextEnterEditor <: wxObject
     ptr::Ptr{Cvoid}
 end
 
+mutable struct wxHeaderColumn <: wxObject
+    ptr::Ptr{Cvoid}
+end
+
 mutable struct wxHeaderColumnSimple <: wxObject
     ptr::Ptr{Cvoid}
 end
@@ -1122,6 +1126,18 @@ mutable struct kwxTreeCtrlComboPopup <: wxObject
     ptr::Ptr{Cvoid}
 end
 
+mutable struct wxVListBoxComboPopup <: wxVListBoxComboPopupBase
+    ptr::Ptr{Cvoid}
+    children::Vector{Any}
+    closures::Vector{Any}
+end
+
+mutable struct kwxVListBoxComboPopup <: wxVListBoxComboPopupBase
+    ptr::Ptr{Cvoid}
+    children::Vector{Any}
+    closures::Vector{Any}
+end
+
 mutable struct wxPlatformInfo <: wxObject
     ptr::Ptr{Cvoid}
 end
@@ -1339,6 +1355,10 @@ mutable struct wxNumberEntryDialog <: wxDialogBase
 end
 
 mutable struct wxNumValidator <: wxValidatorBase
+    ptr::Ptr{Cvoid}
+end
+
+mutable struct wxIntegerValidator <: wxValidatorBase
     ptr::Ptr{Cvoid}
 end
 
@@ -1614,6 +1634,12 @@ mutable struct kwxObject <: wxObject
     ptr::Ptr{Cvoid}
 end
 
+mutable struct kwxWindow <: wxWindow
+    ptr::Ptr{Cvoid}
+    children::Vector{Any}
+    closures::Vector{Any}
+end
+
 mutable struct kwxPanel <: wxPanelBase
     ptr::Ptr{Cvoid}
     children::Vector{Any}
@@ -1725,6 +1751,14 @@ mutable struct kwxTextCompleterSimple <: wxTextCompleterSimpleBase
 end
 
 mutable struct wxTextCompleterSimple <: wxTextCompleterSimpleBase
+    ptr::Ptr{Cvoid}
+end
+
+mutable struct kwxClientData <: wxClientDataBase
+    ptr::Ptr{Cvoid}
+end
+
+mutable struct wxClientData <: wxClientDataBase
     ptr::Ptr{Cvoid}
 end
 
@@ -3534,10 +3568,6 @@ mutable struct wxClientDC <: wxWindowDCBase
     ptr::Ptr{Cvoid}
 end
 
-mutable struct wxClientData <: wxClientDataBase
-    ptr::Ptr{Cvoid}
-end
-
 mutable struct wxClientDataContainer <: wxClientDataContainerBase
     ptr::Ptr{Cvoid}
 end
@@ -4563,6 +4593,14 @@ mutable struct wxWizardPageSimple <: wxWizardPageSimpleBase
 end
 
 mutable struct wxXmlResourceHandler <: wxXmlResourceHandlerBase
+    ptr::Ptr{Cvoid}
+end
+
+mutable struct wxBitmapBundleImplCallbacks <: wxObject
+    ptr::Ptr{Cvoid}
+end
+
+mutable struct wxFloatingPointValidator <: wxValidatorBase
     ptr::Ptr{Cvoid}
 end
 

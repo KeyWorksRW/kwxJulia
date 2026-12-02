@@ -4,12 +4,13 @@ function wxToolbook(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxToolbook_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxToolbook")
-    obj = wxToolbook(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxToolbook(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function add_page(obj::wxToolbook, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("add_page called on a released object")
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)
     _result = try
@@ -21,51 +22,63 @@ function add_page(obj::wxToolbook, pPage::Union{wxWindow, Nothing}, strText::Abs
 end
 
 function advance_selection!(obj::wxToolbook, bForward::Bool)
+    obj.ptr == C_NULL && error("advance_selection! called on a released object")
     KwxFFI.wxToolbook_AdvanceSelection(obj.ptr, Cint(bForward))
     nothing
 end
 
 function delete_all_pages(obj::wxToolbook)
+    obj.ptr == C_NULL && error("delete_all_pages called on a released object")
     return KwxFFI.wxToolbook_DeleteAllPages(obj.ptr) != 0
 end
 
 function delete_page(obj::wxToolbook, nPage::Integer)
+    obj.ptr == C_NULL && error("delete_page called on a released object")
     return KwxFFI.wxToolbook_DeletePage(obj.ptr, Cint(nPage)) != 0
 end
 
 function get_image_list(obj::wxToolbook)
+    obj.ptr == C_NULL && error("get_image_list called on a released object")
     return _wx_wrap(wxImageList, KwxFFI.wxToolbook_GetImageList(obj.ptr))
 end
 
 function get_page(obj::wxToolbook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxToolbook_GetPage(obj.ptr, Cint(nPage)))
 end
 
 function get_page_count(obj::wxToolbook)
+    obj.ptr == C_NULL && error("get_page_count called on a released object")
     return Int(KwxFFI.wxToolbook_GetPageCount(obj.ptr))
 end
 
 function get_page_image(obj::wxToolbook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page_image called on a released object")
     return Int(KwxFFI.wxToolbook_GetPageImage(obj.ptr, Cint(nPage)))
 end
 
 function get_page_text(obj::wxToolbook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxToolbook_GetPageText(obj.ptr, Cint(nPage)))
 end
 
 function get_selection(obj::wxToolbook)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxToolbook_GetSelection(obj.ptr))
 end
 
 function get_tool_bar(obj::wxToolbook)
+    obj.ptr == C_NULL && error("get_tool_bar called on a released object")
     return _wx_wrap(wxToolBarBase, KwxFFI.wxToolbook_GetToolBar(obj.ptr))
 end
 
 function hit_test(obj::wxToolbook, x::Integer, y::Integer, flags::Ref{Clong})
+    obj.ptr == C_NULL && error("hit_test called on a released object")
     return Int(GC.@preserve flags KwxFFI.wxToolbook_HitTest(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Clong}, flags)))
 end
 
 function insert_page(obj::wxToolbook, nPage::Integer, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("insert_page called on a released object")
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)
     _result = try
@@ -77,20 +90,24 @@ function insert_page(obj::wxToolbook, nPage::Integer, pPage::Union{wxWindow, Not
 end
 
 function remove_page(obj::wxToolbook, nPage::Integer)
+    obj.ptr == C_NULL && error("remove_page called on a released object")
     return KwxFFI.wxToolbook_RemovePage(obj.ptr, Cint(nPage)) != 0
 end
 
 function set_image_list!(obj::wxToolbook, imageList::Union{wxImageList, Nothing})
+    obj.ptr == C_NULL && error("set_image_list! called on a released object")
     imageList_ptr = isnothing(imageList) ? C_NULL : imageList.ptr
     KwxFFI.wxToolbook_SetImageList(obj.ptr, imageList_ptr)
     nothing
 end
 
 function set_page_image(obj::wxToolbook, nPage::Integer, nImage::Integer)
+    obj.ptr == C_NULL && error("set_page_image called on a released object")
     return KwxFFI.wxToolbook_SetPageImage(obj.ptr, Cint(nPage), Cint(nImage)) != 0
 end
 
 function set_page_text(obj::wxToolbook, nPage::Integer, strText::AbstractString)
+    obj.ptr == C_NULL && error("set_page_text called on a released object")
     strText_ws = wxString(strText)
     _result = try
         KwxFFI.wxToolbook_SetPageText(obj.ptr, Cint(nPage), strText_ws.ptr) != 0
@@ -101,19 +118,23 @@ function set_page_text(obj::wxToolbook, nPage::Integer, strText::AbstractString)
 end
 
 function set_selection(obj::wxToolbook, nPage::Integer)
+    obj.ptr == C_NULL && error("set_selection called on a released object")
     return Int(KwxFFI.wxToolbook_SetSelection(obj.ptr, Cint(nPage)))
 end
 
 function enable_page(obj::wxToolbook, page::Integer, enable::Bool)
+    obj.ptr == C_NULL && error("enable_page called on a released object")
     return KwxFFI.wxToolbook_EnablePage(obj.ptr, Csize_t(page), Cint(enable)) != 0
 end
 
 function realize!(obj::wxToolbook)
+    obj.ptr == C_NULL && error("realize! called on a released object")
     KwxFFI.wxToolbook_Realize(obj.ptr)
     nothing
 end
 
 function set_focus_ignoring_children!(obj::wxToolbook)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
     KwxFFI.wxToolbook_SetFocusIgnoringChildren(obj.ptr)
     nothing
 end

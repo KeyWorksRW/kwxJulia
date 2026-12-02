@@ -3,35 +3,44 @@
 function wxTextAttrSize()
     ptr = KwxFFI.wxTextAttrSize_Create()
     ptr == C_NULL && error("Failed to create wxTextAttrSize")
-    obj = wxTextAttrSize(ptr)
+    obj = _wx_attach_finalizer(wxTextAttrSize(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTextAttrSize)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTextAttrSize_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function reset!(obj::wxTextAttrSize)
+    obj.ptr == C_NULL && error("reset! called on a released object")
     KwxFFI.wxTextAttrSize_Reset(obj.ptr)
     nothing
 end
 
 function get_width(obj::wxTextAttrSize)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxTextAttrSize_GetWidth(obj.ptr))
 end
 
 function get_height(obj::wxTextAttrSize)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxTextAttrSize_GetHeight(obj.ptr))
 end
 
 function set_width!(obj::wxTextAttrSize, value::Integer, units::Integer)
+    obj.ptr == C_NULL && error("set_width! called on a released object")
     KwxFFI.wxTextAttrSize_SetWidth(obj.ptr, Cint(value), Cint(units))
     nothing
 end
 
 function set_height!(obj::wxTextAttrSize, value::Integer, units::Integer)
+    obj.ptr == C_NULL && error("set_height! called on a released object")
     KwxFFI.wxTextAttrSize_SetHeight(obj.ptr, Cint(value), Cint(units))
     nothing
 end

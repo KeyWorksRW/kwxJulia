@@ -3,20 +3,23 @@
 function wxAuiNotebookEvent(command_type::Integer, win_id::Integer)
     ptr = KwxFFI.wxAuiNotebookEvent_Create(Cint(command_type), Cint(win_id))
     ptr == C_NULL && error("Failed to create wxAuiNotebookEvent")
-    obj = wxAuiNotebookEvent(ptr)
+    obj = _wx_attach_finalizer(wxAuiNotebookEvent(ptr), true)
     return obj
 end
 
 function get_drag_source(obj::wxAuiNotebookEvent)
+    obj.ptr == C_NULL && error("get_drag_source called on a released object")
     return _wx_wrap(wxAuiNotebook, KwxFFI.wxAuiNotebookEvent_GetDragSource(obj.ptr))
 end
 
 function set_old_selection!(obj::wxAuiNotebookEvent, nOldSel::Integer)
+    obj.ptr == C_NULL && error("set_old_selection! called on a released object")
     KwxFFI.wxAuiNotebookEvent_SetOldSelection(obj.ptr, Cint(nOldSel))
     nothing
 end
 
 function set_selection!(obj::wxAuiNotebookEvent, nSel::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxAuiNotebookEvent_SetSelection(obj.ptr, Cint(nSel))
     nothing
 end

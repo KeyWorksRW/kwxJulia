@@ -4,23 +4,30 @@ function wxStaticBoxSizer(box::Union{wxStaticBox, Nothing}, orient::Integer)
     box_ptr = isnothing(box) ? C_NULL : box.ptr
     ptr = KwxFFI.wxStaticBoxSizer_Create(box_ptr, Cint(orient))
     ptr == C_NULL && error("Failed to create wxStaticBoxSizer")
-    obj = wxStaticBoxSizer(ptr)
+    obj = _wx_attach_finalizer(wxStaticBoxSizer(ptr), false)
     return obj
 end
 
 function calc_min(obj::wxStaticBoxSizer)
+    obj.ptr == C_NULL && error("calc_min called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxStaticBoxSizer_CalcMin(obj.ptr); owned = true)
 end
 
+if isdefined(Base, :detach)
 function Base.detach(obj::wxStaticBoxSizer, window::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("Base.detach called on a released object")
     return KwxFFI.wxStaticBoxSizer_Detach(obj.ptr, window) != 0
 end
 
+end
+
 function get_static_box(obj::wxStaticBoxSizer)
+    obj.ptr == C_NULL && error("get_static_box called on a released object")
     return _wx_wrap(wxStaticBox, KwxFFI.wxStaticBoxSizer_GetStaticBox(obj.ptr))
 end
 
 function recalc_sizes!(obj::wxStaticBoxSizer)
+    obj.ptr == C_NULL && error("recalc_sizes! called on a released object")
     KwxFFI.wxStaticBoxSizer_RecalcSizes(obj.ptr)
     nothing
 end

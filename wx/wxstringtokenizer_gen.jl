@@ -3,7 +3,7 @@
 function wxStringTokenizer()
     ptr = KwxFFI.wxStringTokenizer_Create()
     ptr == C_NULL && error("Failed to create wxStringTokenizer")
-    obj = wxStringTokenizer(ptr)
+    obj = _wx_attach_finalizer(wxStringTokenizer(ptr), true)
     return obj
 end
 
@@ -17,7 +17,7 @@ function wxStringTokenizer(str::AbstractString, delimiters::AbstractString, mode
         Base.delete!(delimiters_ws)
     end
     ptr == C_NULL && error("Failed to create wxStringTokenizer")
-    obj = wxStringTokenizer(ptr)
+    obj = _wx_attach_finalizer(wxStringTokenizer(ptr), true)
     return obj
 end
 
@@ -25,7 +25,7 @@ function wxStringTokenizer(src::Union{wxStringTokenizer, Nothing})
     src_ptr = isnothing(src) ? C_NULL : src.ptr
     ptr = KwxFFI.wxStringTokenizer_CreateFromTokenizer(src_ptr)
     ptr == C_NULL && error("Failed to create wxStringTokenizer")
-    obj = wxStringTokenizer(ptr)
+    obj = _wx_attach_finalizer(wxStringTokenizer(ptr), true)
     return obj
 end
 
@@ -39,17 +39,22 @@ function wxStringTokenizer(to_tokenize::AbstractString, delims::AbstractString, 
         Base.delete!(delims_ws)
     end
     ptr == C_NULL && error("Failed to create wxStringTokenizer")
-    obj = wxStringTokenizer(ptr)
+    obj = _wx_attach_finalizer(wxStringTokenizer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxStringTokenizer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_string!(obj::wxStringTokenizer, str::AbstractString, delimiters::AbstractString, mode::Integer)
+    obj.ptr == C_NULL && error("set_string! called on a released object")
     str_ws = wxString(str)
     delimiters_ws = wxString(delimiters)
     try
@@ -62,6 +67,7 @@ function set_string!(obj::wxStringTokenizer, str::AbstractString, delimiters::Ab
 end
 
 function reinit!(obj::wxStringTokenizer, str::AbstractString)
+    obj.ptr == C_NULL && error("reinit! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxStringTokenizer_Reinit(obj.ptr, str_ws.ptr)
@@ -72,43 +78,53 @@ function reinit!(obj::wxStringTokenizer, str::AbstractString)
 end
 
 function count_tokens(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("count_tokens called on a released object")
     return Int(KwxFFI.wxStringTokenizer_CountTokens(obj.ptr))
 end
 
 function has_more_tokens(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("has_more_tokens called on a released object")
     return KwxFFI.wxStringTokenizer_HasMoreTokens(obj.ptr) != 0
 end
 
 function get_next_token(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("get_next_token called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStringTokenizer_GetNextToken(obj.ptr))
 end
 
 function next_token(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("next_token called on a released object")
     return _wx_take_cstring(KwxFFI.wxStringTokenizer_NextToken(obj.ptr))
 end
 
 function un_share!(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("un_share! called on a released object")
     KwxFFI.wxStringTokenizer_UnShare(obj.ptr)
     nothing
 end
 
 function get_last_delimiter(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("get_last_delimiter called on a released object")
     return KwxFFI.wxStringTokenizer_GetLastDelimiter(obj.ptr)
 end
 
 function get_string(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("get_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStringTokenizer_GetString(obj.ptr))
 end
 
 function get_position(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("get_position called on a released object")
     return Int(KwxFFI.wxStringTokenizer_GetPosition(obj.ptr))
 end
 
 function get_mode(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("get_mode called on a released object")
     return Int(KwxFFI.wxStringTokenizer_GetMode(obj.ptr))
 end
 
 function allow_empty(obj::wxStringTokenizer)
+    obj.ptr == C_NULL && error("allow_empty called on a released object")
     return KwxFFI.wxStringTokenizer_AllowEmpty(obj.ptr) != 0
 end
 

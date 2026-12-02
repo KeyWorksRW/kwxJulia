@@ -9,17 +9,19 @@ function kwxDialog(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}, id::In
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create kwxDialog")
-    obj = kwxDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_on_transfer_data_from_window!(obj::kwxDialog, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_data_from_window! called on a released object")
     KwxFFI.kwxDialog_SetOnTransferDataFromWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_data_to_window!(obj::kwxDialog, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_data_to_window! called on a released object")
     KwxFFI.kwxDialog_SetOnTransferDataToWindow(obj.ptr, pFunction)
     nothing
 end

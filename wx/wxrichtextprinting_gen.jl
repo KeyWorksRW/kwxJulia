@@ -9,27 +9,34 @@ function wxRichTextPrinting(name::AbstractString, parentWindow::Union{wxWindow, 
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextPrinting")
-    obj = wxRichTextPrinting(ptr)
+    obj = _wx_attach_finalizer(wxRichTextPrinting(ptr), true)
     return obj
 end
 
 function preview_buffer(obj::wxRichTextPrinting, buffer::Union{wxRichTextBuffer, Nothing})
+    obj.ptr == C_NULL && error("preview_buffer called on a released object")
     buffer_ptr = isnothing(buffer) ? C_NULL : buffer.ptr
     return KwxFFI.wxRichTextPrinting_PreviewBuffer(obj.ptr, buffer_ptr) != 0
 end
 
 function print_buffer(obj::wxRichTextPrinting, buffer::Union{wxRichTextBuffer, Nothing}, showPrintDialog::Bool)
+    obj.ptr == C_NULL && error("print_buffer called on a released object")
     buffer_ptr = isnothing(buffer) ? C_NULL : buffer.ptr
     return KwxFFI.wxRichTextPrinting_PrintBuffer(obj.ptr, buffer_ptr, Cint(showPrintDialog)) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextPrinting)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextPrinting_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function preview_file(obj::wxRichTextPrinting, richTextFile::AbstractString)
+    obj.ptr == C_NULL && error("preview_file called on a released object")
     richTextFile_ws = wxString(richTextFile)
     _result = try
         KwxFFI.wxRichTextPrinting_PreviewFile(obj.ptr, richTextFile_ws.ptr) != 0
@@ -40,6 +47,7 @@ function preview_file(obj::wxRichTextPrinting, richTextFile::AbstractString)
 end
 
 function print_file(obj::wxRichTextPrinting, richTextFile::AbstractString, showPrintDialog::Bool)
+    obj.ptr == C_NULL && error("print_file called on a released object")
     richTextFile_ws = wxString(richTextFile)
     _result = try
         KwxFFI.wxRichTextPrinting_PrintFile(obj.ptr, richTextFile_ws.ptr, Cint(showPrintDialog)) != 0
@@ -50,23 +58,27 @@ function print_file(obj::wxRichTextPrinting, richTextFile::AbstractString, showP
 end
 
 function page_setup!(obj::wxRichTextPrinting)
+    obj.ptr == C_NULL && error("page_setup! called on a released object")
     KwxFFI.wxRichTextPrinting_PageSetup(obj.ptr)
     nothing
 end
 
 function set_header_footer_data!(obj::wxRichTextPrinting, data::Union{wxRichTextHeaderFooterData, Nothing})
+    obj.ptr == C_NULL && error("set_header_footer_data! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxRichTextPrinting_SetHeaderFooterData(obj.ptr, data_ptr)
     nothing
 end
 
 function get_header_footer_data!(obj::wxRichTextPrinting, data::Union{wxRichTextHeaderFooterData, Nothing})
+    obj.ptr == C_NULL && error("get_header_footer_data! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxRichTextPrinting_GetHeaderFooterData(obj.ptr, data_ptr)
     nothing
 end
 
 function set_header_text!(obj::wxRichTextPrinting, text::AbstractString, page::Integer, location::Integer)
+    obj.ptr == C_NULL && error("set_header_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxRichTextPrinting_SetHeaderText(obj.ptr, text_ws.ptr, Cint(page), Cint(location))
@@ -77,10 +89,12 @@ function set_header_text!(obj::wxRichTextPrinting, text::AbstractString, page::I
 end
 
 function get_header_text(obj::wxRichTextPrinting, page::Integer, location::Integer)
+    obj.ptr == C_NULL && error("get_header_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextPrinting_GetHeaderText(obj.ptr, Cint(page), Cint(location)))
 end
 
 function set_footer_text!(obj::wxRichTextPrinting, text::AbstractString, page::Integer, location::Integer)
+    obj.ptr == C_NULL && error("set_footer_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxRichTextPrinting_SetFooterText(obj.ptr, text_ws.ptr, Cint(page), Cint(location))
@@ -91,77 +105,92 @@ function set_footer_text!(obj::wxRichTextPrinting, text::AbstractString, page::I
 end
 
 function get_footer_text(obj::wxRichTextPrinting, page::Integer, location::Integer)
+    obj.ptr == C_NULL && error("get_footer_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextPrinting_GetFooterText(obj.ptr, Cint(page), Cint(location)))
 end
 
 function set_show_on_first_page!(obj::wxRichTextPrinting, show::Bool)
+    obj.ptr == C_NULL && error("set_show_on_first_page! called on a released object")
     KwxFFI.wxRichTextPrinting_SetShowOnFirstPage(obj.ptr, Cint(show))
     nothing
 end
 
 function set_header_footer_font!(obj::wxRichTextPrinting, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_header_footer_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxRichTextPrinting_SetHeaderFooterFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_header_footer_text_colour!(obj::wxRichTextPrinting, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_header_footer_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichTextPrinting_SetHeaderFooterTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function get_print_data(obj::wxRichTextPrinting)
+    obj.ptr == C_NULL && error("get_print_data called on a released object")
     return _wx_wrap(wxPrintData, KwxFFI.wxRichTextPrinting_GetPrintData(obj.ptr))
 end
 
 function get_page_setup_data(obj::wxRichTextPrinting)
+    obj.ptr == C_NULL && error("get_page_setup_data called on a released object")
     return _wx_wrap(wxPageSetupDialogData, KwxFFI.wxRichTextPrinting_GetPageSetupData(obj.ptr))
 end
 
 function set_print_data!(obj::wxRichTextPrinting, printData::Union{wxPrintData, Nothing})
+    obj.ptr == C_NULL && error("set_print_data! called on a released object")
     printData_ptr = isnothing(printData) ? C_NULL : printData.ptr
     KwxFFI.wxRichTextPrinting_SetPrintData(obj.ptr, printData_ptr)
     nothing
 end
 
 function set_page_setup_data!(obj::wxRichTextPrinting, pageSetupData::Union{wxPageSetupDialogData, Nothing})
+    obj.ptr == C_NULL && error("set_page_setup_data! called on a released object")
     pageSetupData_ptr = isnothing(pageSetupData) ? C_NULL : pageSetupData.ptr
     KwxFFI.wxRichTextPrinting_SetPageSetupData(obj.ptr, pageSetupData_ptr)
     nothing
 end
 
 function set_rich_text_buffer_preview!(obj::wxRichTextPrinting, buffer::Union{wxRichTextBuffer, Nothing})
+    obj.ptr == C_NULL && error("set_rich_text_buffer_preview! called on a released object")
     buffer_ptr = isnothing(buffer) ? C_NULL : buffer.ptr
     KwxFFI.wxRichTextPrinting_SetRichTextBufferPreview(obj.ptr, buffer_ptr)
     nothing
 end
 
 function get_rich_text_buffer_preview(obj::wxRichTextPrinting)
+    obj.ptr == C_NULL && error("get_rich_text_buffer_preview called on a released object")
     return _wx_wrap(wxRichTextBuffer, KwxFFI.wxRichTextPrinting_GetRichTextBufferPreview(obj.ptr))
 end
 
 function set_rich_text_buffer_printing!(obj::wxRichTextPrinting, buffer::Union{wxRichTextBuffer, Nothing})
+    obj.ptr == C_NULL && error("set_rich_text_buffer_printing! called on a released object")
     buffer_ptr = isnothing(buffer) ? C_NULL : buffer.ptr
     KwxFFI.wxRichTextPrinting_SetRichTextBufferPrinting(obj.ptr, buffer_ptr)
     nothing
 end
 
 function get_rich_text_buffer_printing(obj::wxRichTextPrinting)
+    obj.ptr == C_NULL && error("get_rich_text_buffer_printing called on a released object")
     return _wx_wrap(wxRichTextBuffer, KwxFFI.wxRichTextPrinting_GetRichTextBufferPrinting(obj.ptr))
 end
 
 function set_parent_window!(obj::wxRichTextPrinting, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_parent_window! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxRichTextPrinting_SetParentWindow(obj.ptr, parent_ptr)
     nothing
 end
 
 function get_parent_window(obj::wxRichTextPrinting)
+    obj.ptr == C_NULL && error("get_parent_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxRichTextPrinting_GetParentWindow(obj.ptr))
 end
 
 function set_title!(obj::wxRichTextPrinting, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxRichTextPrinting_SetTitle(obj.ptr, title_ws.ptr)
@@ -172,15 +201,18 @@ function set_title!(obj::wxRichTextPrinting, title::AbstractString)
 end
 
 function get_title(obj::wxRichTextPrinting)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextPrinting_GetTitle(obj.ptr))
 end
 
 function set_preview_rect!(obj::wxRichTextPrinting, x::Integer, y::Integer, w::Integer, h::Integer)
+    obj.ptr == C_NULL && error("set_preview_rect! called on a released object")
     KwxFFI.wxRichTextPrinting_SetPreviewRect(obj.ptr, Cint(x), Cint(y), Cint(w), Cint(h))
     nothing
 end
 
 function get_preview_rect!(obj::wxRichTextPrinting, x::Ref{Int32}, y::Ref{Int32}, w::Ref{Int32}, h::Ref{Int32})
+    obj.ptr == C_NULL && error("get_preview_rect! called on a released object")
     GC.@preserve x y w h KwxFFI.wxRichTextPrinting_GetPreviewRect(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, w), Base.unsafe_convert(Ptr{Int32}, h))
     nothing
 end

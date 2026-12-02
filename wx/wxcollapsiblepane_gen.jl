@@ -9,38 +9,45 @@ function wxCollapsiblePane(parent::Union{wxWindow, Nothing}, id::Integer, label:
         Base.delete!(label_ws)
     end
     ptr == C_NULL && error("Failed to create wxCollapsiblePane")
-    obj = wxCollapsiblePane(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxCollapsiblePane(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function collapse!(obj::wxCollapsiblePane, collapse::Bool)
+    obj.ptr == C_NULL && error("collapse! called on a released object")
     KwxFFI.wxCollapsiblePane_Collapse(obj.ptr, Cint(collapse))
     nothing
 end
 
 function expand!(obj::wxCollapsiblePane)
+    obj.ptr == C_NULL && error("expand! called on a released object")
     KwxFFI.wxCollapsiblePane_Expand(obj.ptr)
     nothing
 end
 
 function is_collapsed(obj::wxCollapsiblePane)
+    obj.ptr == C_NULL && error("is_collapsed called on a released object")
     return KwxFFI.wxCollapsiblePane_IsCollapsed(obj.ptr) != 0
 end
 
 function is_expanded(obj::wxCollapsiblePane)
+    obj.ptr == C_NULL && error("is_expanded called on a released object")
     return KwxFFI.wxCollapsiblePane_IsExpanded(obj.ptr) != 0
 end
 
 function get_pane(obj::wxCollapsiblePane)
+    obj.ptr == C_NULL && error("get_pane called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxCollapsiblePane_GetPane(obj.ptr))
 end
 
 function get_label(obj::wxCollapsiblePane)
+    obj.ptr == C_NULL && error("get_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxCollapsiblePane_GetLabel(obj.ptr))
 end
 
 function set_label!(obj::wxCollapsiblePane, label::AbstractString)
+    obj.ptr == C_NULL && error("set_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxCollapsiblePane_SetLabel(obj.ptr, label_ws.ptr)

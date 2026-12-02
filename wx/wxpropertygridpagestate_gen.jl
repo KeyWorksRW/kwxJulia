@@ -3,80 +3,100 @@
 function wxPropertyGridPageState()
     ptr = KwxFFI.wxPropertyGridPageState_Create()
     ptr == C_NULL && error("Failed to create wxPropertyGridPageState")
-    obj = wxPropertyGridPageState(ptr)
+    obj = _wx_attach_finalizer(wxPropertyGridPageState(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPropertyGridPageState_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_grid(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("get_grid called on a released object")
     return _wx_wrap(wxPropertyGrid, KwxFFI.wxPropertyGridPageState_GetGrid(obj.ptr))
 end
 
 function get_column_count(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("get_column_count called on a released object")
     return Int(KwxFFI.wxPropertyGridPageState_GetColumnCount(obj.ptr))
 end
 
 function get_column_min_width(obj::wxPropertyGridPageState, column::Integer)
+    obj.ptr == C_NULL && error("get_column_min_width called on a released object")
     return Int(KwxFFI.wxPropertyGridPageState_GetColumnMinWidth(obj.ptr, Cint(column)))
 end
 
 function get_column_width(obj::wxPropertyGridPageState, column::Integer)
+    obj.ptr == C_NULL && error("get_column_width called on a released object")
     return Int(KwxFFI.wxPropertyGridPageState_GetColumnWidth(obj.ptr, Cuint(column)))
 end
 
 function get_column_full_width(obj::wxPropertyGridPageState, property::Union{wxPGPropertyBase, Nothing}, column::Integer)
+    obj.ptr == C_NULL && error("get_column_full_width called on a released object")
     property_ptr = isnothing(property) ? C_NULL : property.ptr
     return Int(KwxFFI.wxPropertyGridPageState_GetColumnFullWidth(obj.ptr, property_ptr, Cuint(column)))
 end
 
 function get_virtual_width(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("get_virtual_width called on a released object")
     return Int(KwxFFI.wxPropertyGridPageState_GetVirtualWidth(obj.ptr))
 end
 
 function get_virtual_height(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("get_virtual_height called on a released object")
     return Int(KwxFFI.wxPropertyGridPageState_GetVirtualHeight(obj.ptr))
 end
 
 function get_actual_virtual_height(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("get_actual_virtual_height called on a released object")
     return Int(KwxFFI.wxPropertyGridPageState_GetActualVirtualHeight(obj.ptr))
 end
 
 function get_last_item(obj::wxPropertyGridPageState, flags::Integer)
+    obj.ptr == C_NULL && error("get_last_item called on a released object")
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridPageState_GetLastItem(obj.ptr, Cint(flags)))
 end
 
 function get_selection(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridPageState_GetSelection(obj.ptr))
 end
 
 function enable_categories(obj::wxPropertyGridPageState, enable::Bool)
+    obj.ptr == C_NULL && error("enable_categories called on a released object")
     return KwxFFI.wxPropertyGridPageState_EnableCategories(obj.ptr, Cint(enable)) != 0
 end
 
 function is_displayed(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("is_displayed called on a released object")
     return KwxFFI.wxPropertyGridPageState_IsDisplayed(obj.ptr) != 0
 end
 
 function is_in_non_cat_mode(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("is_in_non_cat_mode called on a released object")
     return KwxFFI.wxPropertyGridPageState_IsInNonCatMode(obj.ptr) != 0
 end
 
 function check_column_widths!(obj::wxPropertyGridPageState, width_change::Integer)
+    obj.ptr == C_NULL && error("check_column_widths! called on a released object")
     KwxFFI.wxPropertyGridPageState_CheckColumnWidths(obj.ptr, Cint(width_change))
     nothing
 end
 
 function virtual_height_changed!(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("virtual_height_changed! called on a released object")
     KwxFFI.wxPropertyGridPageState_VirtualHeightChanged(obj.ptr)
     nothing
 end
 
 function ensure_virtual_height!(obj::wxPropertyGridPageState)
+    obj.ptr == C_NULL && error("ensure_virtual_height! called on a released object")
     KwxFFI.wxPropertyGridPageState_EnsureVirtualHeight(obj.ptr)
     nothing
 end

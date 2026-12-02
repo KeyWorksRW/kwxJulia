@@ -3,14 +3,14 @@
 function wxGBSpan()
     ptr = KwxFFI.wxGBSpan_CreateDefault()
     ptr == C_NULL && error("Failed to create wxGBSpan")
-    obj = wxGBSpan(ptr)
+    obj = _wx_attach_finalizer(wxGBSpan(ptr), true)
     return obj
 end
 
 function wxGBSpan(rowspan::Integer, colspan::Integer)
     ptr = KwxFFI.wxGBSpan_Create(Cint(rowspan), Cint(colspan))
     ptr == C_NULL && error("Failed to create wxGBSpan")
-    obj = wxGBSpan(ptr)
+    obj = _wx_attach_finalizer(wxGBSpan(ptr), true)
     return obj
 end
 
@@ -19,19 +19,23 @@ function wxGBSpan_Invalid()
 end
 
 function get_rowspan(obj::wxGBSpan)
+    obj.ptr == C_NULL && error("get_rowspan called on a released object")
     return Int(KwxFFI.wxGBSpan_GetRowspan(obj.ptr))
 end
 
 function get_colspan(obj::wxGBSpan)
+    obj.ptr == C_NULL && error("get_colspan called on a released object")
     return Int(KwxFFI.wxGBSpan_GetColspan(obj.ptr))
 end
 
 function set_rowspan!(obj::wxGBSpan, rowspan::Integer)
+    obj.ptr == C_NULL && error("set_rowspan! called on a released object")
     KwxFFI.wxGBSpan_SetRowspan(obj.ptr, Cint(rowspan))
     nothing
 end
 
 function set_colspan!(obj::wxGBSpan, colspan::Integer)
+    obj.ptr == C_NULL && error("set_colspan! called on a released object")
     KwxFFI.wxGBSpan_SetColspan(obj.ptr, Cint(colspan))
     nothing
 end

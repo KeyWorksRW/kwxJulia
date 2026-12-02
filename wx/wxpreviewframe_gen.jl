@@ -12,28 +12,35 @@ function wxPreviewFrame(preview::Union{wxPrintPreview, Nothing}, parent::Union{w
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxPreviewFrame")
-    obj = wxPreviewFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPreviewFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function initialize_with_modality!(obj::wxPreviewFrameBase, kind::Integer)
+    obj.ptr == C_NULL && error("initialize_with_modality! called on a released object")
     KwxFFI.wxPreviewFrame_InitializeWithModality(obj.ptr, Cint(kind))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPreviewFrameBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPreviewFrame_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function initialize!(obj::wxPreviewFrameBase)
+    obj.ptr == C_NULL && error("initialize! called on a released object")
     KwxFFI.wxPreviewFrame_Initialize(obj.ptr)
     nothing
 end
 
 function get_control_bar(obj::wxPreviewFrameBase)
+    obj.ptr == C_NULL && error("get_control_bar called on a released object")
     return _wx_wrap(wxPreviewControlBar, KwxFFI.wxPreviewFrame_GetControlBar(obj.ptr))
 end
 

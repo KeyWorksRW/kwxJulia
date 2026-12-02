@@ -3,95 +3,117 @@
 function wxAuiTabLayoutInfo()
     ptr = KwxFFI.wxAuiTabLayoutInfo_Create()
     ptr == C_NULL && error("Failed to create wxAuiTabLayoutInfo")
-    obj = wxAuiTabLayoutInfo(ptr)
+    obj = _wx_attach_finalizer(wxAuiTabLayoutInfo(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiTabLayoutInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiTabLayoutInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_dock_direction(obj::wxAuiTabLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_direction called on a released object")
     return Int(KwxFFI.wxAuiTabLayoutInfo_GetDockDirection(obj.ptr))
 end
 
 function get_dock_layer(obj::wxAuiTabLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_layer called on a released object")
     return Int(KwxFFI.wxAuiTabLayoutInfo_GetDockLayer(obj.ptr))
 end
 
 function get_dock_row(obj::wxAuiTabLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_row called on a released object")
     return Int(KwxFFI.wxAuiTabLayoutInfo_GetDockRow(obj.ptr))
 end
 
 function get_dock_pos(obj::wxAuiTabLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_pos called on a released object")
     return Int(KwxFFI.wxAuiTabLayoutInfo_GetDockPos(obj.ptr))
 end
 
 function get_dock_proportion(obj::wxAuiTabLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_proportion called on a released object")
     return Int(KwxFFI.wxAuiTabLayoutInfo_GetDockProportion(obj.ptr))
 end
 
 function get_dock_size(obj::wxAuiTabLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_size called on a released object")
     return Int(KwxFFI.wxAuiTabLayoutInfo_GetDockSize(obj.ptr))
 end
 
 function set_dock_direction!(obj::wxAuiTabLayoutInfo, direction::Integer)
+    obj.ptr == C_NULL && error("set_dock_direction! called on a released object")
     KwxFFI.wxAuiTabLayoutInfo_SetDockDirection(obj.ptr, Cint(direction))
     nothing
 end
 
 function set_dock_layer!(obj::wxAuiTabLayoutInfo, layer::Integer)
+    obj.ptr == C_NULL && error("set_dock_layer! called on a released object")
     KwxFFI.wxAuiTabLayoutInfo_SetDockLayer(obj.ptr, Cint(layer))
     nothing
 end
 
 function set_dock_row!(obj::wxAuiTabLayoutInfo, row::Integer)
+    obj.ptr == C_NULL && error("set_dock_row! called on a released object")
     KwxFFI.wxAuiTabLayoutInfo_SetDockRow(obj.ptr, Cint(row))
     nothing
 end
 
 function set_dock_pos!(obj::wxAuiTabLayoutInfo, pos::Integer)
+    obj.ptr == C_NULL && error("set_dock_pos! called on a released object")
     KwxFFI.wxAuiTabLayoutInfo_SetDockPos(obj.ptr, Cint(pos))
     nothing
 end
 
 function set_dock_proportion!(obj::wxAuiTabLayoutInfo, proportion::Integer)
+    obj.ptr == C_NULL && error("set_dock_proportion! called on a released object")
     KwxFFI.wxAuiTabLayoutInfo_SetDockProportion(obj.ptr, Cint(proportion))
     nothing
 end
 
 function set_dock_size!(obj::wxAuiTabLayoutInfo, size::Integer)
+    obj.ptr == C_NULL && error("set_dock_size! called on a released object")
     KwxFFI.wxAuiTabLayoutInfo_SetDockSize(obj.ptr, Cint(size))
     nothing
 end
 
 function get_pages(obj::wxAuiTabLayoutInfo)
+    obj.ptr == C_NULL && error("get_pages called on a released object")
     return _wx_wrap(wxArrayInt, KwxFFI.wxAuiTabLayoutInfo_GetPages(obj.ptr); owned = true)
 end
 
 function set_pages!(obj::wxAuiTabLayoutInfo, pages::Union{wxArrayInt, Nothing})
+    obj.ptr == C_NULL && error("set_pages! called on a released object")
     pages_ptr = isnothing(pages) ? C_NULL : pages.ptr
     KwxFFI.wxAuiTabLayoutInfo_SetPages(obj.ptr, pages_ptr)
     nothing
 end
 
 function get_pinned(obj::wxAuiTabLayoutInfo)
+    obj.ptr == C_NULL && error("get_pinned called on a released object")
     return _wx_wrap(wxArrayInt, KwxFFI.wxAuiTabLayoutInfo_GetPinned(obj.ptr); owned = true)
 end
 
 function set_pinned!(obj::wxAuiTabLayoutInfo, pinned::Union{wxArrayInt, Nothing})
+    obj.ptr == C_NULL && error("set_pinned! called on a released object")
     pinned_ptr = isnothing(pinned) ? C_NULL : pinned.ptr
     KwxFFI.wxAuiTabLayoutInfo_SetPinned(obj.ptr, pinned_ptr)
     nothing
 end
 
 function get_active(obj::wxAuiTabLayoutInfo)
+    obj.ptr == C_NULL && error("get_active called on a released object")
     return Int(KwxFFI.wxAuiTabLayoutInfo_GetActive(obj.ptr))
 end
 
 function set_active!(obj::wxAuiTabLayoutInfo, active::Integer)
+    obj.ptr == C_NULL && error("set_active! called on a released object")
     KwxFFI.wxAuiTabLayoutInfo_SetActive(obj.ptr, Cint(active))
     nothing
 end

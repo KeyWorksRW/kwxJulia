@@ -4,46 +4,57 @@ function kwxListCtrl(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}, id::
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxListCtrl_Create(pObject, parent_ptr, Cint(id), Cint(x_pos), Cint(y_pos), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create kwxListCtrl")
-    obj = kwxListCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxListCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxListCtrl)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxListCtrl_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_get_item_text_with_data!(obj::kwxListCtrl, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_item_text_with_data! called on a released object")
     KwxFFI.kwxListCtrl_SetOnGetItemTextWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_item_is_checked_with_data!(obj::kwxListCtrl, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_item_is_checked_with_data! called on a released object")
     KwxFFI.kwxListCtrl_SetOnGetItemIsCheckedWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_item_column_image_with_data!(obj::kwxListCtrl, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_item_column_image_with_data! called on a released object")
     KwxFFI.kwxListCtrl_SetOnGetItemColumnImageWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_item_attr_with_data!(obj::kwxListCtrl, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_item_attr_with_data! called on a released object")
     KwxFFI.kwxListCtrl_SetOnGetItemAttrWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function get_pending_item(obj::kwxListCtrl)
+    obj.ptr == C_NULL && error("get_pending_item called on a released object")
     return Int(KwxFFI.kwxListCtrl_GetPendingItem(obj.ptr))
 end
 
 function get_pending_column(obj::kwxListCtrl)
+    obj.ptr == C_NULL && error("get_pending_column called on a released object")
     return Int(KwxFFI.kwxListCtrl_GetPendingColumn(obj.ptr))
 end
 
 function set_get_item_text_result!(obj::kwxListCtrl, text::AbstractString)
+    obj.ptr == C_NULL && error("set_get_item_text_result! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.kwxListCtrl_SetGetItemTextResult(obj.ptr, text_ws.ptr)
@@ -54,16 +65,19 @@ function set_get_item_text_result!(obj::kwxListCtrl, text::AbstractString)
 end
 
 function set_get_item_is_checked_result!(obj::kwxListCtrl, result::Bool)
+    obj.ptr == C_NULL && error("set_get_item_is_checked_result! called on a released object")
     KwxFFI.kwxListCtrl_SetGetItemIsCheckedResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_item_column_image_result!(obj::kwxListCtrl, result::Integer)
+    obj.ptr == C_NULL && error("set_get_item_column_image_result! called on a released object")
     KwxFFI.kwxListCtrl_SetGetItemColumnImageResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_item_attr_result!(obj::kwxListCtrl, attr::Union{wxItemAttr, Nothing})
+    obj.ptr == C_NULL && error("set_get_item_attr_result! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.kwxListCtrl_SetGetItemAttrResult(obj.ptr, attr_ptr)
     nothing

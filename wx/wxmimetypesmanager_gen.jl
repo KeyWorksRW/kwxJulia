@@ -3,21 +3,24 @@
 function wxMimeTypesManager()
     ptr = KwxFFI.wxMimeTypesManager_Create()
     ptr == C_NULL && error("Failed to create wxMimeTypesManager")
-    obj = wxMimeTypesManager(ptr)
+    obj = _wx_attach_finalizer(wxMimeTypesManager(ptr), true)
     return obj
 end
 
 function add_fallbacks!(obj::wxMimeTypesManager, types::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("add_fallbacks! called on a released object")
     KwxFFI.wxMimeTypesManager_AddFallbacks(obj.ptr, types)
     nothing
 end
 
 function enum_all_file_types(obj::wxMimeTypesManager, list::Union{wxList, Nothing})
+    obj.ptr == C_NULL && error("enum_all_file_types called on a released object")
     list_ptr = isnothing(list) ? C_NULL : list.ptr
     return Int(KwxFFI.wxMimeTypesManager_EnumAllFileTypes(obj.ptr, list_ptr))
 end
 
 function get_file_type_from_extension(obj::wxMimeTypesManager, extension::AbstractString)
+    obj.ptr == C_NULL && error("get_file_type_from_extension called on a released object")
     extension_ws = wxString(extension)
     _result = try
         _wx_wrap(wxFileType, KwxFFI.wxMimeTypesManager_GetFileTypeFromExtension(obj.ptr, extension_ws.ptr))
@@ -28,6 +31,7 @@ function get_file_type_from_extension(obj::wxMimeTypesManager, extension::Abstra
 end
 
 function get_file_type_from_mime_type(obj::wxMimeTypesManager, name::AbstractString)
+    obj.ptr == C_NULL && error("get_file_type_from_mime_type called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxFileType, KwxFFI.wxMimeTypesManager_GetFileTypeFromMimeType(obj.ptr, name_ws.ptr))
@@ -38,6 +42,7 @@ function get_file_type_from_mime_type(obj::wxMimeTypesManager, name::AbstractStr
 end
 
 function is_of_type(obj::wxMimeTypesManager, type_::AbstractString, wildcard::AbstractString)
+    obj.ptr == C_NULL && error("is_of_type called on a released object")
     type__ws = wxString(type_)
     wildcard_ws = wxString(wildcard)
     _result = try
@@ -49,18 +54,24 @@ function is_of_type(obj::wxMimeTypesManager, type_::AbstractString, wildcard::Ab
     return _result
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMimeTypesManager)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMimeTypesManager_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function clear_data!(obj::wxMimeTypesManager)
+    obj.ptr == C_NULL && error("clear_data! called on a released object")
     KwxFFI.wxMimeTypesManager_ClearData(obj.ptr)
     nothing
 end
 
 function initialize!(obj::wxMimeTypesManager, mailcapStyle::Integer, extraDir::AbstractString)
+    obj.ptr == C_NULL && error("initialize! called on a released object")
     extraDir_ws = wxString(extraDir)
     try
         KwxFFI.wxMimeTypesManager_Initialize(obj.ptr, Cint(mailcapStyle), extraDir_ws.ptr)

@@ -3,7 +3,7 @@
 function wxPageSetupDialogData()
     ptr = KwxFFI.wxPageSetupDialogData_Create()
     ptr == C_NULL && error("Failed to create wxPageSetupDialogData")
-    obj = wxPageSetupDialogData(ptr)
+    obj = _wx_attach_finalizer(wxPageSetupDialogData(ptr), true)
     return obj
 end
 
@@ -11,175 +11,214 @@ function wxPageSetupDialogData(printData::Union{wxPrintData, Nothing})
     printData_ptr = isnothing(printData) ? C_NULL : printData.ptr
     ptr = KwxFFI.wxPageSetupDialogData_CreateFromData(printData_ptr)
     ptr == C_NULL && error("Failed to create wxPageSetupDialogData")
-    obj = wxPageSetupDialogData(ptr)
+    obj = _wx_attach_finalizer(wxPageSetupDialogData(ptr), true)
     return obj
 end
 
 function is_ok(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxPageSetupDialogData_IsOk(obj.ptr) != 0
 end
 
 function ok(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("ok called on a released object")
     return KwxFFI.wxPageSetupDialogData_Ok(obj.ptr) != 0
 end
 
 function assign!(obj::wxPageSetupDialogData, data::Union{wxPageSetupDialogData, Nothing})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxPageSetupDialogData_Assign(obj.ptr, data_ptr)
     nothing
 end
 
 function assign_data!(obj::wxPageSetupDialogData, printData::Union{wxPrintData, Nothing})
+    obj.ptr == C_NULL && error("assign_data! called on a released object")
     printData_ptr = isnothing(printData) ? C_NULL : printData.ptr
     KwxFFI.wxPageSetupDialogData_AssignData(obj.ptr, printData_ptr)
     nothing
 end
 
 function calculate_id_from_paper_size!(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("calculate_id_from_paper_size! called on a released object")
     KwxFFI.wxPageSetupDialogData_CalculateIdFromPaperSize(obj.ptr)
     nothing
 end
 
 function calculate_paper_size_from_id!(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("calculate_paper_size_from_id! called on a released object")
     KwxFFI.wxPageSetupDialogData_CalculatePaperSizeFromId(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPageSetupDialogData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function enable_help!(obj::wxPageSetupDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_help! called on a released object")
     KwxFFI.wxPageSetupDialogData_EnableHelp(obj.ptr, Cint(flag))
     nothing
 end
 
 function enable_margins!(obj::wxPageSetupDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_margins! called on a released object")
     KwxFFI.wxPageSetupDialogData_EnableMargins(obj.ptr, Cint(flag))
     nothing
 end
 
 function enable_orientation!(obj::wxPageSetupDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_orientation! called on a released object")
     KwxFFI.wxPageSetupDialogData_EnableOrientation(obj.ptr, Cint(flag))
     nothing
 end
 
 function enable_paper!(obj::wxPageSetupDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_paper! called on a released object")
     KwxFFI.wxPageSetupDialogData_EnablePaper(obj.ptr, Cint(flag))
     nothing
 end
 
 function enable_printer!(obj::wxPageSetupDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_printer! called on a released object")
     KwxFFI.wxPageSetupDialogData_EnablePrinter(obj.ptr, Cint(flag))
     nothing
 end
 
 function get_default_info(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_default_info called on a released object")
     return KwxFFI.wxPageSetupDialogData_GetDefaultInfo(obj.ptr) != 0
 end
 
 function get_default_min_margins(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_default_min_margins called on a released object")
     return KwxFFI.wxPageSetupDialogData_GetDefaultMinMargins(obj.ptr) != 0
 end
 
 function get_enable_help(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_enable_help called on a released object")
     return KwxFFI.wxPageSetupDialogData_GetEnableHelp(obj.ptr) != 0
 end
 
 function get_enable_margins(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_enable_margins called on a released object")
     return KwxFFI.wxPageSetupDialogData_GetEnableMargins(obj.ptr) != 0
 end
 
 function get_enable_orientation(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_enable_orientation called on a released object")
     return KwxFFI.wxPageSetupDialogData_GetEnableOrientation(obj.ptr) != 0
 end
 
 function get_enable_paper(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_enable_paper called on a released object")
     return KwxFFI.wxPageSetupDialogData_GetEnablePaper(obj.ptr) != 0
 end
 
 function get_enable_printer(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_enable_printer called on a released object")
     return KwxFFI.wxPageSetupDialogData_GetEnablePrinter(obj.ptr) != 0
 end
 
 function get_margin_bottom_right(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_margin_bottom_right called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxPageSetupDialogData_GetMarginBottomRight(obj.ptr); owned = true)
 end
 
 function get_margin_top_left(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_margin_top_left called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxPageSetupDialogData_GetMarginTopLeft(obj.ptr); owned = true)
 end
 
 function get_min_margin_bottom_right(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_min_margin_bottom_right called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxPageSetupDialogData_GetMinMarginBottomRight(obj.ptr); owned = true)
 end
 
 function get_min_margin_top_left(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_min_margin_top_left called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxPageSetupDialogData_GetMinMarginTopLeft(obj.ptr); owned = true)
 end
 
 function get_paper_id(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_paper_id called on a released object")
     return Int(KwxFFI.wxPageSetupDialogData_GetPaperId(obj.ptr))
 end
 
 function get_paper_size(obj::wxPageSetupDialogData)
+    obj.ptr == C_NULL && error("get_paper_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxPageSetupDialogData_GetPaperSize(obj.ptr); owned = true)
 end
 
 function get_print_data!(obj::wxPageSetupDialogData, ref::Union{wxPrintData, Nothing})
+    obj.ptr == C_NULL && error("get_print_data! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxPageSetupDialogData_GetPrintData(obj.ptr, ref_ptr)
     nothing
 end
 
 function set_default_info!(obj::wxPageSetupDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("set_default_info! called on a released object")
     KwxFFI.wxPageSetupDialogData_SetDefaultInfo(obj.ptr, Cint(flag))
     nothing
 end
 
 function set_default_min_margins!(obj::wxPageSetupDialogData, flag::Integer)
+    obj.ptr == C_NULL && error("set_default_min_margins! called on a released object")
     KwxFFI.wxPageSetupDialogData_SetDefaultMinMargins(obj.ptr, Cint(flag))
     nothing
 end
 
 function set_margin_bottom_right!(obj::wxPageSetupDialogData, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_margin_bottom_right! called on a released object")
     KwxFFI.wxPageSetupDialogData_SetMarginBottomRight(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function set_margin_top_left!(obj::wxPageSetupDialogData, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_margin_top_left! called on a released object")
     KwxFFI.wxPageSetupDialogData_SetMarginTopLeft(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function set_min_margin_bottom_right!(obj::wxPageSetupDialogData, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_min_margin_bottom_right! called on a released object")
     KwxFFI.wxPageSetupDialogData_SetMinMarginBottomRight(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function set_min_margin_top_left!(obj::wxPageSetupDialogData, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_min_margin_top_left! called on a released object")
     KwxFFI.wxPageSetupDialogData_SetMinMarginTopLeft(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function set_paper_id!(obj::wxPageSetupDialogData, id::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_paper_id! called on a released object")
     KwxFFI.wxPageSetupDialogData_SetPaperId(obj.ptr, id)
     nothing
 end
 
 function set_paper_size!(obj::wxPageSetupDialogData, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_paper_size! called on a released object")
     KwxFFI.wxPageSetupDialogData_SetPaperSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_paper_size_id!(obj::wxPageSetupDialogData, id::Integer)
+    obj.ptr == C_NULL && error("set_paper_size_id! called on a released object")
     KwxFFI.wxPageSetupDialogData_SetPaperSizeId(obj.ptr, Cint(id))
     nothing
 end
 
 function set_print_data!(obj::wxPageSetupDialogData, printData::Union{wxPrintData, Nothing})
+    obj.ptr == C_NULL && error("set_print_data! called on a released object")
     printData_ptr = isnothing(printData) ? C_NULL : printData.ptr
     KwxFFI.wxPageSetupDialogData_SetPrintData(obj.ptr, printData_ptr)
     nothing

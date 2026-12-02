@@ -3,21 +3,24 @@
 function kwxGridColumnHeaderRendererHook_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxGridColumnHeaderRendererHook_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxGridColumnHeaderRendererHook")
-    obj = kwxGridColumnHeaderRendererHook(ptr)
+    obj = _wx_attach_finalizer(kwxGridColumnHeaderRendererHook(ptr), false)
     return obj
 end
 
 function set_on_draw_label!(obj::kwxGridColumnHeaderRendererHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_draw_label! called on a released object")
     KwxFFI.kwxGridColumnHeaderRendererHook_SetOnDrawLabel(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_draw_border!(obj::kwxGridColumnHeaderRendererHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_draw_border! called on a released object")
     KwxFFI.kwxGridColumnHeaderRendererHook_SetOnDrawBorder(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_draw_highlighted!(obj::kwxGridColumnHeaderRendererHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_draw_highlighted! called on a released object")
     KwxFFI.kwxGridColumnHeaderRendererHook_SetOnDrawHighlighted(obj.ptr, pFunction)
     nothing
 end

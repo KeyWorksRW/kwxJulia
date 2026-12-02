@@ -11,7 +11,7 @@ function wxBackstageCallout(parent::Union{wxWindow, Nothing}, id::Integer, title
         Base.delete!(message_ws)
     end
     ptr == C_NULL && error("Failed to create wxBackstageCallout")
-    obj = wxBackstageCallout(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxBackstageCallout(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -19,11 +19,12 @@ end
 function wxBackstageCallout()
     ptr = KwxFFI.wxBackstageCallout_CreateDefault()
     ptr == C_NULL && error("Failed to create wxBackstageCallout")
-    obj = wxBackstageCallout(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxBackstageCallout(ptr, Any[], Any[]), false)
     return obj
 end
 
 function create_on_existing(obj::wxBackstageCallout, parent::Union{wxWindow, Nothing}, id::Integer, title::AbstractString, message::AbstractString)
+    obj.ptr == C_NULL && error("create_on_existing called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     title_ws = wxString(title)
     message_ws = wxString(message)
@@ -37,12 +38,14 @@ function create_on_existing(obj::wxBackstageCallout, parent::Union{wxWindow, Not
 end
 
 function set_tile!(obj::wxBackstageCallout, tile::Union{wxBackstageButton, Nothing})
+    obj.ptr == C_NULL && error("set_tile! called on a released object")
     tile_ptr = isnothing(tile) ? C_NULL : tile.ptr
     KwxFFI.wxBackstageCallout_SetTile(obj.ptr, tile_ptr)
     nothing
 end
 
 function set_action!(obj::wxBackstageCallout, action::Union{wxBackstageButton, Nothing})
+    obj.ptr == C_NULL && error("set_action! called on a released object")
     action_ptr = isnothing(action) ? C_NULL : action.ptr
     KwxFFI.wxBackstageCallout_SetAction(obj.ptr, action_ptr)
     nothing

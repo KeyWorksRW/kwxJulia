@@ -1021,6 +1021,11 @@ function wxColourPickerCtrl_SetFocusIgnoringChildren(pObject::Ptr{Cvoid})
         (Ptr{Cvoid},),
         pObject)
 end
+function wxColourPickerCtrl_New(parent::Ptr{Cvoid}, id::Cint, col::Ptr{Cvoid}, x::Cint, y::Cint, width::Cint, height::Cint, style::Clong)
+    ccall((:wxColourPickerCtrl_New, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Cint, Ptr{Cvoid}, Cint, Cint, Cint, Cint, Clong),
+        parent, id, col, x, y, width, height, style)
+end
 
 # wxDatagramSocket
 function wxDatagramSocket_Create(addr::Ptr{Cvoid}, flags::Cint)
@@ -8941,6 +8946,11 @@ function wxWindow_ScrollWindowRect(pObject::Ptr{Cvoid}, dx::Cint, dy::Cint, x::C
         (Ptr{Cvoid}, Cint, Cint, Cint, Cint, Cint, Cint),
         pObject, dx, dy, x, y, width, height)
 end
+function wxWindow_SetOnDoGetBestClientSize(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:wxWindow_SetOnDoGetBestClientSize, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
 function wxWindow_SetAcceleratorTable(pObject::Ptr{Cvoid}, accel::Ptr{Cvoid})
     ccall((:wxWindow_SetAcceleratorTable, libkwxFFI), Cvoid,
         (Ptr{Cvoid}, Ptr{Cvoid}),
@@ -11633,9 +11643,9 @@ function wxDateTime_Now(dateTime::Ptr{Cvoid})
         (Ptr{Cvoid},),
         dateTime)
 end
-function wxDateTime_ParseDate(pObject::Ptr{Cvoid}, date::Ptr{Cvoid})
+function wxDateTime_ParseDate(pObject::Ptr{Cvoid}, date::Cstring)
     ccall((:wxDateTime_ParseDate, libkwxFFI), Ptr{Cvoid},
-        (Ptr{Cvoid}, Ptr{Cvoid}),
+        (Ptr{Cvoid}, Cstring),
         pObject, date)
 end
 function wxDateTime_ParseDateTime(pObject::Ptr{Cvoid}, datetime::Ptr{Cvoid})
@@ -12663,6 +12673,16 @@ function wxEvent_SetCallbackUserData(pObject::Ptr{Cvoid}, obj::Ptr{Cvoid})
         (Ptr{Cvoid}, Ptr{Cvoid}),
         pObject, obj)
 end
+function wxEvent_AltDown(pObject::Ptr{Cvoid})
+    ccall((:wxEvent_AltDown, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxEvent_ControlDown(pObject::Ptr{Cvoid})
+    ccall((:wxEvent_ControlDown, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
 function wxEvent_GetEventObject(pObject::Ptr{Cvoid})
     ccall((:wxEvent_GetEventObject, libkwxFFI), Ptr{Cvoid},
         (Ptr{Cvoid},),
@@ -12698,6 +12718,11 @@ function wxEvent_IsOfClass(pObject::Ptr{Cvoid}, className::Cstring)
         (Ptr{Cvoid}, Cstring),
         pObject, className)
 end
+function wxEvent_MetaDown(pObject::Ptr{Cvoid})
+    ccall((:wxEvent_MetaDown, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
 wxEvent_NewEventType() = ccall((:wxEvent_NewEventType, libkwxFFI), Cint, ())
 function wxEvent_SetEventObject(pObject::Ptr{Cvoid}, obj::Ptr{Cvoid})
     ccall((:wxEvent_SetEventObject, libkwxFFI), Cvoid,
@@ -12718,6 +12743,11 @@ function wxEvent_SetTimestamp(pObject::Ptr{Cvoid}, timestamp::Cint)
     ccall((:wxEvent_SetTimestamp, libkwxFFI), Cvoid,
         (Ptr{Cvoid}, Cint),
         pObject, timestamp)
+end
+function wxEvent_ShiftDown(pObject::Ptr{Cvoid})
+    ccall((:wxEvent_ShiftDown, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
 end
 function wxEvent_Skip(pObject::Ptr{Cvoid}, skip::Cint)
     ccall((:wxEvent_Skip, libkwxFFI), Cvoid,
@@ -13350,6 +13380,11 @@ function wxGenericDirCtrl_SetPath(pObject::Ptr{Cvoid}, path::Ptr{Cvoid})
     ccall((:wxGenericDirCtrl_SetPath, libkwxFFI), Cvoid,
         (Ptr{Cvoid}, Ptr{Cvoid}),
         pObject, path)
+end
+function wxGenericDirCtrl_SetFlags(pObject::Ptr{Cvoid}, flags::Clong)
+    ccall((:wxGenericDirCtrl_SetFlags, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Clong),
+        pObject, flags)
 end
 function wxGenericDirCtrl_ShowHidden(pObject::Ptr{Cvoid}, show::Cint)
     ccall((:wxGenericDirCtrl_ShowHidden, libkwxFFI), Cvoid,
@@ -14424,6 +14459,68 @@ wxGraphicsRenderer_GetDirect2D() = ccall((:wxGraphicsRenderer_GetDirect2D, libkw
 # wxGridCellTextEnterEditor
 wxGridCellTextEnterEditor_Ctor() = ccall((:wxGridCellTextEnterEditor_Ctor, libkwxFFI), Ptr{Cvoid}, ())
 
+# wxHeaderColumn
+function wxHeaderColumn_GetAlignment(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_GetAlignment, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_GetFlags(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_GetFlags, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_GetMinWidth(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_GetMinWidth, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_GetTitle(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_GetTitle, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_GetWidth(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_GetWidth, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_IsHidden(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_IsHidden, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_IsReorderable(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_IsReorderable, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_IsResizeable(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_IsResizeable, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_IsShown(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_IsShown, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_IsSortable(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_IsSortable, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_IsSortKey(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_IsSortKey, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxHeaderColumn_IsSortOrderAscending(pObject::Ptr{Cvoid})
+    ccall((:wxHeaderColumn_IsSortOrderAscending, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+
 # wxHeaderColumnSimple
 function wxHeaderColumnSimple_Create(title::Ptr{Cvoid}, width::Cint, align::Cint, flags::Cint)
     ccall((:wxHeaderColumnSimple_Create, libkwxFFI), Ptr{Cvoid},
@@ -14673,6 +14770,16 @@ function wxHeaderCtrlSimple_RemoveSortIndicator(pObject::Ptr{Cvoid})
     ccall((:wxHeaderCtrlSimple_RemoveSortIndicator, libkwxFFI), Cvoid,
         (Ptr{Cvoid},),
         pObject)
+end
+function wxHeaderCtrlSimple_AddColumn(pObject::Ptr{Cvoid}, col::Ptr{Cvoid})
+    ccall((:wxHeaderCtrlSimple_AddColumn, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, col)
+end
+function wxHeaderCtrlSimple_SetColumn(pObject::Ptr{Cvoid}, idx::Cuint, col::Ptr{Cvoid})
+    ccall((:wxHeaderCtrlSimple_SetColumn, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cuint, Ptr{Cvoid}),
+        pObject, idx, col)
 end
 function wxHeaderCtrlSimple_ShowColumn(pObject::Ptr{Cvoid}, idx::Cuint, show::Cint)
     ccall((:wxHeaderCtrlSimple_ShowColumn, libkwxFFI), Cvoid,
@@ -18365,6 +18472,11 @@ function wxOwnerDrawnComboBox_AppendWithClientData(pObject::Ptr{Cvoid}, item::Pt
         (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
         pObject, item, clientData)
 end
+function wxOwnerDrawnComboBox_AppendWithClientObject(pObject::Ptr{Cvoid}, item::Ptr{Cvoid}, clientObject::Ptr{Cvoid})
+    ccall((:wxOwnerDrawnComboBox_AppendWithClientObject, libkwxFFI), Cint,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, item, clientObject)
+end
 function wxOwnerDrawnComboBox_Clear(pObject::Ptr{Cvoid})
     ccall((:wxOwnerDrawnComboBox_Clear, libkwxFFI), Cvoid,
         (Ptr{Cvoid},),
@@ -18395,6 +18507,11 @@ function wxOwnerDrawnComboBox_GetClientData(pObject::Ptr{Cvoid}, index::Cuint)
         (Ptr{Cvoid}, Cuint),
         pObject, index)
 end
+function wxOwnerDrawnComboBox_GetClientObject(pObject::Ptr{Cvoid}, index::Cuint)
+    ccall((:wxOwnerDrawnComboBox_GetClientObject, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Cuint),
+        pObject, index)
+end
 function wxOwnerDrawnComboBox_GetCount(pObject::Ptr{Cvoid})
     ccall((:wxOwnerDrawnComboBox_GetCount, libkwxFFI), Cuint,
         (Ptr{Cvoid},),
@@ -18412,6 +18529,11 @@ function wxOwnerDrawnComboBox_GetString(pObject::Ptr{Cvoid}, index::Cuint)
 end
 function wxOwnerDrawnComboBox_GetStringSelection(pObject::Ptr{Cvoid})
     ccall((:wxOwnerDrawnComboBox_GetStringSelection, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxOwnerDrawnComboBox_HasClientObjectData(pObject::Ptr{Cvoid})
+    ccall((:wxOwnerDrawnComboBox_HasClientObjectData, libkwxFFI), Cint,
         (Ptr{Cvoid},),
         pObject)
 end
@@ -18440,6 +18562,11 @@ function wxOwnerDrawnComboBox_SetClientData(pObject::Ptr{Cvoid}, index::Cuint, d
         (Ptr{Cvoid}, Cuint, Ptr{Cvoid}),
         pObject, index, data)
 end
+function wxOwnerDrawnComboBox_SetClientObject(pObject::Ptr{Cvoid}, index::Cuint, data::Ptr{Cvoid})
+    ccall((:wxOwnerDrawnComboBox_SetClientObject, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cuint, Ptr{Cvoid}),
+        pObject, index, data)
+end
 function wxOwnerDrawnComboBox_SetSelection(pObject::Ptr{Cvoid}, index::Cint)
     ccall((:wxOwnerDrawnComboBox_SetSelection, libkwxFFI), Cvoid,
         (Ptr{Cvoid}, Cint),
@@ -18454,6 +18581,11 @@ function wxOwnerDrawnComboBox_SetStringSelection(pObject::Ptr{Cvoid}, str::Ptr{C
     ccall((:wxOwnerDrawnComboBox_SetStringSelection, libkwxFFI), Cvoid,
         (Ptr{Cvoid}, Ptr{Cvoid}),
         pObject, str)
+end
+function wxOwnerDrawnComboBox_SetPopupControl(pObject::Ptr{Cvoid}, popup::Ptr{Cvoid})
+    ccall((:wxOwnerDrawnComboBox_SetPopupControl, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, popup)
 end
 function wxOwnerDrawnComboBox_GetWidestItem(pObject::Ptr{Cvoid})
     ccall((:wxOwnerDrawnComboBox_GetWidestItem, libkwxFFI), Cint,
@@ -24698,10 +24830,10 @@ function wxToolBar_OnMouseEnter(pObject::Ptr{Cvoid}, toolid::Cint)
         (Ptr{Cvoid}, Cint),
         pObject, toolid)
 end
-function wxToolBar_AddControl(pObject::Ptr{Cvoid}, ctrl::Ptr{Cvoid})
-    ccall((:wxToolBar_AddControl, libkwxFFI), Cint,
-        (Ptr{Cvoid}, Ptr{Cvoid}),
-        pObject, ctrl)
+function wxToolBar_AddControl(pObject::Ptr{Cvoid}, ctrl::Ptr{Cvoid}, label::Ptr{Cvoid})
+    ccall((:wxToolBar_AddControl, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, ctrl, label)
 end
 function wxToolBar_AddSeparator(pObject::Ptr{Cvoid})
     ccall((:wxToolBar_AddSeparator, libkwxFFI), Ptr{Cvoid},
@@ -24710,6 +24842,11 @@ function wxToolBar_AddSeparator(pObject::Ptr{Cvoid})
 end
 function wxToolBar_AddTool(pObject::Ptr{Cvoid}, toolid::Cint, label::Ptr{Cvoid}, bitmap::Ptr{Cvoid}, bmpDisabled::Ptr{Cvoid}, kind::Cint, shortHelp::Ptr{Cvoid}, longHelp::Ptr{Cvoid}, data::Ptr{Cvoid})
     ccall((:wxToolBar_AddTool, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Cint, Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}, Cint, Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, toolid, label, bitmap, bmpDisabled, kind, shortHelp, longHelp, data)
+end
+function wxToolBar_AddToolBundle(pObject::Ptr{Cvoid}, toolid::Cint, label::Ptr{Cvoid}, bitmap::Ptr{Cvoid}, bmpDisabled::Ptr{Cvoid}, kind::Cint, shortHelp::Ptr{Cvoid}, longHelp::Ptr{Cvoid}, data::Ptr{Cvoid})
+    ccall((:wxToolBar_AddToolBundle, libkwxFFI), Ptr{Cvoid},
         (Ptr{Cvoid}, Cint, Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}, Cint, Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
         pObject, toolid, label, bitmap, bmpDisabled, kind, shortHelp, longHelp, data)
 end
@@ -24727,6 +24864,11 @@ function wxToolBar_DeleteTool(pObject::Ptr{Cvoid}, id::Cint)
     ccall((:wxToolBar_DeleteTool, libkwxFFI), Cint,
         (Ptr{Cvoid}, Cint),
         pObject, id)
+end
+function wxToolBar_DeleteDetachedTool(pObject::Ptr{Cvoid}, tool::Ptr{Cvoid})
+    ccall((:wxToolBar_DeleteDetachedTool, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, tool)
 end
 function wxToolBar_DeleteToolByPos(pObject::Ptr{Cvoid}, pos::Cint)
     ccall((:wxToolBar_DeleteToolByPos, libkwxFFI), Cint,
@@ -24802,6 +24944,11 @@ function wxToolBar_RemoveTool(pObject::Ptr{Cvoid}, id::Cint)
     ccall((:wxToolBar_RemoveTool, libkwxFFI), Ptr{Cvoid},
         (Ptr{Cvoid}, Cint),
         pObject, id)
+end
+function wxToolBar_AddDetachedTool(pObject::Ptr{Cvoid}, tool::Ptr{Cvoid})
+    ccall((:wxToolBar_AddDetachedTool, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, tool)
 end
 function wxToolBar_SetMargins(pObject::Ptr{Cvoid}, x::Cint, y::Cint)
     ccall((:wxToolBar_SetMargins, libkwxFFI), Cvoid,
@@ -26666,6 +26813,31 @@ function kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(pObject::Ptr{Cvoid}, pFunct
         (Ptr{Cvoid}, Ptr{Cvoid}),
         pObject, pFunction)
 end
+function kwxOwnerDrawnComboBox_SetOnDrawItemWithData(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    ccall((:kwxOwnerDrawnComboBox_SetOnDrawItemWithData, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction, data)
+end
+function kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    ccall((:kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction, data)
+end
+function kwxOwnerDrawnComboBox_GetPendingItem(pObject::Ptr{Cvoid})
+    ccall((:kwxOwnerDrawnComboBox_GetPendingItem, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function kwxOwnerDrawnComboBox_GetPendingFlags(pObject::Ptr{Cvoid})
+    ccall((:kwxOwnerDrawnComboBox_GetPendingFlags, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function kwxOwnerDrawnComboBox_CallBaseOnDrawBackground(pObject::Ptr{Cvoid}, dc::Ptr{Cvoid}, x::Cint, y::Cint, width::Cint, height::Cint)
+    ccall((:kwxOwnerDrawnComboBox_CallBaseOnDrawBackground, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Cint, Cint, Cint, Cint),
+        pObject, dc, x, y, width, height)
+end
 
 # kwxListViewComboPopup
 kwxListViewComboPopup_Create() = ccall((:kwxListViewComboPopup_Create, libkwxFFI), Ptr{Cvoid}, ())
@@ -26691,6 +26863,146 @@ function kwxTreeCtrlComboPopup_AppendItem(pObject::Ptr{Cvoid}, parent::Ptr{Cvoid
     ccall((:kwxTreeCtrlComboPopup_AppendItem, libkwxFFI), Cvoid,
         (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
         pObject, parent, text, result)
+end
+
+# wxVListBoxComboPopup
+wxVListBoxComboPopup_Create() = ccall((:wxVListBoxComboPopup_Create, libkwxFFI), Ptr{Cvoid}, ())
+function wxVListBoxComboPopup_Delete(pObject::Ptr{Cvoid})
+    ccall((:wxVListBoxComboPopup_Delete, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxVListBoxComboPopup_Append(pObject::Ptr{Cvoid}, item::Ptr{Cvoid})
+    ccall((:wxVListBoxComboPopup_Append, libkwxFFI), Cint,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, item)
+end
+function wxVListBoxComboPopup_Insert(pObject::Ptr{Cvoid}, item::Ptr{Cvoid}, pos::Cint)
+    ccall((:wxVListBoxComboPopup_Insert, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Cint),
+        pObject, item, pos)
+end
+function wxVListBoxComboPopup_Clear(pObject::Ptr{Cvoid})
+    ccall((:wxVListBoxComboPopup_Clear, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxVListBoxComboPopup_Remove(pObject::Ptr{Cvoid}, item::Cuint)
+    ccall((:wxVListBoxComboPopup_Remove, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cuint),
+        pObject, item)
+end
+function wxVListBoxComboPopup_GetCount(pObject::Ptr{Cvoid})
+    ccall((:wxVListBoxComboPopup_GetCount, libkwxFFI), Cuint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxVListBoxComboPopup_GetString(pObject::Ptr{Cvoid}, item::Cuint)
+    ccall((:wxVListBoxComboPopup_GetString, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Cuint),
+        pObject, item)
+end
+function wxVListBoxComboPopup_SetString(pObject::Ptr{Cvoid}, item::Cuint, text::Ptr{Cvoid})
+    ccall((:wxVListBoxComboPopup_SetString, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cuint, Ptr{Cvoid}),
+        pObject, item, text)
+end
+function wxVListBoxComboPopup_FindString(pObject::Ptr{Cvoid}, item::Ptr{Cvoid}, case_sensitive::Cint)
+    ccall((:wxVListBoxComboPopup_FindString, libkwxFFI), Cint,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Cint),
+        pObject, item, case_sensitive)
+end
+function wxVListBoxComboPopup_SetSelection(pObject::Ptr{Cvoid}, item::Cint)
+    ccall((:wxVListBoxComboPopup_SetSelection, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint),
+        pObject, item)
+end
+function wxVListBoxComboPopup_GetSelection(pObject::Ptr{Cvoid})
+    ccall((:wxVListBoxComboPopup_GetSelection, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxVListBoxComboPopup_SetStringValue(pObject::Ptr{Cvoid}, value::Ptr{Cvoid})
+    ccall((:wxVListBoxComboPopup_SetStringValue, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, value)
+end
+function wxVListBoxComboPopup_GetStringValue(pObject::Ptr{Cvoid})
+    ccall((:wxVListBoxComboPopup_GetStringValue, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid},),
+        pObject)
+end
+
+# kwxVListBoxComboPopup
+function kwxVListBoxComboPopup_Create(pObject::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_Create, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid},),
+        pObject)
+end
+function kwxVListBoxComboPopup_Delete(pObject::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_Delete, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function kwxVListBoxComboPopup_SetOnDrawItem(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_SetOnDrawItem, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
+function kwxVListBoxComboPopup_SetOnDrawBackground(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_SetOnDrawBackground, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
+function kwxVListBoxComboPopup_SetOnMeasureItem(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_SetOnMeasureItem, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
+function kwxVListBoxComboPopup_SetOnMeasureItemWidth(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_SetOnMeasureItemWidth, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
+function kwxVListBoxComboPopup_SetOnDrawItemWithData(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_SetOnDrawItemWithData, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction, data)
+end
+function kwxVListBoxComboPopup_SetOnDrawBackgroundWithData(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_SetOnDrawBackgroundWithData, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction, data)
+end
+function kwxVListBoxComboPopup_SetOnMeasureItemWithData(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_SetOnMeasureItemWithData, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction, data)
+end
+function kwxVListBoxComboPopup_SetOnMeasureItemWidthWithData(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_SetOnMeasureItemWidthWithData, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction, data)
+end
+function kwxVListBoxComboPopup_SetMeasureItemResult(pObject::Ptr{Cvoid}, height::Cint)
+    ccall((:kwxVListBoxComboPopup_SetMeasureItemResult, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint),
+        pObject, height)
+end
+function kwxVListBoxComboPopup_SetMeasureItemWidthResult(pObject::Ptr{Cvoid}, width::Cint)
+    ccall((:kwxVListBoxComboPopup_SetMeasureItemWidthResult, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint),
+        pObject, width)
+end
+function kwxVListBoxComboPopup_GetPendingItem(pObject::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_GetPendingItem, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function kwxVListBoxComboPopup_GetPendingFlags(pObject::Ptr{Cvoid})
+    ccall((:kwxVListBoxComboPopup_GetPendingFlags, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
 end
 
 # wxPlatformInfo
@@ -30536,6 +30848,58 @@ function wxNumValidator_Delete(pObject::Ptr{Cvoid})
         pObject)
 end
 
+# wxIntegerValidator
+function wxIntegerValidator_Create(min_value::Cint, max_value::Cint, style::Cint)
+    ccall((:wxIntegerValidator_Create, libkwxFFI), Ptr{Cvoid},
+        (Cint, Cint, Cint),
+        min_value, max_value, style)
+end
+function wxIntegerValidator_CreateWithValue(value::Ptr{Cuint}, min_value::Cint, max_value::Cint, style::Cint)
+    ccall((:wxIntegerValidator_CreateWithValue, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cuint}, Cint, Cint, Cint),
+        value, min_value, max_value, style)
+end
+function wxIntegerValidator_CreateWithInt(value::Ptr{Cint}, min_value::Cint, max_value::Cint, style::Cint)
+    ccall((:wxIntegerValidator_CreateWithInt, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cint}, Cint, Cint, Cint),
+        value, min_value, max_value, style)
+end
+function wxIntegerValidator_CreateWithUShort(value::Ptr{Cvoid}, min_value::Cint, max_value::Cint, style::Cint)
+    ccall((:wxIntegerValidator_CreateWithUShort, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Cint, Cint, Cint),
+        value, min_value, max_value, style)
+end
+function wxIntegerValidator_Delete(pObject::Ptr{Cvoid})
+    ccall((:wxIntegerValidator_Delete, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxIntegerValidator_GetStyle(pObject::Ptr{Cvoid})
+    ccall((:wxIntegerValidator_GetStyle, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxIntegerValidator_GetValue(pObject::Ptr{Cvoid})
+    ccall((:wxIntegerValidator_GetValue, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxIntegerValidator_SetRange(pObject::Ptr{Cvoid}, min_value::Cint, max_value::Cint)
+    ccall((:wxIntegerValidator_SetRange, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint, Cint),
+        pObject, min_value, max_value)
+end
+function wxIntegerValidator_SetStyle(pObject::Ptr{Cvoid}, style::Cint)
+    ccall((:wxIntegerValidator_SetStyle, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint),
+        pObject, style)
+end
+function wxIntegerValidator_SetValue(pObject::Ptr{Cvoid}, value::Cint)
+    ccall((:wxIntegerValidator_SetValue, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint),
+        pObject, value)
+end
+
 # wxRichToolTip
 function wxRichToolTip_Create(title::Ptr{Cvoid}, message::Ptr{Cvoid})
     ccall((:wxRichToolTip_Create, libkwxFFI), Ptr{Cvoid},
@@ -33519,6 +33883,23 @@ function kwxObject_SetOnGetClassInfo(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
         pObject, pFunction)
 end
 
+# kwxWindow
+function kwxWindow_Create(pObject::Ptr{Cvoid}, parent::Ptr{Cvoid}, id::Cint, x::Cint, y::Cint, width::Cint, height::Cint, style::Clong)
+    ccall((:kwxWindow_Create, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Ptr{Cvoid}, Cint, Cint, Cint, Cint, Cint, Clong),
+        pObject, parent, id, x, y, width, height, style)
+end
+function kwxWindow_Delete(pObject::Ptr{Cvoid})
+    ccall((:kwxWindow_Delete, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function kwxWindow_SetOnDoGetBestClientSize(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:kwxWindow_SetOnDoGetBestClientSize, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
+
 # kwxPanel
 function kwxPanel_Create(pObject::Ptr{Cvoid}, parent::Ptr{Cvoid}, id::Cint, x::Cint, y::Cint, width::Cint, height::Cint, style::Clong)
     ccall((:kwxPanel_Create, libkwxFFI), Ptr{Cvoid},
@@ -33611,6 +33992,21 @@ function kwxNativeWindow_Create(pObject::Ptr{Cvoid}, parent::Ptr{Cvoid}, id::Cin
         (Ptr{Cvoid}, Ptr{Cvoid}, Cint, Ptr{Cvoid}),
         pObject, parent, id, handle)
 end
+function kwxNativeWindow_CreateWithSplitButton(pObject::Ptr{Cvoid}, parent::Ptr{Cvoid}, id::Cint, text::Ptr{Cvoid}, width::Cint, height::Cint)
+    ccall((:kwxNativeWindow_CreateWithSplitButton, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Ptr{Cvoid}, Cint, Ptr{Cvoid}, Cint, Cint),
+        pObject, parent, id, text, width, height)
+end
+function kwxNativeWindow_MakeNativeHandle(parent::Ptr{Cvoid}, class_name::Ptr{Cvoid}, caption::Ptr{Cvoid}, x::Cint, y::Cint, width::Cint, height::Cint, style::Cint, id::Cint)
+    ccall((:kwxNativeWindow_MakeNativeHandle, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}, Cint, Cint, Cint, Cint, Cint, Cint),
+        parent, class_name, caption, x, y, width, height, style, id)
+end
+function kwxNativeWindow_DestroyNativeHandle(handle::Ptr{Cvoid})
+    ccall((:kwxNativeWindow_DestroyNativeHandle, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        handle)
+end
 function kwxNativeWindow_Delete(pObject::Ptr{Cvoid})
     ccall((:kwxNativeWindow_Delete, libkwxFFI), Cvoid,
         (Ptr{Cvoid},),
@@ -33620,6 +34016,21 @@ function kwxNativeWindow_SetOnMSWNotify(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoi
     ccall((:kwxNativeWindow_SetOnMSWNotify, libkwxFFI), Cvoid,
         (Ptr{Cvoid}, Ptr{Cvoid}),
         pObject, pFunction)
+end
+function kwxNativeWindow_GetNotifyCode(pObject::Ptr{Cvoid}, lParam::Ptr{Cvoid})
+    ccall((:kwxNativeWindow_GetNotifyCode, libkwxFFI), Cint,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, lParam)
+end
+function kwxNativeWindow_GetNotifyButtonRect(pObject::Ptr{Cvoid}, lParam::Ptr{Cvoid}, x::Ptr{Cint}, y::Ptr{Cint}, width::Ptr{Cint}, height::Ptr{Cint})
+    ccall((:kwxNativeWindow_GetNotifyButtonRect, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cint}, Ptr{Cint}, Ptr{Cint}, Ptr{Cint}),
+        pObject, lParam, x, y, width, height)
+end
+function kwxNativeWindow_SetNotifyResult(pObject::Ptr{Cvoid}, result::Ptr{Cvoid}, value::Csize_t)
+    ccall((:kwxNativeWindow_SetNotifyResult, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}, Csize_t),
+        pObject, result, value)
 end
 
 # kwxEvtHandler
@@ -34426,6 +34837,36 @@ function wxTextCompleterSimple_Start(pObject::Ptr{Cvoid}, prefix::Ptr{Cvoid})
 end
 function wxTextCompleterSimple_GetNext(pObject::Ptr{Cvoid})
     ccall((:wxTextCompleterSimple_GetNext, libkwxFFI), Ptr{Cchar},
+        (Ptr{Cvoid},),
+        pObject)
+end
+
+# kwxClientData
+function kwxClientData_CreateTracked(pObject::Ptr{Cvoid})
+    ccall((:kwxClientData_CreateTracked, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid},),
+        pObject)
+end
+function kwxClientData_SetOnDelete(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:kwxClientData_SetOnDelete, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
+function kwxClientData_DeleteTracked(pObject::Ptr{Cvoid})
+    ccall((:kwxClientData_DeleteTracked, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+
+# wxClientData
+function wxClientData_SetOnDelete(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:wxClientData_SetOnDelete, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
+wxClientData_Create() = ccall((:wxClientData_Create, libkwxFFI), Ptr{Cvoid}, ())
+function wxClientData_Delete(pObject::Ptr{Cvoid})
+    ccall((:wxClientData_Delete, libkwxFFI), Cvoid,
         (Ptr{Cvoid},),
         pObject)
 end
@@ -40973,6 +41414,11 @@ function wxTextEntry_AutoCompleteCompleter(self::Ptr{Cvoid}, completer::Ptr{Cvoi
         (Ptr{Cvoid}, Ptr{Cvoid}),
         self, completer)
 end
+function wxTextEntry_SetCompleter(self::Ptr{Cvoid}, completer::Ptr{Cvoid})
+    ccall((:wxTextEntry_SetCompleter, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        self, completer)
+end
 
 # wxItemContainer
 function wxItemContainer_AppendString(self::Ptr{Cvoid}, item::Ptr{Cvoid})
@@ -41075,6 +41521,16 @@ function wxItemContainer_AppendItems(self::Ptr{Cvoid}, count::Cint, items::Ptr{C
         (Ptr{Cvoid}, Cint, Ptr{Cvoid}),
         self, count, items)
 end
+function wxItemContainer_AppendItemsWithData(self::Ptr{Cvoid}, count::Cint, items::Ptr{Cvoid}, data::Ptr{Cvoid})
+    ccall((:wxItemContainer_AppendItemsWithData, libkwxFFI), Cint,
+        (Ptr{Cvoid}, Cint, Ptr{Cvoid}, Ptr{Cvoid}),
+        self, count, items, data)
+end
+function wxItemContainer_AppendItemsWithClientObject(self::Ptr{Cvoid}, count::Cint, items::Ptr{Cvoid}, clientObjects::Ptr{Cvoid})
+    ccall((:wxItemContainer_AppendItemsWithClientObject, libkwxFFI), Cint,
+        (Ptr{Cvoid}, Cint, Ptr{Cvoid}, Ptr{Cvoid}),
+        self, count, items, clientObjects)
+end
 function wxItemContainer_Insert(self::Ptr{Cvoid}, item::Ptr{Cvoid}, pos::Cuint)
     ccall((:wxItemContainer_Insert, libkwxFFI), Cint,
         (Ptr{Cvoid}, Ptr{Cvoid}, Cuint),
@@ -41085,8 +41541,18 @@ function wxItemContainer_InsertItems(self::Ptr{Cvoid}, count::Cint, items::Ptr{C
         (Ptr{Cvoid}, Cint, Ptr{Cvoid}, Cuint),
         self, count, items, pos)
 end
+function wxItemContainer_InsertStrings(self::Ptr{Cvoid}, count::Cint, items::Ptr{Cvoid}, pos::Cuint)
+    ccall((:wxItemContainer_InsertStrings, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint, Ptr{Cvoid}, Cuint),
+        self, count, items, pos)
+end
 function wxItemContainer_Set(self::Ptr{Cvoid}, count::Cint, items::Ptr{Cvoid})
     ccall((:wxItemContainer_Set, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint, Ptr{Cvoid}),
+        self, count, items)
+end
+function wxItemContainer_SetStrings(self::Ptr{Cvoid}, count::Cint, items::Ptr{Cvoid})
+    ccall((:wxItemContainer_SetStrings, libkwxFFI), Cvoid,
         (Ptr{Cvoid}, Cint, Ptr{Cvoid}),
         self, count, items)
 end
@@ -43045,6 +43511,21 @@ function wxListBox_GetCountPerPage(pObject::Ptr{Cvoid})
         (Ptr{Cvoid},),
         pObject)
 end
+function wxListBox_Sort(pObject::Ptr{Cvoid})
+    ccall((:wxListBox_Sort, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxListBox_SetStrings(pObject::Ptr{Cvoid}, strings::Ptr{Cvoid})
+    ccall((:wxListBox_SetStrings, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, strings)
+end
+function wxListBox_Set(pObject::Ptr{Cvoid}, items::Ptr{Cvoid})
+    ccall((:wxListBox_Set, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, items)
+end
 
 # wxComboBox
 function wxComboBox_IsTextEmpty(pObject::Ptr{Cvoid})
@@ -43328,6 +43809,11 @@ function wxRadioBox_GetCount(pObject::Ptr{Cvoid})
     ccall((:wxRadioBox_GetCount, libkwxFFI), Cint,
         (Ptr{Cvoid},),
         pObject)
+end
+function wxRadioBox_SetString(pObject::Ptr{Cvoid}, item::Cint, label::Ptr{Cvoid})
+    ccall((:wxRadioBox_SetString, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint, Ptr{Cvoid}),
+        pObject, item, label)
 end
 
 # wxFontInfo
@@ -60397,6 +60883,11 @@ function wxBitmapBundle_MakeDisabled(pObject::Ptr{Cvoid})
         (Ptr{Cvoid},),
         pObject)
 end
+function wxBitmapBundle_FromImplFactory(callbacks::Ptr{Cvoid}, userData::Ptr{Cvoid})
+    ccall((:wxBitmapBundle_FromImplFactory, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        callbacks, userData)
+end
 
 # wxAppConsoleBase
 function wxAppConsoleBase_CheckBuildOptions(options_signature::Cstring, component_name::Cstring)
@@ -60661,6 +61152,21 @@ function wxApp_GetTraits(pObject::Ptr{Cvoid})
 end
 function wxApp_ExitMainLoop(pObject::Ptr{Cvoid})
     ccall((:wxApp_ExitMainLoop, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxApp_GetArgc(pObject::Ptr{Cvoid})
+    ccall((:wxApp_GetArgc, libkwxFFI), Cint,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxApp_GetCommandLine(pObject::Ptr{Cvoid})
+    ccall((:wxApp_GetCommandLine, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxApp_GetArgvArray(pObject::Ptr{Cvoid})
+    ccall((:wxApp_GetArgvArray, libkwxFFI), Ptr{Cvoid},
         (Ptr{Cvoid},),
         pObject)
 end
@@ -61944,6 +62450,11 @@ function kwxCommand_GetName(pObject::Ptr{Cvoid})
     ccall((:kwxCommand_GetName, libkwxFFI), Ptr{Cvoid},
         (Ptr{Cvoid},),
         pObject)
+end
+function kwxCommand_SetDoResult(pObject::Ptr{Cvoid}, result::Cint)
+    ccall((:kwxCommand_SetDoResult, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cint),
+        pObject, result)
 end
 
 # kwxConnection
@@ -67167,14 +67678,6 @@ function wxClientDC_Delete(pObject::Ptr{Cvoid})
         pObject)
 end
 
-# wxClientData
-wxClientData_Create() = ccall((:wxClientData_Create, libkwxFFI), Ptr{Cvoid}, ())
-function wxClientData_Delete(pObject::Ptr{Cvoid})
-    ccall((:wxClientData_Delete, libkwxFFI), Cvoid,
-        (Ptr{Cvoid},),
-        pObject)
-end
-
 # wxClientDataContainer
 wxClientDataContainer_Create() = ccall((:wxClientDataContainer_Create, libkwxFFI), Ptr{Cvoid}, ())
 function wxClientDataContainer_Delete(pObject::Ptr{Cvoid})
@@ -68615,6 +69118,11 @@ function wxFFile_Tell(pObject::Ptr{Cvoid})
         (Ptr{Cvoid},),
         pObject)
 end
+function wxFFile_Write(pObject::Ptr{Cvoid}, text::Ptr{Cvoid})
+    ccall((:wxFFile_Write, libkwxFFI), Cint,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, text)
+end
 
 # wxFFileInputStream
 function wxFFileInputStream_Create(fileName::Ptr{Cvoid}, mode::Ptr{Cvoid})
@@ -69394,6 +69902,11 @@ end
 function wxGenericValidator_CreateBool(value::Ptr{Cint})
     ccall((:wxGenericValidator_CreateBool, libkwxFFI), Ptr{Cvoid},
         (Ptr{Cint},),
+        value)
+end
+function wxGenericValidator_CreateBoolPointer(value::Ptr{Cvoid})
+    ccall((:wxGenericValidator_CreateBoolPointer, libkwxFFI), Ptr{Cvoid},
+        (Ptr{Cvoid},),
         value)
 end
 function wxGenericValidator_CreateString(value::Ptr{Cvoid})
@@ -73548,6 +74061,11 @@ function wxStreamToTextRedirector_Delete(pObject::Ptr{Cvoid})
         (Ptr{Cvoid},),
         pObject)
 end
+function wxStreamToTextRedirector_WriteString(pObject::Ptr{Cvoid}, buffer::Cstring, len::Cint)
+    ccall((:wxStreamToTextRedirector_WriteString, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Cstring, Cint),
+        pObject, buffer, len)
+end
 
 # wxString
 function wxString_Create(buffer::Cstring)
@@ -75162,5 +75680,33 @@ function wxWizardPageSimple_CreateWithBundle(parent::Ptr{Cvoid}, prev::Ptr{Cvoid
     ccall((:wxWizardPageSimple_CreateWithBundle, libkwxFFI), Ptr{Cvoid},
         (Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}, Ptr{Cvoid}),
         parent, prev, next, bitmap)
+end
+
+# wxBitmapBundleImplCallbacks
+wxBitmapBundleImplCallbacks_Create() = ccall((:wxBitmapBundleImplCallbacks_Create, libkwxFFI), Ptr{Cvoid}, ())
+function wxBitmapBundleImplCallbacks_Delete(pObject::Ptr{Cvoid})
+    ccall((:wxBitmapBundleImplCallbacks_Delete, libkwxFFI), Cvoid,
+        (Ptr{Cvoid},),
+        pObject)
+end
+function wxBitmapBundleImplCallbacks_SetGetDefaultSize(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:wxBitmapBundleImplCallbacks_SetGetDefaultSize, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
+function wxBitmapBundleImplCallbacks_SetGetPreferredSize(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:wxBitmapBundleImplCallbacks_SetGetPreferredSize, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
+function wxBitmapBundleImplCallbacks_SetGetBitmap(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:wxBitmapBundleImplCallbacks_SetGetBitmap, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
+end
+function wxBitmapBundleImplCallbacks_SetDestroy(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
+    ccall((:wxBitmapBundleImplCallbacks_SetDestroy, libkwxFFI), Cvoid,
+        (Ptr{Cvoid}, Ptr{Cvoid}),
+        pObject, pFunction)
 end
 

@@ -4,17 +4,22 @@ function wxHtmlWidgetCell(wnd::Union{wxWindow, Nothing}, width::Integer)
     wnd_ptr = isnothing(wnd) ? C_NULL : wnd.ptr
     ptr = KwxFFI.wxHtmlWidgetCell_Create(wnd_ptr, Cint(width))
     ptr == C_NULL && error("Failed to create wxHtmlWidgetCell")
-    obj = wxHtmlWidgetCell(ptr)
+    obj = _wx_attach_finalizer(wxHtmlWidgetCell(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHtmlWidgetCell)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHtmlWidgetCell_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function adjust_pagebreak(obj::wxHtmlWidgetCell, pagebreak::Ref{Int32}, pageHeight::Integer)
+    obj.ptr == C_NULL && error("adjust_pagebreak called on a released object")
     return GC.@preserve pagebreak KwxFFI.wxHtmlWidgetCell_AdjustPagebreak(obj.ptr, Base.unsafe_convert(Ptr{Cint}, pagebreak), Cint(pageHeight)) != 0
 end
 

@@ -3,7 +3,7 @@
 function wxRegKey(viewMode::Integer)
     ptr = KwxFFI.wxRegKey_CreateDefault(Cint(viewMode))
     ptr == C_NULL && error("Failed to create wxRegKey")
-    obj = wxRegKey(ptr)
+    obj = _wx_attach_finalizer(wxRegKey(ptr), true)
     return obj
 end
 
@@ -15,7 +15,7 @@ function wxRegKey(strKey::AbstractString, viewMode::Integer)
         Base.delete!(strKey_ws)
     end
     ptr == C_NULL && error("Failed to create wxRegKey")
-    obj = wxRegKey(ptr)
+    obj = _wx_attach_finalizer(wxRegKey(ptr), true)
     return obj
 end
 
@@ -27,7 +27,7 @@ function wxRegKey(keyParent::Integer, strKey::AbstractString, viewMode::Integer)
         Base.delete!(strKey_ws)
     end
     ptr == C_NULL && error("Failed to create wxRegKey")
-    obj = wxRegKey(ptr)
+    obj = _wx_attach_finalizer(wxRegKey(ptr), true)
     return obj
 end
 
@@ -40,7 +40,7 @@ function wxRegKey(keyParent::Union{wxRegKey, Nothing}, strKey::AbstractString)
         Base.delete!(strKey_ws)
     end
     ptr == C_NULL && error("Failed to create wxRegKey")
-    obj = wxRegKey(ptr)
+    obj = _wx_attach_finalizer(wxRegKey(ptr), true)
     return obj
 end
 
@@ -66,13 +66,18 @@ function wxRegKey_ExtractKeyName(str::AbstractString)
     return _result
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRegKey)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRegKey_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_name!(obj::wxRegKey, strKey::AbstractString)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     strKey_ws = wxString(strKey)
     try
         KwxFFI.wxRegKey_SetName(obj.ptr, strKey_ws.ptr)
@@ -83,6 +88,7 @@ function set_name!(obj::wxRegKey, strKey::AbstractString)
 end
 
 function set_name2!(obj::wxRegKey, keyParent::Integer, strKey::AbstractString)
+    obj.ptr == C_NULL && error("set_name2! called on a released object")
     strKey_ws = wxString(strKey)
     try
         KwxFFI.wxRegKey_SetName2(obj.ptr, Cint(keyParent), strKey_ws.ptr)
@@ -93,6 +99,7 @@ function set_name2!(obj::wxRegKey, keyParent::Integer, strKey::AbstractString)
 end
 
 function set_name3!(obj::wxRegKey, keyParent::Union{wxRegKey, Nothing}, strKey::AbstractString)
+    obj.ptr == C_NULL && error("set_name3! called on a released object")
     keyParent_ptr = isnothing(keyParent) ? C_NULL : keyParent.ptr
     strKey_ws = wxString(strKey)
     try
@@ -104,43 +111,56 @@ function set_name3!(obj::wxRegKey, keyParent::Union{wxRegKey, Nothing}, strKey::
 end
 
 function set_hkey!(obj::wxRegKey, hKey::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hkey! called on a released object")
     KwxFFI.wxRegKey_SetHkey(obj.ptr, hKey)
     nothing
 end
 
 function get_name(obj::wxRegKey, bShortPrefix::Bool)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRegKey_GetName(obj.ptr, Cint(bShortPrefix)))
 end
 
 function get_view(obj::wxRegKey)
+    obj.ptr == C_NULL && error("get_view called on a released object")
     return Int(KwxFFI.wxRegKey_GetView(obj.ptr))
 end
 
 function exists(obj::wxRegKey)
+    obj.ptr == C_NULL && error("exists called on a released object")
     return KwxFFI.wxRegKey_Exists(obj.ptr) != 0
 end
 
 function get_key_info(obj::wxRegKey, pnSubKeys::Ref{Csize_t}, pnMaxKeyLen::Ref{Csize_t}, pnValues::Ref{Csize_t}, pnMaxValueLen::Ref{Csize_t})
+    obj.ptr == C_NULL && error("get_key_info called on a released object")
     return GC.@preserve pnSubKeys pnMaxKeyLen pnValues pnMaxValueLen KwxFFI.wxRegKey_GetKeyInfo(obj.ptr, Base.unsafe_convert(Ptr{Csize_t}, pnSubKeys), Base.unsafe_convert(Ptr{Csize_t}, pnMaxKeyLen), Base.unsafe_convert(Ptr{Csize_t}, pnValues), Base.unsafe_convert(Ptr{Csize_t}, pnMaxValueLen)) != 0
 end
 
 function is_opened(obj::wxRegKey)
+    obj.ptr == C_NULL && error("is_opened called on a released object")
     return KwxFFI.wxRegKey_IsOpened(obj.ptr) != 0
 end
 
 function get_hkey(obj::wxRegKey)
+    obj.ptr == C_NULL && error("get_hkey called on a released object")
     return KwxFFI.wxRegKey_GetHkey(obj.ptr)
 end
 
+if isdefined(Base, :open)
 function Base.open(obj::wxRegKey, mode::Integer)
+    obj.ptr == C_NULL && error("Base.open called on a released object")
     return KwxFFI.wxRegKey_Open(obj.ptr, Cint(mode)) != 0
 end
 
+end
+
 function create_on_existing(obj::wxRegKey, bOkIfExists::Bool)
+    obj.ptr == C_NULL && error("create_on_existing called on a released object")
     return KwxFFI.wxRegKey_CreateOnExisting(obj.ptr, Cint(bOkIfExists)) != 0
 end
 
 function rename_value(obj::wxRegKey, szValueOld::AbstractString, szValueNew::AbstractString)
+    obj.ptr == C_NULL && error("rename_value called on a released object")
     szValueOld_ws = wxString(szValueOld)
     szValueNew_ws = wxString(szValueNew)
     _result = try
@@ -152,7 +172,9 @@ function rename_value(obj::wxRegKey, szValueOld::AbstractString, szValueNew::Abs
     return _result
 end
 
+if isdefined(Base, :rename)
 function Base.rename(obj::wxRegKey, szNewName::AbstractString)
+    obj.ptr == C_NULL && error("Base.rename called on a released object")
     szNewName_ws = wxString(szNewName)
     _result = try
         KwxFFI.wxRegKey_Rename(obj.ptr, szNewName_ws.ptr) != 0
@@ -162,7 +184,10 @@ function Base.rename(obj::wxRegKey, szNewName::AbstractString)
     return _result
 end
 
+end
+
 function copy_value(obj::wxRegKey, szValue::AbstractString, keyDst::Union{wxRegKey, Nothing}, szNewName::AbstractString)
+    obj.ptr == C_NULL && error("copy_value called on a released object")
     szValue_ws = wxString(szValue)
     keyDst_ptr = isnothing(keyDst) ? C_NULL : keyDst.ptr
     szNewName_ws = wxString(szNewName)
@@ -175,7 +200,9 @@ function copy_value(obj::wxRegKey, szValue::AbstractString, keyDst::Union{wxRegK
     return _result
 end
 
+if isdefined(Base, :copy)
 function Base.copy(obj::wxRegKey, szNewName::AbstractString)
+    obj.ptr == C_NULL && error("Base.copy called on a released object")
     szNewName_ws = wxString(szNewName)
     _result = try
         KwxFFI.wxRegKey_Copy(obj.ptr, szNewName_ws.ptr) != 0
@@ -185,20 +212,29 @@ function Base.copy(obj::wxRegKey, szNewName::AbstractString)
     return _result
 end
 
+end
+
 function copy2(obj::wxRegKey, keyDst::Union{wxRegKey, Nothing})
+    obj.ptr == C_NULL && error("copy2 called on a released object")
     keyDst_ptr = isnothing(keyDst) ? C_NULL : keyDst.ptr
     return KwxFFI.wxRegKey_Copy2(obj.ptr, keyDst_ptr) != 0
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxRegKey)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxRegKey_Close(obj.ptr) != 0
 end
 
+end
+
 function delete_self(obj::wxRegKey)
+    obj.ptr == C_NULL && error("delete_self called on a released object")
     return KwxFFI.wxRegKey_DeleteSelf(obj.ptr) != 0
 end
 
 function delete_key(obj::wxRegKey, szKey::AbstractString)
+    obj.ptr == C_NULL && error("delete_key called on a released object")
     szKey_ws = wxString(szKey)
     _result = try
         KwxFFI.wxRegKey_DeleteKey(obj.ptr, szKey_ws.ptr) != 0
@@ -209,6 +245,7 @@ function delete_key(obj::wxRegKey, szKey::AbstractString)
 end
 
 function delete_value(obj::wxRegKey, szValue::AbstractString)
+    obj.ptr == C_NULL && error("delete_value called on a released object")
     szValue_ws = wxString(szValue)
     _result = try
         KwxFFI.wxRegKey_DeleteValue(obj.ptr, szValue_ws.ptr) != 0
@@ -219,6 +256,7 @@ function delete_value(obj::wxRegKey, szValue::AbstractString)
 end
 
 function get_value_type(obj::wxRegKey, szValue::AbstractString)
+    obj.ptr == C_NULL && error("get_value_type called on a released object")
     szValue_ws = wxString(szValue)
     _result = try
         Int(KwxFFI.wxRegKey_GetValueType(obj.ptr, szValue_ws.ptr))
@@ -229,6 +267,7 @@ function get_value_type(obj::wxRegKey, szValue::AbstractString)
 end
 
 function is_numeric_value(obj::wxRegKey, szValue::AbstractString)
+    obj.ptr == C_NULL && error("is_numeric_value called on a released object")
     szValue_ws = wxString(szValue)
     _result = try
         KwxFFI.wxRegKey_IsNumericValue(obj.ptr, szValue_ws.ptr) != 0
@@ -239,10 +278,12 @@ function is_numeric_value(obj::wxRegKey, szValue::AbstractString)
 end
 
 function query_default_value(obj::wxRegKey)
+    obj.ptr == C_NULL && error("query_default_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRegKey_QueryDefaultValue(obj.ptr))
 end
 
 function set_value(obj::wxRegKey, szValue::AbstractString, strValue::AbstractString)
+    obj.ptr == C_NULL && error("set_value called on a released object")
     szValue_ws = wxString(szValue)
     strValue_ws = wxString(strValue)
     _result = try
@@ -255,6 +296,7 @@ function set_value(obj::wxRegKey, szValue::AbstractString, strValue::AbstractStr
 end
 
 function query_value(obj::wxRegKey, szValue::AbstractString, strValue::AbstractString)
+    obj.ptr == C_NULL && error("query_value called on a released object")
     szValue_ws = wxString(szValue)
     strValue_ws = wxString(strValue)
     _result = try
@@ -267,6 +309,7 @@ function query_value(obj::wxRegKey, szValue::AbstractString, strValue::AbstractS
 end
 
 function query_raw_value(obj::wxRegKey, szValue::AbstractString, strValue::AbstractString)
+    obj.ptr == C_NULL && error("query_raw_value called on a released object")
     szValue_ws = wxString(szValue)
     strValue_ws = wxString(strValue)
     _result = try
@@ -279,6 +322,7 @@ function query_raw_value(obj::wxRegKey, szValue::AbstractString, strValue::Abstr
 end
 
 function query_value2(obj::wxRegKey, szValue::AbstractString, strValue::AbstractString, raw::Bool)
+    obj.ptr == C_NULL && error("query_value2 called on a released object")
     szValue_ws = wxString(szValue)
     strValue_ws = wxString(strValue)
     _result = try
@@ -291,6 +335,7 @@ function query_value2(obj::wxRegKey, szValue::AbstractString, strValue::Abstract
 end
 
 function set_value2(obj::wxRegKey, szValue::AbstractString, lValue::Integer)
+    obj.ptr == C_NULL && error("set_value2 called on a released object")
     szValue_ws = wxString(szValue)
     _result = try
         KwxFFI.wxRegKey_SetValue2(obj.ptr, szValue_ws.ptr, Clong(lValue)) != 0
@@ -301,6 +346,7 @@ function set_value2(obj::wxRegKey, szValue::AbstractString, lValue::Integer)
 end
 
 function query_value3(obj::wxRegKey, szValue::AbstractString, plValue::Ref{Clong})
+    obj.ptr == C_NULL && error("query_value3 called on a released object")
     szValue_ws = wxString(szValue)
     _result = try
         GC.@preserve plValue KwxFFI.wxRegKey_QueryValue3(obj.ptr, szValue_ws.ptr, Base.unsafe_convert(Ptr{Clong}, plValue)) != 0
@@ -311,6 +357,7 @@ function query_value3(obj::wxRegKey, szValue::AbstractString, plValue::Ref{Clong
 end
 
 function set_value64(obj::wxRegKey, szValue::AbstractString, llValue::Integer)
+    obj.ptr == C_NULL && error("set_value64 called on a released object")
     szValue_ws = wxString(szValue)
     _result = try
         KwxFFI.wxRegKey_SetValue64(obj.ptr, szValue_ws.ptr, Cint(llValue)) != 0
@@ -321,6 +368,7 @@ function set_value64(obj::wxRegKey, szValue::AbstractString, llValue::Integer)
 end
 
 function query_value64(obj::wxRegKey, szValue::AbstractString, pllValue::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("query_value64 called on a released object")
     szValue_ws = wxString(szValue)
     _result = try
         KwxFFI.wxRegKey_QueryValue64(obj.ptr, szValue_ws.ptr, pllValue) != 0
@@ -331,6 +379,7 @@ function query_value64(obj::wxRegKey, szValue::AbstractString, pllValue::Ptr{Cvo
 end
 
 function set_value3(obj::wxRegKey, szValue::AbstractString, buf::Union{wxMemoryBuffer, Nothing})
+    obj.ptr == C_NULL && error("set_value3 called on a released object")
     szValue_ws = wxString(szValue)
     buf_ptr = isnothing(buf) ? C_NULL : buf.ptr
     _result = try
@@ -342,6 +391,7 @@ function set_value3(obj::wxRegKey, szValue::AbstractString, buf::Union{wxMemoryB
 end
 
 function query_value4(obj::wxRegKey, szValue::AbstractString, buf::Union{wxMemoryBuffer, Nothing})
+    obj.ptr == C_NULL && error("query_value4 called on a released object")
     szValue_ws = wxString(szValue)
     buf_ptr = isnothing(buf) ? C_NULL : buf.ptr
     _result = try
@@ -353,6 +403,7 @@ function query_value4(obj::wxRegKey, szValue::AbstractString, buf::Union{wxMemor
 end
 
 function has_value(obj::wxRegKey, szKey::AbstractString)
+    obj.ptr == C_NULL && error("has_value called on a released object")
     szKey_ws = wxString(szKey)
     _result = try
         KwxFFI.wxRegKey_HasValue(obj.ptr, szKey_ws.ptr) != 0
@@ -363,6 +414,7 @@ function has_value(obj::wxRegKey, szKey::AbstractString)
 end
 
 function has_sub_key(obj::wxRegKey, szKey::AbstractString)
+    obj.ptr == C_NULL && error("has_sub_key called on a released object")
     szKey_ws = wxString(szKey)
     _result = try
         KwxFFI.wxRegKey_HasSubKey(obj.ptr, szKey_ws.ptr) != 0
@@ -373,18 +425,22 @@ function has_sub_key(obj::wxRegKey, szKey::AbstractString)
 end
 
 function has_subkeys(obj::wxRegKey)
+    obj.ptr == C_NULL && error("has_subkeys called on a released object")
     return KwxFFI.wxRegKey_HasSubkeys(obj.ptr) != 0
 end
 
 function has_values(obj::wxRegKey)
+    obj.ptr == C_NULL && error("has_values called on a released object")
     return KwxFFI.wxRegKey_HasValues(obj.ptr) != 0
 end
 
 function is_empty(obj::wxRegKey)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxRegKey_IsEmpty(obj.ptr) != 0
 end
 
 function get_first_value(obj::wxRegKey, strValueName::AbstractString, lIndex::Ref{Clong})
+    obj.ptr == C_NULL && error("get_first_value called on a released object")
     strValueName_ws = wxString(strValueName)
     _result = try
         GC.@preserve lIndex KwxFFI.wxRegKey_GetFirstValue(obj.ptr, strValueName_ws.ptr, Base.unsafe_convert(Ptr{Clong}, lIndex)) != 0
@@ -395,6 +451,7 @@ function get_first_value(obj::wxRegKey, strValueName::AbstractString, lIndex::Re
 end
 
 function get_next_value(obj::wxRegKey, strValueName::AbstractString, lIndex::Ref{Clong})
+    obj.ptr == C_NULL && error("get_next_value called on a released object")
     strValueName_ws = wxString(strValueName)
     _result = try
         GC.@preserve lIndex KwxFFI.wxRegKey_GetNextValue(obj.ptr, strValueName_ws.ptr, Base.unsafe_convert(Ptr{Clong}, lIndex)) != 0
@@ -405,6 +462,7 @@ function get_next_value(obj::wxRegKey, strValueName::AbstractString, lIndex::Ref
 end
 
 function get_first_key(obj::wxRegKey, strKeyName::AbstractString, lIndex::Ref{Clong})
+    obj.ptr == C_NULL && error("get_first_key called on a released object")
     strKeyName_ws = wxString(strKeyName)
     _result = try
         GC.@preserve lIndex KwxFFI.wxRegKey_GetFirstKey(obj.ptr, strKeyName_ws.ptr, Base.unsafe_convert(Ptr{Clong}, lIndex)) != 0
@@ -415,6 +473,7 @@ function get_first_key(obj::wxRegKey, strKeyName::AbstractString, lIndex::Ref{Cl
 end
 
 function get_next_key(obj::wxRegKey, strKeyName::AbstractString, lIndex::Ref{Clong})
+    obj.ptr == C_NULL && error("get_next_key called on a released object")
     strKeyName_ws = wxString(strKeyName)
     _result = try
         GC.@preserve lIndex KwxFFI.wxRegKey_GetNextKey(obj.ptr, strKeyName_ws.ptr, Base.unsafe_convert(Ptr{Clong}, lIndex)) != 0
@@ -425,6 +484,7 @@ function get_next_key(obj::wxRegKey, strKeyName::AbstractString, lIndex::Ref{Clo
 end
 
 function export_(obj::wxRegKey, filename::AbstractString)
+    obj.ptr == C_NULL && error("export_ called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxRegKey_Export(obj.ptr, filename_ws.ptr) != 0
@@ -435,16 +495,19 @@ function export_(obj::wxRegKey, filename::AbstractString)
 end
 
 function export2(obj::wxRegKey, ostr::Union{wxOutputStreamBase, Nothing})
+    obj.ptr == C_NULL && error("export2 called on a released object")
     ostr_ptr = isnothing(ostr) ? C_NULL : ostr.ptr
     return KwxFFI.wxRegKey_Export2(obj.ptr, ostr_ptr) != 0
 end
 
 function reserve_memory_for_name!(obj::wxRegKey, bytes::Integer)
+    obj.ptr == C_NULL && error("reserve_memory_for_name! called on a released object")
     KwxFFI.wxRegKey_ReserveMemoryForName(obj.ptr, Csize_t(bytes))
     nothing
 end
 
 function query_value_raw_string(obj::wxRegKey, szValue::AbstractString, strValue::AbstractString, rawValue::Bool)
+    obj.ptr == C_NULL && error("query_value_raw_string called on a released object")
     szValue_ws = wxString(szValue)
     strValue_ws = wxString(strValue)
     _result = try
@@ -457,6 +520,7 @@ function query_value_raw_string(obj::wxRegKey, szValue::AbstractString, strValue
 end
 
 function query_value_signed(obj::wxRegKey, szValue::AbstractString, plValue::Ref{Clong})
+    obj.ptr == C_NULL && error("query_value_signed called on a released object")
     szValue_ws = wxString(szValue)
     _result = try
         GC.@preserve plValue KwxFFI.wxRegKey_QueryValueSigned(obj.ptr, szValue_ws.ptr, Base.unsafe_convert(Ptr{Clong}, plValue)) != 0
@@ -467,6 +531,7 @@ function query_value_signed(obj::wxRegKey, szValue::AbstractString, plValue::Ref
 end
 
 function set_value_long(obj::wxRegKey, szValue::AbstractString, lValue::Integer)
+    obj.ptr == C_NULL && error("set_value_long called on a released object")
     szValue_ws = wxString(szValue)
     _result = try
         KwxFFI.wxRegKey_SetValueLong(obj.ptr, szValue_ws.ptr, Clong(lValue)) != 0

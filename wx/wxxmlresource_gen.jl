@@ -3,7 +3,7 @@
 function wxXmlResource(flags::Integer)
     ptr = KwxFFI.wxXmlResource_Create(Cint(flags))
     ptr == C_NULL && error("Failed to create wxXmlResource")
-    obj = wxXmlResource(ptr)
+    obj = _wx_attach_finalizer(wxXmlResource(ptr), true)
     return obj
 end
 
@@ -15,7 +15,7 @@ function wxXmlResource(filemask::AbstractString, flags::Integer)
         Base.delete!(filemask_ws)
     end
     ptr == C_NULL && error("Failed to create wxXmlResource")
-    obj = wxXmlResource(ptr)
+    obj = _wx_attach_finalizer(wxXmlResource(ptr), true)
     return obj
 end
 
@@ -31,12 +31,14 @@ function wxXmlResource_GetStyledTextCtrl(win::Union{wxWindow, Nothing}, strId::A
 end
 
 function add_handler!(obj::wxXmlResource, handler::Union{wxXmlResourceHandlerBase, Nothing})
+    obj.ptr == C_NULL && error("add_handler! called on a released object")
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     KwxFFI.wxXmlResource_AddHandler(obj.ptr, handler_ptr)
     nothing
 end
 
 function load_all_files(obj::wxXmlResource, dirname::AbstractString)
+    obj.ptr == C_NULL && error("load_all_files called on a released object")
     dirname_ws = wxString(dirname)
     _result = try
         KwxFFI.wxXmlResource_LoadAllFiles(obj.ptr, dirname_ws.ptr) != 0
@@ -47,6 +49,7 @@ function load_all_files(obj::wxXmlResource, dirname::AbstractString)
 end
 
 function load_object_recursively(obj::wxXmlResource, parent::Ptr{Cvoid}, name::AbstractString, classname::AbstractString)
+    obj.ptr == C_NULL && error("load_object_recursively called on a released object")
     name_ws = wxString(name)
     classname_ws = wxString(classname)
     _result = try
@@ -59,11 +62,13 @@ function load_object_recursively(obj::wxXmlResource, parent::Ptr{Cvoid}, name::A
 end
 
 function add_subclass_factory!(obj::wxXmlResource, factory::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("add_subclass_factory! called on a released object")
     KwxFFI.wxXmlResource_AddSubclassFactory(obj.ptr, factory)
     nothing
 end
 
 function attach_unknown_control(obj::wxXmlResource, name::AbstractString, control::Union{wxWindow, Nothing}, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("attach_unknown_control called on a released object")
     name_ws = wxString(name)
     control_ptr = isnothing(control) ? C_NULL : control.ptr
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
@@ -76,18 +81,24 @@ function attach_unknown_control(obj::wxXmlResource, name::AbstractString, contro
 end
 
 function clear_handlers!(obj::wxXmlResource)
+    obj.ptr == C_NULL && error("clear_handlers! called on a released object")
     KwxFFI.wxXmlResource_ClearHandlers(obj.ptr)
     nothing
 end
 
 function compare_version(obj::wxXmlResource, major::Integer, minor::Integer, release::Integer, revision::Integer)
+    obj.ptr == C_NULL && error("compare_version called on a released object")
     return Int(KwxFFI.wxXmlResource_CompareVersion(obj.ptr, Cint(major), Cint(minor), Cint(release), Cint(revision)))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxXmlResource)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxXmlResource_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxXmlResource_Get()
@@ -95,18 +106,22 @@ function wxXmlResource_Get()
 end
 
 function get_domain(obj::wxXmlResource)
+    obj.ptr == C_NULL && error("get_domain called on a released object")
     return _wx_take_wxstring(KwxFFI.wxXmlResource_GetDomain(obj.ptr))
 end
 
 function get_flags(obj::wxXmlResource)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxXmlResource_GetFlags(obj.ptr))
 end
 
 function get_version(obj::wxXmlResource)
+    obj.ptr == C_NULL && error("get_version called on a released object")
     return Int(KwxFFI.wxXmlResource_GetVersion(obj.ptr))
 end
 
 function get_xrcid(obj::wxXmlResource, str_id::AbstractString, value_if_not_found::Integer)
+    obj.ptr == C_NULL && error("get_xrcid called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         Int(KwxFFI.wxXmlResource_GetXRCID(obj.ptr, str_id_ws.ptr, Cint(value_if_not_found)))
@@ -117,17 +132,20 @@ function get_xrcid(obj::wxXmlResource, str_id::AbstractString, value_if_not_foun
 end
 
 function init_all_handlers!(obj::wxXmlResource)
+    obj.ptr == C_NULL && error("init_all_handlers! called on a released object")
     KwxFFI.wxXmlResource_InitAllHandlers(obj.ptr)
     nothing
 end
 
 function insert_handler!(obj::wxXmlResource, handler::Union{wxXmlResourceHandlerBase, Nothing})
+    obj.ptr == C_NULL && error("insert_handler! called on a released object")
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     KwxFFI.wxXmlResource_InsertHandler(obj.ptr, handler_ptr)
     nothing
 end
 
 function load(obj::wxXmlResource, filemask::AbstractString)
+    obj.ptr == C_NULL && error("load called on a released object")
     filemask_ws = wxString(filemask)
     _result = try
         KwxFFI.wxXmlResource_Load(obj.ptr, filemask_ws.ptr) != 0
@@ -138,6 +156,7 @@ function load(obj::wxXmlResource, filemask::AbstractString)
 end
 
 function load_bitmap!(obj::wxXmlResource, name::AbstractString, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("load_bitmap! called on a released object")
     name_ws = wxString(name)
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     try
@@ -149,6 +168,7 @@ function load_bitmap!(obj::wxXmlResource, name::AbstractString, ref::Union{wxBit
 end
 
 function load_dialog(obj::wxXmlResource, parent::Union{wxWindow, Nothing}, name::AbstractString)
+    obj.ptr == C_NULL && error("load_dialog called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     name_ws = wxString(name)
     _result = try
@@ -160,6 +180,7 @@ function load_dialog(obj::wxXmlResource, parent::Union{wxWindow, Nothing}, name:
 end
 
 function load_frame(obj::wxXmlResource, parent::Union{wxWindow, Nothing}, name::AbstractString)
+    obj.ptr == C_NULL && error("load_frame called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     name_ws = wxString(name)
     _result = try
@@ -171,6 +192,7 @@ function load_frame(obj::wxXmlResource, parent::Union{wxWindow, Nothing}, name::
 end
 
 function load_icon!(obj::wxXmlResource, name::AbstractString, ref::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("load_icon! called on a released object")
     name_ws = wxString(name)
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     try
@@ -182,6 +204,7 @@ function load_icon!(obj::wxXmlResource, name::AbstractString, ref::Union{wxIcon,
 end
 
 function load_menu(obj::wxXmlResource, name::AbstractString)
+    obj.ptr == C_NULL && error("load_menu called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxMenu, KwxFFI.wxXmlResource_LoadMenu(obj.ptr, name_ws.ptr))
@@ -192,6 +215,7 @@ function load_menu(obj::wxXmlResource, name::AbstractString)
 end
 
 function load_menu_bar(obj::wxXmlResource, parent::Union{wxWindow, Nothing}, name::AbstractString)
+    obj.ptr == C_NULL && error("load_menu_bar called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     name_ws = wxString(name)
     _result = try
@@ -203,6 +227,7 @@ function load_menu_bar(obj::wxXmlResource, parent::Union{wxWindow, Nothing}, nam
 end
 
 function load_panel(obj::wxXmlResource, parent::Union{wxWindow, Nothing}, name::AbstractString)
+    obj.ptr == C_NULL && error("load_panel called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     name_ws = wxString(name)
     _result = try
@@ -214,6 +239,7 @@ function load_panel(obj::wxXmlResource, parent::Union{wxWindow, Nothing}, name::
 end
 
 function load_tool_bar(obj::wxXmlResource, parent::Union{wxWindow, Nothing}, name::AbstractString)
+    obj.ptr == C_NULL && error("load_tool_bar called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     name_ws = wxString(name)
     _result = try
@@ -225,6 +251,7 @@ function load_tool_bar(obj::wxXmlResource, parent::Union{wxWindow, Nothing}, nam
 end
 
 function get_sizer(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_sizer called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_ref(wxSizer, KwxFFI.wxXmlResource_GetSizer(obj.ptr, str_id_ws.ptr))
@@ -235,6 +262,7 @@ function get_sizer(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_box_sizer(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_box_sizer called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxBoxSizer, KwxFFI.wxXmlResource_GetBoxSizer(obj.ptr, str_id_ws.ptr))
@@ -245,6 +273,7 @@ function get_box_sizer(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_static_box_sizer(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_static_box_sizer called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxStaticBoxSizer, KwxFFI.wxXmlResource_GetStaticBoxSizer(obj.ptr, str_id_ws.ptr))
@@ -255,6 +284,7 @@ function get_static_box_sizer(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_grid_sizer(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_grid_sizer called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxGridSizer, KwxFFI.wxXmlResource_GetGridSizer(obj.ptr, str_id_ws.ptr))
@@ -265,6 +295,7 @@ function get_grid_sizer(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_flex_grid_sizer(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_flex_grid_sizer called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxFlexGridSizer, KwxFFI.wxXmlResource_GetFlexGridSizer(obj.ptr, str_id_ws.ptr))
@@ -275,6 +306,7 @@ function get_flex_grid_sizer(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_bitmap_button(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_bitmap_button called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxBitmapButton, KwxFFI.wxXmlResource_GetBitmapButton(obj.ptr, str_id_ws.ptr))
@@ -285,6 +317,7 @@ function get_bitmap_button(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_button(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_button called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxButton, KwxFFI.wxXmlResource_GetButton(obj.ptr, str_id_ws.ptr))
@@ -295,6 +328,7 @@ function get_button(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_calendar_ctrl(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_calendar_ctrl called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxCalendarCtrl, KwxFFI.wxXmlResource_GetCalendarCtrl(obj.ptr, str_id_ws.ptr))
@@ -305,6 +339,7 @@ function get_calendar_ctrl(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_check_box(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_check_box called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxCheckBox, KwxFFI.wxXmlResource_GetCheckBox(obj.ptr, str_id_ws.ptr))
@@ -315,6 +350,7 @@ function get_check_box(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_check_list_box(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_check_list_box called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxCheckListBox, KwxFFI.wxXmlResource_GetCheckListBox(obj.ptr, str_id_ws.ptr))
@@ -325,6 +361,7 @@ function get_check_list_box(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_choice(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_choice called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxChoice, KwxFFI.wxXmlResource_GetChoice(obj.ptr, str_id_ws.ptr))
@@ -335,6 +372,7 @@ function get_choice(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_combo_box(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_combo_box called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxComboBox, KwxFFI.wxXmlResource_GetComboBox(obj.ptr, str_id_ws.ptr))
@@ -345,6 +383,7 @@ function get_combo_box(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_gauge(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_gauge called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxGauge, KwxFFI.wxXmlResource_GetGauge(obj.ptr, str_id_ws.ptr))
@@ -355,6 +394,7 @@ function get_gauge(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_grid(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_grid called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxGrid, KwxFFI.wxXmlResource_GetGrid(obj.ptr, str_id_ws.ptr))
@@ -365,6 +405,7 @@ function get_grid(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_html_window(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_html_window called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxHtmlWindow, KwxFFI.wxXmlResource_GetHtmlWindow(obj.ptr, str_id_ws.ptr))
@@ -375,6 +416,7 @@ function get_html_window(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_list_box(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_list_box called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxListBox, KwxFFI.wxXmlResource_GetListBox(obj.ptr, str_id_ws.ptr))
@@ -385,6 +427,7 @@ function get_list_box(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_list_ctrl(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_list_ctrl called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxListCtrl, KwxFFI.wxXmlResource_GetListCtrl(obj.ptr, str_id_ws.ptr))
@@ -395,6 +438,7 @@ function get_list_ctrl(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_mdi_child_frame(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_mdi_child_frame called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxMDIChildFrame, KwxFFI.wxXmlResource_GetMDIChildFrame(obj.ptr, str_id_ws.ptr))
@@ -405,6 +449,7 @@ function get_mdi_child_frame(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_mdi_parent_frame(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_mdi_parent_frame called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxMDIParentFrame, KwxFFI.wxXmlResource_GetMDIParentFrame(obj.ptr, str_id_ws.ptr))
@@ -415,6 +460,7 @@ function get_mdi_parent_frame(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_menu(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_menu called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxMenu, KwxFFI.wxXmlResource_GetMenu(obj.ptr, str_id_ws.ptr))
@@ -425,6 +471,7 @@ function get_menu(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_menu_bar(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_menu_bar called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxMenuBar, KwxFFI.wxXmlResource_GetMenuBar(obj.ptr, str_id_ws.ptr))
@@ -435,6 +482,7 @@ function get_menu_bar(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_menu_item(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_menu_item called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxMenuItem, KwxFFI.wxXmlResource_GetMenuItem(obj.ptr, str_id_ws.ptr))
@@ -445,6 +493,7 @@ function get_menu_item(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_notebook(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_notebook called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxNotebook, KwxFFI.wxXmlResource_GetNotebook(obj.ptr, str_id_ws.ptr))
@@ -455,6 +504,7 @@ function get_notebook(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_panel(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_panel called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxPanel, KwxFFI.wxXmlResource_GetPanel(obj.ptr, str_id_ws.ptr))
@@ -465,6 +515,7 @@ function get_panel(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_radio_button(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_radio_button called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxRadioButton, KwxFFI.wxXmlResource_GetRadioButton(obj.ptr, str_id_ws.ptr))
@@ -475,6 +526,7 @@ function get_radio_button(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_radio_box(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_radio_box called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxRadioBox, KwxFFI.wxXmlResource_GetRadioBox(obj.ptr, str_id_ws.ptr))
@@ -485,6 +537,7 @@ function get_radio_box(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_scroll_bar(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_scroll_bar called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxScrollBar, KwxFFI.wxXmlResource_GetScrollBar(obj.ptr, str_id_ws.ptr))
@@ -495,6 +548,7 @@ function get_scroll_bar(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_scrolled_window(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_scrolled_window called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxScrolledWindow, KwxFFI.wxXmlResource_GetScrolledWindow(obj.ptr, str_id_ws.ptr))
@@ -505,6 +559,7 @@ function get_scrolled_window(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_slider(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_slider called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxSlider, KwxFFI.wxXmlResource_GetSlider(obj.ptr, str_id_ws.ptr))
@@ -515,6 +570,7 @@ function get_slider(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_spin_button(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_spin_button called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxSpinButton, KwxFFI.wxXmlResource_GetSpinButton(obj.ptr, str_id_ws.ptr))
@@ -525,6 +581,7 @@ function get_spin_button(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_spin_ctrl(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_spin_ctrl called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxSpinCtrl, KwxFFI.wxXmlResource_GetSpinCtrl(obj.ptr, str_id_ws.ptr))
@@ -535,6 +592,7 @@ function get_spin_ctrl(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_splitter_window(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_splitter_window called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxSplitterWindow, KwxFFI.wxXmlResource_GetSplitterWindow(obj.ptr, str_id_ws.ptr))
@@ -545,6 +603,7 @@ function get_splitter_window(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_static_bitmap(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_static_bitmap called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxStaticBitmap, KwxFFI.wxXmlResource_GetStaticBitmap(obj.ptr, str_id_ws.ptr))
@@ -555,6 +614,7 @@ function get_static_bitmap(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_static_box(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_static_box called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxStaticBox, KwxFFI.wxXmlResource_GetStaticBox(obj.ptr, str_id_ws.ptr))
@@ -565,6 +625,7 @@ function get_static_box(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_static_line(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_static_line called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxStaticLine, KwxFFI.wxXmlResource_GetStaticLine(obj.ptr, str_id_ws.ptr))
@@ -575,6 +636,7 @@ function get_static_line(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_static_text(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_static_text called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxStaticText, KwxFFI.wxXmlResource_GetStaticText(obj.ptr, str_id_ws.ptr))
@@ -585,6 +647,7 @@ function get_static_text(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_text_ctrl(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_text_ctrl called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxTextCtrl, KwxFFI.wxXmlResource_GetTextCtrl(obj.ptr, str_id_ws.ptr))
@@ -595,6 +658,7 @@ function get_text_ctrl(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function get_tree_ctrl(obj::wxXmlResource, str_id::AbstractString)
+    obj.ptr == C_NULL && error("get_tree_ctrl called on a released object")
     str_id_ws = wxString(str_id)
     _result = try
         _wx_wrap(wxTreeCtrl, KwxFFI.wxXmlResource_GetTreeCtrl(obj.ptr, str_id_ws.ptr))
@@ -605,6 +669,7 @@ function get_tree_ctrl(obj::wxXmlResource, str_id::AbstractString)
 end
 
 function unload(obj::wxXmlResource, filemask::AbstractString)
+    obj.ptr == C_NULL && error("unload called on a released object")
     filemask_ws = wxString(filemask)
     _result = try
         KwxFFI.wxXmlResource_Unload(obj.ptr, filemask_ws.ptr) != 0
@@ -615,10 +680,12 @@ function unload(obj::wxXmlResource, filemask::AbstractString)
 end
 
 function set(obj::wxXmlResource)
+    obj.ptr == C_NULL && error("set called on a released object")
     return _wx_wrap(wxXmlResource, KwxFFI.wxXmlResource_Set(obj.ptr))
 end
 
 function set_domain!(obj::wxXmlResource, domain::AbstractString)
+    obj.ptr == C_NULL && error("set_domain! called on a released object")
     domain_ws = wxString(domain)
     try
         KwxFFI.wxXmlResource_SetDomain(obj.ptr, domain_ws.ptr)
@@ -629,11 +696,13 @@ function set_domain!(obj::wxXmlResource, domain::AbstractString)
 end
 
 function set_flags!(obj::wxXmlResource, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxXmlResource_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function enable_feature!(obj::wxXmlResource, feature::AbstractString)
+    obj.ptr == C_NULL && error("enable_feature! called on a released object")
     feature_ws = wxString(feature)
     try
         KwxFFI.wxXmlResource_EnableFeature(obj.ptr, feature_ws.ptr)
@@ -644,6 +713,7 @@ function enable_feature!(obj::wxXmlResource, feature::AbstractString)
 end
 
 function get_resource_node(obj::wxXmlResource, name::AbstractString)
+    obj.ptr == C_NULL && error("get_resource_node called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxXmlNode, KwxFFI.wxXmlResource_GetResourceNode(obj.ptr, name_ws.ptr))

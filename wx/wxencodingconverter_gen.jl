@@ -3,16 +3,18 @@
 function wxEncodingConverter()
     ptr = KwxFFI.wxEncodingConverter_Create()
     ptr == C_NULL && error("Failed to create wxEncodingConverter")
-    obj = wxEncodingConverter(ptr)
+    obj = _wx_attach_finalizer(wxEncodingConverter(ptr), true)
     return obj
 end
 
 function convert!(obj::wxEncodingConverter, input::Ptr{Cvoid}, output::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("convert! called on a released object")
     KwxFFI.wxEncodingConverter_Convert(obj.ptr, input, output)
     nothing
 end
 
 function convert_string(obj::wxEncodingConverter, input::AbstractString)
+    obj.ptr == C_NULL && error("convert_string called on a released object")
     input_ws = wxString(input)
     _result = try
         _wx_take_wxstring(KwxFFI.wxEncodingConverter_ConvertString(obj.ptr, input_ws.ptr))
@@ -22,27 +24,35 @@ function convert_string(obj::wxEncodingConverter, input::AbstractString)
     return _result
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxEncodingConverter)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxEncodingConverter_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_all_equivalents(obj::wxEncodingConverter, enc::Integer, list::Union{wxList, Nothing})
+    obj.ptr == C_NULL && error("get_all_equivalents called on a released object")
     list_ptr = isnothing(list) ? C_NULL : list.ptr
     return Int(KwxFFI.wxEncodingConverter_GetAllEquivalents(obj.ptr, Cint(enc), list_ptr))
 end
 
 function get_platform_equivalents(obj::wxEncodingConverter, enc::Integer, platform::Integer, list::Union{wxList, Nothing})
+    obj.ptr == C_NULL && error("get_platform_equivalents called on a released object")
     list_ptr = isnothing(list) ? C_NULL : list.ptr
     return Int(KwxFFI.wxEncodingConverter_GetPlatformEquivalents(obj.ptr, Cint(enc), Cint(platform), list_ptr))
 end
 
 function init(obj::wxEncodingConverter, input_enc::Integer, output_enc::Integer, method::Integer)
+    obj.ptr == C_NULL && error("init called on a released object")
     return Int(KwxFFI.wxEncodingConverter_Init(obj.ptr, Cint(input_enc), Cint(output_enc), Cint(method)))
 end
 
 function convert_utf8(obj::wxEncodingConverter, input::AbstractString)
+    obj.ptr == C_NULL && error("convert_utf8 called on a released object")
     input_ws = wxString(input)
     _result = try
         _wx_take_cstring(KwxFFI.wxEncodingConverter_ConvertUtf8(obj.ptr, input_ws.ptr))

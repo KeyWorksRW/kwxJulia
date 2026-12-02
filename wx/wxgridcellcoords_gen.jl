@@ -3,47 +3,57 @@
 function wxGridCellCoords()
     ptr = KwxFFI.wxGridCellCoords_CreateDefault()
     ptr == C_NULL && error("Failed to create wxGridCellCoords")
-    obj = wxGridCellCoords(ptr)
+    obj = _wx_attach_finalizer(wxGridCellCoords(ptr), true)
     return obj
 end
 
 function wxGridCellCoords(r::Integer, c::Integer)
     ptr = KwxFFI.wxGridCellCoords_Create(Cint(r), Cint(c))
     ptr == C_NULL && error("Failed to create wxGridCellCoords")
-    obj = wxGridCellCoords(ptr)
+    obj = _wx_attach_finalizer(wxGridCellCoords(ptr), true)
     return obj
 end
 
 function get_row(obj::wxGridCellCoords)
+    obj.ptr == C_NULL && error("get_row called on a released object")
     return Int(KwxFFI.wxGridCellCoords_GetRow(obj.ptr))
 end
 
 function set_row!(obj::wxGridCellCoords, n::Integer)
+    obj.ptr == C_NULL && error("set_row! called on a released object")
     KwxFFI.wxGridCellCoords_SetRow(obj.ptr, Cint(n))
     nothing
 end
 
 function get_col(obj::wxGridCellCoords)
+    obj.ptr == C_NULL && error("get_col called on a released object")
     return Int(KwxFFI.wxGridCellCoords_GetCol(obj.ptr))
 end
 
 function set_col!(obj::wxGridCellCoords, n::Integer)
+    obj.ptr == C_NULL && error("set_col! called on a released object")
     KwxFFI.wxGridCellCoords_SetCol(obj.ptr, Cint(n))
     nothing
 end
 
 function set!(obj::wxGridCellCoords, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxGridCellCoords_Set(obj.ptr, Cint(row), Cint(col))
     nothing
 end
 
 function is_fully_specified(obj::wxGridCellCoords)
+    obj.ptr == C_NULL && error("is_fully_specified called on a released object")
     return KwxFFI.wxGridCellCoords_IsFullySpecified(obj.ptr) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridCellCoords)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridCellCoords_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

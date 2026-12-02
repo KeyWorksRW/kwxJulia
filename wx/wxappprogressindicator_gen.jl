@@ -4,36 +4,45 @@ function wxAppProgressIndicator(parent::Union{wxWindow, Nothing}, maxValue::Inte
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxAppProgressIndicator_Create(parent_ptr, Cint(maxValue))
     ptr == C_NULL && error("Failed to create wxAppProgressIndicator")
-    obj = wxAppProgressIndicator(ptr)
+    obj = _wx_attach_finalizer(wxAppProgressIndicator(ptr), true)
     return obj
 end
 
 function is_available(obj::wxAppProgressIndicator)
+    obj.ptr == C_NULL && error("is_available called on a released object")
     return KwxFFI.wxAppProgressIndicator_IsAvailable(obj.ptr) != 0
 end
 
 function set_value!(obj::wxAppProgressIndicator, value::Integer)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxAppProgressIndicator_SetValue(obj.ptr, Cint(value))
     nothing
 end
 
 function set_range!(obj::wxAppProgressIndicator, range::Integer)
+    obj.ptr == C_NULL && error("set_range! called on a released object")
     KwxFFI.wxAppProgressIndicator_SetRange(obj.ptr, Cint(range))
     nothing
 end
 
 function pulse!(obj::wxAppProgressIndicator)
+    obj.ptr == C_NULL && error("pulse! called on a released object")
     KwxFFI.wxAppProgressIndicator_Pulse(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAppProgressIndicator)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAppProgressIndicator_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function reset!(obj::wxAppProgressIndicator)
+    obj.ptr == C_NULL && error("reset! called on a released object")
     KwxFFI.wxAppProgressIndicator_Reset(obj.ptr)
     nothing
 end

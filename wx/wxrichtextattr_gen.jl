@@ -3,7 +3,7 @@
 function wxRichTextAttr()
     ptr = KwxFFI.wxRichTextAttr_Create()
     ptr == C_NULL && error("Failed to create wxRichTextAttr")
-    obj = wxRichTextAttr(ptr)
+    obj = _wx_attach_finalizer(wxRichTextAttr(ptr), true)
     return obj
 end
 
@@ -11,55 +11,69 @@ function wxRichTextAttr(attr::Union{wxTextAttrBase, Nothing})
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     ptr = KwxFFI.wxRichTextAttr_CreateFromTextAttr(attr_ptr)
     ptr == C_NULL && error("Failed to create wxRichTextAttr")
-    obj = wxRichTextAttr(ptr)
+    obj = _wx_attach_finalizer(wxRichTextAttr(ptr), true)
     return obj
 end
 
 function wxRichTextAttr_CreateCopy(attr::Ptr{Cvoid})
     ptr = KwxFFI.wxRichTextAttr_CreateCopy(attr)
     ptr == C_NULL && error("Failed to create wxRichTextAttr")
-    obj = wxRichTextAttr(ptr)
+    obj = _wx_attach_finalizer(wxRichTextAttr(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextAttr)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextAttr_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxRichTextAttr, attr::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxRichTextAttr_Copy(obj.ptr, attr_ptr)
     nothing
 end
 
+end
+
 function get_text_box_attr(obj::wxRichTextAttr)
+    obj.ptr == C_NULL && error("get_text_box_attr called on a released object")
     return _wx_wrap(wxTextBoxAttr, KwxFFI.wxRichTextAttr_GetTextBoxAttr(obj.ptr))
 end
 
 function set_text_box_attr!(obj::wxRichTextAttr, attr::Union{wxTextBoxAttr, Nothing})
+    obj.ptr == C_NULL && error("set_text_box_attr! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxRichTextAttr_SetTextBoxAttr(obj.ptr, attr_ptr)
     nothing
 end
 
 function has_text_box_attr(obj::wxRichTextAttr)
+    obj.ptr == C_NULL && error("has_text_box_attr called on a released object")
     return KwxFFI.wxRichTextAttr_HasTextBoxAttr(obj.ptr) != 0
 end
 
 function set_background_colour!(obj::wxRichTextAttr, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichTextAttr_SetBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_paragraph_spacing_after!(obj::wxRichTextAttr, spacing::Integer)
+    obj.ptr == C_NULL && error("set_paragraph_spacing_after! called on a released object")
     KwxFFI.wxRichTextAttr_SetParagraphSpacingAfter(obj.ptr, Cint(spacing))
     nothing
 end
 
 function set_line_spacing!(obj::wxRichTextAttr, spacing::Integer)
+    obj.ptr == C_NULL && error("set_line_spacing! called on a released object")
     KwxFFI.wxRichTextAttr_SetLineSpacing(obj.ptr, Cint(spacing))
     nothing
 end

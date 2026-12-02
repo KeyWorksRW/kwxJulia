@@ -4,30 +4,35 @@ function wxSashLayoutWindow(parent::Union{wxWindow, Nothing}, id::Integer, x::In
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxSashLayoutWindow_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxSashLayoutWindow")
-    obj = wxSashLayoutWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSashLayoutWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_alignment(obj::wxSashLayoutWindow)
+    obj.ptr == C_NULL && error("get_alignment called on a released object")
     return Int(KwxFFI.wxSashLayoutWindow_GetAlignment(obj.ptr))
 end
 
 function get_orientation(obj::wxSashLayoutWindow)
+    obj.ptr == C_NULL && error("get_orientation called on a released object")
     return Int(KwxFFI.wxSashLayoutWindow_GetOrientation(obj.ptr))
 end
 
 function set_alignment!(obj::wxSashLayoutWindow, align::Integer)
+    obj.ptr == C_NULL && error("set_alignment! called on a released object")
     KwxFFI.wxSashLayoutWindow_SetAlignment(obj.ptr, Cint(align))
     nothing
 end
 
 function set_default_size!(obj::wxSashLayoutWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_default_size! called on a released object")
     KwxFFI.wxSashLayoutWindow_SetDefaultSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_orientation!(obj::wxSashLayoutWindow, orient::Integer)
+    obj.ptr == C_NULL && error("set_orientation! called on a released object")
     KwxFFI.wxSashLayoutWindow_SetOrientation(obj.ptr, Cint(orient))
     nothing
 end

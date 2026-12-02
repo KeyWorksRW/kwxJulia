@@ -3,17 +3,22 @@
 function wxFileSystem()
     ptr = KwxFFI.wxFileSystem_Create()
     ptr == C_NULL && error("Failed to create wxFileSystem")
-    obj = wxFileSystem(ptr)
+    obj = _wx_attach_finalizer(wxFileSystem(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFileSystem)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFileSystem_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function change_path_to!(obj::wxFileSystem, location::AbstractString, is_dir::Bool)
+    obj.ptr == C_NULL && error("change_path_to! called on a released object")
     location_ws = wxString(location)
     try
         KwxFFI.wxFileSystem_ChangePathTo(obj.ptr, location_ws.ptr, Cint(is_dir))
@@ -24,10 +29,12 @@ function change_path_to!(obj::wxFileSystem, location::AbstractString, is_dir::Bo
 end
 
 function get_path(obj::wxFileSystem)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileSystem_GetPath(obj.ptr))
 end
 
 function open_file(obj::wxFileSystem, location::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("open_file called on a released object")
     location_ws = wxString(location)
     _result = try
         _wx_wrap(wxFSFile, KwxFFI.wxFileSystem_OpenFile(obj.ptr, location_ws.ptr, Cint(flags)))
@@ -38,6 +45,7 @@ function open_file(obj::wxFileSystem, location::AbstractString, flags::Integer)
 end
 
 function find_first(obj::wxFileSystem, spec::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("find_first called on a released object")
     spec_ws = wxString(spec)
     _result = try
         _wx_take_wxstring(KwxFFI.wxFileSystem_FindFirst(obj.ptr, spec_ws.ptr, Cint(flags)))
@@ -48,10 +56,12 @@ function find_first(obj::wxFileSystem, spec::AbstractString, flags::Integer)
 end
 
 function find_next(obj::wxFileSystem)
+    obj.ptr == C_NULL && error("find_next called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileSystem_FindNext(obj.ptr))
 end
 
 function file_name_to_url(obj::wxFileSystem, file_name::AbstractString)
+    obj.ptr == C_NULL && error("file_name_to_url called on a released object")
     file_name_ws = wxString(file_name)
     _result = try
         _wx_take_wxstring(KwxFFI.wxFileSystem_FileNameToURL(obj.ptr, file_name_ws.ptr))
@@ -62,6 +72,7 @@ function file_name_to_url(obj::wxFileSystem, file_name::AbstractString)
 end
 
 function url_to_file_name(obj::wxFileSystem, url::AbstractString)
+    obj.ptr == C_NULL && error("url_to_file_name called on a released object")
     url_ws = wxString(url)
     _result = try
         _wx_take_wxstring(KwxFFI.wxFileSystem_URLToFileName(obj.ptr, url_ws.ptr))
@@ -77,6 +88,7 @@ function wxFileSystem_AddHandler(handler::Ptr{Cvoid})
 end
 
 function find_file_in_path(obj::wxFileSystem, pStr::AbstractString, path::AbstractString, file::AbstractString)
+    obj.ptr == C_NULL && error("find_file_in_path called on a released object")
     pStr_ws = wxString(pStr)
     path_ws = wxString(path)
     file_ws = wxString(file)

@@ -4,21 +4,27 @@ function kwxWebViewHistory(web_view::Union{wxWebViewBase, Nothing}, backward::Bo
     web_view_ptr = isnothing(web_view) ? C_NULL : web_view.ptr
     ptr = KwxFFI.kwxWebViewHistory_Create(web_view_ptr, Cint(backward))
     ptr == C_NULL && error("Failed to create kwxWebViewHistory")
-    obj = kwxWebViewHistory(ptr)
+    obj = _wx_attach_finalizer(kwxWebViewHistory(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxWebViewHistory)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxWebViewHistory_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::kwxWebViewHistory)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return KwxFFI.kwxWebViewHistory_GetCount(obj.ptr)
 end
 
 function get_item(obj::kwxWebViewHistory, index::Integer)
+    obj.ptr == C_NULL && error("get_item called on a released object")
     return _wx_wrap(wxWebViewHistoryItem, KwxFFI.kwxWebViewHistory_GetItem(obj.ptr, Csize_t(index)))
 end
 

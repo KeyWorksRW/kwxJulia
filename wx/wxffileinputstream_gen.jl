@@ -10,15 +10,17 @@ function wxFFileInputStream(fileName::AbstractString, mode::AbstractString)
         Base.delete!(mode_ws)
     end
     ptr == C_NULL && error("Failed to create wxFFileInputStream")
-    obj = wxFFileInputStream(ptr)
+    obj = _wx_attach_finalizer(wxFFileInputStream(ptr), true)
     return obj
 end
 
 function get_file(obj::wxFFileInputStream)
+    obj.ptr == C_NULL && error("get_file called on a released object")
     return _wx_wrap(wxFFile, KwxFFI.wxFFileInputStream_GetFile(obj.ptr))
 end
 
 function ok(obj::wxFFileInputStream)
+    obj.ptr == C_NULL && error("ok called on a released object")
     return KwxFFI.wxFFileInputStream_Ok(obj.ptr) != 0
 end
 

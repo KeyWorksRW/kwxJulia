@@ -5,7 +5,7 @@ function wxDCOverlay(overlay::Union{wxOverlay, Nothing}, dc::Union{wxDCBase, Not
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxDCOverlay_Create(overlay_ptr, dc_ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxDCOverlay")
-    obj = wxDCOverlay(ptr)
+    obj = _wx_attach_finalizer(wxDCOverlay(ptr), true)
     return obj
 end
 
@@ -14,17 +14,22 @@ function wxDCOverlay(overlay::Union{wxOverlay, Nothing}, dc::Union{wxDCBase, Not
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxDCOverlay_CreateFull(overlay_ptr, dc_ptr)
     ptr == C_NULL && error("Failed to create wxDCOverlay")
-    obj = wxDCOverlay(ptr)
+    obj = _wx_attach_finalizer(wxDCOverlay(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDCOverlay)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDCOverlay_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function clear!(obj::wxDCOverlay)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxDCOverlay_Clear(obj.ptr)
     nothing
 end

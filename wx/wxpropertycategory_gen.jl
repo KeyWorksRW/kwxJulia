@@ -10,7 +10,7 @@ function wxPropertyCategory(label::AbstractString, name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxPropertyCategory")
-    obj = wxPropertyCategory(ptr)
+    obj = _wx_attach_finalizer(wxPropertyCategory(ptr), true)
     return obj
 end
 
@@ -22,13 +22,17 @@ function wxPropertyCategory(label::AbstractString)
         Base.delete!(label_ws)
     end
     ptr == C_NULL && error("Failed to create wxPropertyCategory")
-    obj = wxPropertyCategory(ptr)
+    obj = _wx_attach_finalizer(wxPropertyCategory(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPropertyCategory)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPropertyCategory_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

@@ -8,34 +8,46 @@ function wxTempFileOutputStream(file_name::AbstractString)
         Base.delete!(file_name_ws)
     end
     ptr == C_NULL && error("Failed to create wxTempFileOutputStream")
-    obj = wxTempFileOutputStream(ptr)
+    obj = _wx_attach_finalizer(wxTempFileOutputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTempFileOutputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTempFileOutputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function commit(obj::wxTempFileOutputStream)
+    obj.ptr == C_NULL && error("commit called on a released object")
     return KwxFFI.wxTempFileOutputStream_Commit(obj.ptr) != 0
 end
 
 function discard!(obj::wxTempFileOutputStream)
+    obj.ptr == C_NULL && error("discard! called on a released object")
     KwxFFI.wxTempFileOutputStream_Discard(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxTempFileOutputStream)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxTempFileOutputStream_Close(obj.ptr) != 0
 end
 
+end
+
 function get_length(obj::wxTempFileOutputStream)
+    obj.ptr == C_NULL && error("get_length called on a released object")
     return Int64(KwxFFI.wxTempFileOutputStream_GetLength(obj.ptr))
 end
 
 function is_seekable(obj::wxTempFileOutputStream)
+    obj.ptr == C_NULL && error("is_seekable called on a released object")
     return KwxFFI.wxTempFileOutputStream_IsSeekable(obj.ptr) != 0
 end
 

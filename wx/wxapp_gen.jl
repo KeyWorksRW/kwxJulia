@@ -9,14 +9,17 @@ function wxApp_GetInstance()
 end
 
 function get_class_name(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_class_name called on a released object")
     return _wx_take_cstring(KwxFFI.wxApp_GetClassName(obj.ptr))
 end
 
 function get_vendor_display_name(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_vendor_display_name called on a released object")
     return _wx_take_cstring(KwxFFI.wxApp_GetVendorDisplayName(obj.ptr))
 end
 
 function set_class_name!(obj::wxAppBase, name::AbstractString)
+    obj.ptr == C_NULL && error("set_class_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxApp_SetClassName(obj.ptr, name_ws.ptr)
@@ -27,6 +30,7 @@ function set_class_name!(obj::wxAppBase, name::AbstractString)
 end
 
 function set_vendor_display_name!(obj::wxAppBase, name::AbstractString)
+    obj.ptr == C_NULL && error("set_vendor_display_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxApp_SetVendorDisplayName(obj.ptr, name_ws.ptr)
@@ -37,28 +41,34 @@ function set_vendor_display_name!(obj::wxAppBase, name::AbstractString)
 end
 
 function get_error_exit_code(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_error_exit_code called on a released object")
     return Int(KwxFFI.wxApp_GetErrorExitCode(obj.ptr))
 end
 
 function get_main_loop(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_main_loop called on a released object")
     return _wx_wrap(wxEventLoopBase, KwxFFI.wxApp_GetMainLoop(obj.ptr))
 end
 
 function has_pending_events(obj::wxAppBase)
+    obj.ptr == C_NULL && error("has_pending_events called on a released object")
     return KwxFFI.wxApp_HasPendingEvents(obj.ptr) != 0
 end
 
 function suspend_processing_of_pending_events!(obj::wxAppBase)
+    obj.ptr == C_NULL && error("suspend_processing_of_pending_events! called on a released object")
     KwxFFI.wxApp_SuspendProcessingOfPendingEvents(obj.ptr)
     nothing
 end
 
 function resume_processing_of_pending_events!(obj::wxAppBase)
+    obj.ptr == C_NULL && error("resume_processing_of_pending_events! called on a released object")
     KwxFFI.wxApp_ResumeProcessingOfPendingEvents(obj.ptr)
     nothing
 end
 
 function call_on_exit(obj::wxAppBase)
+    obj.ptr == C_NULL && error("call_on_exit called on a released object")
     return Int(KwxFFI.wxApp_CallOnExit(obj.ptr))
 end
 
@@ -80,15 +90,18 @@ function wxApp_IsMainLoopRunning()
 end
 
 function get_use_best_visual(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_use_best_visual called on a released object")
     return KwxFFI.wxApp_GetUseBestVisual(obj.ptr) != 0
 end
 
 function set_use_best_visual!(obj::wxAppBase, flag::Bool, force_true_colour::Bool)
+    obj.ptr == C_NULL && error("set_use_best_visual! called on a released object")
     KwxFFI.wxApp_SetUseBestVisual(obj.ptr, Cint(flag), Cint(force_true_colour))
     nothing
 end
 
 function msw_process_pending_events_if_needed!(obj::wxAppBase)
+    obj.ptr == C_NULL && error("msw_process_pending_events_if_needed! called on a released object")
     KwxFFI.wxApp_MSWProcessPendingEventsIfNeeded(obj.ptr)
     nothing
 end
@@ -121,10 +134,12 @@ function wxApp_GetApp()
 end
 
 function get_app_display_name(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_app_display_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxApp_GetAppDisplayName(obj.ptr))
 end
 
 function get_app_name(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_app_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxApp_GetAppName(obj.ptr))
 end
 
@@ -133,10 +148,12 @@ function wxApp_GetComCtl32Version()
 end
 
 function get_vendor_name(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_vendor_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxApp_GetVendorName(obj.ptr))
 end
 
 function set_app_display_name!(obj::wxAppBase, name::AbstractString)
+    obj.ptr == C_NULL && error("set_app_display_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxApp_SetAppDisplayName(obj.ptr, name_ws.ptr)
@@ -147,6 +164,7 @@ function set_app_display_name!(obj::wxAppBase, name::AbstractString)
 end
 
 function set_app_name!(obj::wxAppBase, name::AbstractString)
+    obj.ptr == C_NULL && error("set_app_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxApp_SetAppName(obj.ptr, name_ws.ptr)
@@ -157,10 +175,12 @@ function set_app_name!(obj::wxAppBase, name::AbstractString)
 end
 
 function set_appearance(obj::wxAppBase, appearance::Integer)
+    obj.ptr == C_NULL && error("set_appearance called on a released object")
     return Int(KwxFFI.wxApp_SetAppearance(obj.ptr, Cint(appearance)))
 end
 
 function set_vendor_name!(obj::wxAppBase, name::AbstractString)
+    obj.ptr == C_NULL && error("set_vendor_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxApp_SetVendorName(obj.ptr, name_ws.ptr)
@@ -170,136 +190,182 @@ function set_vendor_name!(obj::wxAppBase, name::AbstractString)
     nothing
 end
 
+if isdefined(Base, :yield)
 function Base.yield(obj::wxAppBase, onlyIfNeeded::Bool)
+    obj.ptr == C_NULL && error("Base.yield called on a released object")
     return KwxFFI.wxApp_Yield(obj.ptr, Cint(onlyIfNeeded)) != 0
 end
 
+end
+
 function process_pending_events!(obj::wxAppBase)
+    obj.ptr == C_NULL && error("process_pending_events! called on a released object")
     KwxFFI.wxApp_ProcessPendingEvents(obj.ptr)
     nothing
 end
 
 function set_exit_on_frame_delete!(obj::wxAppBase, flag::Bool)
+    obj.ptr == C_NULL && error("set_exit_on_frame_delete! called on a released object")
     KwxFFI.wxApp_SetExitOnFrameDelete(obj.ptr, Cint(flag))
     nothing
 end
 
 function get_exit_on_frame_delete(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_exit_on_frame_delete called on a released object")
     return KwxFFI.wxApp_GetExitOnFrameDelete(obj.ptr) != 0
 end
 
 function get_top_window(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_top_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxApp_GetTopWindow(obj.ptr))
 end
 
 function get_traits(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_traits called on a released object")
     return _wx_wrap(wxAppTraits, KwxFFI.wxApp_GetTraits(obj.ptr))
 end
 
 function exit_main_loop!(obj::wxAppBase)
+    obj.ptr == C_NULL && error("exit_main_loop! called on a released object")
     KwxFFI.wxApp_ExitMainLoop(obj.ptr)
     nothing
 end
 
+function get_argc(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_argc called on a released object")
+    return Int(KwxFFI.wxApp_GetArgc(obj.ptr))
+end
+
+function get_command_line(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_command_line called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxApp_GetCommandLine(obj.ptr))
+end
+
+function get_argv_array(obj::wxAppBase)
+    obj.ptr == C_NULL && error("get_argv_array called on a released object")
+    return _wx_wrap(wxArrayString, KwxFFI.wxApp_GetArgvArray(obj.ptr); owned = true)
+end
+
 function on_init(obj::wxAppBase)
+    obj.ptr == C_NULL && error("on_init called on a released object")
     return KwxFFI.wxApp_OnInit(obj.ptr) != 0
 end
 
 function on_exit(obj::wxAppBase)
+    obj.ptr == C_NULL && error("on_exit called on a released object")
     return Int(KwxFFI.wxApp_OnExit(obj.ptr))
 end
 
 function on_run(obj::wxAppBase)
+    obj.ptr == C_NULL && error("on_run called on a released object")
     return Int(KwxFFI.wxApp_OnRun(obj.ptr))
 end
 
 function on_cmd_line_parsed(obj::wxAppBase, parser::Union{wxCmdLineParser, Nothing})
+    obj.ptr == C_NULL && error("on_cmd_line_parsed called on a released object")
     parser_ptr = isnothing(parser) ? C_NULL : parser.ptr
     return KwxFFI.wxApp_OnCmdLineParsed(obj.ptr, parser_ptr) != 0
 end
 
 function on_init_cmd_line!(obj::wxAppBase, parser::Union{wxCmdLineParser, Nothing})
+    obj.ptr == C_NULL && error("on_init_cmd_line! called on a released object")
     parser_ptr = isnothing(parser) ? C_NULL : parser.ptr
     KwxFFI.wxApp_OnInitCmdLine(obj.ptr, parser_ptr)
     nothing
 end
 
 function filter_event(obj::wxAppBase, event::Union{wxEvent, Nothing})
+    obj.ptr == C_NULL && error("filter_event called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return Int(KwxFFI.wxApp_FilterEvent(obj.ptr, event_ptr))
 end
 
 function on_assert_failure!(obj::wxAppBase, file::AbstractString, line::Integer, func::AbstractString, cond::AbstractString, msg::AbstractString)
+    obj.ptr == C_NULL && error("on_assert_failure! called on a released object")
     GC.@preserve file func cond msg KwxFFI.wxApp_OnAssertFailure(obj.ptr, Base.unsafe_convert(Cstring, file), Cint(line), Base.unsafe_convert(Cstring, func), Base.unsafe_convert(Cstring, cond), Base.unsafe_convert(Cstring, msg))
     nothing
 end
 
 function set_on_on_init!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_init! called on a released object")
     KwxFFI.wxApp_SetOnOnInit(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_run!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_run! called on a released object")
     KwxFFI.wxApp_SetOnOnRun(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_cmd_line_parsed!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_cmd_line_parsed! called on a released object")
     KwxFFI.wxApp_SetOnOnCmdLineParsed(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_init_cmd_line!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_init_cmd_line! called on a released object")
     KwxFFI.wxApp_SetOnOnInitCmdLine(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_exit!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_exit! called on a released object")
     KwxFFI.wxApp_SetOnOnExit(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_filter_event!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_filter_event! called on a released object")
     KwxFFI.wxApp_SetOnFilterEvent(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_class_info!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_class_info! called on a released object")
     KwxFFI.wxApp_SetOnGetClassInfo(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_assert_failure!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_assert_failure! called on a released object")
     KwxFFI.wxApp_SetOnOnAssertFailure(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_create_traits!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_create_traits! called on a released object")
     KwxFFI.wxApp_SetOnCreateTraits(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_fatal_exception!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_fatal_exception! called on a released object")
     KwxFFI.wxApp_SetOnOnFatalException(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_unhandled_exception!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_unhandled_exception! called on a released object")
     KwxFFI.wxApp_SetOnOnUnhandledException(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_store_current_exception!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_store_current_exception! called on a released object")
     KwxFFI.wxApp_SetOnStoreCurrentException(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_exception_in_main_loop!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_exception_in_main_loop! called on a released object")
     KwxFFI.wxApp_SetOnOnExceptionInMainLoop(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_rethrow_stored_exception!(obj::wxAppBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_rethrow_stored_exception! called on a released object")
     KwxFFI.wxApp_SetOnRethrowStoredException(obj.ptr, pFunction)
     nothing
 end

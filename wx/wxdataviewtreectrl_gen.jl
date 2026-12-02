@@ -4,16 +4,18 @@ function wxDataViewTreeCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::In
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxDataViewTreeCtrl_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxDataViewTreeCtrl")
-    obj = wxDataViewTreeCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDataViewTreeCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_store(obj::wxDataViewTreeCtrl)
+    obj.ptr == C_NULL && error("get_store called on a released object")
     return _wx_wrap(wxDataViewTreeStore, KwxFFI.wxDataViewTreeCtrl_GetStore(obj.ptr))
 end
 
 function append_container!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Integer, expanded::Integer, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("append_container! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     data_ptr = isnothing(data) ? C_NULL : data.ptr
@@ -27,6 +29,7 @@ function append_container!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem
 end
 
 function append_item!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Integer, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("append_item! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     data_ptr = isnothing(data) ? C_NULL : data.ptr
@@ -40,6 +43,7 @@ function append_item!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, Not
 end
 
 function prepend_container!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Integer, expanded::Integer, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("prepend_container! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     data_ptr = isnothing(data) ? C_NULL : data.ptr
@@ -53,6 +57,7 @@ function prepend_container!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewIte
 end
 
 function prepend_item!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Integer, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("prepend_item! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     data_ptr = isnothing(data) ? C_NULL : data.ptr
@@ -66,6 +71,7 @@ function prepend_item!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, No
 end
 
 function insert_container!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, Nothing}, previous::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Integer, expanded::Integer, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("insert_container! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     previous_ptr = isnothing(previous) ? C_NULL : previous.ptr
     text_ws = wxString(text)
@@ -80,6 +86,7 @@ function insert_container!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem
 end
 
 function insert_item!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, Nothing}, previous::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Integer, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("insert_item! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     previous_ptr = isnothing(previous) ? C_NULL : previous.ptr
     text_ws = wxString(text)
@@ -94,33 +101,39 @@ function insert_item!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, Not
 end
 
 function delete_item!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("delete_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewTreeCtrl_DeleteItem(obj.ptr, item_ptr)
     nothing
 end
 
 function delete_children!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("delete_children! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewTreeCtrl_DeleteChildren(obj.ptr, item_ptr)
     nothing
 end
 
 function delete_all_items!(obj::wxDataViewTreeCtrl)
+    obj.ptr == C_NULL && error("delete_all_items! called on a released object")
     KwxFFI.wxDataViewTreeCtrl_DeleteAllItems(obj.ptr)
     nothing
 end
 
 function get_child_count(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_child_count called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return Int(KwxFFI.wxDataViewTreeCtrl_GetChildCount(obj.ptr, parent_ptr))
 end
 
 function get_item_text(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_text called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_take_wxstring(KwxFFI.wxDataViewTreeCtrl_GetItemText(obj.ptr, item_ptr))
 end
 
 function set_item_text!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing}, text::AbstractString)
+    obj.ptr == C_NULL && error("set_item_text! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     text_ws = wxString(text)
     try
@@ -132,11 +145,13 @@ function set_item_text!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Not
 end
 
 function get_item_icon(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_icon called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeCtrl_GetItemIcon(obj.ptr, item_ptr); owned = true)
 end
 
 function set_item_icon!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing}, icon::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_item_icon! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxDataViewTreeCtrl_SetItemIcon(obj.ptr, item_ptr, icon_ptr)
@@ -144,11 +159,13 @@ function set_item_icon!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Not
 end
 
 function get_item_expanded_icon(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_expanded_icon called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeCtrl_GetItemExpandedIcon(obj.ptr, item_ptr); owned = true)
 end
 
 function set_item_expanded_icon!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing}, icon::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_item_expanded_icon! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxDataViewTreeCtrl_SetItemExpandedIcon(obj.ptr, item_ptr, icon_ptr)
@@ -156,11 +173,13 @@ function set_item_expanded_icon!(obj::wxDataViewTreeCtrl, item::Union{wxDataView
 end
 
 function get_item_data(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_data called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxClientData, KwxFFI.wxDataViewTreeCtrl_GetItemData(obj.ptr, item_ptr))
 end
 
 function set_item_data!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing}, data::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_item_data! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxDataViewTreeCtrl_SetItemData(obj.ptr, item_ptr, data_ptr)
@@ -168,11 +187,13 @@ function set_item_data!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Not
 end
 
 function is_container(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("is_container called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewTreeCtrl_IsContainer(obj.ptr, item_ptr) != 0
 end
 
 function get_item_parent!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_parent! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxDataViewTreeCtrl_GetItemParent(obj.ptr, item_ptr, result_ptr)
@@ -180,6 +201,7 @@ function get_item_parent!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, N
 end
 
 function get_nth_child!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, Nothing}, pos::Integer, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_nth_child! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxDataViewTreeCtrl_GetNthChild(obj.ptr, parent_ptr, Cuint(pos), result_ptr)
@@ -187,53 +209,63 @@ function get_nth_child!(obj::wxDataViewTreeCtrl, parent::Union{wxDataViewItem, N
 end
 
 function expand!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("expand! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewTreeCtrl_Expand(obj.ptr, item_ptr)
     nothing
 end
 
 function collapse!(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("collapse! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewTreeCtrl_Collapse(obj.ptr, item_ptr)
     nothing
 end
 
 function is_expanded(obj::wxDataViewTreeCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("is_expanded called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewTreeCtrl_IsExpanded(obj.ptr, item_ptr) != 0
 end
 
 function set_image_list!(obj::wxDataViewTreeCtrl, list::Union{wxImageList, Nothing})
+    obj.ptr == C_NULL && error("set_image_list! called on a released object")
     list_ptr = isnothing(list) ? C_NULL : list.ptr
     KwxFFI.wxDataViewTreeCtrl_SetImageList(obj.ptr, list_ptr)
     nothing
 end
 
 function get_image_list(obj::wxDataViewTreeCtrl)
+    obj.ptr == C_NULL && error("get_image_list called on a released object")
     return _wx_wrap(wxImageList, KwxFFI.wxDataViewTreeCtrl_GetImageList(obj.ptr))
 end
 
 function assign_image_list!(obj::wxDataViewTreeCtrl, list::Union{wxImageList, Nothing})
+    obj.ptr == C_NULL && error("assign_image_list! called on a released object")
     list_ptr = isnothing(list) ? C_NULL : list.ptr
     KwxFFI.wxDataViewTreeCtrl_AssignImageList(obj.ptr, list_ptr)
     nothing
 end
 
 function set_images!(obj::wxDataViewTreeCtrl, images::Union{wxBitmapBundleArray, Nothing})
+    obj.ptr == C_NULL && error("set_images! called on a released object")
     images_ptr = isnothing(images) ? C_NULL : images.ptr
     KwxFFI.wxDataViewTreeCtrl_SetImages(obj.ptr, images_ptr)
     nothing
 end
 
 function get_image_count(obj::wxDataViewTreeCtrl)
+    obj.ptr == C_NULL && error("get_image_count called on a released object")
     return Int(KwxFFI.wxDataViewTreeCtrl_GetImageCount(obj.ptr))
 end
 
 function has_images(obj::wxDataViewTreeCtrl)
+    obj.ptr == C_NULL && error("has_images called on a released object")
     return KwxFFI.wxDataViewTreeCtrl_HasImages(obj.ptr) != 0
 end
 
 function take_ownership!(obj::wxDataViewTreeCtrl)
+    obj.ptr == C_NULL && error("take_ownership! called on a released object")
     KwxFFI.wxDataViewTreeCtrl_TakeOwnership(obj.ptr)
     nothing
 end

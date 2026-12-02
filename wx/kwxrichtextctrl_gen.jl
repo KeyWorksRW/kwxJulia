@@ -4,86 +4,105 @@ function kwxRichTextCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxRichTextCtrl_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create kwxRichTextCtrl")
-    obj = kwxRichTextCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxRichTextCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxRichTextCtrl)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxRichTextCtrl_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_prepare_content!(obj::kwxRichTextCtrl, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_prepare_content! called on a released object")
     KwxFFI.kwxRichTextCtrl_SetOnPrepareContent(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_can_delete_range!(obj::kwxRichTextCtrl, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_can_delete_range! called on a released object")
     KwxFFI.kwxRichTextCtrl_SetOnCanDeleteRange(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_can_insert_content!(obj::kwxRichTextCtrl, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_can_insert_content! called on a released object")
     KwxFFI.kwxRichTextCtrl_SetOnCanInsertContent(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_prepare_content_with_data!(obj::kwxRichTextCtrl, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_prepare_content_with_data! called on a released object")
     KwxFFI.kwxRichTextCtrl_SetOnPrepareContentWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_can_delete_range_with_data!(obj::kwxRichTextCtrl, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_can_delete_range_with_data! called on a released object")
     KwxFFI.kwxRichTextCtrl_SetOnCanDeleteRangeWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_can_insert_content_with_data!(obj::kwxRichTextCtrl, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_can_insert_content_with_data! called on a released object")
     KwxFFI.kwxRichTextCtrl_SetOnCanInsertContentWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_can_delete_range_result!(obj::kwxRichTextCtrl, result::Bool)
+    obj.ptr == C_NULL && error("set_can_delete_range_result! called on a released object")
     KwxFFI.kwxRichTextCtrl_SetCanDeleteRangeResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_can_insert_content_result!(obj::kwxRichTextCtrl, result::Bool)
+    obj.ptr == C_NULL && error("set_can_insert_content_result! called on a released object")
     KwxFFI.kwxRichTextCtrl_SetCanInsertContentResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_callback_object!(obj::kwxRichTextCtrl, object::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_callback_object! called on a released object")
     KwxFFI.kwxRichTextCtrl_SetCallbackObject(obj.ptr, object)
     nothing
 end
 
 function get_callback_object(obj::kwxRichTextCtrl)
+    obj.ptr == C_NULL && error("get_callback_object called on a released object")
     return KwxFFI.kwxRichTextCtrl_GetCallbackObject(obj.ptr)
 end
 
 function set_lock_id!(obj::kwxRichTextCtrl, id::Integer)
+    obj.ptr == C_NULL && error("set_lock_id! called on a released object")
     KwxFFI.kwxRichTextCtrl_SetLockId(obj.ptr, Clong(id))
     nothing
 end
 
 function get_lock_id(obj::kwxRichTextCtrl)
+    obj.ptr == C_NULL && error("get_lock_id called on a released object")
     return Int(KwxFFI.kwxRichTextCtrl_GetLockId(obj.ptr))
 end
 
 function begin_lock!(obj::kwxRichTextCtrl)
+    obj.ptr == C_NULL && error("begin_lock! called on a released object")
     KwxFFI.kwxRichTextCtrl_BeginLock(obj.ptr)
     nothing
 end
 
 function end_lock!(obj::kwxRichTextCtrl)
+    obj.ptr == C_NULL && error("end_lock! called on a released object")
     KwxFFI.kwxRichTextCtrl_EndLock(obj.ptr)
     nothing
 end
 
 function is_locked(obj::kwxRichTextCtrl)
+    obj.ptr == C_NULL && error("is_locked called on a released object")
     return KwxFFI.kwxRichTextCtrl_IsLocked(obj.ptr) != 0
 end
 

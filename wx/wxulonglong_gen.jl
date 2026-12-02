@@ -3,66 +3,78 @@
 function wxULongLong()
     ptr = KwxFFI.wxULongLong_CreateDefault()
     ptr == C_NULL && error("Failed to create wxULongLong")
-    obj = wxULongLong(ptr)
+    obj = _wx_attach_finalizer(wxULongLong(ptr), true)
     return obj
 end
 
 function wxULongLong(ll::Integer)
     ptr = KwxFFI.wxULongLong_Create(Cint(ll))
     ptr == C_NULL && error("Failed to create wxULongLong")
-    obj = wxULongLong(ptr)
+    obj = _wx_attach_finalizer(wxULongLong(ptr), true)
     return obj
 end
 
 function wxULongLong(hi::Integer, lo::Integer)
     ptr = KwxFFI.wxULongLong_Create2(Cint(hi), Cint(lo))
     ptr == C_NULL && error("Failed to create wxULongLong")
-    obj = wxULongLong(ptr)
+    obj = _wx_attach_finalizer(wxULongLong(ptr), true)
     return obj
 end
 
 function wxULongLong(value::Int64)
     ptr = KwxFFI.wxULongLong_CreateFromInt64(Clonglong(value))
     ptr == C_NULL && error("Failed to create wxULongLong")
-    obj = wxULongLong(ptr)
+    obj = _wx_attach_finalizer(wxULongLong(ptr), true)
     return obj
 end
 
 function get_hi(obj::wxULongLong)
+    obj.ptr == C_NULL && error("get_hi called on a released object")
     return KwxFFI.wxULongLong_GetHi(obj.ptr)
 end
 
 function get_lo(obj::wxULongLong)
+    obj.ptr == C_NULL && error("get_lo called on a released object")
     return KwxFFI.wxULongLong_GetLo(obj.ptr)
 end
 
 function get_value(obj::wxULongLong)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return KwxFFI.wxULongLong_GetValue(obj.ptr)
 end
 
 function to_u_long(obj::wxULongLong)
+    obj.ptr == C_NULL && error("to_u_long called on a released object")
     return KwxFFI.wxULongLong_ToULong(obj.ptr)
 end
 
 function to_double(obj::wxULongLong)
+    obj.ptr == C_NULL && error("to_double called on a released object")
     return Float64(KwxFFI.wxULongLong_ToDouble(obj.ptr))
 end
 
 function to_string(obj::wxULongLong)
+    obj.ptr == C_NULL && error("to_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxULongLong_ToString(obj.ptr))
 end
 
 function as_array(obj::wxULongLong)
+    obj.ptr == C_NULL && error("as_array called on a released object")
     return KwxFFI.wxULongLong_asArray(obj.ptr)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxULongLong)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxULongLong_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_value64(obj::wxULongLong)
+    obj.ptr == C_NULL && error("get_value64 called on a released object")
     return Int64(KwxFFI.wxULongLong_GetValue64(obj.ptr))
 end
 

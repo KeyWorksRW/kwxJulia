@@ -12,31 +12,39 @@ function wxSingleChoiceDialog(parent::Union{wxWindow, Nothing}, message::Abstrac
         Base.delete!(caption_ws)
     end
     ptr == C_NULL && error("Failed to create wxSingleChoiceDialog")
-    obj = wxSingleChoiceDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSingleChoiceDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSingleChoiceDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSingleChoiceDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_selection!(obj::wxSingleChoiceDialog, selection::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxSingleChoiceDialog_SetSelection(obj.ptr, Cint(selection))
     nothing
 end
 
 function get_selection(obj::wxSingleChoiceDialog)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxSingleChoiceDialog_GetSelection(obj.ptr))
 end
 
 function get_string_selection(obj::wxSingleChoiceDialog)
+    obj.ptr == C_NULL && error("get_string_selection called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSingleChoiceDialog_GetStringSelection(obj.ptr))
 end
 
 function get_selection_data(obj::wxSingleChoiceDialog)
+    obj.ptr == C_NULL && error("get_selection_data called on a released object")
     return KwxFFI.wxSingleChoiceDialog_GetSelectionData(obj.ptr)
 end
 

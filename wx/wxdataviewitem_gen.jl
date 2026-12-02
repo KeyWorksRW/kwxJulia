@@ -3,26 +3,33 @@
 function wxDataViewItem_Create(id::Ptr{Cvoid})
     ptr = KwxFFI.wxDataViewItem_Create(id)
     ptr == C_NULL && error("Failed to create wxDataViewItem")
-    obj = wxDataViewItem(ptr)
+    obj = _wx_attach_finalizer(wxDataViewItem(ptr), true)
     return obj
 end
 
 function unset!(obj::wxDataViewItem)
+    obj.ptr == C_NULL && error("unset! called on a released object")
     KwxFFI.wxDataViewItem_Unset(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDataViewItem)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDataViewItem_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_id(obj::wxDataViewItem)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return KwxFFI.wxDataViewItem_GetID(obj.ptr)
 end
 
 function is_ok(obj::wxDataViewItem)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxDataViewItem_IsOk(obj.ptr) != 0
 end
 

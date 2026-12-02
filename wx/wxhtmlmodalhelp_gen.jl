@@ -11,7 +11,7 @@ function wxHtmlModalHelp(parent::Union{wxWindow, Nothing}, helpFile::AbstractStr
         Base.delete!(topic_ws)
     end
     ptr == C_NULL && error("Failed to create wxHtmlModalHelp")
-    obj = wxHtmlModalHelp(ptr)
+    obj = _wx_attach_finalizer(wxHtmlModalHelp(ptr), true)
     return obj
 end
 

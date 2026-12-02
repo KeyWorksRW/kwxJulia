@@ -3,84 +3,104 @@
 function wxImageList(width::Integer, height::Integer, mask::Bool, initialCount::Integer)
     ptr = KwxFFI.wxImageList_Create(Cint(width), Cint(height), Cint(mask), Cint(initialCount))
     ptr == C_NULL && error("Failed to create wxImageList")
-    obj = wxImageList(ptr)
+    obj = _wx_attach_finalizer(wxImageList(ptr), true)
     return obj
 end
 
 function wxImageList()
     ptr = KwxFFI.wxImageList_CreateDefault()
     ptr == C_NULL && error("Failed to create wxImageList")
-    obj = wxImageList(ptr)
+    obj = _wx_attach_finalizer(wxImageList(ptr), true)
     return obj
 end
 
 function add_bitmap(obj::wxImageList, bitmap::Union{wxBitmapBase, Nothing}, mask::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("add_bitmap called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     mask_ptr = isnothing(mask) ? C_NULL : mask.ptr
     return Int(KwxFFI.wxImageList_AddBitmap(obj.ptr, bitmap_ptr, mask_ptr))
 end
 
 function add(obj::wxImageList, bitmap::Union{wxBitmapBase, Nothing}, mask::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("add called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     mask_ptr = isnothing(mask) ? C_NULL : mask.ptr
     return Int(KwxFFI.wxImageList_Add(obj.ptr, bitmap_ptr, mask_ptr))
 end
 
 function add_icon(obj::wxImageList, icon::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("add_icon called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     return Int(KwxFFI.wxImageList_AddIcon(obj.ptr, icon_ptr))
 end
 
 function add_masked(obj::wxImageList, bitmap::Union{wxBitmapBase, Nothing}, maskColour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("add_masked called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     maskColour_ptr = isnothing(maskColour) ? C_NULL : maskColour.ptr
     return Int(KwxFFI.wxImageList_AddMasked(obj.ptr, bitmap_ptr, maskColour_ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxImageList)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxImageList_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function draw(obj::wxImageList, index::Integer, dc::Union{wxDCBase, Nothing}, x::Integer, y::Integer, flags::Integer, solidBackground::Bool)
+    obj.ptr == C_NULL && error("draw called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     return KwxFFI.wxImageList_Draw(obj.ptr, Cint(index), dc_ptr, Cint(x), Cint(y), Cint(flags), Cint(solidBackground)) != 0
 end
 
 function get_image_count(obj::wxImageList)
+    obj.ptr == C_NULL && error("get_image_count called on a released object")
     return Int(KwxFFI.wxImageList_GetImageCount(obj.ptr))
 end
 
 function get_size!(obj::wxImageList, index::Integer, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_size! called on a released object")
     GC.@preserve width height KwxFFI.wxImageList_GetSize(obj.ptr, Cint(index), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function remove(obj::wxImageList, index::Integer)
+    obj.ptr == C_NULL && error("remove called on a released object")
     return KwxFFI.wxImageList_Remove(obj.ptr, Cint(index)) != 0
 end
 
 function remove_all(obj::wxImageList)
+    obj.ptr == C_NULL && error("remove_all called on a released object")
     return KwxFFI.wxImageList_RemoveAll(obj.ptr) != 0
 end
 
+if isdefined(Base, :replace)
 function Base.replace(obj::wxImageList, index::Integer, bitmap::Union{wxBitmapBase, Nothing}, mask::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("Base.replace called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     mask_ptr = isnothing(mask) ? C_NULL : mask.ptr
     return KwxFFI.wxImageList_Replace(obj.ptr, Cint(index), bitmap_ptr, mask_ptr) != 0
 end
 
+end
+
 function replace_icon(obj::wxImageList, index::Integer, icon::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("replace_icon called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     return KwxFFI.wxImageList_ReplaceIcon(obj.ptr, Cint(index), icon_ptr) != 0
 end
 
 function get_bitmap(obj::wxImageList, index::Integer)
+    obj.ptr == C_NULL && error("get_bitmap called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxImageList_GetBitmap(obj.ptr, Cint(index)); owned = true)
 end
 
 function get_icon(obj::wxImageList, index::Integer)
+    obj.ptr == C_NULL && error("get_icon called on a released object")
     return _wx_wrap(wxIcon, KwxFFI.wxImageList_GetIcon(obj.ptr, Cint(index)); owned = true)
 end
 

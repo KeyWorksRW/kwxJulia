@@ -3,26 +3,29 @@
 function wxUniChar()
     ptr = KwxFFI.wxUniChar_CreateDefault()
     ptr == C_NULL && error("Failed to create wxUniChar")
-    obj = wxUniChar(ptr)
+    obj = _wx_attach_finalizer(wxUniChar(ptr), true)
     return obj
 end
 
 function wxUniChar(c::Integer)
     ptr = KwxFFI.wxUniChar_Create2(Cuchar(c))
     ptr == C_NULL && error("Failed to create wxUniChar")
-    obj = wxUniChar(ptr)
+    obj = _wx_attach_finalizer(wxUniChar(ptr), true)
     return obj
 end
 
 function get_value(obj::wxUniChar)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return Int(KwxFFI.wxUniChar_GetValue(obj.ptr))
 end
 
 function is_ascii(obj::wxUniChar)
+    obj.ptr == C_NULL && error("is_ascii called on a released object")
     return KwxFFI.wxUniChar_IsAscii(obj.ptr) != 0
 end
 
 function get_as_char(obj::wxUniChar, c::AbstractVector{UInt8})
+    obj.ptr == C_NULL && error("get_as_char called on a released object")
     return GC.@preserve c KwxFFI.wxUniChar_GetAsChar(obj.ptr, Base.unsafe_convert(Ptr{UInt8}, c)) != 0
 end
 
@@ -43,18 +46,22 @@ function wxUniChar_LowSurrogate(value::Integer)
 end
 
 function is_bmp2(obj::wxUniChar)
+    obj.ptr == C_NULL && error("is_bmp2 called on a released object")
     return KwxFFI.wxUniChar_IsBMP2(obj.ptr) != 0
 end
 
 function is_supplementary2(obj::wxUniChar)
+    obj.ptr == C_NULL && error("is_supplementary2 called on a released object")
     return KwxFFI.wxUniChar_IsSupplementary2(obj.ptr) != 0
 end
 
 function high_surrogate2(obj::wxUniChar)
+    obj.ptr == C_NULL && error("high_surrogate2 called on a released object")
     return KwxFFI.wxUniChar_HighSurrogate2(obj.ptr)
 end
 
 function low_surrogate2(obj::wxUniChar)
+    obj.ptr == C_NULL && error("low_surrogate2 called on a released object")
     return KwxFFI.wxUniChar_LowSurrogate2(obj.ptr)
 end
 

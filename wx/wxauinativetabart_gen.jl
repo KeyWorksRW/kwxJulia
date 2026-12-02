@@ -3,21 +3,24 @@
 function wxAuiNativeTabArt()
     ptr = KwxFFI.wxAuiNativeTabArt_Create()
     ptr == C_NULL && error("Failed to create wxAuiNativeTabArt")
-    obj = wxAuiNativeTabArt(ptr)
+    obj = _wx_attach_finalizer(wxAuiNativeTabArt(ptr), true)
     return obj
 end
 
 function clone(obj::wxAuiNativeTabArt)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return _wx_wrap(wxAuiTabArt, KwxFFI.wxAuiNativeTabArt_Clone(obj.ptr))
 end
 
 function set_colour!(obj::wxAuiNativeTabArt, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxAuiNativeTabArt_SetColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_active_colour!(obj::wxAuiNativeTabArt, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_active_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxAuiNativeTabArt_SetActiveColour(obj.ptr, colour_ptr)
     nothing

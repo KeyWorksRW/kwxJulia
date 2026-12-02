@@ -3,24 +3,28 @@
 function wxAutomationObject_CreateDefault(dispatchPtr::Ptr{Cvoid})
     ptr = KwxFFI.wxAutomationObject_CreateDefault(dispatchPtr)
     ptr == C_NULL && error("Failed to create wxAutomationObject")
-    obj = wxAutomationObject(ptr)
+    obj = _wx_attach_finalizer(wxAutomationObject(ptr), true)
     return obj
 end
 
 function set_dispatch_ptr!(obj::wxAutomationObject, dispatchPtr::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_dispatch_ptr! called on a released object")
     KwxFFI.wxAutomationObject_SetDispatchPtr(obj.ptr, dispatchPtr)
     nothing
 end
 
 function get_dispatch_ptr(obj::wxAutomationObject)
+    obj.ptr == C_NULL && error("get_dispatch_ptr called on a released object")
     return KwxFFI.wxAutomationObject_GetDispatchPtr(obj.ptr)
 end
 
 function is_ok(obj::wxAutomationObject)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxAutomationObject_IsOk(obj.ptr) != 0
 end
 
 function get_instance(obj::wxAutomationObject, progId::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("get_instance called on a released object")
     progId_ws = wxString(progId)
     _result = try
         KwxFFI.wxAutomationObject_GetInstance(obj.ptr, progId_ws.ptr, Cint(flags)) != 0
@@ -31,6 +35,7 @@ function get_instance(obj::wxAutomationObject, progId::AbstractString, flags::In
 end
 
 function create_instance(obj::wxAutomationObject, progId::AbstractString)
+    obj.ptr == C_NULL && error("create_instance called on a released object")
     progId_ws = wxString(progId)
     _result = try
         KwxFFI.wxAutomationObject_CreateInstance(obj.ptr, progId_ws.ptr) != 0
@@ -41,6 +46,7 @@ function create_instance(obj::wxAutomationObject, progId::AbstractString)
 end
 
 function call_method(obj::wxAutomationObject, method::AbstractString, noArgs::Integer, args::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("call_method called on a released object")
     method_ws = wxString(method)
     args_ptr = isnothing(args) ? C_NULL : args.ptr
     _result = try
@@ -52,6 +58,7 @@ function call_method(obj::wxAutomationObject, method::AbstractString, noArgs::In
 end
 
 function call_method2(obj::wxAutomationObject, method::AbstractString, arg1::Union{wxVariant, Nothing}, arg2::Union{wxVariant, Nothing}, arg3::Union{wxVariant, Nothing}, arg4::Union{wxVariant, Nothing}, arg5::Union{wxVariant, Nothing}, arg6::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("call_method2 called on a released object")
     method_ws = wxString(method)
     arg1_ptr = isnothing(arg1) ? C_NULL : arg1.ptr
     arg2_ptr = isnothing(arg2) ? C_NULL : arg2.ptr
@@ -68,6 +75,7 @@ function call_method2(obj::wxAutomationObject, method::AbstractString, arg1::Uni
 end
 
 function put_property(obj::wxAutomationObject, property::AbstractString, noArgs::Integer, args::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("put_property called on a released object")
     property_ws = wxString(property)
     args_ptr = isnothing(args) ? C_NULL : args.ptr
     _result = try
@@ -79,6 +87,7 @@ function put_property(obj::wxAutomationObject, property::AbstractString, noArgs:
 end
 
 function put_property2(obj::wxAutomationObject, property::AbstractString, arg1::Union{wxVariant, Nothing}, arg2::Union{wxVariant, Nothing}, arg3::Union{wxVariant, Nothing}, arg4::Union{wxVariant, Nothing}, arg5::Union{wxVariant, Nothing}, arg6::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("put_property2 called on a released object")
     property_ws = wxString(property)
     arg1_ptr = isnothing(arg1) ? C_NULL : arg1.ptr
     arg2_ptr = isnothing(arg2) ? C_NULL : arg2.ptr
@@ -95,6 +104,7 @@ function put_property2(obj::wxAutomationObject, property::AbstractString, arg1::
 end
 
 function get_dispatch_property(obj::wxAutomationObject, property::AbstractString, noArgs::Integer, args::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("get_dispatch_property called on a released object")
     property_ws = wxString(property)
     args_ptr = isnothing(args) ? C_NULL : args.ptr
     _result = try
@@ -106,6 +116,7 @@ function get_dispatch_property(obj::wxAutomationObject, property::AbstractString
 end
 
 function get_dispatch_property2(obj::wxAutomationObject, property::AbstractString, noArgs::Integer, args::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("get_dispatch_property2 called on a released object")
     property_ws = wxString(property)
     args_ptr = isnothing(args) ? C_NULL : args.ptr
     _result = try
@@ -117,6 +128,7 @@ function get_dispatch_property2(obj::wxAutomationObject, property::AbstractStrin
 end
 
 function get_object(obj::wxAutomationObject, arg::Union{wxAutomationObject, Nothing}, property::AbstractString, noArgs::Integer, args::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("get_object called on a released object")
     arg_ptr = isnothing(arg) ? C_NULL : arg.ptr
     property_ws = wxString(property)
     args_ptr = isnothing(args) ? C_NULL : args.ptr
@@ -129,6 +141,7 @@ function get_object(obj::wxAutomationObject, arg::Union{wxAutomationObject, Noth
 end
 
 function get_object2(obj::wxAutomationObject, arg::Union{wxAutomationObject, Nothing}, property::AbstractString, noArgs::Integer, args::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("get_object2 called on a released object")
     arg_ptr = isnothing(arg) ? C_NULL : arg.ptr
     property_ws = wxString(property)
     args_ptr = isnothing(args) ? C_NULL : args.ptr
@@ -141,19 +154,23 @@ function get_object2(obj::wxAutomationObject, arg::Union{wxAutomationObject, Not
 end
 
 function get_lcid(obj::wxAutomationObject)
+    obj.ptr == C_NULL && error("get_lcid called on a released object")
     return Int(KwxFFI.wxAutomationObject_GetLCID(obj.ptr))
 end
 
 function set_lcid!(obj::wxAutomationObject, lcid::Integer)
+    obj.ptr == C_NULL && error("set_lcid! called on a released object")
     KwxFFI.wxAutomationObject_SetLCID(obj.ptr, Cint(lcid))
     nothing
 end
 
 function get_convert_variant_flags(obj::wxAutomationObject)
+    obj.ptr == C_NULL && error("get_convert_variant_flags called on a released object")
     return Int(KwxFFI.wxAutomationObject_GetConvertVariantFlags(obj.ptr))
 end
 
 function set_convert_variant_flags!(obj::wxAutomationObject, flags::Integer)
+    obj.ptr == C_NULL && error("set_convert_variant_flags! called on a released object")
     KwxFFI.wxAutomationObject_SetConvertVariantFlags(obj.ptr, Clong(flags))
     nothing
 end

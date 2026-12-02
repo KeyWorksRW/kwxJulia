@@ -40,6 +40,14 @@ if !@isdefined(wxControlRef)
     end
 end
 
+if !@isdefined(wxNonOwnedWindowRef)
+    mutable struct wxNonOwnedWindowRef <: wxNonOwnedWindow
+        ptr::Ptr{Cvoid}
+        children::Vector{Any}
+        closures::Vector{Any}
+    end
+end
+
 if !@isdefined(wxTopLevelWindowRef)
     mutable struct wxTopLevelWindowRef <: wxTopLevelWindow
         ptr::Ptr{Cvoid}
@@ -79,6 +87,11 @@ if !@isdefined(_wx_ref)
     function _wx_ref(::Type{wxControl}, ptr::Ptr{Cvoid})
         ptr == C_NULL && return nothing
         return wxControlRef(ptr, Any[], Any[])
+    end
+
+    function _wx_ref(::Type{wxNonOwnedWindow}, ptr::Ptr{Cvoid})
+        ptr == C_NULL && return nothing
+        return wxNonOwnedWindowRef(ptr, Any[], Any[])
     end
 
     function _wx_ref(::Type{wxTopLevelWindow}, ptr::Ptr{Cvoid})
@@ -649,6 +662,9 @@ if !@isdefined(wxTreeLayoutBase)
 end
 if !@isdefined(wxURIBase)
     abstract type wxURIBase <: wxObject end
+end
+if !@isdefined(wxVListBoxComboPopupBase)
+    abstract type wxVListBoxComboPopupBase <: wxVListBoxBase end
 end
 if !@isdefined(wxVarHScrollHelperBase)
     abstract type wxVarHScrollHelperBase <: wxObject end

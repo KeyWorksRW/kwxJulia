@@ -794,6 +794,11 @@ function wxCheckCast(arg::Union{wxObject, Nothing}, class_info::Union{wxClassInf
     return KwxFFI.wxCheckCast(arg_ptr, class_info_ptr)
 end
 
+function wxDynamicCast(arg::Union{wxObject, Nothing}, class_name::AbstractString)
+    arg_ptr = isnothing(arg) ? C_NULL : arg.ptr
+    return _wx_ref(wxObject, GC.@preserve class_name KwxFFI.wxDynamicCast(arg_ptr, Base.unsafe_convert(Cstring, class_name)))
+end
+
 function wxGetApp()
     return KwxFFI.wxGetApp()
 end
@@ -1169,11 +1174,11 @@ function wxIslower(character::Integer)
 end
 
 function wxMakeFloatingPointValidator(value::Ref{Cdouble}, style::Integer)
-    return GC.@preserve value KwxFFI.wxMakeFloatingPointValidator(Base.unsafe_convert(Ptr{Cdouble}, value), Cint(style))
+    return _wx_wrap(wxValidator, GC.@preserve value KwxFFI.wxMakeFloatingPointValidator(Base.unsafe_convert(Ptr{Cdouble}, value), Cint(style)); owned = true)
 end
 
 function wxMakeFloatingPointValidatorWithPrecision(precision::Integer, value::Ref{Cdouble}, style::Integer)
-    return GC.@preserve value KwxFFI.wxMakeFloatingPointValidatorWithPrecision(Cint(precision), Base.unsafe_convert(Ptr{Cdouble}, value), Cint(style))
+    return _wx_wrap(wxValidator, GC.@preserve value KwxFFI.wxMakeFloatingPointValidatorWithPrecision(Cint(precision), Base.unsafe_convert(Ptr{Cdouble}, value), Cint(style)); owned = true)
 end
 
 function wxFloatingPointValidator_SetPrecision(validator::Ptr{Cvoid}, precision::Integer)
@@ -1211,6 +1216,20 @@ end
 
 function wxFloatingPointValidator_SetRange(validator::Ptr{Cvoid}, min::Float64, max::Float64)
     KwxFFI.wxFloatingPointValidator_SetRange(validator, Cdouble(min), Cdouble(max))
+    nothing
+end
+
+function wxFloatingPointValidatorFloat_Create(value::Ptr{Cvoid}, style::Integer)
+    return _wx_wrap(wxValidator, KwxFFI.wxFloatingPointValidatorFloat_Create(value, Cint(style)); owned = true)
+end
+
+function wxFloatingPointValidatorFloat_SetPrecision(validator::Ptr{Cvoid}, precision::Integer)
+    KwxFFI.wxFloatingPointValidatorFloat_SetPrecision(validator, Cint(precision))
+    nothing
+end
+
+function wxFloatingPointValidatorFloat_SetFactor(validator::Ptr{Cvoid}, factor::Float64)
+    KwxFFI.wxFloatingPointValidatorFloat_SetFactor(validator, Cdouble(factor))
     nothing
 end
 

@@ -3,7 +3,7 @@
 function wxDataViewSpinRenderer(min::Integer, max::Integer, mode::Integer, align::Integer)
     ptr = KwxFFI.wxDataViewSpinRenderer_Create(Cint(min), Cint(max), Cint(mode), Cint(align))
     ptr == C_NULL && error("Failed to create wxDataViewSpinRenderer")
-    obj = wxDataViewSpinRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewSpinRenderer(ptr), true)
     return obj
 end
 

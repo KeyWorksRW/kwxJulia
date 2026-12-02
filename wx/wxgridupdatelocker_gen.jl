@@ -4,19 +4,24 @@ function wxGridUpdateLocker(grid::Union{wxGrid, Nothing})
     grid_ptr = isnothing(grid) ? C_NULL : grid.ptr
     ptr = KwxFFI.wxGridUpdateLocker_CreateDefault(grid_ptr)
     ptr == C_NULL && error("Failed to create wxGridUpdateLocker")
-    obj = wxGridUpdateLocker(ptr)
+    obj = _wx_attach_finalizer(wxGridUpdateLocker(ptr), true)
     return obj
 end
 
 function create!(obj::wxGridUpdateLocker, grid::Union{wxGrid, Nothing})
+    obj.ptr == C_NULL && error("create! called on a released object")
     grid_ptr = isnothing(grid) ? C_NULL : grid.ptr
     KwxFFI.wxGridUpdateLocker_Create(obj.ptr, grid_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridUpdateLocker)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridUpdateLocker_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

@@ -3,7 +3,7 @@
 function wxPrintPaperType()
     ptr = KwxFFI.wxPrintPaperType_CreateDefault()
     ptr == C_NULL && error("Failed to create wxPrintPaperType")
-    obj = wxPrintPaperType(ptr)
+    obj = _wx_attach_finalizer(wxPrintPaperType(ptr), true)
     return obj
 end
 
@@ -15,39 +15,47 @@ function wxPrintPaperType(paperId::Integer, platformId::Integer, name::AbstractS
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxPrintPaperType")
-    obj = wxPrintPaperType(ptr)
+    obj = _wx_attach_finalizer(wxPrintPaperType(ptr), true)
     return obj
 end
 
 function get_name(obj::wxPrintPaperType)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPrintPaperType_GetName(obj.ptr))
 end
 
 function get_id(obj::wxPrintPaperType)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return Int(KwxFFI.wxPrintPaperType_GetId(obj.ptr))
 end
 
 function get_platform_id(obj::wxPrintPaperType)
+    obj.ptr == C_NULL && error("get_platform_id called on a released object")
     return Int(KwxFFI.wxPrintPaperType_GetPlatformId(obj.ptr))
 end
 
 function get_width(obj::wxPrintPaperType)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxPrintPaperType_GetWidth(obj.ptr))
 end
 
 function get_height(obj::wxPrintPaperType)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxPrintPaperType_GetHeight(obj.ptr))
 end
 
 function get_size(obj::wxPrintPaperType)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxPrintPaperType_GetSize(obj.ptr); owned = true)
 end
 
 function get_size_mm(obj::wxPrintPaperType)
+    obj.ptr == C_NULL && error("get_size_mm called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxPrintPaperType_GetSizeMM(obj.ptr); owned = true)
 end
 
 function get_size_device_units(obj::wxPrintPaperType)
+    obj.ptr == C_NULL && error("get_size_device_units called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxPrintPaperType_GetSizeDeviceUnits(obj.ptr); owned = true)
 end
 

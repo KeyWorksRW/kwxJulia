@@ -6,32 +6,38 @@ function wxRearrangeCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     ptr = KwxFFI.wxRearrangeCtrl_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), order_ptr, items_ptr, Cint(style))
     ptr == C_NULL && error("Failed to create wxRearrangeCtrl")
-    obj = wxRearrangeCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRearrangeCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_current_order(obj::wxRearrangeCtrl)
+    obj.ptr == C_NULL && error("get_current_order called on a released object")
     return _wx_wrap(wxArrayInt, KwxFFI.wxRearrangeCtrl_GetCurrentOrder(obj.ptr); owned = true)
 end
 
 function get_list(obj::wxRearrangeCtrl)
+    obj.ptr == C_NULL && error("get_list called on a released object")
     return _wx_wrap(wxRearrangeList, KwxFFI.wxRearrangeCtrl_GetList(obj.ptr))
 end
 
 function can_move_current_up(obj::wxRearrangeCtrl)
+    obj.ptr == C_NULL && error("can_move_current_up called on a released object")
     return KwxFFI.wxRearrangeCtrl_CanMoveCurrentUp(obj.ptr) != 0
 end
 
 function can_move_current_down(obj::wxRearrangeCtrl)
+    obj.ptr == C_NULL && error("can_move_current_down called on a released object")
     return KwxFFI.wxRearrangeCtrl_CanMoveCurrentDown(obj.ptr) != 0
 end
 
 function move_current_up(obj::wxRearrangeCtrl)
+    obj.ptr == C_NULL && error("move_current_up called on a released object")
     return KwxFFI.wxRearrangeCtrl_MoveCurrentUp(obj.ptr) != 0
 end
 
 function move_current_down(obj::wxRearrangeCtrl)
+    obj.ptr == C_NULL && error("move_current_down called on a released object")
     return KwxFFI.wxRearrangeCtrl_MoveCurrentDown(obj.ptr) != 0
 end
 

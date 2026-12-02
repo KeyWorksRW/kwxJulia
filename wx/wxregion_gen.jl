@@ -3,14 +3,14 @@
 function wxRegion()
     ptr = KwxFFI.wxRegion_CreateDefault()
     ptr == C_NULL && error("Failed to create wxRegion")
-    obj = wxRegion(ptr)
+    obj = _wx_attach_finalizer(wxRegion(ptr), true)
     return obj
 end
 
 function wxRegion(x::Integer, y::Integer, width::Integer, height::Integer)
     ptr = KwxFFI.wxRegion_CreateFromRect(Cint(x), Cint(y), Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxRegion")
-    obj = wxRegion(ptr)
+    obj = _wx_attach_finalizer(wxRegion(ptr), true)
     return obj
 end
 
@@ -19,7 +19,7 @@ function wxRegion(bmp::Union{wxBitmapBase, Nothing}, transColour::Union{wxColour
     transColour_ptr = isnothing(transColour) ? C_NULL : transColour.ptr
     ptr = KwxFFI.wxRegion_CreateFromBitmap(bmp_ptr, transColour_ptr, Cint(tolerance))
     ptr == C_NULL && error("Failed to create wxRegion")
-    obj = wxRegion(ptr)
+    obj = _wx_attach_finalizer(wxRegion(ptr), true)
     return obj
 end
 
@@ -27,89 +27,110 @@ function wxRegion(bmp::Union{wxBitmapBase, Nothing})
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     ptr = KwxFFI.wxRegion_CreateFromBitmapMask(bmp_ptr)
     ptr == C_NULL && error("Failed to create wxRegion")
-    obj = wxRegion(ptr)
+    obj = _wx_attach_finalizer(wxRegion(ptr), true)
     return obj
 end
 
 function assign!(obj::wxRegion, region::Union{wxRegion, Nothing})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     KwxFFI.wxRegion_Assign(obj.ptr, region_ptr)
     nothing
 end
 
 function clear!(obj::wxRegion)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxRegion_Clear(obj.ptr)
     nothing
 end
 
 function contains_point(obj::wxRegion, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("contains_point called on a released object")
     return KwxFFI.wxRegion_ContainsPoint(obj.ptr, Cint(x), Cint(y)) != 0
 end
 
 function contains_rect(obj::wxRegion, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("contains_rect called on a released object")
     return KwxFFI.wxRegion_ContainsRect(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height)) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRegion)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRegion_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_empty(obj::wxRegion)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxRegion_IsEmpty(obj.ptr) != 0
 end
 
 function offset(obj::wxRegion, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("offset called on a released object")
     return KwxFFI.wxRegion_Offset(obj.ptr, Cint(x), Cint(y)) != 0
 end
 
 function get_box!(obj::wxRegion, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_box! called on a released object")
     GC.@preserve x y width height KwxFFI.wxRegion_GetBox(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y), Base.unsafe_convert(Ptr{Cint}, width), Base.unsafe_convert(Ptr{Cint}, height))
     nothing
 end
 
 function intersect_rect(obj::wxRegion, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("intersect_rect called on a released object")
     return KwxFFI.wxRegion_IntersectRect(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height)) != 0
 end
 
 function intersect_region(obj::wxRegion, region::Union{wxRegion, Nothing})
+    obj.ptr == C_NULL && error("intersect_region called on a released object")
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     return KwxFFI.wxRegion_IntersectRegion(obj.ptr, region_ptr) != 0
 end
 
 function subtract_rect(obj::wxRegion, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("subtract_rect called on a released object")
     return KwxFFI.wxRegion_SubtractRect(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height)) != 0
 end
 
 function subtract_region(obj::wxRegion, region::Union{wxRegion, Nothing})
+    obj.ptr == C_NULL && error("subtract_region called on a released object")
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     return KwxFFI.wxRegion_SubtractRegion(obj.ptr, region_ptr) != 0
 end
 
 function union_rect(obj::wxRegion, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("union_rect called on a released object")
     return KwxFFI.wxRegion_UnionRect(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height)) != 0
 end
 
 function union_region(obj::wxRegion, region::Union{wxRegion, Nothing})
+    obj.ptr == C_NULL && error("union_region called on a released object")
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     return KwxFFI.wxRegion_UnionRegion(obj.ptr, region_ptr) != 0
 end
 
 function xor_rect(obj::wxRegion, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("xor_rect called on a released object")
     return KwxFFI.wxRegion_XorRect(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height)) != 0
 end
 
 function xor_region(obj::wxRegion, region::Union{wxRegion, Nothing})
+    obj.ptr == C_NULL && error("xor_region called on a released object")
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     return KwxFFI.wxRegion_XorRegion(obj.ptr, region_ptr) != 0
 end
 
 function convert_to_bitmap(obj::wxRegion)
+    obj.ptr == C_NULL && error("convert_to_bitmap called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxRegion_ConvertToBitmap(obj.ptr); owned = true)
 end
 
 function empty(obj::wxRegion)
+    obj.ptr == C_NULL && error("empty called on a released object")
     return KwxFFI.wxRegion_Empty(obj.ptr) != 0
 end
 

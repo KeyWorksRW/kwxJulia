@@ -11,12 +11,13 @@ function wxGenericDirCtrl(parent::Union{wxWindow, Nothing}, id::Integer, dir::Ab
         Base.delete!(filter_ws)
     end
     ptr == C_NULL && error("Failed to create wxGenericDirCtrl")
-    obj = wxGenericDirCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericDirCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function collapse_path(obj::wxGenericDirCtrl, path::AbstractString)
+    obj.ptr == C_NULL && error("collapse_path called on a released object")
     path_ws = wxString(path)
     _result = try
         KwxFFI.wxGenericDirCtrl_CollapsePath(obj.ptr, path_ws.ptr) != 0
@@ -27,11 +28,13 @@ function collapse_path(obj::wxGenericDirCtrl, path::AbstractString)
 end
 
 function collapse_tree!(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("collapse_tree! called on a released object")
     KwxFFI.wxGenericDirCtrl_CollapseTree(obj.ptr)
     nothing
 end
 
 function expand_path(obj::wxGenericDirCtrl, path::AbstractString)
+    obj.ptr == C_NULL && error("expand_path called on a released object")
     path_ws = wxString(path)
     _result = try
         KwxFFI.wxGenericDirCtrl_ExpandPath(obj.ptr, path_ws.ptr) != 0
@@ -42,51 +45,62 @@ function expand_path(obj::wxGenericDirCtrl, path::AbstractString)
 end
 
 function get_default_path(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("get_default_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGenericDirCtrl_GetDefaultPath(obj.ptr))
 end
 
 function get_file_path(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("get_file_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGenericDirCtrl_GetFilePath(obj.ptr))
 end
 
 function get_file_paths!(obj::wxGenericDirCtrl, paths::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("get_file_paths! called on a released object")
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     KwxFFI.wxGenericDirCtrl_GetFilePaths(obj.ptr, paths_ptr)
     nothing
 end
 
 function get_filter(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("get_filter called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGenericDirCtrl_GetFilter(obj.ptr))
 end
 
 function get_filter_index(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("get_filter_index called on a released object")
     return Int(KwxFFI.wxGenericDirCtrl_GetFilterIndex(obj.ptr))
 end
 
 function get_filter_list_ctrl(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("get_filter_list_ctrl called on a released object")
     return KwxFFI.wxGenericDirCtrl_GetFilterListCtrl(obj.ptr)
 end
 
 function get_path(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGenericDirCtrl_GetPath(obj.ptr))
 end
 
 function get_paths!(obj::wxGenericDirCtrl, paths::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("get_paths! called on a released object")
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     KwxFFI.wxGenericDirCtrl_GetPaths(obj.ptr, paths_ptr)
     nothing
 end
 
 function get_tree_ctrl(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("get_tree_ctrl called on a released object")
     return KwxFFI.wxGenericDirCtrl_GetTreeCtrl(obj.ptr)
 end
 
 function re_create_tree!(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("re_create_tree! called on a released object")
     KwxFFI.wxGenericDirCtrl_ReCreateTree(obj.ptr)
     nothing
 end
 
 function select_path!(obj::wxGenericDirCtrl, path::AbstractString, select::Bool)
+    obj.ptr == C_NULL && error("select_path! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxGenericDirCtrl_SelectPath(obj.ptr, path_ws.ptr, Cint(select))
@@ -97,12 +111,14 @@ function select_path!(obj::wxGenericDirCtrl, path::AbstractString, select::Bool)
 end
 
 function select_paths!(obj::wxGenericDirCtrl, paths::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("select_paths! called on a released object")
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     KwxFFI.wxGenericDirCtrl_SelectPaths(obj.ptr, paths_ptr)
     nothing
 end
 
 function set_default_path!(obj::wxGenericDirCtrl, path::AbstractString)
+    obj.ptr == C_NULL && error("set_default_path! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxGenericDirCtrl_SetDefaultPath(obj.ptr, path_ws.ptr)
@@ -113,6 +129,7 @@ function set_default_path!(obj::wxGenericDirCtrl, path::AbstractString)
 end
 
 function set_filter!(obj::wxGenericDirCtrl, filter::AbstractString)
+    obj.ptr == C_NULL && error("set_filter! called on a released object")
     filter_ws = wxString(filter)
     try
         KwxFFI.wxGenericDirCtrl_SetFilter(obj.ptr, filter_ws.ptr)
@@ -123,11 +140,13 @@ function set_filter!(obj::wxGenericDirCtrl, filter::AbstractString)
 end
 
 function set_filter_index!(obj::wxGenericDirCtrl, index::Integer)
+    obj.ptr == C_NULL && error("set_filter_index! called on a released object")
     KwxFFI.wxGenericDirCtrl_SetFilterIndex(obj.ptr, Cint(index))
     nothing
 end
 
 function set_path!(obj::wxGenericDirCtrl, path::AbstractString)
+    obj.ptr == C_NULL && error("set_path! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxGenericDirCtrl_SetPath(obj.ptr, path_ws.ptr)
@@ -137,35 +156,48 @@ function set_path!(obj::wxGenericDirCtrl, path::AbstractString)
     nothing
 end
 
+function set_flags!(obj::wxGenericDirCtrl, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
+    KwxFFI.wxGenericDirCtrl_SetFlags(obj.ptr, Clong(flags))
+    nothing
+end
+
 function show_hidden!(obj::wxGenericDirCtrl, show::Bool)
+    obj.ptr == C_NULL && error("show_hidden! called on a released object")
     KwxFFI.wxGenericDirCtrl_ShowHidden(obj.ptr, Cint(show))
     nothing
 end
 
 function unselect_all!(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("unselect_all! called on a released object")
     KwxFFI.wxGenericDirCtrl_UnselectAll(obj.ptr)
     nothing
 end
 
 function get_path_for_item(obj::wxGenericDirCtrl, item::Union{wxTreeItemId, Nothing})
+    obj.ptr == C_NULL && error("get_path_for_item called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_take_wxstring(KwxFFI.wxGenericDirCtrl_GetPathForItem(obj.ptr, item_ptr))
 end
 
 function get_root_id(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("get_root_id called on a released object")
     return _wx_wrap(wxTreeItemId, KwxFFI.wxGenericDirCtrl_GetRootId(obj.ptr); owned = true)
 end
 
 function get_show_hidden(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("get_show_hidden called on a released object")
     return KwxFFI.wxGenericDirCtrl_GetShowHidden(obj.ptr) != 0
 end
 
 function init!(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("init! called on a released object")
     KwxFFI.wxGenericDirCtrl_Init(obj.ptr)
     nothing
 end
 
 function setup_sections!(obj::wxGenericDirCtrl)
+    obj.ptr == C_NULL && error("setup_sections! called on a released object")
     KwxFFI.wxGenericDirCtrl_SetupSections(obj.ptr)
     nothing
 end

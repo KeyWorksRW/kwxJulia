@@ -9,18 +9,23 @@ function wxPrintAbortDialog(parent::Union{wxWindow, Nothing}, document_title::Ab
         Base.delete!(document_title_ws)
     end
     ptr == C_NULL && error("Failed to create wxPrintAbortDialog")
-    obj = wxPrintAbortDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPrintAbortDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPrintAbortDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPrintAbortDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_progress!(obj::wxPrintAbortDialog, current_page::Integer, total_pages::Integer, current_copy::Integer, total_copies::Integer)
+    obj.ptr == C_NULL && error("set_progress! called on a released object")
     KwxFFI.wxPrintAbortDialog_SetProgress(obj.ptr, Cint(current_page), Cint(total_pages), Cint(current_copy), Cint(total_copies))
     nothing
 end

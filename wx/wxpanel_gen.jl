@@ -4,7 +4,7 @@ function wxPanel(parent::Union{wxWindow, Nothing}, id::Integer, left::Integer, t
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxPanel_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxPanel")
-    obj = wxPanel(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPanel(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -19,36 +19,43 @@ function wxPanel_SetDefaultItem(pObject::Ptr{Cvoid}, btn::Ptr{Cvoid})
 end
 
 function init_dialog!(obj::wxPanelBase)
+    obj.ptr == C_NULL && error("init_dialog! called on a released object")
     KwxFFI.wxPanel_InitDialog(obj.ptr)
     nothing
 end
 
 function set_focus!(obj::wxPanelBase)
+    obj.ptr == C_NULL && error("set_focus! called on a released object")
     KwxFFI.wxPanel_SetFocus(obj.ptr)
     nothing
 end
 
 function set_focus_ignoring_children!(obj::wxPanelBase)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
     KwxFFI.wxPanel_SetFocusIgnoringChildren(obj.ptr)
     nothing
 end
 
 function set_on_transfer_data_from_window!(obj::wxPanelBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_data_from_window! called on a released object")
     KwxFFI.wxPanel_SetOnTransferDataFromWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_data_to_window!(obj::wxPanelBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_data_to_window! called on a released object")
     KwxFFI.wxPanel_SetOnTransferDataToWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_do_get_best_client_size!(obj::wxPanelBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_get_best_client_size! called on a released object")
     KwxFFI.wxPanel_SetOnDoGetBestClientSize(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_scroll_window!(obj::wxPanelBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_scroll_window! called on a released object")
     KwxFFI.wxPanel_SetOnScrollWindow(obj.ptr, pFunction)
     nothing
 end

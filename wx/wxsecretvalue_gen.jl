@@ -8,18 +8,19 @@ function wxSecretValue(secret::AbstractString)
         Base.delete!(secret_ws)
     end
     ptr == C_NULL && error("Failed to create wxSecretValue")
-    obj = wxSecretValue(ptr)
+    obj = _wx_attach_finalizer(wxSecretValue(ptr), true)
     return obj
 end
 
 function wxSecretValue()
     ptr = KwxFFI.wxSecretValue_CreateDefault()
     ptr == C_NULL && error("Failed to create wxSecretValue")
-    obj = wxSecretValue(ptr)
+    obj = _wx_attach_finalizer(wxSecretValue(ptr), true)
     return obj
 end
 
 function get_size(obj::wxSecretValue)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return KwxFFI.wxSecretValue_GetSize(obj.ptr)
 end
 
@@ -33,17 +34,23 @@ function wxSecretValue_WipeString(str::AbstractString)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSecretValue)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSecretValue_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_ok(obj::wxSecretValue)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxSecretValue_IsOk(obj.ptr) != 0
 end
 
 function get_as_string(obj::wxSecretValue)
+    obj.ptr == C_NULL && error("get_as_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSecretValue_GetAsString(obj.ptr))
 end
 

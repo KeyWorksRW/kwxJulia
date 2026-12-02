@@ -3,14 +3,14 @@
 function wxMatrix2D(m11::Float64, m12::Float64, m21::Float64, m22::Float64)
     ptr = KwxFFI.wxMatrix2D_Create(Cdouble(m11), Cdouble(m12), Cdouble(m21), Cdouble(m22))
     ptr == C_NULL && error("Failed to create wxMatrix2D")
-    obj = wxMatrix2D(ptr)
+    obj = _wx_attach_finalizer(wxMatrix2D(ptr), true)
     return obj
 end
 
 function wxMatrix2D()
     ptr = KwxFFI.wxMatrix2D_CreateDefault()
     ptr == C_NULL && error("Failed to create wxMatrix2D")
-    obj = wxMatrix2D(ptr)
+    obj = _wx_attach_finalizer(wxMatrix2D(ptr), true)
     return obj
 end
 
@@ -18,48 +18,60 @@ function wxMatrix2D(other::Union{wxMatrix2D, Nothing})
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     ptr = KwxFFI.wxMatrix2D_CreateCopy(other_ptr)
     ptr == C_NULL && error("Failed to create wxMatrix2D")
-    obj = wxMatrix2D(ptr)
+    obj = _wx_attach_finalizer(wxMatrix2D(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMatrix2D)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMatrix2D_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_m11(obj::wxMatrix2D)
+    obj.ptr == C_NULL && error("get_m11 called on a released object")
     return Float64(KwxFFI.wxMatrix2D_GetM11(obj.ptr))
 end
 
 function get_m12(obj::wxMatrix2D)
+    obj.ptr == C_NULL && error("get_m12 called on a released object")
     return Float64(KwxFFI.wxMatrix2D_GetM12(obj.ptr))
 end
 
 function get_m21(obj::wxMatrix2D)
+    obj.ptr == C_NULL && error("get_m21 called on a released object")
     return Float64(KwxFFI.wxMatrix2D_GetM21(obj.ptr))
 end
 
 function get_m22(obj::wxMatrix2D)
+    obj.ptr == C_NULL && error("get_m22 called on a released object")
     return Float64(KwxFFI.wxMatrix2D_GetM22(obj.ptr))
 end
 
 function set_m11!(obj::wxMatrix2D, value::Float64)
+    obj.ptr == C_NULL && error("set_m11! called on a released object")
     KwxFFI.wxMatrix2D_SetM11(obj.ptr, Cdouble(value))
     nothing
 end
 
 function set_m12!(obj::wxMatrix2D, value::Float64)
+    obj.ptr == C_NULL && error("set_m12! called on a released object")
     KwxFFI.wxMatrix2D_SetM12(obj.ptr, Cdouble(value))
     nothing
 end
 
 function set_m21!(obj::wxMatrix2D, value::Float64)
+    obj.ptr == C_NULL && error("set_m21! called on a released object")
     KwxFFI.wxMatrix2D_SetM21(obj.ptr, Cdouble(value))
     nothing
 end
 
 function set_m22!(obj::wxMatrix2D, value::Float64)
+    obj.ptr == C_NULL && error("set_m22! called on a released object")
     KwxFFI.wxMatrix2D_SetM22(obj.ptr, Cdouble(value))
     nothing
 end

@@ -4,14 +4,18 @@ function wxZlibInputStream(stream::Union{wxInputStreamBase, Nothing}, flags::Int
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     ptr = KwxFFI.wxZlibInputStream_Create(stream_ptr, Cint(flags))
     ptr == C_NULL && error("Failed to create wxZlibInputStream")
-    obj = wxZlibInputStream(ptr)
+    obj = _wx_attach_finalizer(wxZlibInputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxZlibInputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxZlibInputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxZlibInputStream_CanHandleGZip()
@@ -19,10 +23,12 @@ function wxZlibInputStream_CanHandleGZip()
 end
 
 function set_dictionary(obj::wxZlibInputStream, data::Ptr{Cvoid}, size::Integer)
+    obj.ptr == C_NULL && error("set_dictionary called on a released object")
     return KwxFFI.wxZlibInputStream_SetDictionary(obj.ptr, data, Cint(size)) != 0
 end
 
 function get_length(obj::wxZlibInputStream)
+    obj.ptr == C_NULL && error("get_length called on a released object")
     return Int64(KwxFFI.wxZlibInputStream_GetLength(obj.ptr))
 end
 

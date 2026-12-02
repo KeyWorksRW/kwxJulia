@@ -4,34 +4,43 @@ function wxGenericDragImage(cursor::Union{wxCursor, Nothing})
     cursor_ptr = isnothing(cursor) ? C_NULL : cursor.ptr
     ptr = KwxFFI.wxGenericDragImage_Create(cursor_ptr)
     ptr == C_NULL && error("Failed to create wxGenericDragImage")
-    obj = wxGenericDragImage(ptr)
+    obj = _wx_attach_finalizer(wxGenericDragImage(ptr), true)
     return obj
 end
 
 function do_draw_image(obj::wxGenericDragImage, dc::Union{wxDCBase, Nothing}, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("do_draw_image called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     return KwxFFI.wxGenericDragImage_DoDrawImage(obj.ptr, dc_ptr, Cint(x), Cint(y)) != 0
 end
 
 function get_image_rect(obj::wxGenericDragImage, x_pos::Integer, y_pos::Integer)
+    obj.ptr == C_NULL && error("get_image_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxGenericDragImage_GetImageRect(obj.ptr, Cint(x_pos), Cint(y_pos)); owned = true)
 end
 
 function update_backing_from_window(obj::wxGenericDragImage, windowDC::Union{wxDCBase, Nothing}, destDC::Union{wxMemoryDCBase, Nothing}, x::Integer, y::Integer, width::Integer, height::Integer, xdest::Integer, ydest::Integer, destWidth::Integer, destHeight::Integer)
+    obj.ptr == C_NULL && error("update_backing_from_window called on a released object")
     windowDC_ptr = isnothing(windowDC) ? C_NULL : windowDC.ptr
     destDC_ptr = isnothing(destDC) ? C_NULL : destDC.ptr
     return KwxFFI.wxGenericDragImage_UpdateBackingFromWindow(obj.ptr, windowDC_ptr, destDC_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(xdest), Cint(ydest), Cint(destWidth), Cint(destHeight)) != 0
 end
 
 function end_drag(obj::wxGenericDragImage)
+    obj.ptr == C_NULL && error("end_drag called on a released object")
     return KwxFFI.wxGenericDragImage_EndDrag(obj.ptr) != 0
 end
 
 function hide(obj::wxGenericDragImage)
+    obj.ptr == C_NULL && error("hide called on a released object")
     return KwxFFI.wxGenericDragImage_Hide(obj.ptr) != 0
 end
 
+if isdefined(Base, :show)
 function Base.show(obj::wxGenericDragImage)
+    obj.ptr == C_NULL && error("Base.show called on a released object")
     return KwxFFI.wxGenericDragImage_Show(obj.ptr) != 0
+end
+
 end
 

@@ -3,7 +3,7 @@
 function wxTaskBarIcon()
     ptr = KwxFFI.wxTaskBarIcon_Create()
     ptr == C_NULL && error("Failed to create wxTaskBarIcon")
-    obj = wxTaskBarIcon(ptr)
+    obj = _wx_attach_finalizer(wxTaskBarIcon(ptr), true)
     return obj
 end
 
@@ -12,6 +12,7 @@ function wxTaskBarIcon_IsAvailable()
 end
 
 function show_balloon(obj::wxTaskBarIcon, title::AbstractString, text::AbstractString, msec::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("show_balloon called on a released object")
     title_ws = wxString(title)
     text_ws = wxString(text)
     _result = try
@@ -23,30 +24,39 @@ function show_balloon(obj::wxTaskBarIcon, title::AbstractString, text::AbstractS
     return _result
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTaskBarIcon)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTaskBarIcon_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_icon_installed(obj::wxTaskBarIcon)
+    obj.ptr == C_NULL && error("is_icon_installed called on a released object")
     return KwxFFI.wxTaskBarIcon_IsIconInstalled(obj.ptr) != 0
 end
 
 function is_ok(obj::wxTaskBarIcon)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxTaskBarIcon_IsOk(obj.ptr) != 0
 end
 
 function popup_menu(obj::wxTaskBarIcon, menu::Union{wxMenu, Nothing})
+    obj.ptr == C_NULL && error("popup_menu called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     return KwxFFI.wxTaskBarIcon_PopupMenu(obj.ptr, menu_ptr) != 0
 end
 
 function remove_icon(obj::wxTaskBarIcon)
+    obj.ptr == C_NULL && error("remove_icon called on a released object")
     return KwxFFI.wxTaskBarIcon_RemoveIcon(obj.ptr) != 0
 end
 
 function set_icon(obj::wxTaskBarIcon, icon::Union{wxIcon, Nothing}, text::AbstractString)
+    obj.ptr == C_NULL && error("set_icon called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     text_ws = wxString(text)
     _result = try
@@ -58,6 +68,7 @@ function set_icon(obj::wxTaskBarIcon, icon::Union{wxIcon, Nothing}, text::Abstra
 end
 
 function destroy!(obj::wxTaskBarIcon)
+    obj.ptr == C_NULL && error("destroy! called on a released object")
     KwxFFI.wxTaskBarIcon_Destroy(obj.ptr)
     nothing
 end

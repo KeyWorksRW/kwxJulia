@@ -4,23 +4,29 @@ function wxFileCtrlEvent(event_type::Integer, generator::Union{wxObject, Nothing
     generator_ptr = isnothing(generator) ? C_NULL : generator.ptr
     ptr = KwxFFI.wxFileCtrlEvent_Create(Cint(event_type), generator_ptr, Cint(id))
     ptr == C_NULL && error("Failed to create wxFileCtrlEvent")
-    obj = wxFileCtrlEvent(ptr)
+    obj = _wx_attach_finalizer(wxFileCtrlEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFileCtrlEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFileCtrlEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_files!(obj::wxFileCtrlEvent, files::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("set_files! called on a released object")
     files_ptr = isnothing(files) ? C_NULL : files.ptr
     KwxFFI.wxFileCtrlEvent_SetFiles(obj.ptr, files_ptr)
     nothing
 end
 
 function set_directory!(obj::wxFileCtrlEvent, directory::AbstractString)
+    obj.ptr == C_NULL && error("set_directory! called on a released object")
     directory_ws = wxString(directory)
     try
         KwxFFI.wxFileCtrlEvent_SetDirectory(obj.ptr, directory_ws.ptr)
@@ -31,25 +37,30 @@ function set_directory!(obj::wxFileCtrlEvent, directory::AbstractString)
 end
 
 function set_filter_index!(obj::wxFileCtrlEvent, filter_index::Integer)
+    obj.ptr == C_NULL && error("set_filter_index! called on a released object")
     KwxFFI.wxFileCtrlEvent_SetFilterIndex(obj.ptr, Cint(filter_index))
     nothing
 end
 
 function get_files!(obj::wxFileCtrlEvent, files::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("get_files! called on a released object")
     files_ptr = isnothing(files) ? C_NULL : files.ptr
     KwxFFI.wxFileCtrlEvent_GetFiles(obj.ptr, files_ptr)
     nothing
 end
 
 function get_directory(obj::wxFileCtrlEvent)
+    obj.ptr == C_NULL && error("get_directory called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileCtrlEvent_GetDirectory(obj.ptr))
 end
 
 function get_filter_index(obj::wxFileCtrlEvent)
+    obj.ptr == C_NULL && error("get_filter_index called on a released object")
     return Int(KwxFFI.wxFileCtrlEvent_GetFilterIndex(obj.ptr))
 end
 
 function get_file(obj::wxFileCtrlEvent)
+    obj.ptr == C_NULL && error("get_file called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileCtrlEvent_GetFile(obj.ptr))
 end
 

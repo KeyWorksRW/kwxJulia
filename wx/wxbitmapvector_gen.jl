@@ -3,27 +3,34 @@
 function wxBitmapVector()
     ptr = KwxFFI.wxBitmapVector_Create()
     ptr == C_NULL && error("Failed to create wxBitmapVector")
-    obj = wxBitmapVector(ptr)
+    obj = _wx_attach_finalizer(wxBitmapVector(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBitmapVector)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxBitmapVector_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxBitmapVector)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxBitmapVector_GetCount(obj.ptr))
 end
 
 function add!(obj::wxBitmapVector, item::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("add! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxBitmapVector_Add(obj.ptr, item_ptr)
     nothing
 end
 
 function item(obj::wxBitmapVector, index::Integer)
+    obj.ptr == C_NULL && error("item called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxBitmapVector_Item(obj.ptr, Cint(index)); owned = true)
 end
 

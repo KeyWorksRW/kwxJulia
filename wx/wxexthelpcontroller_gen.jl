@@ -4,23 +4,27 @@ function wxExtHelpController(parent_window::Union{wxWindow, Nothing})
     parent_window_ptr = isnothing(parent_window) ? C_NULL : parent_window.ptr
     ptr = KwxFFI.wxExtHelpController_Create(parent_window_ptr)
     ptr == C_NULL && error("Failed to create wxExtHelpController")
-    obj = wxExtHelpController(ptr)
+    obj = _wx_attach_finalizer(wxExtHelpController(ptr), true)
     return obj
 end
 
 function display_block(obj::wxExtHelpController, block_no::Integer)
+    obj.ptr == C_NULL && error("display_block called on a released object")
     return KwxFFI.wxExtHelpController_DisplayBlock(obj.ptr, Clong(block_no)) != 0
 end
 
 function display_contents(obj::wxExtHelpController)
+    obj.ptr == C_NULL && error("display_contents called on a released object")
     return KwxFFI.wxExtHelpController_DisplayContents(obj.ptr) != 0
 end
 
 function display_section(obj::wxExtHelpController, section_no::Integer)
+    obj.ptr == C_NULL && error("display_section called on a released object")
     return KwxFFI.wxExtHelpController_DisplaySection(obj.ptr, Cint(section_no)) != 0
 end
 
 function display_section_name(obj::wxExtHelpController, section::AbstractString)
+    obj.ptr == C_NULL && error("display_section_name called on a released object")
     section_ws = wxString(section)
     _result = try
         KwxFFI.wxExtHelpController_DisplaySectionName(obj.ptr, section_ws.ptr) != 0
@@ -31,6 +35,7 @@ function display_section_name(obj::wxExtHelpController, section::AbstractString)
 end
 
 function initialize(obj::wxExtHelpController, dir::AbstractString)
+    obj.ptr == C_NULL && error("initialize called on a released object")
     dir_ws = wxString(dir)
     _result = try
         KwxFFI.wxExtHelpController_Initialize(obj.ptr, dir_ws.ptr) != 0
@@ -41,6 +46,7 @@ function initialize(obj::wxExtHelpController, dir::AbstractString)
 end
 
 function keyword_search(obj::wxExtHelpController, keyword::AbstractString, mode::Integer)
+    obj.ptr == C_NULL && error("keyword_search called on a released object")
     keyword_ws = wxString(keyword)
     _result = try
         KwxFFI.wxExtHelpController_KeywordSearch(obj.ptr, keyword_ws.ptr, Cint(mode)) != 0
@@ -51,6 +57,7 @@ function keyword_search(obj::wxExtHelpController, keyword::AbstractString, mode:
 end
 
 function load_file(obj::wxExtHelpController, file::AbstractString)
+    obj.ptr == C_NULL && error("load_file called on a released object")
     file_ws = wxString(file)
     _result = try
         KwxFFI.wxExtHelpController_LoadFile(obj.ptr, file_ws.ptr) != 0
@@ -61,10 +68,12 @@ function load_file(obj::wxExtHelpController, file::AbstractString)
 end
 
 function quit(obj::wxExtHelpController)
+    obj.ptr == C_NULL && error("quit called on a released object")
     return KwxFFI.wxExtHelpController_Quit(obj.ptr) != 0
 end
 
 function set_viewer!(obj::wxExtHelpController, viewer::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("set_viewer! called on a released object")
     viewer_ws = wxString(viewer)
     try
         KwxFFI.wxExtHelpController_SetViewer(obj.ptr, viewer_ws.ptr, Clong(flags))
@@ -74,9 +83,13 @@ function set_viewer!(obj::wxExtHelpController, viewer::AbstractString, flags::In
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxExtHelpController)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxExtHelpController_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

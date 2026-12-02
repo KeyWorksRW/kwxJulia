@@ -4,15 +4,17 @@ function wxHelpControllerHelpProvider(ctr::Union{wxHelpControllerBaseBase, Nothi
     ctr_ptr = isnothing(ctr) ? C_NULL : ctr.ptr
     ptr = KwxFFI.wxHelpControllerHelpProvider_Create(ctr_ptr)
     ptr == C_NULL && error("Failed to create wxHelpControllerHelpProvider")
-    obj = wxHelpControllerHelpProvider(ptr)
+    obj = _wx_attach_finalizer(wxHelpControllerHelpProvider(ptr), true)
     return obj
 end
 
 function get_help_controller(obj::wxHelpControllerHelpProvider)
+    obj.ptr == C_NULL && error("get_help_controller called on a released object")
     return _wx_wrap(wxHelpControllerBase, KwxFFI.wxHelpControllerHelpProvider_GetHelpController(obj.ptr))
 end
 
 function set_help_controller!(obj::wxHelpControllerHelpProvider, helpController::Union{wxHelpController, Nothing})
+    obj.ptr == C_NULL && error("set_help_controller! called on a released object")
     helpController_ptr = isnothing(helpController) ? C_NULL : helpController.ptr
     KwxFFI.wxHelpControllerHelpProvider_SetHelpController(obj.ptr, helpController_ptr)
     nothing

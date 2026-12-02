@@ -3,7 +3,7 @@
 function wxIcon()
     ptr = KwxFFI.wxIcon_CreateDefault()
     ptr == C_NULL && error("Failed to create wxIcon")
-    obj = wxIcon(ptr)
+    obj = _wx_attach_finalizer(wxIcon(ptr), true)
     return obj
 end
 
@@ -15,66 +15,79 @@ function wxIcon(name::AbstractString, type_::Integer, width::Integer, height::In
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxIcon")
-    obj = wxIcon(ptr)
+    obj = _wx_attach_finalizer(wxIcon(ptr), true)
     return obj
 end
 
 function wxIcon_CreateFromXPMData(xpm::Ptr{Cvoid})
     ptr = KwxFFI.wxIcon_CreateFromXPMData(xpm)
     ptr == C_NULL && error("Failed to create wxIcon")
-    obj = wxIcon(ptr)
+    obj = _wx_attach_finalizer(wxIcon(ptr), true)
     return obj
 end
 
 function wxIcon(xpm::AbstractString)
     ptr = GC.@preserve xpm KwxFFI.wxIcon_CreateFromXPMString(Base.unsafe_convert(Cstring, xpm))
     ptr == C_NULL && error("Failed to create wxIcon")
-    obj = wxIcon(ptr)
+    obj = _wx_attach_finalizer(wxIcon(ptr), true)
     return obj
 end
 
 function assign!(obj::wxIcon, other::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     KwxFFI.wxIcon_Assign(obj.ptr, other)
     nothing
 end
 
 function copy_from_bitmap!(obj::wxIcon, bmp::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("copy_from_bitmap! called on a released object")
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     KwxFFI.wxIcon_CopyFromBitmap(obj.ptr, bmp_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxIcon)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxIcon_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function from_raw(obj::wxIcon, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("from_raw called on a released object")
     return _wx_wrap(wxIcon, KwxFFI.wxIcon_FromRaw(obj.ptr, Cint(width), Cint(height)))
 end
 
 function from_xpm(obj::wxIcon)
+    obj.ptr == C_NULL && error("from_xpm called on a released object")
     return _wx_wrap(wxIcon, KwxFFI.wxIcon_FromXPM(obj.ptr))
 end
 
 function get_depth(obj::wxIcon)
+    obj.ptr == C_NULL && error("get_depth called on a released object")
     return Int(KwxFFI.wxIcon_GetDepth(obj.ptr))
 end
 
 function get_height(obj::wxIcon)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxIcon_GetHeight(obj.ptr))
 end
 
 function get_width(obj::wxIcon)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxIcon_GetWidth(obj.ptr))
 end
 
 function is_equal(obj::wxIcon)
+    obj.ptr == C_NULL && error("is_equal called on a released object")
     return KwxFFI.wxIcon_IsEqual(obj.ptr) != 0
 end
 
 function load(obj::wxIcon, name::AbstractString, type_::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("load called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.wxIcon_Load(obj.ptr, name_ws.ptr, Clong(type_), Cint(width), Cint(height)))
@@ -85,6 +98,7 @@ function load(obj::wxIcon, name::AbstractString, type_::Integer, width::Integer,
 end
 
 function is_ok(obj::wxIcon)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxIcon_IsOk(obj.ptr) != 0
 end
 

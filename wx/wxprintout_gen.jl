@@ -5,6 +5,7 @@ function wxPrintout_GetDC(pObject::Ptr{Cvoid})
 end
 
 function fit_this_size_to_page_margins!(obj::wxPrintoutBase, imageSize::Union{wxSize, Nothing}, pageSetupData::Union{wxPageSetupDialogData, Nothing})
+    obj.ptr == C_NULL && error("fit_this_size_to_page_margins! called on a released object")
     imageSize_ptr = isnothing(imageSize) ? C_NULL : imageSize.ptr
     pageSetupData_ptr = isnothing(pageSetupData) ? C_NULL : pageSetupData.ptr
     KwxFFI.wxPrintout_FitThisSizeToPageMargins(obj.ptr, imageSize_ptr, pageSetupData_ptr)
@@ -12,16 +13,19 @@ function fit_this_size_to_page_margins!(obj::wxPrintoutBase, imageSize::Union{wx
 end
 
 function get_logical_page_margins_rect(obj::wxPrintoutBase, pageSetupData::Union{wxPageSetupDialogData, Nothing})
+    obj.ptr == C_NULL && error("get_logical_page_margins_rect called on a released object")
     pageSetupData_ptr = isnothing(pageSetupData) ? C_NULL : pageSetupData.ptr
     return _wx_wrap(wxRect, KwxFFI.wxPrintout_GetLogicalPageMarginsRect(obj.ptr, pageSetupData_ptr); owned = true)
 end
 
 function map_screen_size_to_page!(obj::wxPrintoutBase)
+    obj.ptr == C_NULL && error("map_screen_size_to_page! called on a released object")
     KwxFFI.wxPrintout_MapScreenSizeToPage(obj.ptr)
     nothing
 end
 
 function offset_logical_origin!(obj::wxPrintoutBase, xoff::Integer, yoff::Integer)
+    obj.ptr == C_NULL && error("offset_logical_origin! called on a released object")
     KwxFFI.wxPrintout_OffsetLogicalOrigin(obj.ptr, Cint(xoff), Cint(yoff))
     nothing
 end
@@ -51,10 +55,12 @@ function wxPrintout_GetTitle(pObject::Ptr{Cvoid})
 end
 
 function is_preview(obj::wxPrintoutBase)
+    obj.ptr == C_NULL && error("is_preview called on a released object")
     return KwxFFI.wxPrintout_IsPreview(obj.ptr) != 0
 end
 
 function on_begin_document(obj::wxPrintoutBase, startPage::Integer, endPage::Integer)
+    obj.ptr == C_NULL && error("on_begin_document called on a released object")
     return KwxFFI.wxPrintout_OnBeginDocument(obj.ptr, Cint(startPage), Cint(endPage)) != 0
 end
 
@@ -84,27 +90,33 @@ function wxPrintout_SetPPIScreen(pObject::Ptr{Cvoid}, x::Integer, y::Integer)
 end
 
 function get_logical_page_rect(obj::wxPrintoutBase)
+    obj.ptr == C_NULL && error("get_logical_page_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxPrintout_GetLogicalPageRect(obj.ptr); owned = true)
 end
 
 function get_logical_paper_rect(obj::wxPrintoutBase)
+    obj.ptr == C_NULL && error("get_logical_paper_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxPrintout_GetLogicalPaperRect(obj.ptr); owned = true)
 end
 
 function get_paper_rect_pixels(obj::wxPrintoutBase)
+    obj.ptr == C_NULL && error("get_paper_rect_pixels called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxPrintout_GetPaperRectPixels(obj.ptr); owned = true)
 end
 
 function get_preview(obj::wxPrintoutBase)
+    obj.ptr == C_NULL && error("get_preview called on a released object")
     return _wx_wrap(wxPrintPreview, KwxFFI.wxPrintout_GetPreview(obj.ptr))
 end
 
 function map_screen_size_to_device!(obj::wxPrintoutBase)
+    obj.ptr == C_NULL && error("map_screen_size_to_device! called on a released object")
     KwxFFI.wxPrintout_MapScreenSizeToDevice(obj.ptr)
     nothing
 end
 
 function map_screen_size_to_paper!(obj::wxPrintoutBase)
+    obj.ptr == C_NULL && error("map_screen_size_to_paper! called on a released object")
     KwxFFI.wxPrintout_MapScreenSizeToPaper(obj.ptr)
     nothing
 end

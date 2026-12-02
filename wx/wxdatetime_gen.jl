@@ -3,36 +3,42 @@
 function wxDateTime(ticks::Integer)
     ptr = KwxFFI.wxDateTime_CreateFromTimeT(Clonglong(ticks))
     ptr == C_NULL && error("Failed to create wxDateTime")
-    obj = wxDateTime(ptr)
+    obj = _wx_attach_finalizer(wxDateTime(ptr), true)
     return obj
 end
 
 function wxDateTime(julian_day::Float64)
     ptr = KwxFFI.wxDateTime_CreateFromJDN(Cdouble(julian_day))
     ptr == C_NULL && error("Failed to create wxDateTime")
-    obj = wxDateTime(ptr)
+    obj = _wx_attach_finalizer(wxDateTime(ptr), true)
     return obj
 end
 
 function wxDateTime()
     ptr = KwxFFI.wxDateTime_Create()
     ptr == C_NULL && error("Failed to create wxDateTime")
-    obj = wxDateTime(ptr)
+    obj = _wx_attach_finalizer(wxDateTime(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDateTime)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDateTime_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_from_time_t!(obj::wxDateTime, ticks::Integer)
+    obj.ptr == C_NULL && error("set_from_time_t! called on a released object")
     KwxFFI.wxDateTime_SetFromTimeT(obj.ptr, Clonglong(ticks))
     nothing
 end
 
 function set_from_jdn!(obj::wxDateTime, julian_day::Float64)
+    obj.ptr == C_NULL && error("set_from_jdn! called on a released object")
     KwxFFI.wxDateTime_SetFromJDN(obj.ptr, Cdouble(julian_day))
     nothing
 end
@@ -50,80 +56,96 @@ function wxDateTime_GetEnglishWeekDayName(weekday::Integer, flags::Integer)
 end
 
 function get_date_only!(obj::wxDateTime, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_date_only! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_GetDateOnly(obj.ptr, ref_ptr)
     nothing
 end
 
 function set_to_year_day!(obj::wxDateTime, year_day::Integer)
+    obj.ptr == C_NULL && error("set_to_year_day! called on a released object")
     KwxFFI.wxDateTime_SetToYearDay(obj.ptr, Cint(year_day))
     nothing
 end
 
 function get_year_day!(obj::wxDateTime, year_day::Integer, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_year_day! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_GetYearDay(obj.ptr, Cint(year_day), ref_ptr)
     nothing
 end
 
 function get_julian_day_number(obj::wxDateTime)
+    obj.ptr == C_NULL && error("get_julian_day_number called on a released object")
     return Float64(KwxFFI.wxDateTime_GetJulianDayNumber(obj.ptr))
 end
 
 function get_modified_julian_day_number(obj::wxDateTime)
+    obj.ptr == C_NULL && error("get_modified_julian_day_number called on a released object")
     return Float64(KwxFFI.wxDateTime_GetModifiedJulianDayNumber(obj.ptr))
 end
 
 function get_rata_die(obj::wxDateTime)
+    obj.ptr == C_NULL && error("get_rata_die called on a released object")
     return Float64(KwxFFI.wxDateTime_GetRataDie(obj.ptr))
 end
 
 function from_timezone!(obj::wxDateTime, time_zone::Integer, no_dst::Integer, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("from_timezone! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_FromTimezone(obj.ptr, Cint(time_zone), Cint(no_dst), ref_ptr)
     nothing
 end
 
 function make_from_timezone!(obj::wxDateTime, time_zone::Integer, no_dst::Integer)
+    obj.ptr == C_NULL && error("make_from_timezone! called on a released object")
     KwxFFI.wxDateTime_MakeFromTimezone(obj.ptr, Cint(time_zone), Cint(no_dst))
     nothing
 end
 
 function to_utc!(obj::wxDateTime, no_dst::Integer, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("to_utc! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_ToUTC(obj.ptr, Cint(no_dst), ref_ptr)
     nothing
 end
 
 function make_utc!(obj::wxDateTime, no_dst::Integer)
+    obj.ptr == C_NULL && error("make_utc! called on a released object")
     KwxFFI.wxDateTime_MakeUTC(obj.ptr, Cint(no_dst))
     nothing
 end
 
 function from_utc!(obj::wxDateTime, no_dst::Integer, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("from_utc! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_FromUTC(obj.ptr, Cint(no_dst), ref_ptr)
     nothing
 end
 
 function make_from_utc!(obj::wxDateTime, no_dst::Integer)
+    obj.ptr == C_NULL && error("make_from_utc! called on a released object")
     KwxFFI.wxDateTime_MakeFromUTC(obj.ptr, Cint(no_dst))
     nothing
 end
 
 function get_century_tz(obj::wxDateTime, time_zone::Integer)
+    obj.ptr == C_NULL && error("get_century_tz called on a released object")
     return Int(KwxFFI.wxDateTime_GetCenturyTZ(obj.ptr, Cint(time_zone)))
 end
 
 function get_week_based_year(obj::wxDateTime, time_zone::Integer)
+    obj.ptr == C_NULL && error("get_week_based_year called on a released object")
     return Int(KwxFFI.wxDateTime_GetWeekBasedYear(obj.ptr, Cint(time_zone)))
 end
 
 function format_iso_combined(obj::wxDateTime, separator::Integer)
+    obj.ptr == C_NULL && error("format_iso_combined called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDateTime_FormatISOCombined(obj.ptr, Cchar(separator)))
 end
 
 function parse_iso_date(obj::wxDateTime, text::AbstractString)
+    obj.ptr == C_NULL && error("parse_iso_date called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxDateTime_ParseISODate(obj.ptr, text_ws.ptr) != 0
@@ -134,6 +156,7 @@ function parse_iso_date(obj::wxDateTime, text::AbstractString)
 end
 
 function parse_iso_time(obj::wxDateTime, text::AbstractString)
+    obj.ptr == C_NULL && error("parse_iso_time called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxDateTime_ParseISOTime(obj.ptr, text_ws.ptr) != 0
@@ -144,6 +167,7 @@ function parse_iso_time(obj::wxDateTime, text::AbstractString)
 end
 
 function parse_iso_combined(obj::wxDateTime, text::AbstractString, separator::Integer)
+    obj.ptr == C_NULL && error("parse_iso_combined called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxDateTime_ParseISOCombined(obj.ptr, text_ws.ptr, Cchar(separator)) != 0
@@ -154,6 +178,7 @@ function parse_iso_combined(obj::wxDateTime, text::AbstractString, separator::In
 end
 
 function diff_as_date_span!(obj::wxDateTime, datetime::Union{wxDateTime, Nothing}, ref::Union{wxDateSpan, Nothing})
+    obj.ptr == C_NULL && error("diff_as_date_span! called on a released object")
     datetime_ptr = isnothing(datetime) ? C_NULL : datetime.ptr
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_DiffAsDateSpan(obj.ptr, datetime_ptr, ref_ptr)
@@ -161,32 +186,38 @@ function diff_as_date_span!(obj::wxDateTime, datetime::Union{wxDateTime, Nothing
 end
 
 function set_from_dos!(obj::wxDateTime, dos_date_time::Integer)
+    obj.ptr == C_NULL && error("set_from_dos! called on a released object")
     KwxFFI.wxDateTime_SetFromDOS(obj.ptr, Cint(dos_date_time))
     nothing
 end
 
 function get_as_dos(obj::wxDateTime)
+    obj.ptr == C_NULL && error("get_as_dos called on a released object")
     return KwxFFI.wxDateTime_GetAsDOS(obj.ptr)
 end
 
 function add_date!(obj::wxDateTime, diff::Ptr{Cvoid}, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("add_date! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_AddDate(obj.ptr, diff, ref_ptr)
     nothing
 end
 
 function add_date_values!(obj::wxDateTime, years::Integer, month::Integer, week::Integer, day::Integer)
+    obj.ptr == C_NULL && error("add_date_values! called on a released object")
     KwxFFI.wxDateTime_AddDateValues(obj.ptr, Cint(years), Cint(month), Cint(week), Cint(day))
     nothing
 end
 
 function add_time!(obj::wxDateTime, diff::Ptr{Cvoid}, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("add_time! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_AddTime(obj.ptr, diff, ref_ptr)
     nothing
 end
 
 function add_time_values!(obj::wxDateTime, hours::Integer, minVal::Integer, seconds::Integer, milliseconds::Integer)
+    obj.ptr == C_NULL && error("add_time_values! called on a released object")
     KwxFFI.wxDateTime_AddTimeValues(obj.ptr, Cint(hours), Cint(minVal), Cint(seconds), Cint(milliseconds))
     nothing
 end
@@ -196,22 +227,27 @@ function wxDateTime_ConvertYearToBC(year::Integer)
 end
 
 function format(obj::wxDateTime, format::Ptr{Cvoid}, timeZone::Integer)
+    obj.ptr == C_NULL && error("format called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDateTime_Format(obj.ptr, format, Cint(timeZone)))
 end
 
 function format_date(obj::wxDateTime)
+    obj.ptr == C_NULL && error("format_date called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDateTime_FormatDate(obj.ptr))
 end
 
 function format_iso_date(obj::wxDateTime)
+    obj.ptr == C_NULL && error("format_iso_date called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDateTime_FormatISODate(obj.ptr))
 end
 
 function format_iso_time(obj::wxDateTime)
+    obj.ptr == C_NULL && error("format_iso_time called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDateTime_FormatISOTime(obj.ptr))
 end
 
 function format_time(obj::wxDateTime)
+    obj.ptr == C_NULL && error("format_time called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDateTime_FormatTime(obj.ptr))
 end
 
@@ -242,10 +278,12 @@ function wxDateTime_GetCurrentYear(cal::Integer)
 end
 
 function get_day(obj::wxDateTime, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_day called on a released object")
     return Int(KwxFFI.wxDateTime_GetDay(obj.ptr, Cint(timeZone)))
 end
 
 function get_day_of_year(obj::wxDateTime, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_day_of_year called on a released object")
     return Int(KwxFFI.wxDateTime_GetDayOfYear(obj.ptr, Cint(timeZone)))
 end
 
@@ -256,30 +294,36 @@ function wxDateTime_GetEndDST(year::Integer, country::Integer, dateTime::Union{w
 end
 
 function get_hour(obj::wxDateTime, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_hour called on a released object")
     return Int(KwxFFI.wxDateTime_GetHour(obj.ptr, Cint(timeZone)))
 end
 
 function get_last_month_day!(obj::wxDateTime, month::Integer, year::Integer, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_last_month_day! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_GetLastMonthDay(obj.ptr, Cint(month), Cint(year), ref_ptr)
     nothing
 end
 
 function get_last_week_day!(obj::wxDateTime, weekday::Integer, month::Integer, year::Integer, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_last_week_day! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_GetLastWeekDay(obj.ptr, Cint(weekday), Cint(month), Cint(year), ref_ptr)
     nothing
 end
 
 function get_millisecond(obj::wxDateTime, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_millisecond called on a released object")
     return Int(KwxFFI.wxDateTime_GetMillisecond(obj.ptr, Cint(timeZone)))
 end
 
 function get_minute(obj::wxDateTime, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_minute called on a released object")
     return Int(KwxFFI.wxDateTime_GetMinute(obj.ptr, Cint(timeZone)))
 end
 
 function get_month(obj::wxDateTime, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_month called on a released object")
     return Int(KwxFFI.wxDateTime_GetMonth(obj.ptr, Cint(timeZone)))
 end
 
@@ -288,6 +332,7 @@ function wxDateTime_GetMonthName(month::Integer, flags::Integer)
 end
 
 function get_next_week_day!(obj::wxDateTime, weekday::Integer, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_next_week_day! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_GetNextWeekDay(obj.ptr, Cint(weekday), ref_ptr)
     nothing
@@ -306,16 +351,19 @@ function wxDateTime_GetPmString()
 end
 
 function get_prev_week_day!(obj::wxDateTime, weekday::Integer, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_prev_week_day! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_GetPrevWeekDay(obj.ptr, Cint(weekday), ref_ptr)
     nothing
 end
 
 function get_second(obj::wxDateTime, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_second called on a released object")
     return Int(KwxFFI.wxDateTime_GetSecond(obj.ptr, Cint(timeZone)))
 end
 
 function get_ticks(obj::wxDateTime)
+    obj.ptr == C_NULL && error("get_ticks called on a released object")
     return Int64(KwxFFI.wxDateTime_GetTicks(obj.ptr))
 end
 
@@ -324,17 +372,20 @@ function wxDateTime_GetTimeNow()
 end
 
 function get_value!(obj::wxDateTime, hi_long::Ptr{Cvoid}, lo_long::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_value! called on a released object")
     KwxFFI.wxDateTime_GetValue(obj.ptr, hi_long, lo_long)
     nothing
 end
 
 function get_week_day!(obj::wxDateTime, weekday::Integer, nthWeek::Integer, month::Integer, year::Integer, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_week_day! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_GetWeekDay(obj.ptr, Cint(weekday), Cint(nthWeek), Cint(month), Cint(year), ref_ptr)
     nothing
 end
 
 function get_week_day_in_same_week!(obj::wxDateTime, weekday::Integer, flags::Integer, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_week_day_in_same_week! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_GetWeekDayInSameWeek(obj.ptr, Cint(weekday), Cint(flags), ref_ptr)
     nothing
@@ -345,28 +396,34 @@ function wxDateTime_GetWeekDayName(weekday::Integer, flags::Integer)
 end
 
 function get_week_day_tz(obj::wxDateTime, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_week_day_tz called on a released object")
     return Int(KwxFFI.wxDateTime_GetWeekDayTZ(obj.ptr, Cint(timeZone)))
 end
 
 function get_week_of_month(obj::wxDateTime, flags::Integer, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_week_of_month called on a released object")
     return Int(KwxFFI.wxDateTime_GetWeekOfMonth(obj.ptr, Cint(flags), Cint(timeZone)))
 end
 
 function get_week_of_year(obj::wxDateTime, flags::Integer, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_week_of_year called on a released object")
     return Int(KwxFFI.wxDateTime_GetWeekOfYear(obj.ptr, Cint(flags), Cint(timeZone)))
 end
 
 function get_year(obj::wxDateTime, timeZone::Integer)
+    obj.ptr == C_NULL && error("get_year called on a released object")
     return Int(KwxFFI.wxDateTime_GetYear(obj.ptr, Cint(timeZone)))
 end
 
 function is_between(obj::wxDateTime, t1::Union{wxDateTime, Nothing}, t2::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("is_between called on a released object")
     t1_ptr = isnothing(t1) ? C_NULL : t1.ptr
     t2_ptr = isnothing(t2) ? C_NULL : t2.ptr
     return KwxFFI.wxDateTime_IsBetween(obj.ptr, t1_ptr, t2_ptr) != 0
 end
 
 function is_dst(obj::wxDateTime, country::Integer)
+    obj.ptr == C_NULL && error("is_dst called on a released object")
     return KwxFFI.wxDateTime_IsDST(obj.ptr, Cint(country)) != 0
 end
 
@@ -375,19 +432,23 @@ function wxDateTime_IsDSTApplicable(year::Integer, country::Integer)
 end
 
 function is_earlier_than(obj::wxDateTime, datetime::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("is_earlier_than called on a released object")
     return KwxFFI.wxDateTime_IsEarlierThan(obj.ptr, datetime) != 0
 end
 
 function is_equal_to(obj::wxDateTime, datetime::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("is_equal_to called on a released object")
     return KwxFFI.wxDateTime_IsEqualTo(obj.ptr, datetime) != 0
 end
 
 function is_equal_up_to(obj::wxDateTime, dateTime::Union{wxDateTime, Nothing}, timeSpan::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("is_equal_up_to called on a released object")
     dateTime_ptr = isnothing(dateTime) ? C_NULL : dateTime.ptr
     return KwxFFI.wxDateTime_IsEqualUpTo(obj.ptr, dateTime_ptr, timeSpan) != 0
 end
 
 function is_later_than(obj::wxDateTime, datetime::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("is_later_than called on a released object")
     return KwxFFI.wxDateTime_IsLaterThan(obj.ptr, datetime) != 0
 end
 
@@ -396,22 +457,26 @@ function wxDateTime_IsLeapYear(year::Integer, cal::Integer)
 end
 
 function is_same_date(obj::wxDateTime, dateTime::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("is_same_date called on a released object")
     dateTime_ptr = isnothing(dateTime) ? C_NULL : dateTime.ptr
     return KwxFFI.wxDateTime_IsSameDate(obj.ptr, dateTime_ptr) != 0
 end
 
 function is_same_time(obj::wxDateTime, dateTime::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("is_same_time called on a released object")
     dateTime_ptr = isnothing(dateTime) ? C_NULL : dateTime.ptr
     return KwxFFI.wxDateTime_IsSameTime(obj.ptr, dateTime_ptr) != 0
 end
 
 function is_strictly_between(obj::wxDateTime, t1::Union{wxDateTime, Nothing}, t2::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("is_strictly_between called on a released object")
     t1_ptr = isnothing(t1) ? C_NULL : t1.ptr
     t2_ptr = isnothing(t2) ? C_NULL : t2.ptr
     return KwxFFI.wxDateTime_IsStrictlyBetween(obj.ptr, t1_ptr, t2_ptr) != 0
 end
 
 function is_valid(obj::wxDateTime)
+    obj.ptr == C_NULL && error("is_valid called on a released object")
     return KwxFFI.wxDateTime_IsValid(obj.ptr) != 0
 end
 
@@ -420,41 +485,50 @@ function wxDateTime_IsWestEuropeanCountry(country::Integer)
 end
 
 function is_work_day(obj::wxDateTime, country::Integer)
+    obj.ptr == C_NULL && error("is_work_day called on a released object")
     return KwxFFI.wxDateTime_IsWorkDay(obj.ptr, Cint(country)) != 0
 end
 
 function make_gmt!(obj::wxDateTime, noDST::Integer)
+    obj.ptr == C_NULL && error("make_gmt! called on a released object")
     KwxFFI.wxDateTime_MakeGMT(obj.ptr, Cint(noDST))
     nothing
 end
 
 function make_timezone!(obj::wxDateTime, timeZone::Integer, noDST::Integer)
+    obj.ptr == C_NULL && error("make_timezone! called on a released object")
     KwxFFI.wxDateTime_MakeTimezone(obj.ptr, Cint(timeZone), Cint(noDST))
     nothing
 end
 
 function now!(obj::wxDateTime)
+    obj.ptr == C_NULL && error("now! called on a released object")
     KwxFFI.wxDateTime_Now(obj.ptr)
     nothing
 end
 
-function parse_date(obj::wxDateTime, date::Ptr{Cvoid})
-    return KwxFFI.wxDateTime_ParseDate(obj.ptr, date)
+function parse_date(obj::wxDateTime, date::AbstractString)
+    obj.ptr == C_NULL && error("parse_date called on a released object")
+    return GC.@preserve date KwxFFI.wxDateTime_ParseDate(obj.ptr, Base.unsafe_convert(Cstring, date))
 end
 
 function parse_date_time(obj::wxDateTime, datetime::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("parse_date_time called on a released object")
     return KwxFFI.wxDateTime_ParseDateTime(obj.ptr, datetime)
 end
 
 function parse_format(obj::wxDateTime, date::Ptr{Cvoid}, format::Ptr{Cvoid}, dateDef::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("parse_format called on a released object")
     return KwxFFI.wxDateTime_ParseFormat(obj.ptr, date, format, dateDef)
 end
 
 function parse_rfc822date(obj::wxDateTime, date::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("parse_rfc822date called on a released object")
     return KwxFFI.wxDateTime_ParseRfc822Date(obj.ptr, date)
 end
 
 function parse_time(obj::wxDateTime, time::AbstractString)
+    obj.ptr == C_NULL && error("parse_time called on a released object")
     time_ws = wxString(time)
     _result = try
         KwxFFI.wxDateTime_ParseTime(obj.ptr, time_ws.ptr)
@@ -465,11 +539,13 @@ function parse_time(obj::wxDateTime, time::AbstractString)
 end
 
 function reset_time!(obj::wxDateTime)
+    obj.ptr == C_NULL && error("reset_time! called on a released object")
     KwxFFI.wxDateTime_ResetTime(obj.ptr)
     nothing
 end
 
 function set!(obj::wxDateTime, day::Integer, month::Integer, year::Integer, hour::Integer, minute::Integer, second::Integer, millisec::Integer)
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxDateTime_Set(obj.ptr, Cint(day), Cint(month), Cint(year), Cint(hour), Cint(minute), Cint(second), Cint(millisec))
     nothing
 end
@@ -480,106 +556,127 @@ function wxDateTime_SetCountry(country::Integer)
 end
 
 function set_day!(obj::wxDateTime, day::Integer)
+    obj.ptr == C_NULL && error("set_day! called on a released object")
     KwxFFI.wxDateTime_SetDay(obj.ptr, Cint(day))
     nothing
 end
 
 function set_hour!(obj::wxDateTime, hour::Integer)
+    obj.ptr == C_NULL && error("set_hour! called on a released object")
     KwxFFI.wxDateTime_SetHour(obj.ptr, Cint(hour))
     nothing
 end
 
 function set_millisecond!(obj::wxDateTime, millisecond::Integer)
+    obj.ptr == C_NULL && error("set_millisecond! called on a released object")
     KwxFFI.wxDateTime_SetMillisecond(obj.ptr, Cint(millisecond))
     nothing
 end
 
 function set_minute!(obj::wxDateTime, minute::Integer)
+    obj.ptr == C_NULL && error("set_minute! called on a released object")
     KwxFFI.wxDateTime_SetMinute(obj.ptr, Cint(minute))
     nothing
 end
 
 function set_month!(obj::wxDateTime, month::Integer)
+    obj.ptr == C_NULL && error("set_month! called on a released object")
     KwxFFI.wxDateTime_SetMonth(obj.ptr, Cint(month))
     nothing
 end
 
 function set_second!(obj::wxDateTime, second::Integer)
+    obj.ptr == C_NULL && error("set_second! called on a released object")
     KwxFFI.wxDateTime_SetSecond(obj.ptr, Cint(second))
     nothing
 end
 
 function set_time!(obj::wxDateTime, hour::Integer, minute::Integer, second::Integer, millisec::Integer)
+    obj.ptr == C_NULL && error("set_time! called on a released object")
     KwxFFI.wxDateTime_SetTime(obj.ptr, Cint(hour), Cint(minute), Cint(second), Cint(millisec))
     nothing
 end
 
 function set_to_current!(obj::wxDateTime)
+    obj.ptr == C_NULL && error("set_to_current! called on a released object")
     KwxFFI.wxDateTime_SetToCurrent(obj.ptr)
     nothing
 end
 
 function set_to_last_month_day!(obj::wxDateTime, month::Integer, year::Integer)
+    obj.ptr == C_NULL && error("set_to_last_month_day! called on a released object")
     KwxFFI.wxDateTime_SetToLastMonthDay(obj.ptr, Cint(month), Cint(year))
     nothing
 end
 
 function set_to_last_week_day(obj::wxDateTime, weekday::Integer, month::Integer, year::Integer)
+    obj.ptr == C_NULL && error("set_to_last_week_day called on a released object")
     return KwxFFI.wxDateTime_SetToLastWeekDay(obj.ptr, Cint(weekday), Cint(month), Cint(year)) != 0
 end
 
 function set_to_next_week_day!(obj::wxDateTime, weekday::Integer)
+    obj.ptr == C_NULL && error("set_to_next_week_day! called on a released object")
     KwxFFI.wxDateTime_SetToNextWeekDay(obj.ptr, Cint(weekday))
     nothing
 end
 
 function set_to_prev_week_day!(obj::wxDateTime, weekday::Integer)
+    obj.ptr == C_NULL && error("set_to_prev_week_day! called on a released object")
     KwxFFI.wxDateTime_SetToPrevWeekDay(obj.ptr, Cint(weekday))
     nothing
 end
 
 function set_to_week_day(obj::wxDateTime, weekday::Integer, nthWeek::Integer, month::Integer, year::Integer)
+    obj.ptr == C_NULL && error("set_to_week_day called on a released object")
     return KwxFFI.wxDateTime_SetToWeekDay(obj.ptr, Cint(weekday), Cint(nthWeek), Cint(month), Cint(year)) != 0
 end
 
 function set_to_week_day_in_same_week!(obj::wxDateTime, weekday::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("set_to_week_day_in_same_week! called on a released object")
     KwxFFI.wxDateTime_SetToWeekDayInSameWeek(obj.ptr, Cint(weekday), Cint(flags))
     nothing
 end
 
 function set_year!(obj::wxDateTime, year::Integer)
+    obj.ptr == C_NULL && error("set_year! called on a released object")
     KwxFFI.wxDateTime_SetYear(obj.ptr, Cint(year))
     nothing
 end
 
 function subtract_date!(obj::wxDateTime, diff::Ptr{Cvoid}, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("subtract_date! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_SubtractDate(obj.ptr, diff, ref_ptr)
     nothing
 end
 
 function subtract_time!(obj::wxDateTime, diff::Ptr{Cvoid}, ref::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("subtract_time! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateTime_SubtractTime(obj.ptr, diff, ref_ptr)
     nothing
 end
 
 function to_gmt!(obj::wxDateTime, noDST::Integer)
+    obj.ptr == C_NULL && error("to_gmt! called on a released object")
     KwxFFI.wxDateTime_ToGMT(obj.ptr, Cint(noDST))
     nothing
 end
 
 function to_timezone!(obj::wxDateTime, timeZone::Integer, noDST::Integer)
+    obj.ptr == C_NULL && error("to_timezone! called on a released object")
     KwxFFI.wxDateTime_ToTimezone(obj.ptr, Cint(timeZone), Cint(noDST))
     nothing
 end
 
 function today!(obj::wxDateTime)
+    obj.ptr == C_NULL && error("today! called on a released object")
     KwxFFI.wxDateTime_Today(obj.ptr)
     nothing
 end
 
 function u_now!(obj::wxDateTime)
+    obj.ptr == C_NULL && error("u_now! called on a released object")
     KwxFFI.wxDateTime_UNow(obj.ptr)
     nothing
 end
@@ -589,26 +686,32 @@ function wxDateTime_wxDateTime(hi_long::Integer, lo_long::Integer)
 end
 
 function get_jdn(obj::wxDateTime)
+    obj.ptr == C_NULL && error("get_jdn called on a released object")
     return Float64(KwxFFI.wxDateTime_GetJDN(obj.ptr))
 end
 
 function get_mjd(obj::wxDateTime)
+    obj.ptr == C_NULL && error("get_mjd called on a released object")
     return Float64(KwxFFI.wxDateTime_GetMJD(obj.ptr))
 end
 
 function parse_date_str(obj::wxDateTime, date::AbstractString)
+    obj.ptr == C_NULL && error("parse_date_str called on a released object")
     return _wx_take_cstring(GC.@preserve date KwxFFI.wxDateTime_ParseDateStr(obj.ptr, Base.unsafe_convert(Cstring, date)))
 end
 
 function parse_date_time_str(obj::wxDateTime, datetime::AbstractString)
+    obj.ptr == C_NULL && error("parse_date_time_str called on a released object")
     return _wx_take_cstring(GC.@preserve datetime KwxFFI.wxDateTime_ParseDateTimeStr(obj.ptr, Base.unsafe_convert(Cstring, datetime)))
 end
 
 function parse_rfc822date_str(obj::wxDateTime, date::AbstractString)
+    obj.ptr == C_NULL && error("parse_rfc822date_str called on a released object")
     return _wx_take_cstring(GC.@preserve date KwxFFI.wxDateTime_ParseRfc822DateStr(obj.ptr, Base.unsafe_convert(Cstring, date)))
 end
 
 function parse_time_str(obj::wxDateTime, time::AbstractString)
+    obj.ptr == C_NULL && error("parse_time_str called on a released object")
     return _wx_take_cstring(GC.@preserve time KwxFFI.wxDateTime_ParseTimeStr(obj.ptr, Base.unsafe_convert(Cstring, time)))
 end
 

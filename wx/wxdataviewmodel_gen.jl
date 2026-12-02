@@ -3,143 +3,170 @@
 function wxDataViewModel_CreateDefault(pObject::Ptr{Cvoid})
     ptr = KwxFFI.wxDataViewModel_CreateDefault(pObject)
     ptr == C_NULL && error("Failed to create wxDataViewModel")
-    obj = wxDataViewModel(ptr)
+    obj = _wx_attach_finalizer(wxDataViewModel(ptr), true)
     return obj
 end
 
 function set_on_get_value_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_value_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnGetValueWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_set_value_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_set_value_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnSetValueWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_parent_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_parent_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnGetParentWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_is_container_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_container_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnIsContainerWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_children_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_children_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnGetChildrenWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_has_value_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_has_value_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnHasValueWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_is_enabled_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_enabled_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnIsEnabledWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_has_container_columns_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_has_container_columns_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnHasContainerColumnsWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_compare_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_compare_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnCompareWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_has_default_compare_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_has_default_compare_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnHasDefaultCompareWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_resort_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_resort_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnResortWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_attr_with_data!(obj::wxDataViewModelBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_attr_with_data! called on a released object")
     KwxFFI.wxDataViewModel_SetOnGetAttrWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function get_pending_column(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("get_pending_column called on a released object")
     return KwxFFI.wxDataViewModel_GetPendingColumn(obj.ptr)
 end
 
 function get_pending_ascending(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("get_pending_ascending called on a released object")
     return KwxFFI.wxDataViewModel_GetPendingAscending(obj.ptr) != 0
 end
 
 function set_get_value_result!(obj::wxDataViewModelBase, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("set_get_value_result! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxDataViewModel_SetGetValueResult(obj.ptr, value_ptr)
     nothing
 end
 
 function set_set_value_result!(obj::wxDataViewModelBase, result::Bool)
+    obj.ptr == C_NULL && error("set_set_value_result! called on a released object")
     KwxFFI.wxDataViewModel_SetSetValueResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_parent_result!(obj::wxDataViewModelBase, parent::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("set_get_parent_result! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxDataViewModel_SetGetParentResult(obj.ptr, parent_ptr)
     nothing
 end
 
 function set_is_container_result!(obj::wxDataViewModelBase, result::Bool)
+    obj.ptr == C_NULL && error("set_is_container_result! called on a released object")
     KwxFFI.wxDataViewModel_SetIsContainerResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_children_count_result!(obj::wxDataViewModelBase, count::Integer)
+    obj.ptr == C_NULL && error("set_get_children_count_result! called on a released object")
     KwxFFI.wxDataViewModel_SetGetChildrenCountResult(obj.ptr, Cuint(count))
     nothing
 end
 
 function add_child_result!(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("add_child_result! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewModel_AddChildResult(obj.ptr, item_ptr)
     nothing
 end
 
 function set_has_value_result!(obj::wxDataViewModelBase, result::Bool)
+    obj.ptr == C_NULL && error("set_has_value_result! called on a released object")
     KwxFFI.wxDataViewModel_SetHasValueResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_is_enabled_result!(obj::wxDataViewModelBase, result::Bool)
+    obj.ptr == C_NULL && error("set_is_enabled_result! called on a released object")
     KwxFFI.wxDataViewModel_SetIsEnabledResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_has_container_columns_result!(obj::wxDataViewModelBase, result::Bool)
+    obj.ptr == C_NULL && error("set_has_container_columns_result! called on a released object")
     KwxFFI.wxDataViewModel_SetHasContainerColumnsResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_compare_result!(obj::wxDataViewModelBase, result::Integer)
+    obj.ptr == C_NULL && error("set_compare_result! called on a released object")
     KwxFFI.wxDataViewModel_SetCompareResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_has_default_compare_result!(obj::wxDataViewModelBase, result::Bool)
+    obj.ptr == C_NULL && error("set_has_default_compare_result! called on a released object")
     KwxFFI.wxDataViewModel_SetHasDefaultCompareResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_attr_result!(obj::wxDataViewModelBase, attr::Union{wxDataViewItemAttr, Nothing})
+    obj.ptr == C_NULL && error("set_get_attr_result! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxDataViewModel_SetGetAttrResult(obj.ptr, attr_ptr)
     nothing
 end
 
 function get_value!(obj::wxDataViewModelBase, variant::Union{wxVariant, Nothing}, item::Union{wxDataViewItem, Nothing}, col::Integer)
+    obj.ptr == C_NULL && error("get_value! called on a released object")
     variant_ptr = isnothing(variant) ? C_NULL : variant.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewModel_GetValue(obj.ptr, variant_ptr, item_ptr, Cuint(col))
@@ -147,34 +174,40 @@ function get_value!(obj::wxDataViewModelBase, variant::Union{wxVariant, Nothing}
 end
 
 function set_value(obj::wxDataViewModelBase, variant::Union{wxVariant, Nothing}, item::Union{wxDataViewItem, Nothing}, col::Integer)
+    obj.ptr == C_NULL && error("set_value called on a released object")
     variant_ptr = isnothing(variant) ? C_NULL : variant.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewModel_SetValue(obj.ptr, variant_ptr, item_ptr, Cuint(col)) != 0
 end
 
 function change_value(obj::wxDataViewModelBase, variant::Union{wxVariant, Nothing}, item::Union{wxDataViewItem, Nothing}, col::Integer)
+    obj.ptr == C_NULL && error("change_value called on a released object")
     variant_ptr = isnothing(variant) ? C_NULL : variant.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewModel_ChangeValue(obj.ptr, variant_ptr, item_ptr, Cuint(col)) != 0
 end
 
 function has_value(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothing}, col::Integer)
+    obj.ptr == C_NULL && error("has_value called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewModel_HasValue(obj.ptr, item_ptr, Cuint(col)) != 0
 end
 
 function is_enabled(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothing}, col::Integer)
+    obj.ptr == C_NULL && error("is_enabled called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewModel_IsEnabled(obj.ptr, item_ptr, Cuint(col)) != 0
 end
 
 function get_attr(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothing}, col::Integer, attr::Union{wxDataViewItemAttr, Nothing})
+    obj.ptr == C_NULL && error("get_attr called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     return KwxFFI.wxDataViewModel_GetAttr(obj.ptr, item_ptr, Cuint(col), attr_ptr) != 0
 end
 
 function get_parent!(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothing}, parent::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_parent! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxDataViewModel_GetParent(obj.ptr, item_ptr, parent_ptr)
@@ -182,106 +215,127 @@ function get_parent!(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothi
 end
 
 function is_container(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("is_container called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewModel_IsContainer(obj.ptr, item_ptr) != 0
 end
 
 function has_container_columns(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("has_container_columns called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewModel_HasContainerColumns(obj.ptr, item_ptr) != 0
 end
 
 function get_children(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothing}, children::Union{wxDataViewItemArray, Nothing})
+    obj.ptr == C_NULL && error("get_children called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     children_ptr = isnothing(children) ? C_NULL : children.ptr
     return KwxFFI.wxDataViewModel_GetChildren(obj.ptr, item_ptr, children_ptr)
 end
 
 function item_added(obj::wxDataViewModelBase, parent::Union{wxDataViewItem, Nothing}, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("item_added called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewModel_ItemAdded(obj.ptr, parent_ptr, item_ptr) != 0
 end
 
 function items_added(obj::wxDataViewModelBase, parent::Union{wxDataViewItem, Nothing}, items::Union{wxDataViewItemArray, Nothing})
+    obj.ptr == C_NULL && error("items_added called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxDataViewModel_ItemsAdded(obj.ptr, parent_ptr, items_ptr) != 0
 end
 
 function item_deleted(obj::wxDataViewModelBase, parent::Union{wxDataViewItem, Nothing}, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("item_deleted called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewModel_ItemDeleted(obj.ptr, parent_ptr, item_ptr) != 0
 end
 
 function items_deleted(obj::wxDataViewModelBase, parent::Union{wxDataViewItem, Nothing}, items::Union{wxDataViewItemArray, Nothing})
+    obj.ptr == C_NULL && error("items_deleted called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxDataViewModel_ItemsDeleted(obj.ptr, parent_ptr, items_ptr) != 0
 end
 
 function item_changed(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("item_changed called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewModel_ItemChanged(obj.ptr, item_ptr) != 0
 end
 
 function items_changed(obj::wxDataViewModelBase, items::Union{wxDataViewItemArray, Nothing})
+    obj.ptr == C_NULL && error("items_changed called on a released object")
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxDataViewModel_ItemsChanged(obj.ptr, items_ptr) != 0
 end
 
 function value_changed(obj::wxDataViewModelBase, item::Union{wxDataViewItem, Nothing}, col::Integer)
+    obj.ptr == C_NULL && error("value_changed called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewModel_ValueChanged(obj.ptr, item_ptr, Cuint(col)) != 0
 end
 
 function cleared(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("cleared called on a released object")
     return KwxFFI.wxDataViewModel_Cleared(obj.ptr) != 0
 end
 
 function before_reset(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("before_reset called on a released object")
     return KwxFFI.wxDataViewModel_BeforeReset(obj.ptr) != 0
 end
 
 function after_reset(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("after_reset called on a released object")
     return KwxFFI.wxDataViewModel_AfterReset(obj.ptr) != 0
 end
 
 function compare(obj::wxDataViewModelBase, item1::Union{wxDataViewItem, Nothing}, item2::Union{wxDataViewItem, Nothing}, column::Integer, ascending::Bool)
+    obj.ptr == C_NULL && error("compare called on a released object")
     item1_ptr = isnothing(item1) ? C_NULL : item1.ptr
     item2_ptr = isnothing(item2) ? C_NULL : item2.ptr
     return Int(KwxFFI.wxDataViewModel_Compare(obj.ptr, item1_ptr, item2_ptr, Cuint(column), Cint(ascending)))
 end
 
 function has_default_compare(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("has_default_compare called on a released object")
     return KwxFFI.wxDataViewModel_HasDefaultCompare(obj.ptr) != 0
 end
 
 function resort!(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("resort! called on a released object")
     KwxFFI.wxDataViewModel_Resort(obj.ptr)
     nothing
 end
 
 function inc_ref!(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("inc_ref! called on a released object")
     KwxFFI.wxDataViewModel_IncRef(obj.ptr)
     nothing
 end
 
 function dec_ref!(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("dec_ref! called on a released object")
     KwxFFI.wxDataViewModel_DecRef(obj.ptr)
     nothing
 end
 
 function get_ref_count(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("get_ref_count called on a released object")
     return Int(KwxFFI.wxDataViewModel_GetRefCount(obj.ptr))
 end
 
 function is_list_model(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("is_list_model called on a released object")
     return KwxFFI.wxDataViewModel_IsListModel(obj.ptr) != 0
 end
 
 function is_virtual_list_model(obj::wxDataViewModelBase)
+    obj.ptr == C_NULL && error("is_virtual_list_model called on a released object")
     return KwxFFI.wxDataViewModel_IsVirtualListModel(obj.ptr) != 0
 end
 

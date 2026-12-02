@@ -3,7 +3,7 @@
 function wxVersionInfo()
     ptr = KwxFFI.wxVersionInfo_Create()
     ptr == C_NULL && error("Failed to create wxVersionInfo")
-    obj = wxVersionInfo(ptr)
+    obj = _wx_attach_finalizer(wxVersionInfo(ptr), true)
     return obj
 end
 
@@ -19,75 +19,97 @@ function wxVersionInfo(name::AbstractString, major::Integer, minor::Integer, mic
         Base.delete!(copyright_ws)
     end
     ptr == C_NULL && error("Failed to create wxVersionInfo")
-    obj = wxVersionInfo(ptr)
+    obj = _wx_attach_finalizer(wxVersionInfo(ptr), true)
     return obj
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxVersionInfo, other::Union{wxVersionInfo, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     KwxFFI.wxVersionInfo_Copy(obj.ptr, other_ptr)
     nothing
 end
 
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxVersionInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function at_least(obj::wxVersionInfo, major::Integer, minor::Integer, micro::Integer)
+    obj.ptr == C_NULL && error("at_least called on a released object")
     return KwxFFI.wxVersionInfo_AtLeast(obj.ptr, Cint(major), Cint(minor), Cint(micro)) != 0
 end
 
 function is_ok(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxVersionInfo_IsOk(obj.ptr) != 0
 end
 
 function has_description(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("has_description called on a released object")
     return KwxFFI.wxVersionInfo_HasDescription(obj.ptr) != 0
 end
 
 function has_copyright(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("has_copyright called on a released object")
     return KwxFFI.wxVersionInfo_HasCopyright(obj.ptr) != 0
 end
 
 function get_name(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVersionInfo_GetName(obj.ptr))
 end
 
 function get_major(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("get_major called on a released object")
     return Int(KwxFFI.wxVersionInfo_GetMajor(obj.ptr))
 end
 
 function get_minor(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("get_minor called on a released object")
     return Int(KwxFFI.wxVersionInfo_GetMinor(obj.ptr))
 end
 
 function get_micro(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("get_micro called on a released object")
     return Int(KwxFFI.wxVersionInfo_GetMicro(obj.ptr))
 end
 
 function get_revision(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("get_revision called on a released object")
     return Int(KwxFFI.wxVersionInfo_GetRevision(obj.ptr))
 end
 
 function get_description(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("get_description called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVersionInfo_GetDescription(obj.ptr))
 end
 
 function get_copyright(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("get_copyright called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVersionInfo_GetCopyright(obj.ptr))
 end
 
 function get_version_string(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("get_version_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVersionInfo_GetVersionString(obj.ptr))
 end
 
 function get_numeric_version_string(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("get_numeric_version_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVersionInfo_GetNumericVersionString(obj.ptr))
 end
 
 function to_string(obj::wxVersionInfo)
+    obj.ptr == C_NULL && error("to_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVersionInfo_ToString(obj.ptr))
 end
 

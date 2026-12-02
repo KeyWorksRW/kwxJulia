@@ -3,21 +3,21 @@
 function wxAny()
     ptr = KwxFFI.wxAny_CreateDefault()
     ptr == C_NULL && error("Failed to create wxAny")
-    obj = wxAny(ptr)
+    obj = _wx_attach_finalizer(wxAny(ptr), true)
     return obj
 end
 
 function wxAny(value::AbstractString)
     ptr = GC.@preserve value KwxFFI.wxAny_Create2(Base.unsafe_convert(Cstring, value))
     ptr == C_NULL && error("Failed to create wxAny")
-    obj = wxAny(ptr)
+    obj = _wx_attach_finalizer(wxAny(ptr), true)
     return obj
 end
 
 function wxAny_Create3(value::Ptr{Cvoid})
     ptr = KwxFFI.wxAny_Create3(value)
     ptr == C_NULL && error("Failed to create wxAny")
-    obj = wxAny(ptr)
+    obj = _wx_attach_finalizer(wxAny(ptr), true)
     return obj
 end
 
@@ -25,14 +25,14 @@ function wxAny(any::Union{wxAny, Nothing})
     any_ptr = isnothing(any) ? C_NULL : any.ptr
     ptr = KwxFFI.wxAny_Create4(any_ptr)
     ptr == C_NULL && error("Failed to create wxAny")
-    obj = wxAny(ptr)
+    obj = _wx_attach_finalizer(wxAny(ptr), true)
     return obj
 end
 
 function wxAny_Create5(variant::Ptr{Cvoid})
     ptr = KwxFFI.wxAny_Create5(variant)
     ptr == C_NULL && error("Failed to create wxAny")
-    obj = wxAny(ptr)
+    obj = _wx_attach_finalizer(wxAny(ptr), true)
     return obj
 end
 
@@ -44,76 +44,94 @@ function wxAny_CreateFromString(value::AbstractString)
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxAny")
-    obj = wxAny(ptr)
+    obj = _wx_attach_finalizer(wxAny(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAny)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAny_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_type(obj::wxAny)
+    obj.ptr == C_NULL && error("get_type called on a released object")
     return KwxFFI.wxAny_GetType(obj.ptr)
 end
 
 function has_same_type(obj::wxAny, other::Union{wxAny, Nothing})
+    obj.ptr == C_NULL && error("has_same_type called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxAny_HasSameType(obj.ptr, other_ptr) != 0
 end
 
 function is_null(obj::wxAny)
+    obj.ptr == C_NULL && error("is_null called on a released object")
     return KwxFFI.wxAny_IsNull(obj.ptr) != 0
 end
 
 function make_null!(obj::wxAny)
+    obj.ptr == C_NULL && error("make_null! called on a released object")
     KwxFFI.wxAny_MakeNull(obj.ptr)
     nothing
 end
 
 function get_as2(obj::wxAny, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("get_as2 called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     return KwxFFI.wxAny_GetAs2(obj.ptr, value_ptr) != 0
 end
 
 function get_as_bool(obj::wxAny, value::Ref{Int32})
+    obj.ptr == C_NULL && error("get_as_bool called on a released object")
     return GC.@preserve value KwxFFI.wxAny_GetAsBool(obj.ptr, Base.unsafe_convert(Ptr{Cint}, value)) != 0
 end
 
 function set_bool!(obj::wxAny, value::Bool)
+    obj.ptr == C_NULL && error("set_bool! called on a released object")
     KwxFFI.wxAny_SetBool(obj.ptr, Cint(value))
     nothing
 end
 
 function get_as_int(obj::wxAny, value::Ref{Int32})
+    obj.ptr == C_NULL && error("get_as_int called on a released object")
     return GC.@preserve value KwxFFI.wxAny_GetAsInt(obj.ptr, Base.unsafe_convert(Ptr{Cint}, value)) != 0
 end
 
 function set_int!(obj::wxAny, value::Integer)
+    obj.ptr == C_NULL && error("set_int! called on a released object")
     KwxFFI.wxAny_SetInt(obj.ptr, Cint(value))
     nothing
 end
 
 function get_as_long(obj::wxAny, value::Ref{Clong})
+    obj.ptr == C_NULL && error("get_as_long called on a released object")
     return GC.@preserve value KwxFFI.wxAny_GetAsLong(obj.ptr, Base.unsafe_convert(Ptr{Clong}, value)) != 0
 end
 
 function set_long!(obj::wxAny, value::Integer)
+    obj.ptr == C_NULL && error("set_long! called on a released object")
     KwxFFI.wxAny_SetLong(obj.ptr, Clong(value))
     nothing
 end
 
 function get_as_double(obj::wxAny, value::Ref{Cdouble})
+    obj.ptr == C_NULL && error("get_as_double called on a released object")
     return GC.@preserve value KwxFFI.wxAny_GetAsDouble(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, value)) != 0
 end
 
 function set_double!(obj::wxAny, value::Float64)
+    obj.ptr == C_NULL && error("set_double! called on a released object")
     KwxFFI.wxAny_SetDouble(obj.ptr, Cdouble(value))
     nothing
 end
 
 function get_as_string(obj::wxAny, value::AbstractString)
+    obj.ptr == C_NULL && error("get_as_string called on a released object")
     value_ws = wxString(value)
     _result = try
         KwxFFI.wxAny_GetAsString(obj.ptr, value_ws.ptr) != 0
@@ -124,6 +142,7 @@ function get_as_string(obj::wxAny, value::AbstractString)
 end
 
 function set_string!(obj::wxAny, value::AbstractString)
+    obj.ptr == C_NULL && error("set_string! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxAny_SetString(obj.ptr, value_ws.ptr)
@@ -134,33 +153,39 @@ function set_string!(obj::wxAny, value::AbstractString)
 end
 
 function get_as_date_time(obj::wxAny, value::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_as_date_time called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     return KwxFFI.wxAny_GetAsDateTime(obj.ptr, value_ptr) != 0
 end
 
 function set_date_time!(obj::wxAny, value::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("set_date_time! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxAny_SetDateTime(obj.ptr, value_ptr)
     nothing
 end
 
 function get_as_array_string(obj::wxAny, value::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("get_as_array_string called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     return KwxFFI.wxAny_GetAsArrayString(obj.ptr, value_ptr) != 0
 end
 
 function set_array_string!(obj::wxAny, value::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("set_array_string! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxAny_SetArrayString(obj.ptr, value_ptr)
     nothing
 end
 
 function get_as_variant(obj::wxAny, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("get_as_variant called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     return KwxFFI.wxAny_GetAsVariant(obj.ptr, value_ptr) != 0
 end
 
 function set_variant!(obj::wxAny, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("set_variant! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxAny_SetVariant(obj.ptr, value_ptr)
     nothing

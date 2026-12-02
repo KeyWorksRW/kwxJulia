@@ -3,14 +3,14 @@
 function wxPGVIterator()
     ptr = KwxFFI.wxPGVIterator_CreateDefault()
     ptr == C_NULL && error("Failed to create wxPGVIterator")
-    obj = wxPGVIterator(ptr)
+    obj = _wx_attach_finalizer(wxPGVIterator(ptr), true)
     return obj
 end
 
 function wxPGVIterator_Create(arg::Ptr{Cvoid})
     ptr = KwxFFI.wxPGVIterator_Create(arg)
     ptr == C_NULL && error("Failed to create wxPGVIterator")
-    obj = wxPGVIterator(ptr)
+    obj = _wx_attach_finalizer(wxPGVIterator(ptr), true)
     return obj
 end
 
@@ -18,31 +18,39 @@ function wxPGVIterator(it::Union{wxPGVIterator, Nothing})
     it_ptr = isnothing(it) ? C_NULL : it.ptr
     ptr = KwxFFI.wxPGVIterator_Create2(it_ptr)
     ptr == C_NULL && error("Failed to create wxPGVIterator")
-    obj = wxPGVIterator(ptr)
+    obj = _wx_attach_finalizer(wxPGVIterator(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPGVIterator)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPGVIterator_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function un_ref!(obj::wxPGVIterator)
+    obj.ptr == C_NULL && error("un_ref! called on a released object")
     KwxFFI.wxPGVIterator_UnRef(obj.ptr)
     nothing
 end
 
 function next!(obj::wxPGVIterator)
+    obj.ptr == C_NULL && error("next! called on a released object")
     KwxFFI.wxPGVIterator_Next(obj.ptr)
     nothing
 end
 
 function at_end(obj::wxPGVIterator)
+    obj.ptr == C_NULL && error("at_end called on a released object")
     return KwxFFI.wxPGVIterator_AtEnd(obj.ptr) != 0
 end
 
 function get_property(obj::wxPGVIterator)
+    obj.ptr == C_NULL && error("get_property called on a released object")
     return _wx_wrap(wxPGProperty, KwxFFI.wxPGVIterator_GetProperty(obj.ptr))
 end
 

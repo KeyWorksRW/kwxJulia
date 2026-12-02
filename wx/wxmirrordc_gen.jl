@@ -4,13 +4,17 @@ function wxMirrorDC(dc::Union{wxDCBase, Nothing})
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxMirrorDC_Create(dc_ptr)
     ptr == C_NULL && error("Failed to create wxMirrorDC")
-    obj = wxMirrorDC(ptr)
+    obj = _wx_attach_finalizer(wxMirrorDC(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMirrorDC)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMirrorDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

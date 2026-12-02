@@ -3,14 +3,14 @@
 function wxFontEnumerator(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
     ptr = KwxFFI.wxFontEnumerator_Create(pObject, pFunction)
     ptr == C_NULL && error("Failed to create wxFontEnumerator")
-    obj = wxFontEnumerator(ptr)
+    obj = _wx_attach_finalizer(wxFontEnumerator(ptr), true)
     return obj
 end
 
 function wxFontEnumerator()
     ptr = KwxFFI.wxFontEnumerator_CreateDefault()
     ptr == C_NULL && error("Failed to create wxFontEnumerator")
-    obj = wxFontEnumerator(ptr)
+    obj = _wx_attach_finalizer(wxFontEnumerator(ptr), true)
     return obj
 end
 
@@ -18,38 +18,48 @@ function wxFontEnumerator_GetFacenames(encoding::Integer, fixed_width_only::Bool
     return _wx_wrap(wxArrayString, KwxFFI.wxFontEnumerator_GetFacenames(Cint(encoding), Cint(fixed_width_only)); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFontEnumerator)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFontEnumerator_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_facename!(obj::wxFontEnumerator, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_facename! called on a released object")
     KwxFFI.wxFontEnumerator_SetOnFacename(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_font_encoding!(obj::wxFontEnumerator, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_font_encoding! called on a released object")
     KwxFFI.wxFontEnumerator_SetOnFontEncoding(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_facename_with_data!(obj::wxFontEnumerator, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_facename_with_data! called on a released object")
     KwxFFI.wxFontEnumerator_SetOnFacenameWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_font_encoding_with_data!(obj::wxFontEnumerator, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_font_encoding_with_data! called on a released object")
     KwxFFI.wxFontEnumerator_SetOnFontEncodingWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_hook_result!(obj::wxFontEnumerator, keepGoing::Bool)
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
     KwxFFI.wxFontEnumerator_SetHookResult(obj.ptr, Cint(keepGoing))
     nothing
 end
 
 function enumerate_encodings(obj::wxFontEnumerator, facename::AbstractString)
+    obj.ptr == C_NULL && error("enumerate_encodings called on a released object")
     facename_ws = wxString(facename)
     _result = try
         KwxFFI.wxFontEnumerator_EnumerateEncodings(obj.ptr, facename_ws.ptr) != 0
@@ -60,15 +70,18 @@ function enumerate_encodings(obj::wxFontEnumerator, facename::AbstractString)
 end
 
 function enumerate_facenames(obj::wxFontEnumerator, encoding::Integer, fixedWidthOnly::Integer)
+    obj.ptr == C_NULL && error("enumerate_facenames called on a released object")
     return KwxFFI.wxFontEnumerator_EnumerateFacenames(obj.ptr, Cint(encoding), Cint(fixedWidthOnly)) != 0
 end
 
 function enumerate_facenames_to_array(obj::wxFontEnumerator, encoding::Integer, fixedWidthOnly::Bool, out::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("enumerate_facenames_to_array called on a released object")
     out_ptr = isnothing(out) ? C_NULL : out.ptr
     return Int(KwxFFI.wxFontEnumerator_EnumerateFacenamesToArray(obj.ptr, Cint(encoding), Cint(fixedWidthOnly), out_ptr))
 end
 
 function enumerate_encodings_to_array(obj::wxFontEnumerator, facename::AbstractString, out::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("enumerate_encodings_to_array called on a released object")
     facename_ws = wxString(facename)
     out_ptr = isnothing(out) ? C_NULL : out.ptr
     _result = try
@@ -105,6 +118,7 @@ function wxFontEnumerator_IsValidFacename(facename::AbstractString)
 end
 
 function on_facename(obj::wxFontEnumerator, facename::AbstractString)
+    obj.ptr == C_NULL && error("on_facename called on a released object")
     facename_ws = wxString(facename)
     _result = try
         KwxFFI.wxFontEnumerator_OnFacename(obj.ptr, facename_ws.ptr) != 0
@@ -115,6 +129,7 @@ function on_facename(obj::wxFontEnumerator, facename::AbstractString)
 end
 
 function on_font_encoding(obj::wxFontEnumerator, facename::AbstractString, encoding::AbstractString)
+    obj.ptr == C_NULL && error("on_font_encoding called on a released object")
     facename_ws = wxString(facename)
     encoding_ws = wxString(encoding)
     _result = try

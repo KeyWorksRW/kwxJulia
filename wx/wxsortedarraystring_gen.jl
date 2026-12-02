@@ -3,7 +3,7 @@
 function wxSortedArrayString()
     ptr = KwxFFI.wxSortedArrayString_CreateDefault()
     ptr == C_NULL && error("Failed to create wxSortedArrayString")
-    obj = wxSortedArrayString(ptr)
+    obj = _wx_attach_finalizer(wxSortedArrayString(ptr), true)
     return obj
 end
 
@@ -11,11 +11,12 @@ function wxSortedArrayString(src::Union{wxArrayStringBase, Nothing})
     src_ptr = isnothing(src) ? C_NULL : src.ptr
     ptr = KwxFFI.wxSortedArrayString_Create(src_ptr)
     ptr == C_NULL && error("Failed to create wxSortedArrayString")
-    obj = wxSortedArrayString(ptr)
+    obj = _wx_attach_finalizer(wxSortedArrayString(ptr), true)
     return obj
 end
 
 function index(obj::wxSortedArrayString, str::AbstractString, bCase::Bool, bFromEnd::Bool)
+    obj.ptr == C_NULL && error("index called on a released object")
     str_ws = wxString(str)
     _result = try
         Int(KwxFFI.wxSortedArrayString_Index(obj.ptr, str_ws.ptr, Cint(bCase), Cint(bFromEnd)))

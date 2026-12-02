@@ -3,11 +3,12 @@
 function wxColourDatabase()
     ptr = KwxFFI.wxColourDatabase_Create()
     ptr == C_NULL && error("Failed to create wxColourDatabase")
-    obj = wxColourDatabase(ptr)
+    obj = _wx_attach_finalizer(wxColourDatabase(ptr), true)
     return obj
 end
 
 function get_all_names(obj::wxColourDatabase)
+    obj.ptr == C_NULL && error("get_all_names called on a released object")
     return _wx_wrap(wxArrayString, KwxFFI.wxColourDatabase_GetAllNames(obj.ptr); owned = true)
 end
 
@@ -16,6 +17,7 @@ function wxColourDatabase_Get()
 end
 
 function add_colour!(obj::wxColourDatabase, colourName::AbstractString, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("add_colour! called on a released object")
     colourName_ws = wxString(colourName)
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     try
@@ -27,6 +29,7 @@ function add_colour!(obj::wxColourDatabase, colourName::AbstractString, colour::
 end
 
 function find(obj::wxColourDatabase, colourName::AbstractString)
+    obj.ptr == C_NULL && error("find called on a released object")
     colourName_ws = wxString(colourName)
     _result = try
         _wx_wrap(wxColour, KwxFFI.wxColourDatabase_Find(obj.ptr, colourName_ws.ptr); owned = true)
@@ -37,26 +40,34 @@ function find(obj::wxColourDatabase, colourName::AbstractString)
 end
 
 function find_name(obj::wxColourDatabase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("find_name called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     return _wx_take_wxstring(KwxFFI.wxColourDatabase_FindName(obj.ptr, colour_ptr))
 end
 
 function get_name_count(obj::wxColourDatabase)
+    obj.ptr == C_NULL && error("get_name_count called on a released object")
     return Int(KwxFFI.wxColourDatabase_GetNameCount(obj.ptr))
 end
 
 function get_name_at(obj::wxColourDatabase, index::Integer)
+    obj.ptr == C_NULL && error("get_name_at called on a released object")
     return _wx_take_wxstring(KwxFFI.wxColourDatabase_GetNameAt(obj.ptr, Cint(index)))
 end
 
 function use_scheme!(obj::wxColourDatabase, scheme::Integer)
+    obj.ptr == C_NULL && error("use_scheme! called on a released object")
     KwxFFI.wxColourDatabase_UseScheme(obj.ptr, Cint(scheme))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxColourDatabase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxColourDatabase_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

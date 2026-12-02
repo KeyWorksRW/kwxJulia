@@ -4,7 +4,7 @@ function wxContextHelpButton(parent::Union{wxWindow, Nothing}, id::Integer, x::I
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxContextHelpButton_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxContextHelpButton")
-    obj = wxContextHelpButton(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxContextHelpButton(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end

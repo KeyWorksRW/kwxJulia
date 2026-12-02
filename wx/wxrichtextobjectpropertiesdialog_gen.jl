@@ -10,18 +10,23 @@ function wxRichTextObjectPropertiesDialog(arg::Union{wxRichTextObjectBase, Nothi
         Base.delete!(caption_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextObjectPropertiesDialog")
-    obj = wxRichTextObjectPropertiesDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRichTextObjectPropertiesDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextObjectPropertiesDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextObjectPropertiesDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_page_id!(obj::wxRichTextObjectPropertiesDialog, id::Integer)
+    obj.ptr == C_NULL && error("add_page_id! called on a released object")
     KwxFFI.wxRichTextObjectPropertiesDialog_AddPageId(obj.ptr, Cint(id))
     nothing
 end
@@ -33,10 +38,12 @@ function wxRichTextObjectPropertiesDialog_GetColourData(ref::Union{wxColourData,
 end
 
 function get_image_count(obj::wxRichTextObjectPropertiesDialog)
+    obj.ptr == C_NULL && error("get_image_count called on a released object")
     return Int(KwxFFI.wxRichTextObjectPropertiesDialog_GetImageCount(obj.ptr))
 end
 
 function get_image_list(obj::wxRichTextObjectPropertiesDialog)
+    obj.ptr == C_NULL && error("get_image_list called on a released object")
     return _wx_wrap(wxImageList, KwxFFI.wxRichTextObjectPropertiesDialog_GetImageList(obj.ptr))
 end
 
@@ -49,6 +56,7 @@ function wxRichTextObjectPropertiesDialog_GetRestoreLastPage()
 end
 
 function has_images(obj::wxRichTextObjectPropertiesDialog)
+    obj.ptr == C_NULL && error("has_images called on a released object")
     return KwxFFI.wxRichTextObjectPropertiesDialog_HasImages(obj.ptr) != 0
 end
 
@@ -72,6 +80,7 @@ function wxRichTextObjectPropertiesDialog_ShowToolTips()
 end
 
 function take_ownership!(obj::wxRichTextObjectPropertiesDialog)
+    obj.ptr == C_NULL && error("take_ownership! called on a released object")
     KwxFFI.wxRichTextObjectPropertiesDialog_TakeOwnership(obj.ptr)
     nothing
 end

@@ -13,18 +13,23 @@ function wxNumberEntryDialog(parent::Union{wxWindow, Nothing}, message::Abstract
         Base.delete!(caption_ws)
     end
     ptr == C_NULL && error("Failed to create wxNumberEntryDialog")
-    obj = wxNumberEntryDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxNumberEntryDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_value(obj::wxNumberEntryDialog)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return Int(KwxFFI.wxNumberEntryDialog_GetValue(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxNumberEntryDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxNumberEntryDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

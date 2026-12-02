@@ -3,17 +3,22 @@
 function wxMDIClientWindow()
     ptr = KwxFFI.wxMDIClientWindow_Create()
     ptr == C_NULL && error("Failed to create wxMDIClientWindow")
-    obj = wxMDIClientWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxMDIClientWindow(ptr, Any[], Any[]), false)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMDIClientWindow)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMDIClientWindow_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function create_client(obj::wxMDIClientWindow, parent::Union{wxMDIParentFrameBase, Nothing}, style::Integer)
+    obj.ptr == C_NULL && error("create_client called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return KwxFFI.wxMDIClientWindow_CreateClient(obj.ptr, parent_ptr, Cint(style)) != 0
 end

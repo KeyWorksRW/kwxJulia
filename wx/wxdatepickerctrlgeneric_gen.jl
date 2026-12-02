@@ -3,7 +3,7 @@
 function wxDatePickerCtrlGeneric()
     ptr = KwxFFI.wxDatePickerCtrlGeneric_CreateDefault()
     ptr == C_NULL && error("Failed to create wxDatePickerCtrlGeneric")
-    obj = wxDatePickerCtrlGeneric(ptr)
+    obj = _wx_attach_finalizer(wxDatePickerCtrlGeneric(ptr), true)
     return obj
 end
 
@@ -18,11 +18,12 @@ function wxDatePickerCtrlGeneric(parent::Union{wxWindow, Nothing}, id::Integer, 
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxDatePickerCtrlGeneric")
-    obj = wxDatePickerCtrlGeneric(ptr)
+    obj = _wx_attach_finalizer(wxDatePickerCtrlGeneric(ptr), true)
     return obj
 end
 
 function create_on_existing(obj::wxDatePickerCtrlGeneric, parent::Union{wxWindow, Nothing}, id::Integer, date::Union{wxDateTime, Nothing}, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer, validator::Union{wxValidatorBase, Nothing}, name::AbstractString)
+    obj.ptr == C_NULL && error("create_on_existing called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     date_ptr = isnothing(date) ? C_NULL : date.ptr
     validator_ptr = isnothing(validator) ? C_NULL : validator.ptr
@@ -36,22 +37,26 @@ function create_on_existing(obj::wxDatePickerCtrlGeneric, parent::Union{wxWindow
 end
 
 function set_value!(obj::wxDatePickerCtrlGeneric, date::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     date_ptr = isnothing(date) ? C_NULL : date.ptr
     KwxFFI.wxDatePickerCtrlGeneric_SetValue(obj.ptr, date_ptr)
     nothing
 end
 
 function get_value(obj::wxDatePickerCtrlGeneric)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return _wx_wrap(wxDateTime, KwxFFI.wxDatePickerCtrlGeneric_GetValue(obj.ptr); owned = true)
 end
 
 function get_range(obj::wxDatePickerCtrlGeneric, dt1::Union{wxDateTime, Nothing}, dt2::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_range called on a released object")
     dt1_ptr = isnothing(dt1) ? C_NULL : dt1.ptr
     dt2_ptr = isnothing(dt2) ? C_NULL : dt2.ptr
     return KwxFFI.wxDatePickerCtrlGeneric_GetRange(obj.ptr, dt1_ptr, dt2_ptr) != 0
 end
 
 function set_range!(obj::wxDatePickerCtrlGeneric, dt1::Union{wxDateTime, Nothing}, dt2::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("set_range! called on a released object")
     dt1_ptr = isnothing(dt1) ? C_NULL : dt1.ptr
     dt2_ptr = isnothing(dt2) ? C_NULL : dt2.ptr
     KwxFFI.wxDatePickerCtrlGeneric_SetRange(obj.ptr, dt1_ptr, dt2_ptr)
@@ -59,26 +64,34 @@ function set_range!(obj::wxDatePickerCtrlGeneric, dt1::Union{wxDateTime, Nothing
 end
 
 function set_date_range(obj::wxDatePickerCtrlGeneric, lowerdate::Union{wxDateTime, Nothing}, upperdate::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("set_date_range called on a released object")
     lowerdate_ptr = isnothing(lowerdate) ? C_NULL : lowerdate.ptr
     upperdate_ptr = isnothing(upperdate) ? C_NULL : upperdate.ptr
     return KwxFFI.wxDatePickerCtrlGeneric_SetDateRange(obj.ptr, lowerdate_ptr, upperdate_ptr) != 0
 end
 
 function get_calendar(obj::wxDatePickerCtrlGeneric)
+    obj.ptr == C_NULL && error("get_calendar called on a released object")
     return _wx_wrap(wxCalendarCtrl, KwxFFI.wxDatePickerCtrlGeneric_GetCalendar(obj.ptr))
 end
 
 function destroy(obj::wxDatePickerCtrlGeneric)
+    obj.ptr == C_NULL && error("destroy called on a released object")
     return KwxFFI.wxDatePickerCtrlGeneric_Destroy(obj.ptr) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDatePickerCtrlGeneric)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDatePickerCtrlGeneric_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_focus!(obj::wxDatePickerCtrlGeneric)
+    obj.ptr == C_NULL && error("set_focus! called on a released object")
     KwxFFI.wxDatePickerCtrlGeneric_SetFocus(obj.ptr)
     nothing
 end

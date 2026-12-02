@@ -3,55 +3,69 @@
 function wxRichTextParagraph()
     ptr = KwxFFI.wxRichTextParagraph_Create()
     ptr == C_NULL && error("Failed to create wxRichTextParagraph")
-    obj = wxRichTextParagraph(ptr)
+    obj = _wx_attach_finalizer(wxRichTextParagraph(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextParagraph)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextParagraph_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function allocate_line(obj::wxRichTextParagraph, pos::Integer)
+    obj.ptr == C_NULL && error("allocate_line called on a released object")
     return KwxFFI.wxRichTextParagraph_AllocateLine(obj.ptr, Cint(pos))
 end
 
 function clear_lines!(obj::wxRichTextParagraph)
+    obj.ptr == C_NULL && error("clear_lines! called on a released object")
     KwxFFI.wxRichTextParagraph_ClearLines(obj.ptr)
     nothing
 end
 
 function clear_unused_lines(obj::wxRichTextParagraph, lineCount::Integer)
+    obj.ptr == C_NULL && error("clear_unused_lines called on a released object")
     return KwxFFI.wxRichTextParagraph_ClearUnusedLines(obj.ptr, Cint(lineCount)) != 0
 end
 
 function find_object_at_position(obj::wxRichTextParagraph, position::Integer)
+    obj.ptr == C_NULL && error("find_object_at_position called on a released object")
     return _wx_wrap(wxRichTextObject, KwxFFI.wxRichTextParagraph_FindObjectAtPosition(obj.ptr, Clong(position)))
 end
 
 function get_bullet_text(obj::wxRichTextParagraph)
+    obj.ptr == C_NULL && error("get_bullet_text called on a released object")
     return _wx_take_cstring(KwxFFI.wxRichTextParagraph_GetBulletText(obj.ptr))
 end
 
 function get_combined_attributes(obj::wxRichTextParagraph, includingBoxAttr::Bool)
+    obj.ptr == C_NULL && error("get_combined_attributes called on a released object")
     return _wx_wrap(wxRichTextAttr, KwxFFI.wxRichTextParagraph_GetCombinedAttributes(obj.ptr, Cint(includingBoxAttr)); owned = true)
 end
 
 function get_first_line_break_position(obj::wxRichTextParagraph, pos::Integer)
+    obj.ptr == C_NULL && error("get_first_line_break_position called on a released object")
     return Int(KwxFFI.wxRichTextParagraph_GetFirstLineBreakPosition(obj.ptr, Clong(pos)))
 end
 
 function get_impacted_by_floating_objects(obj::wxRichTextParagraph)
+    obj.ptr == C_NULL && error("get_impacted_by_floating_objects called on a released object")
     return Int(KwxFFI.wxRichTextParagraph_GetImpactedByFloatingObjects(obj.ptr))
 end
 
 function set_impacted_by_floating_objects!(obj::wxRichTextParagraph, impacted::Integer)
+    obj.ptr == C_NULL && error("set_impacted_by_floating_objects! called on a released object")
     KwxFFI.wxRichTextParagraph_SetImpactedByFloatingObjects(obj.ptr, Cint(impacted))
     nothing
 end
 
 function insert_text(obj::wxRichTextParagraph, pos::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("insert_text called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxRichTextParagraph_InsertText(obj.ptr, Clong(pos), text_ws.ptr) != 0

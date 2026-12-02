@@ -4,148 +4,194 @@ function wxStreamBuffer(stream::Union{wxInputStreamBase, Nothing}, buffer_size::
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     ptr = KwxFFI.wxStreamBuffer_CreateRead(stream_ptr, Cint(buffer_size))
     ptr == C_NULL && error("Failed to create wxStreamBuffer")
-    obj = wxStreamBuffer(ptr)
+    obj = _wx_attach_finalizer(wxStreamBuffer(ptr), true)
     return obj
 end
 
 function wxStreamBuffer(stream::Ptr{Cvoid}, buffer_size::Integer)
     ptr = KwxFFI.wxStreamBuffer_CreateWrite(stream, Cint(buffer_size))
     ptr == C_NULL && error("Failed to create wxStreamBuffer")
-    obj = wxStreamBuffer(ptr)
+    obj = _wx_attach_finalizer(wxStreamBuffer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxStreamBuffer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :read)
 function Base.read(obj::wxStreamBuffer, buffer::Ptr{Cvoid}, size::Integer)
+    obj.ptr == C_NULL && error("Base.read called on a released object")
     return Int(KwxFFI.wxStreamBuffer_Read(obj.ptr, buffer, Cint(size)))
 end
 
+end
+
+if isdefined(Base, :write)
 function Base.write(obj::wxStreamBuffer, buffer::Ptr{Cvoid}, size::Integer)
+    obj.ptr == C_NULL && error("Base.write called on a released object")
     return Int(KwxFFI.wxStreamBuffer_Write(obj.ptr, buffer, Cint(size)))
 end
 
+end
+
+if isdefined(Base, :peek)
 function Base.peek(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("Base.peek called on a released object")
     return KwxFFI.wxStreamBuffer_Peek(obj.ptr)
 end
 
+end
+
 function get_char(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_char called on a released object")
     return KwxFFI.wxStreamBuffer_GetChar(obj.ptr)
 end
 
 function put_char!(obj::wxStreamBuffer, character::Integer)
+    obj.ptr == C_NULL && error("put_char! called on a released object")
     KwxFFI.wxStreamBuffer_PutChar(obj.ptr, Cchar(character))
     nothing
 end
 
 function tell(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("tell called on a released object")
     return Int(KwxFFI.wxStreamBuffer_Tell(obj.ptr))
 end
 
+if isdefined(Base, :seek)
 function Base.seek(obj::wxStreamBuffer, pos::Integer, seek_mode::Integer)
+    obj.ptr == C_NULL && error("Base.seek called on a released object")
     return Int(KwxFFI.wxStreamBuffer_Seek(obj.ptr, Cint(pos), Cint(seek_mode)))
 end
 
+end
+
 function reset_buffer!(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("reset_buffer! called on a released object")
     KwxFFI.wxStreamBuffer_ResetBuffer(obj.ptr)
     nothing
 end
 
 function truncate!(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("truncate! called on a released object")
     KwxFFI.wxStreamBuffer_Truncate(obj.ptr)
     nothing
 end
 
 function set_buffer_io!(obj::wxStreamBuffer, start::Ptr{Cvoid}, end_::Ptr{Cvoid}, take_ownership::Bool)
+    obj.ptr == C_NULL && error("set_buffer_io! called on a released object")
     KwxFFI.wxStreamBuffer_SetBufferIO(obj.ptr, start, end_, Cint(take_ownership))
     nothing
 end
 
 function set_buffer_size!(obj::wxStreamBuffer, buffer_size::Integer)
+    obj.ptr == C_NULL && error("set_buffer_size! called on a released object")
     KwxFFI.wxStreamBuffer_SetBufferSize(obj.ptr, Cint(buffer_size))
     nothing
 end
 
 function get_buffer_start(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_buffer_start called on a released object")
     return KwxFFI.wxStreamBuffer_GetBufferStart(obj.ptr)
 end
 
 function get_buffer_end(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_buffer_end called on a released object")
     return KwxFFI.wxStreamBuffer_GetBufferEnd(obj.ptr)
 end
 
 function get_buffer_pos(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_buffer_pos called on a released object")
     return KwxFFI.wxStreamBuffer_GetBufferPos(obj.ptr)
 end
 
 function get_buffer_size(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_buffer_size called on a released object")
     return Int(KwxFFI.wxStreamBuffer_GetBufferSize(obj.ptr))
 end
 
 function get_int_position(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_int_position called on a released object")
     return Int(KwxFFI.wxStreamBuffer_GetIntPosition(obj.ptr))
 end
 
 function set_int_position!(obj::wxStreamBuffer, pos::Integer)
+    obj.ptr == C_NULL && error("set_int_position! called on a released object")
     KwxFFI.wxStreamBuffer_SetIntPosition(obj.ptr, Cint(pos))
     nothing
 end
 
 function get_last_access(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_last_access called on a released object")
     return Int(KwxFFI.wxStreamBuffer_GetLastAccess(obj.ptr))
 end
 
 function get_bytes_left(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_bytes_left called on a released object")
     return Int(KwxFFI.wxStreamBuffer_GetBytesLeft(obj.ptr))
 end
 
 function fixed!(obj::wxStreamBuffer, fixed::Bool)
+    obj.ptr == C_NULL && error("fixed! called on a released object")
     KwxFFI.wxStreamBuffer_Fixed(obj.ptr, Cint(fixed))
     nothing
 end
 
 function flushable!(obj::wxStreamBuffer, flushable::Bool)
+    obj.ptr == C_NULL && error("flushable! called on a released object")
     KwxFFI.wxStreamBuffer_Flushable(obj.ptr, Cint(flushable))
     nothing
 end
 
 function flush_buffer(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("flush_buffer called on a released object")
     return KwxFFI.wxStreamBuffer_FlushBuffer(obj.ptr) != 0
 end
 
 function fill_buffer(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("fill_buffer called on a released object")
     return KwxFFI.wxStreamBuffer_FillBuffer(obj.ptr) != 0
 end
 
 function get_data_left(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_data_left called on a released object")
     return Int(KwxFFI.wxStreamBuffer_GetDataLeft(obj.ptr))
 end
 
 function get_stream(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_stream called on a released object")
     return _wx_wrap(wxStreamBase, KwxFFI.wxStreamBuffer_GetStream(obj.ptr))
 end
 
 function get_input_stream(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_input_stream called on a released object")
     return _wx_wrap(wxInputStream, KwxFFI.wxStreamBuffer_GetInputStream(obj.ptr))
 end
 
 function get_output_stream(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("get_output_stream called on a released object")
     return _wx_wrap(wxOutputStream, KwxFFI.wxStreamBuffer_GetOutputStream(obj.ptr))
 end
 
 function has_buffer(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("has_buffer called on a released object")
     return KwxFFI.wxStreamBuffer_HasBuffer(obj.ptr) != 0
 end
 
 function is_fixed(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("is_fixed called on a released object")
     return KwxFFI.wxStreamBuffer_IsFixed(obj.ptr) != 0
 end
 
 function is_flushable(obj::wxStreamBuffer)
+    obj.ptr == C_NULL && error("is_flushable called on a released object")
     return KwxFFI.wxStreamBuffer_IsFlushable(obj.ptr) != 0
 end
 

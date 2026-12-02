@@ -3,71 +3,90 @@
 function wxGraphicsMatrix()
     ptr = KwxFFI.wxGraphicsMatrix_Create()
     ptr == C_NULL && error("Failed to create wxGraphicsMatrix")
-    obj = wxGraphicsMatrix(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsMatrix(ptr), true)
     return obj
 end
 
 function concat!(obj::wxGraphicsMatrix, matrix::Union{wxGraphicsMatrix, Nothing})
+    obj.ptr == C_NULL && error("concat! called on a released object")
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
     KwxFFI.wxGraphicsMatrix_Concat(obj.ptr, matrix_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGraphicsMatrix)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGraphicsMatrix_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :get!)
 function Base.get!(obj::wxGraphicsMatrix, a::Ref{Cdouble}, b::Ref{Cdouble}, c::Ref{Cdouble}, d::Ref{Cdouble}, tx::Ref{Cdouble}, ty::Ref{Cdouble})
+    obj.ptr == C_NULL && error("Base.get! called on a released object")
     GC.@preserve a b c d tx ty KwxFFI.wxGraphicsMatrix_Get(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, a), Base.unsafe_convert(Ptr{Cdouble}, b), Base.unsafe_convert(Ptr{Cdouble}, c), Base.unsafe_convert(Ptr{Cdouble}, d), Base.unsafe_convert(Ptr{Cdouble}, tx), Base.unsafe_convert(Ptr{Cdouble}, ty))
     nothing
 end
 
+end
+
 function get_native_matrix(obj::wxGraphicsMatrix)
+    obj.ptr == C_NULL && error("get_native_matrix called on a released object")
     return KwxFFI.wxGraphicsMatrix_GetNativeMatrix(obj.ptr)
 end
 
 function invert!(obj::wxGraphicsMatrix)
+    obj.ptr == C_NULL && error("invert! called on a released object")
     KwxFFI.wxGraphicsMatrix_Invert(obj.ptr)
     nothing
 end
 
 function is_equal(obj::wxGraphicsMatrix, t::Union{wxGraphicsMatrix, Nothing})
+    obj.ptr == C_NULL && error("is_equal called on a released object")
     t_ptr = isnothing(t) ? C_NULL : t.ptr
     return KwxFFI.wxGraphicsMatrix_IsEqual(obj.ptr, t_ptr) != 0
 end
 
 function is_identity(obj::wxGraphicsMatrix)
+    obj.ptr == C_NULL && error("is_identity called on a released object")
     return KwxFFI.wxGraphicsMatrix_IsIdentity(obj.ptr) != 0
 end
 
 function rotate!(obj::wxGraphicsMatrix, angle::Float64)
+    obj.ptr == C_NULL && error("rotate! called on a released object")
     KwxFFI.wxGraphicsMatrix_Rotate(obj.ptr, Cdouble(angle))
     nothing
 end
 
 function scale!(obj::wxGraphicsMatrix, xScale::Float64, yScale::Float64)
+    obj.ptr == C_NULL && error("scale! called on a released object")
     KwxFFI.wxGraphicsMatrix_Scale(obj.ptr, Cdouble(xScale), Cdouble(yScale))
     nothing
 end
 
 function set!(obj::wxGraphicsMatrix, a::Float64, b::Float64, c::Float64, d::Float64, tx::Float64, ty::Float64)
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxGraphicsMatrix_Set(obj.ptr, Cdouble(a), Cdouble(b), Cdouble(c), Cdouble(d), Cdouble(tx), Cdouble(ty))
     nothing
 end
 
 function transform_distance!(obj::wxGraphicsMatrix, dx::Ref{Cdouble}, dy::Ref{Cdouble})
+    obj.ptr == C_NULL && error("transform_distance! called on a released object")
     GC.@preserve dx dy KwxFFI.wxGraphicsMatrix_TransformDistance(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, dx), Base.unsafe_convert(Ptr{Cdouble}, dy))
     nothing
 end
 
 function transform_point!(obj::wxGraphicsMatrix, x::Ref{Cdouble}, y::Ref{Cdouble})
+    obj.ptr == C_NULL && error("transform_point! called on a released object")
     GC.@preserve x y KwxFFI.wxGraphicsMatrix_TransformPoint(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, x), Base.unsafe_convert(Ptr{Cdouble}, y))
     nothing
 end
 
 function translate!(obj::wxGraphicsMatrix, dx::Float64, dy::Float64)
+    obj.ptr == C_NULL && error("translate! called on a released object")
     KwxFFI.wxGraphicsMatrix_Translate(obj.ptr, Cdouble(dx), Cdouble(dy))
     nothing
 end

@@ -11,64 +11,78 @@ function kwxPGProperty(pObject::Ptr{Cvoid}, label::AbstractString, name::Abstrac
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create kwxPGProperty")
-    obj = kwxPGProperty(ptr)
+    obj = _wx_attach_finalizer(kwxPGProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxPGProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxPGProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_child_changed!(obj::kwxPGProperty, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_child_changed! called on a released object")
     KwxFFI.kwxPGProperty_SetOnChildChanged(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_refresh_children!(obj::kwxPGProperty, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_refresh_children! called on a released object")
     KwxFFI.kwxPGProperty_SetOnRefreshChildren(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_set_value!(obj::kwxPGProperty, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_set_value! called on a released object")
     KwxFFI.kwxPGProperty_SetOnOnSetValue(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_do_get_value!(obj::kwxPGProperty, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_get_value! called on a released object")
     KwxFFI.kwxPGProperty_SetOnDoGetValue(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_value_to_string!(obj::kwxPGProperty, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_value_to_string! called on a released object")
     KwxFFI.kwxPGProperty_SetOnValueToString(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_string_to_value!(obj::kwxPGProperty, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_string_to_value! called on a released object")
     KwxFFI.kwxPGProperty_SetOnStringToValue(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_validate_value!(obj::kwxPGProperty, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_validate_value! called on a released object")
     KwxFFI.kwxPGProperty_SetOnValidateValue(obj.ptr, pFunction)
     nothing
 end
 
 function set_child_changed_result!(obj::kwxPGProperty, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("set_child_changed_result! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.kwxPGProperty_SetChildChangedResult(obj.ptr, value_ptr)
     nothing
 end
 
 function set_do_get_value_result!(obj::kwxPGProperty, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("set_do_get_value_result! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.kwxPGProperty_SetDoGetValueResult(obj.ptr, value_ptr)
     nothing
 end
 
 function set_value_to_string_result!(obj::kwxPGProperty, value::AbstractString)
+    obj.ptr == C_NULL && error("set_value_to_string_result! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.kwxPGProperty_SetValueToStringResult(obj.ptr, value_ws.ptr)
@@ -79,11 +93,13 @@ function set_value_to_string_result!(obj::kwxPGProperty, value::AbstractString)
 end
 
 function set_string_to_value_result!(obj::kwxPGProperty, result::Bool)
+    obj.ptr == C_NULL && error("set_string_to_value_result! called on a released object")
     KwxFFI.kwxPGProperty_SetStringToValueResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_validate_value_result!(obj::kwxPGProperty, result::Bool)
+    obj.ptr == C_NULL && error("set_validate_value_result! called on a released object")
     KwxFFI.kwxPGProperty_SetValidateValueResult(obj.ptr, Cint(result))
     nothing
 end

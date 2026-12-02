@@ -4,322 +4,395 @@ function wxGrid(parent::Union{wxWindow, Nothing}, id::Integer, left::Integer, to
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxGrid_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxGrid")
-    obj = wxGrid(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGrid(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function are_horz_grid_lines_clipped(obj::wxGrid)
+    obj.ptr == C_NULL && error("are_horz_grid_lines_clipped called on a released object")
     return KwxFFI.wxGrid_AreHorzGridLinesClipped(obj.ptr) != 0
 end
 
 function are_vert_grid_lines_clipped(obj::wxGrid)
+    obj.ptr == C_NULL && error("are_vert_grid_lines_clipped called on a released object")
     return KwxFFI.wxGrid_AreVertGridLinesClipped(obj.ptr) != 0
 end
 
 function can_drag_cell(obj::wxGrid)
+    obj.ptr == C_NULL && error("can_drag_cell called on a released object")
     return KwxFFI.wxGrid_CanDragCell(obj.ptr) != 0
 end
 
 function can_drag_col_label_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("can_drag_col_label_size called on a released object")
     return KwxFFI.wxGrid_CanDragColLabelSize(obj.ptr) != 0
 end
 
 function can_drag_col_move(obj::wxGrid)
+    obj.ptr == C_NULL && error("can_drag_col_move called on a released object")
     return KwxFFI.wxGrid_CanDragColMove(obj.ptr) != 0
 end
 
 function can_drag_grid_col_edges(obj::wxGrid)
+    obj.ptr == C_NULL && error("can_drag_grid_col_edges called on a released object")
     return KwxFFI.wxGrid_CanDragGridColEdges(obj.ptr) != 0
 end
 
 function can_drag_grid_row_edges(obj::wxGrid)
+    obj.ptr == C_NULL && error("can_drag_grid_row_edges called on a released object")
     return KwxFFI.wxGrid_CanDragGridRowEdges(obj.ptr) != 0
 end
 
 function can_drag_row_label_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("can_drag_row_label_size called on a released object")
     return KwxFFI.wxGrid_CanDragRowLabelSize(obj.ptr) != 0
 end
 
 function can_drag_row_move(obj::wxGrid)
+    obj.ptr == C_NULL && error("can_drag_row_move called on a released object")
     return KwxFFI.wxGrid_CanDragRowMove(obj.ptr) != 0
 end
 
 function cancel_mouse_capture!(obj::wxGrid)
+    obj.ptr == C_NULL && error("cancel_mouse_capture! called on a released object")
     KwxFFI.wxGrid_CancelMouseCapture(obj.ptr)
     nothing
 end
 
 function clip_horz_grid_lines!(obj::wxGrid, clip::Bool)
+    obj.ptr == C_NULL && error("clip_horz_grid_lines! called on a released object")
     KwxFFI.wxGrid_ClipHorzGridLines(obj.ptr, Cint(clip))
     nothing
 end
 
 function clip_vert_grid_lines!(obj::wxGrid, clip::Bool)
+    obj.ptr == C_NULL && error("clip_vert_grid_lines! called on a released object")
     KwxFFI.wxGrid_ClipVertGridLines(obj.ptr, Cint(clip))
     nothing
 end
 
 function copy_selection(obj::wxGrid)
+    obj.ptr == C_NULL && error("copy_selection called on a released object")
     return KwxFFI.wxGrid_CopySelection(obj.ptr) != 0
 end
 
 function disable_col_resize!(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("disable_col_resize! called on a released object")
     KwxFFI.wxGrid_DisableColResize(obj.ptr, Cint(col))
     nothing
 end
 
 function disable_drag_cell!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_drag_cell! called on a released object")
     KwxFFI.wxGrid_DisableDragCell(obj.ptr)
     nothing
 end
 
 function disable_drag_col_label_size!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_drag_col_label_size! called on a released object")
     KwxFFI.wxGrid_DisableDragColLabelSize(obj.ptr)
     nothing
 end
 
 function disable_drag_col_move!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_drag_col_move! called on a released object")
     KwxFFI.wxGrid_DisableDragColMove(obj.ptr)
     nothing
 end
 
 function disable_drag_row_label_size!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_drag_row_label_size! called on a released object")
     KwxFFI.wxGrid_DisableDragRowLabelSize(obj.ptr)
     nothing
 end
 
 function disable_drag_row_move!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_drag_row_move! called on a released object")
     KwxFFI.wxGrid_DisableDragRowMove(obj.ptr)
     nothing
 end
 
 function disable_hiding_columns!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_hiding_columns! called on a released object")
     KwxFFI.wxGrid_DisableHidingColumns(obj.ptr)
     nothing
 end
 
 function enable_col_resize!(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("enable_col_resize! called on a released object")
     KwxFFI.wxGrid_EnableColResize(obj.ptr, Cint(col))
     nothing
 end
 
 function enable_row_resize!(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("enable_row_resize! called on a released object")
     KwxFFI.wxGrid_EnableRowResize(obj.ptr, Cint(row))
     nothing
 end
 
 function get_cell_fit_mode(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_cell_fit_mode called on a released object")
     return _wx_wrap(wxGridFitMode, KwxFFI.wxGrid_GetCellFitMode(obj.ptr, Cint(row), Cint(col)); owned = true)
 end
 
 function get_cell_overflow(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_cell_overflow called on a released object")
     return KwxFFI.wxGrid_GetCellOverflow(obj.ptr, Cint(row), Cint(col)) != 0
 end
 
 function get_col_label_minimal_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_col_label_minimal_size called on a released object")
     return Int(KwxFFI.wxGrid_GetColLabelMinimalSize(obj.ptr))
 end
 
 function get_col_label_text_orientation(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_col_label_text_orientation called on a released object")
     return Int(KwxFFI.wxGrid_GetColLabelTextOrientation(obj.ptr))
 end
 
 function get_col_minimal_acceptable_width(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_col_minimal_acceptable_width called on a released object")
     return Int(KwxFFI.wxGrid_GetColMinimalAcceptableWidth(obj.ptr))
 end
 
 function get_col_sizes(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_col_sizes called on a released object")
     return _wx_wrap(wxGridSizesInfo, KwxFFI.wxGrid_GetColSizes(obj.ptr); owned = true)
 end
 
 function get_corner_label_value(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_corner_label_value called on a released object")
     return _wx_take_cstring(KwxFFI.wxGrid_GetCornerLabelValue(obj.ptr))
 end
 
 function get_default_cell_fit_mode(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_default_cell_fit_mode called on a released object")
     return _wx_wrap(wxGridFitMode, KwxFFI.wxGrid_GetDefaultCellFitMode(obj.ptr); owned = true)
 end
 
 function get_default_cell_overflow(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_default_cell_overflow called on a released object")
     return KwxFFI.wxGrid_GetDefaultCellOverflow(obj.ptr) != 0
 end
 
 function get_first_fully_visible_column(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_first_fully_visible_column called on a released object")
     return Int(KwxFFI.wxGrid_GetFirstFullyVisibleColumn(obj.ptr))
 end
 
 function get_first_fully_visible_row(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_first_fully_visible_row called on a released object")
     return Int(KwxFFI.wxGrid_GetFirstFullyVisibleRow(obj.ptr))
 end
 
 function get_frozen_col_grid_window(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_frozen_col_grid_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_GetFrozenColGridWindow(obj.ptr))
 end
 
 function get_frozen_col_label_window(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_frozen_col_label_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_GetFrozenColLabelWindow(obj.ptr))
 end
 
 function get_frozen_corner_grid_window(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_frozen_corner_grid_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_GetFrozenCornerGridWindow(obj.ptr))
 end
 
 function get_frozen_row_grid_window(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_frozen_row_grid_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_GetFrozenRowGridWindow(obj.ptr))
 end
 
 function get_frozen_row_label_window(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_frozen_row_label_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_GetFrozenRowLabelWindow(obj.ptr))
 end
 
 function get_grid_col_header(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_grid_col_header called on a released object")
     return _wx_wrap(wxHeaderCtrl, KwxFFI.wxGrid_GetGridColHeader(obj.ptr))
 end
 
 function get_grid_col_label_window(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_grid_col_label_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_GetGridColLabelWindow(obj.ptr))
 end
 
 function get_grid_corner_label_window(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_grid_corner_label_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_GetGridCornerLabelWindow(obj.ptr))
 end
 
 function get_grid_cursor_coords(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_grid_cursor_coords called on a released object")
     return _wx_wrap(wxGridCellCoords, KwxFFI.wxGrid_GetGridCursorCoords(obj.ptr); owned = true)
 end
 
 function get_grid_frozen_border_colour(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_grid_frozen_border_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxGrid_GetGridFrozenBorderColour(obj.ptr); owned = true)
 end
 
 function get_grid_frozen_border_pen_width(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_grid_frozen_border_pen_width called on a released object")
     return Int(KwxFFI.wxGrid_GetGridFrozenBorderPenWidth(obj.ptr))
 end
 
 function get_grid_row_label_window(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_grid_row_label_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_GetGridRowLabelWindow(obj.ptr))
 end
 
 function get_grid_window(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_grid_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_GetGridWindow(obj.ptr))
 end
 
 function get_number_frozen_cols(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_number_frozen_cols called on a released object")
     return Int(KwxFFI.wxGrid_GetNumberFrozenCols(obj.ptr))
 end
 
 function get_number_frozen_rows(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_number_frozen_rows called on a released object")
     return Int(KwxFFI.wxGrid_GetNumberFrozenRows(obj.ptr))
 end
 
 function get_or_create_cell_attr(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_or_create_cell_attr called on a released object")
     return _wx_wrap(wxGridCellAttr, KwxFFI.wxGrid_GetOrCreateCellAttr(obj.ptr, Cint(row), Cint(col)))
 end
 
 function get_row_height(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("get_row_height called on a released object")
     return Int(KwxFFI.wxGrid_GetRowHeight(obj.ptr, Cint(row)))
 end
 
 function get_row_label_minimal_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_row_label_minimal_size called on a released object")
     return Int(KwxFFI.wxGrid_GetRowLabelMinimalSize(obj.ptr))
 end
 
 function get_row_minimal_acceptable_height(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_row_minimal_acceptable_height called on a released object")
     return Int(KwxFFI.wxGrid_GetRowMinimalAcceptableHeight(obj.ptr))
 end
 
 function get_row_sizes(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_row_sizes called on a released object")
     return _wx_wrap(wxGridSizesInfo, KwxFFI.wxGrid_GetRowSizes(obj.ptr); owned = true)
 end
 
 function get_scroll_line_x(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_scroll_line_x called on a released object")
     return Int(KwxFFI.wxGrid_GetScrollLineX(obj.ptr))
 end
 
 function get_scroll_line_y(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_scroll_line_y called on a released object")
     return Int(KwxFFI.wxGrid_GetScrollLineY(obj.ptr))
 end
 
 function get_selected_col_blocks(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_selected_col_blocks called on a released object")
     return _wx_wrap(wxGridBlockCoordsArray, KwxFFI.wxGrid_GetSelectedColBlocks(obj.ptr))
 end
 
 function get_selected_row_blocks(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_selected_row_blocks called on a released object")
     return _wx_wrap(wxGridBlockCoordsArray, KwxFFI.wxGrid_GetSelectedRowBlocks(obj.ptr))
 end
 
 function go_to_cell!(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("go_to_cell! called on a released object")
     KwxFFI.wxGrid_GoToCell(obj.ptr, Cint(row), Cint(col))
     nothing
 end
 
 function hide_col_labels!(obj::wxGrid)
+    obj.ptr == C_NULL && error("hide_col_labels! called on a released object")
     KwxFFI.wxGrid_HideColLabels(obj.ptr)
     nothing
 end
 
 function invalidate_overlay_selection!(obj::wxGrid)
+    obj.ptr == C_NULL && error("invalidate_overlay_selection! called on a released object")
     KwxFFI.wxGrid_InvalidateOverlaySelection(obj.ptr)
     nothing
 end
 
 function is_col_label_highlighted(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("is_col_label_highlighted called on a released object")
     return KwxFFI.wxGrid_IsColLabelHighlighted(obj.ptr, Cint(col)) != 0
 end
 
 function is_col_shown(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("is_col_shown called on a released object")
     return KwxFFI.wxGrid_IsColShown(obj.ptr, Cint(col)) != 0
 end
 
 function is_row_label_highlighted(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("is_row_label_highlighted called on a released object")
     return KwxFFI.wxGrid_IsRowLabelHighlighted(obj.ptr, Cint(row)) != 0
 end
 
 function is_row_shown(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("is_row_shown called on a released object")
     return KwxFFI.wxGrid_IsRowShown(obj.ptr, Cint(row)) != 0
 end
 
 function is_using_native_header(obj::wxGrid)
+    obj.ptr == C_NULL && error("is_using_native_header called on a released object")
     return KwxFFI.wxGrid_IsUsingNativeHeader(obj.ptr) != 0
 end
 
 function refresh_area!(obj::wxGrid, areas::Integer)
+    obj.ptr == C_NULL && error("refresh_area! called on a released object")
     KwxFFI.wxGrid_RefreshArea(obj.ptr, Cint(areas))
     nothing
 end
 
 function refresh_attr!(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("refresh_attr! called on a released object")
     KwxFFI.wxGrid_RefreshAttr(obj.ptr, Cint(row), Cint(col))
     nothing
 end
 
 function refresh_block!(obj::wxGrid, topRow::Integer, leftCol::Integer, bottomRow::Integer, rightCol::Integer)
+    obj.ptr == C_NULL && error("refresh_block! called on a released object")
     KwxFFI.wxGrid_RefreshBlock(obj.ptr, Cint(topRow), Cint(leftCol), Cint(bottomRow), Cint(rightCol))
     nothing
 end
 
 function reset_row_pos!(obj::wxGrid)
+    obj.ptr == C_NULL && error("reset_row_pos! called on a released object")
     KwxFFI.wxGrid_ResetRowPos(obj.ptr)
     nothing
 end
 
 function set_col_label_minimal_size!(obj::wxGrid, height::Integer)
+    obj.ptr == C_NULL && error("set_col_label_minimal_size! called on a released object")
     KwxFFI.wxGrid_SetColLabelMinimalSize(obj.ptr, Cint(height))
     nothing
 end
 
 function set_col_label_text_orientation!(obj::wxGrid, textOrientation::Integer)
+    obj.ptr == C_NULL && error("set_col_label_text_orientation! called on a released object")
     KwxFFI.wxGrid_SetColLabelTextOrientation(obj.ptr, Cint(textOrientation))
     nothing
 end
 
 function set_col_minimal_acceptable_width!(obj::wxGrid, width::Integer)
+    obj.ptr == C_NULL && error("set_col_minimal_acceptable_width! called on a released object")
     KwxFFI.wxGrid_SetColMinimalAcceptableWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function set_corner_label_value!(obj::wxGrid, value::AbstractString)
+    obj.ptr == C_NULL && error("set_corner_label_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxGrid_SetCornerLabelValue(obj.ptr, value_ws.ptr)
@@ -330,79 +403,96 @@ function set_corner_label_value!(obj::wxGrid, value::AbstractString)
 end
 
 function set_grid_frozen_border_pen_width!(obj::wxGrid, width::Integer)
+    obj.ptr == C_NULL && error("set_grid_frozen_border_pen_width! called on a released object")
     KwxFFI.wxGrid_SetGridFrozenBorderPenWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function set_row_label_minimal_size!(obj::wxGrid, width::Integer)
+    obj.ptr == C_NULL && error("set_row_label_minimal_size! called on a released object")
     KwxFFI.wxGrid_SetRowLabelMinimalSize(obj.ptr, Cint(width))
     nothing
 end
 
 function set_row_minimal_acceptable_height!(obj::wxGrid, width::Integer)
+    obj.ptr == C_NULL && error("set_row_minimal_acceptable_height! called on a released object")
     KwxFFI.wxGrid_SetRowMinimalAcceptableHeight(obj.ptr, Cint(width))
     nothing
 end
 
 function set_row_pos!(obj::wxGrid, idx::Integer, pos::Integer)
+    obj.ptr == C_NULL && error("set_row_pos! called on a released object")
     KwxFFI.wxGrid_SetRowPos(obj.ptr, Cint(idx), Cint(pos))
     nothing
 end
 
 function set_scroll_line_x!(obj::wxGrid, xPos::Integer)
+    obj.ptr == C_NULL && error("set_scroll_line_x! called on a released object")
     KwxFFI.wxGrid_SetScrollLineX(obj.ptr, Cint(xPos))
     nothing
 end
 
 function set_scroll_line_y!(obj::wxGrid, yPos::Integer)
+    obj.ptr == C_NULL && error("set_scroll_line_y! called on a released object")
     KwxFFI.wxGrid_SetScrollLineY(obj.ptr, Cint(yPos))
     nothing
 end
 
 function unset_sorting_column!(obj::wxGrid)
+    obj.ptr == C_NULL && error("unset_sorting_column! called on a released object")
     KwxFFI.wxGrid_UnsetSortingColumn(obj.ptr)
     nothing
 end
 
 function update_grid_windows!(obj::wxGrid)
+    obj.ptr == C_NULL && error("update_grid_windows! called on a released object")
     KwxFFI.wxGrid_UpdateGridWindows(obj.ptr)
     nothing
 end
 
 function uses_overlay_selection(obj::wxGrid)
+    obj.ptr == C_NULL && error("uses_overlay_selection called on a released object")
     return KwxFFI.wxGrid_UsesOverlaySelection(obj.ptr) != 0
 end
 
 function get_col_grid_line_pen(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("get_col_grid_line_pen called on a released object")
     return _wx_wrap(wxPen, KwxFFI.wxGrid_GetColGridLinePen(obj.ptr, Cint(col)); owned = true)
 end
 
 function get_row_grid_line_pen(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("get_row_grid_line_pen called on a released object")
     return _wx_wrap(wxPen, KwxFFI.wxGrid_GetRowGridLinePen(obj.ptr, Cint(row)); owned = true)
 end
 
 function get_default_grid_line_pen(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_default_grid_line_pen called on a released object")
     return _wx_wrap(wxPen, KwxFFI.wxGrid_GetDefaultGridLinePen(obj.ptr); owned = true)
 end
 
 function cell_to_grid_window(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("cell_to_grid_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_CellToGridWindow(obj.ptr, Cint(row), Cint(col)))
 end
 
 function device_pos_to_grid_window(obj::wxGrid, xPos::Integer, yPos::Integer)
+    obj.ptr == C_NULL && error("device_pos_to_grid_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxGrid_DevicePosToGridWindow(obj.ptr, Cint(xPos), Cint(yPos)))
 end
 
 function append_cols(obj::wxGrid, numCols::Integer, updateLabels::Bool)
+    obj.ptr == C_NULL && error("append_cols called on a released object")
     return KwxFFI.wxGrid_AppendCols(obj.ptr, Cint(numCols), Cint(updateLabels)) != 0
 end
 
 function hide_row_labels!(obj::wxGrid)
+    obj.ptr == C_NULL && error("hide_row_labels! called on a released object")
     KwxFFI.wxGrid_HideRowLabels(obj.ptr)
     nothing
 end
 
 function set_col_format_date!(obj::wxGrid, col::Integer, format::AbstractString)
+    obj.ptr == C_NULL && error("set_col_format_date! called on a released object")
     format_ws = wxString(format)
     try
         KwxFFI.wxGrid_SetColFormatDate(obj.ptr, Cint(col), format_ws.ptr)
@@ -413,107 +503,130 @@ function set_col_format_date!(obj::wxGrid, col::Integer, format::AbstractString)
 end
 
 function append_rows(obj::wxGrid, numRows::Integer, updateLabels::Bool)
+    obj.ptr == C_NULL && error("append_rows called on a released object")
     return KwxFFI.wxGrid_AppendRows(obj.ptr, Cint(numRows), Cint(updateLabels)) != 0
 end
 
 function auto_size!(obj::wxGrid)
+    obj.ptr == C_NULL && error("auto_size! called on a released object")
     KwxFFI.wxGrid_AutoSize(obj.ptr)
     nothing
 end
 
 function auto_size_column!(obj::wxGrid, col::Integer, setAsMin::Bool)
+    obj.ptr == C_NULL && error("auto_size_column! called on a released object")
     KwxFFI.wxGrid_AutoSizeColumn(obj.ptr, Cint(col), Cint(setAsMin))
     nothing
 end
 
 function auto_size_columns!(obj::wxGrid, setAsMin::Bool)
+    obj.ptr == C_NULL && error("auto_size_columns! called on a released object")
     KwxFFI.wxGrid_AutoSizeColumns(obj.ptr, Cint(setAsMin))
     nothing
 end
 
 function auto_size_row!(obj::wxGrid, row::Integer, setAsMin::Bool)
+    obj.ptr == C_NULL && error("auto_size_row! called on a released object")
     KwxFFI.wxGrid_AutoSizeRow(obj.ptr, Cint(row), Cint(setAsMin))
     nothing
 end
 
 function auto_size_rows!(obj::wxGrid, setAsMin::Bool)
+    obj.ptr == C_NULL && error("auto_size_rows! called on a released object")
     KwxFFI.wxGrid_AutoSizeRows(obj.ptr, Cint(setAsMin))
     nothing
 end
 
 function begin_batch!(obj::wxGrid)
+    obj.ptr == C_NULL && error("begin_batch! called on a released object")
     KwxFFI.wxGrid_BeginBatch(obj.ptr)
     nothing
 end
 
 function block_to_device_rect(obj::wxGrid, top::Integer, left::Integer, bottom::Integer, right::Integer)
+    obj.ptr == C_NULL && error("block_to_device_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxGrid_BlockToDeviceRect(obj.ptr, Cint(top), Cint(left), Cint(bottom), Cint(right)); owned = true)
 end
 
 function can_drag_col_size(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("can_drag_col_size called on a released object")
     return KwxFFI.wxGrid_CanDragColSize(obj.ptr, Cint(col)) != 0
 end
 
 function can_drag_grid_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("can_drag_grid_size called on a released object")
     return KwxFFI.wxGrid_CanDragGridSize(obj.ptr) != 0
 end
 
 function can_drag_row_size(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("can_drag_row_size called on a released object")
     return KwxFFI.wxGrid_CanDragRowSize(obj.ptr, Cint(row)) != 0
 end
 
 function can_enable_cell_control(obj::wxGrid)
+    obj.ptr == C_NULL && error("can_enable_cell_control called on a released object")
     return KwxFFI.wxGrid_CanEnableCellControl(obj.ptr) != 0
 end
 
 function cell_to_rect(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("cell_to_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxGrid_CellToRect(obj.ptr, Cint(row), Cint(col)); owned = true)
 end
 
 function clear_grid!(obj::wxGrid)
+    obj.ptr == C_NULL && error("clear_grid! called on a released object")
     KwxFFI.wxGrid_ClearGrid(obj.ptr)
     nothing
 end
 
 function clear_selection!(obj::wxGrid)
+    obj.ptr == C_NULL && error("clear_selection! called on a released object")
     KwxFFI.wxGrid_ClearSelection(obj.ptr)
     nothing
 end
 
 function create_grid!(obj::wxGrid, rows::Integer, cols::Integer, selmode::Integer)
+    obj.ptr == C_NULL && error("create_grid! called on a released object")
     KwxFFI.wxGrid_CreateGrid(obj.ptr, Cint(rows), Cint(cols), Cint(selmode))
     nothing
 end
 
 function delete_cols(obj::wxGrid, pos::Integer, numCols::Integer, updateLabels::Bool)
+    obj.ptr == C_NULL && error("delete_cols called on a released object")
     return KwxFFI.wxGrid_DeleteCols(obj.ptr, Cint(pos), Cint(numCols), Cint(updateLabels)) != 0
 end
 
 function delete_rows(obj::wxGrid, pos::Integer, numRows::Integer, updateLabels::Bool)
+    obj.ptr == C_NULL && error("delete_rows called on a released object")
     return KwxFFI.wxGrid_DeleteRows(obj.ptr, Cint(pos), Cint(numRows), Cint(updateLabels)) != 0
 end
 
 function disable_cell_edit_control!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_cell_edit_control! called on a released object")
     KwxFFI.wxGrid_DisableCellEditControl(obj.ptr)
     nothing
 end
 
 function disable_drag_col_size!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_drag_col_size! called on a released object")
     KwxFFI.wxGrid_DisableDragColSize(obj.ptr)
     nothing
 end
 
 function disable_drag_grid_size!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_drag_grid_size! called on a released object")
     KwxFFI.wxGrid_DisableDragGridSize(obj.ptr)
     nothing
 end
 
 function disable_drag_row_size!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_drag_row_size! called on a released object")
     KwxFFI.wxGrid_DisableDragRowSize(obj.ptr)
     nothing
 end
 
 function draw_all_grid_lines!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, reg::Union{wxRegion, Nothing})
+    obj.ptr == C_NULL && error("draw_all_grid_lines! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     reg_ptr = isnothing(reg) ? C_NULL : reg.ptr
     KwxFFI.wxGrid_DrawAllGridLines(obj.ptr, dc_ptr, reg_ptr)
@@ -521,18 +634,21 @@ function draw_all_grid_lines!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, reg::Un
 end
 
 function draw_cell!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("draw_cell! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxGrid_DrawCell(obj.ptr, dc_ptr, Cint(row), Cint(col))
     nothing
 end
 
 function draw_cell_border!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("draw_cell_border! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxGrid_DrawCellBorder(obj.ptr, dc_ptr, Cint(row), Cint(col))
     nothing
 end
 
 function draw_cell_highlight!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, attr::Union{wxGridCellAttr, Nothing})
+    obj.ptr == C_NULL && error("draw_cell_highlight! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxGrid_DrawCellHighlight(obj.ptr, dc_ptr, attr_ptr)
@@ -540,36 +656,42 @@ function draw_cell_highlight!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, attr::U
 end
 
 function draw_col_label!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, col::Integer)
+    obj.ptr == C_NULL && error("draw_col_label! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxGrid_DrawColLabel(obj.ptr, dc_ptr, Cint(col))
     nothing
 end
 
 function draw_col_labels!(obj::wxGrid, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("draw_col_labels! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxGrid_DrawColLabels(obj.ptr, dc_ptr)
     nothing
 end
 
 function draw_grid_space!(obj::wxGrid, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("draw_grid_space! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxGrid_DrawGridSpace(obj.ptr, dc_ptr)
     nothing
 end
 
 function draw_row_label!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, row::Integer)
+    obj.ptr == C_NULL && error("draw_row_label! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxGrid_DrawRowLabel(obj.ptr, dc_ptr, Cint(row))
     nothing
 end
 
 function draw_row_labels!(obj::wxGrid, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("draw_row_labels! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxGrid_DrawRowLabels(obj.ptr, dc_ptr)
     nothing
 end
 
 function draw_text_rectangle!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, txt::AbstractString, x::Integer, y::Integer, width::Integer, height::Integer, horizontalAlignment::Integer, verticalAlignment::Integer)
+    obj.ptr == C_NULL && error("draw_text_rectangle! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     txt_ws = wxString(txt)
     try
@@ -581,142 +703,171 @@ function draw_text_rectangle!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, txt::Ab
 end
 
 function enable_cell_edit_control!(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_cell_edit_control! called on a released object")
     KwxFFI.wxGrid_EnableCellEditControl(obj.ptr, Cint(enable))
     nothing
 end
 
 function enable_drag_col_size!(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_drag_col_size! called on a released object")
     KwxFFI.wxGrid_EnableDragColSize(obj.ptr, Cint(enable))
     nothing
 end
 
 function enable_drag_grid_size!(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_drag_grid_size! called on a released object")
     KwxFFI.wxGrid_EnableDragGridSize(obj.ptr, Cint(enable))
     nothing
 end
 
 function enable_drag_row_size!(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_drag_row_size! called on a released object")
     KwxFFI.wxGrid_EnableDragRowSize(obj.ptr, Cint(enable))
     nothing
 end
 
 function enable_editing!(obj::wxGrid, edit::Bool)
+    obj.ptr == C_NULL && error("enable_editing! called on a released object")
     KwxFFI.wxGrid_EnableEditing(obj.ptr, Cint(edit))
     nothing
 end
 
 function enable_grid_lines!(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_grid_lines! called on a released object")
     KwxFFI.wxGrid_EnableGridLines(obj.ptr, Cint(enable))
     nothing
 end
 
 function end_batch!(obj::wxGrid)
+    obj.ptr == C_NULL && error("end_batch! called on a released object")
     KwxFFI.wxGrid_EndBatch(obj.ptr)
     nothing
 end
 
 function get_batch_count(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_batch_count called on a released object")
     return Int(KwxFFI.wxGrid_GetBatchCount(obj.ptr))
 end
 
 function get_cell_alignment!(obj::wxGrid, row::Integer, col::Integer, horiz::Ref{Int32}, vert::Ref{Int32})
+    obj.ptr == C_NULL && error("get_cell_alignment! called on a released object")
     GC.@preserve horiz vert KwxFFI.wxGrid_GetCellAlignment(obj.ptr, Cint(row), Cint(col), Base.unsafe_convert(Ptr{Int32}, horiz), Base.unsafe_convert(Ptr{Int32}, vert))
     nothing
 end
 
 function get_cell_background_colour!(obj::wxGrid, row::Integer, col::Integer, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_cell_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGrid_GetCellBackgroundColour(obj.ptr, Cint(row), Cint(col), colour_ptr)
     nothing
 end
 
 function get_cell_editor(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_cell_editor called on a released object")
     return _wx_wrap(wxGridCellEditor, KwxFFI.wxGrid_GetCellEditor(obj.ptr, Cint(row), Cint(col)))
 end
 
 function get_cell_font!(obj::wxGrid, row::Integer, col::Integer, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_cell_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxGrid_GetCellFont(obj.ptr, Cint(row), Cint(col), font_ptr)
     nothing
 end
 
 function get_cell_highlight_colour!(obj::wxGrid, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_cell_highlight_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGrid_GetCellHighlightColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_cell_renderer(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_cell_renderer called on a released object")
     return _wx_wrap(wxGridCellRenderer, KwxFFI.wxGrid_GetCellRenderer(obj.ptr, Cint(row), Cint(col)))
 end
 
 function get_cell_text_colour!(obj::wxGrid, row::Integer, col::Integer, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_cell_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGrid_GetCellTextColour(obj.ptr, Cint(row), Cint(col), colour_ptr)
     nothing
 end
 
 function get_cell_value(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_cell_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGrid_GetCellValue(obj.ptr, Cint(row), Cint(col)))
 end
 
 function get_col_label_alignment!(obj::wxGrid, horiz::Ref{Int32}, vert::Ref{Int32})
+    obj.ptr == C_NULL && error("get_col_label_alignment! called on a released object")
     GC.@preserve horiz vert KwxFFI.wxGrid_GetColLabelAlignment(obj.ptr, Base.unsafe_convert(Ptr{Int32}, horiz), Base.unsafe_convert(Ptr{Int32}, vert))
     nothing
 end
 
 function get_col_label_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_col_label_size called on a released object")
     return Int(KwxFFI.wxGrid_GetColLabelSize(obj.ptr))
 end
 
 function get_col_label_value(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("get_col_label_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGrid_GetColLabelValue(obj.ptr, Cint(col)))
 end
 
 function get_col_size(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("get_col_size called on a released object")
     return Int(KwxFFI.wxGrid_GetColSize(obj.ptr, Cint(col)))
 end
 
 function get_default_cell_alignment!(obj::wxGrid, horiz::Ref{Int32}, vert::Ref{Int32})
+    obj.ptr == C_NULL && error("get_default_cell_alignment! called on a released object")
     GC.@preserve horiz vert KwxFFI.wxGrid_GetDefaultCellAlignment(obj.ptr, Base.unsafe_convert(Ptr{Int32}, horiz), Base.unsafe_convert(Ptr{Int32}, vert))
     nothing
 end
 
 function get_default_cell_background_colour!(obj::wxGrid, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_default_cell_background_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGrid_GetDefaultCellBackgroundColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_default_cell_font!(obj::wxGrid, ref::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_default_cell_font! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGrid_GetDefaultCellFont(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_default_cell_text_colour!(obj::wxGrid, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_default_cell_text_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGrid_GetDefaultCellTextColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_default_col_label_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_default_col_label_size called on a released object")
     return Int(KwxFFI.wxGrid_GetDefaultColLabelSize(obj.ptr))
 end
 
 function get_default_col_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_default_col_size called on a released object")
     return Int(KwxFFI.wxGrid_GetDefaultColSize(obj.ptr))
 end
 
 function get_default_editor(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_default_editor called on a released object")
     return _wx_wrap(wxGridCellEditor, KwxFFI.wxGrid_GetDefaultEditor(obj.ptr))
 end
 
 function get_default_editor_for_cell(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_default_editor_for_cell called on a released object")
     return _wx_wrap(wxGridCellEditor, KwxFFI.wxGrid_GetDefaultEditorForCell(obj.ptr, Cint(row), Cint(col)))
 end
 
 function get_default_editor_for_type(obj::wxGrid, typeName::AbstractString)
+    obj.ptr == C_NULL && error("get_default_editor_for_type called on a released object")
     typeName_ws = wxString(typeName)
     _result = try
         _wx_wrap(wxGridCellEditor, KwxFFI.wxGrid_GetDefaultEditorForType(obj.ptr, typeName_ws.ptr))
@@ -727,14 +878,17 @@ function get_default_editor_for_type(obj::wxGrid, typeName::AbstractString)
 end
 
 function get_default_renderer(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_default_renderer called on a released object")
     return _wx_wrap(wxGridCellRenderer, KwxFFI.wxGrid_GetDefaultRenderer(obj.ptr))
 end
 
 function get_default_renderer_for_cell(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_default_renderer_for_cell called on a released object")
     return _wx_wrap(wxGridCellRenderer, KwxFFI.wxGrid_GetDefaultRendererForCell(obj.ptr, Cint(row), Cint(col)))
 end
 
 function get_default_renderer_for_type(obj::wxGrid, typeName::AbstractString)
+    obj.ptr == C_NULL && error("get_default_renderer_for_type called on a released object")
     typeName_ws = wxString(typeName)
     _result = try
         _wx_wrap(wxGridCellRenderer, KwxFFI.wxGrid_GetDefaultRendererForType(obj.ptr, typeName_ws.ptr))
@@ -745,192 +899,235 @@ function get_default_renderer_for_type(obj::wxGrid, typeName::AbstractString)
 end
 
 function get_default_row_label_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_default_row_label_size called on a released object")
     return Int(KwxFFI.wxGrid_GetDefaultRowLabelSize(obj.ptr))
 end
 
 function get_default_row_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_default_row_size called on a released object")
     return Int(KwxFFI.wxGrid_GetDefaultRowSize(obj.ptr))
 end
 
 function get_grid_cursor_col(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_grid_cursor_col called on a released object")
     return Int(KwxFFI.wxGrid_GetGridCursorCol(obj.ptr))
 end
 
 function get_grid_cursor_row(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_grid_cursor_row called on a released object")
     return Int(KwxFFI.wxGrid_GetGridCursorRow(obj.ptr))
 end
 
 function get_grid_line_colour!(obj::wxGrid, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_grid_line_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGrid_GetGridLineColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_label_background_colour!(obj::wxGrid, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_label_background_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGrid_GetLabelBackgroundColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_label_font!(obj::wxGrid, ref::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_label_font! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGrid_GetLabelFont(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_label_text_colour!(obj::wxGrid, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_label_text_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGrid_GetLabelTextColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_number_cols(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_number_cols called on a released object")
     return Int(KwxFFI.wxGrid_GetNumberCols(obj.ptr))
 end
 
 function get_number_rows(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_number_rows called on a released object")
     return Int(KwxFFI.wxGrid_GetNumberRows(obj.ptr))
 end
 
 function get_row_label_alignment!(obj::wxGrid, horiz::Ref{Int32}, vert::Ref{Int32})
+    obj.ptr == C_NULL && error("get_row_label_alignment! called on a released object")
     GC.@preserve horiz vert KwxFFI.wxGrid_GetRowLabelAlignment(obj.ptr, Base.unsafe_convert(Ptr{Int32}, horiz), Base.unsafe_convert(Ptr{Int32}, vert))
     nothing
 end
 
 function get_row_label_size(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_row_label_size called on a released object")
     return Int(KwxFFI.wxGrid_GetRowLabelSize(obj.ptr))
 end
 
 function get_row_label_value(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("get_row_label_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGrid_GetRowLabelValue(obj.ptr, Cint(row)))
 end
 
 function get_row_size(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("get_row_size called on a released object")
     return Int(KwxFFI.wxGrid_GetRowSize(obj.ptr, Cint(row)))
 end
 
 function get_selection_background!(obj::wxGrid, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_selection_background! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGrid_GetSelectionBackground(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_selection_foreground!(obj::wxGrid, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_selection_foreground! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGrid_GetSelectionForeground(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_table(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_table called on a released object")
     return _wx_wrap(wxGridTableBase, KwxFFI.wxGrid_GetTable(obj.ptr))
 end
 
 function get_text_box_size!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, count::Integer, lines::Ptr{Cvoid}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_text_box_size! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     GC.@preserve width height KwxFFI.wxGrid_GetTextBoxSize(obj.ptr, dc_ptr, Cint(count), lines, Base.unsafe_convert(Ptr{Cint}, width), Base.unsafe_convert(Ptr{Cint}, height))
     nothing
 end
 
 function grid_lines_enabled(obj::wxGrid)
+    obj.ptr == C_NULL && error("grid_lines_enabled called on a released object")
     return Int(KwxFFI.wxGrid_GridLinesEnabled(obj.ptr))
 end
 
 function hide_cell_edit_control!(obj::wxGrid)
+    obj.ptr == C_NULL && error("hide_cell_edit_control! called on a released object")
     KwxFFI.wxGrid_HideCellEditControl(obj.ptr)
     nothing
 end
 
 function insert_cols(obj::wxGrid, pos::Integer, numCols::Integer, updateLabels::Bool)
+    obj.ptr == C_NULL && error("insert_cols called on a released object")
     return KwxFFI.wxGrid_InsertCols(obj.ptr, Cint(pos), Cint(numCols), Cint(updateLabels)) != 0
 end
 
 function insert_rows(obj::wxGrid, pos::Integer, numRows::Integer, updateLabels::Bool)
+    obj.ptr == C_NULL && error("insert_rows called on a released object")
     return KwxFFI.wxGrid_InsertRows(obj.ptr, Cint(pos), Cint(numRows), Cint(updateLabels)) != 0
 end
 
 function is_cell_edit_control_enabled(obj::wxGrid)
+    obj.ptr == C_NULL && error("is_cell_edit_control_enabled called on a released object")
     return KwxFFI.wxGrid_IsCellEditControlEnabled(obj.ptr) != 0
 end
 
 function is_cell_edit_control_shown(obj::wxGrid)
+    obj.ptr == C_NULL && error("is_cell_edit_control_shown called on a released object")
     return KwxFFI.wxGrid_IsCellEditControlShown(obj.ptr) != 0
 end
 
 function is_current_cell_read_only(obj::wxGrid)
+    obj.ptr == C_NULL && error("is_current_cell_read_only called on a released object")
     return KwxFFI.wxGrid_IsCurrentCellReadOnly(obj.ptr) != 0
 end
 
 function is_editable(obj::wxGrid)
+    obj.ptr == C_NULL && error("is_editable called on a released object")
     return KwxFFI.wxGrid_IsEditable(obj.ptr) != 0
 end
 
 function is_in_selection(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("is_in_selection called on a released object")
     return KwxFFI.wxGrid_IsInSelection(obj.ptr, Cint(row), Cint(col)) != 0
 end
 
 function is_read_only(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("is_read_only called on a released object")
     return KwxFFI.wxGrid_IsReadOnly(obj.ptr, Cint(row), Cint(col)) != 0
 end
 
 function is_selection(obj::wxGrid)
+    obj.ptr == C_NULL && error("is_selection called on a released object")
     return KwxFFI.wxGrid_IsSelection(obj.ptr) != 0
 end
 
 function is_visible(obj::wxGrid, row::Integer, col::Integer, wholeCellVisible::Bool)
+    obj.ptr == C_NULL && error("is_visible called on a released object")
     return KwxFFI.wxGrid_IsVisible(obj.ptr, Cint(row), Cint(col), Cint(wholeCellVisible)) != 0
 end
 
 function make_cell_visible!(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("make_cell_visible! called on a released object")
     KwxFFI.wxGrid_MakeCellVisible(obj.ptr, Cint(row), Cint(col))
     nothing
 end
 
 function move_cursor_down(obj::wxGrid, expandSelection::Bool)
+    obj.ptr == C_NULL && error("move_cursor_down called on a released object")
     return KwxFFI.wxGrid_MoveCursorDown(obj.ptr, Cint(expandSelection)) != 0
 end
 
 function move_cursor_down_block(obj::wxGrid, expandSelection::Bool)
+    obj.ptr == C_NULL && error("move_cursor_down_block called on a released object")
     return KwxFFI.wxGrid_MoveCursorDownBlock(obj.ptr, Cint(expandSelection)) != 0
 end
 
 function move_cursor_left(obj::wxGrid, expandSelection::Bool)
+    obj.ptr == C_NULL && error("move_cursor_left called on a released object")
     return KwxFFI.wxGrid_MoveCursorLeft(obj.ptr, Cint(expandSelection)) != 0
 end
 
 function move_cursor_left_block(obj::wxGrid, expandSelection::Bool)
+    obj.ptr == C_NULL && error("move_cursor_left_block called on a released object")
     return KwxFFI.wxGrid_MoveCursorLeftBlock(obj.ptr, Cint(expandSelection)) != 0
 end
 
 function move_cursor_right(obj::wxGrid, expandSelection::Bool)
+    obj.ptr == C_NULL && error("move_cursor_right called on a released object")
     return KwxFFI.wxGrid_MoveCursorRight(obj.ptr, Cint(expandSelection)) != 0
 end
 
 function move_cursor_right_block(obj::wxGrid, expandSelection::Bool)
+    obj.ptr == C_NULL && error("move_cursor_right_block called on a released object")
     return KwxFFI.wxGrid_MoveCursorRightBlock(obj.ptr, Cint(expandSelection)) != 0
 end
 
 function move_cursor_up(obj::wxGrid, expandSelection::Bool)
+    obj.ptr == C_NULL && error("move_cursor_up called on a released object")
     return KwxFFI.wxGrid_MoveCursorUp(obj.ptr, Cint(expandSelection)) != 0
 end
 
 function move_cursor_up_block(obj::wxGrid, expandSelection::Bool)
+    obj.ptr == C_NULL && error("move_cursor_up_block called on a released object")
     return KwxFFI.wxGrid_MoveCursorUpBlock(obj.ptr, Cint(expandSelection)) != 0
 end
 
 function move_page_down(obj::wxGrid)
+    obj.ptr == C_NULL && error("move_page_down called on a released object")
     return KwxFFI.wxGrid_MovePageDown(obj.ptr) != 0
 end
 
 function move_page_up(obj::wxGrid)
+    obj.ptr == C_NULL && error("move_page_up called on a released object")
     return KwxFFI.wxGrid_MovePageUp(obj.ptr) != 0
 end
 
 function process_table_message(obj::wxGrid, evt::Union{wxEvent, Nothing})
+    obj.ptr == C_NULL && error("process_table_message called on a released object")
     evt_ptr = isnothing(evt) ? C_NULL : evt.ptr
     return KwxFFI.wxGrid_ProcessTableMessage(obj.ptr, evt_ptr) != 0
 end
 
 function register_data_type!(obj::wxGrid, typeName::AbstractString, renderer::Union{wxGridCellRendererBase, Nothing}, editor::Union{wxGridCellEditorBase, Nothing})
+    obj.ptr == C_NULL && error("register_data_type! called on a released object")
     typeName_ws = wxString(typeName)
     renderer_ptr = isnothing(renderer) ? C_NULL : renderer.ptr
     editor_ptr = isnothing(editor) ? C_NULL : editor.ptr
@@ -943,72 +1140,85 @@ function register_data_type!(obj::wxGrid, typeName::AbstractString, renderer::Un
 end
 
 function save_edit_control_value!(obj::wxGrid)
+    obj.ptr == C_NULL && error("save_edit_control_value! called on a released object")
     KwxFFI.wxGrid_SaveEditControlValue(obj.ptr)
     nothing
 end
 
 function select_all!(obj::wxGrid)
+    obj.ptr == C_NULL && error("select_all! called on a released object")
     KwxFFI.wxGrid_SelectAll(obj.ptr)
     nothing
 end
 
 function select_block!(obj::wxGrid, topRow::Integer, leftCol::Integer, bottomRow::Integer, rightCol::Integer, addToSelected::Bool)
+    obj.ptr == C_NULL && error("select_block! called on a released object")
     KwxFFI.wxGrid_SelectBlock(obj.ptr, Cint(topRow), Cint(leftCol), Cint(bottomRow), Cint(rightCol), Cint(addToSelected))
     nothing
 end
 
 function select_col!(obj::wxGrid, col::Integer, addToSelected::Bool)
+    obj.ptr == C_NULL && error("select_col! called on a released object")
     KwxFFI.wxGrid_SelectCol(obj.ptr, Cint(col), Cint(addToSelected))
     nothing
 end
 
 function select_row!(obj::wxGrid, row::Integer, addToSelected::Bool)
+    obj.ptr == C_NULL && error("select_row! called on a released object")
     KwxFFI.wxGrid_SelectRow(obj.ptr, Cint(row), Cint(addToSelected))
     nothing
 end
 
 function set_cell_alignment!(obj::wxGrid, row::Integer, col::Integer, horiz::Integer, vert::Integer)
+    obj.ptr == C_NULL && error("set_cell_alignment! called on a released object")
     KwxFFI.wxGrid_SetCellAlignment(obj.ptr, Cint(row), Cint(col), Cint(horiz), Cint(vert))
     nothing
 end
 
 function set_cell_background_colour!(obj::wxGrid, row::Integer, col::Integer, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_cell_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGrid_SetCellBackgroundColour(obj.ptr, Cint(row), Cint(col), colour_ptr)
     nothing
 end
 
 function set_cell_editor!(obj::wxGrid, row::Integer, col::Integer, editor::Union{wxGridCellEditorBase, Nothing})
+    obj.ptr == C_NULL && error("set_cell_editor! called on a released object")
     editor_ptr = isnothing(editor) ? C_NULL : editor.ptr
     KwxFFI.wxGrid_SetCellEditor(obj.ptr, Cint(row), Cint(col), editor_ptr)
     nothing
 end
 
 function set_cell_font!(obj::wxGrid, row::Integer, col::Integer, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_cell_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxGrid_SetCellFont(obj.ptr, Cint(row), Cint(col), font_ptr)
     nothing
 end
 
 function set_cell_highlight_colour!(obj::wxGrid, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_cell_highlight_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxGrid_SetCellHighlightColour(obj.ptr, col_ptr)
     nothing
 end
 
 function set_cell_renderer!(obj::wxGrid, row::Integer, col::Integer, renderer::Union{wxGridCellRendererBase, Nothing})
+    obj.ptr == C_NULL && error("set_cell_renderer! called on a released object")
     renderer_ptr = isnothing(renderer) ? C_NULL : renderer.ptr
     KwxFFI.wxGrid_SetCellRenderer(obj.ptr, Cint(row), Cint(col), renderer_ptr)
     nothing
 end
 
 function set_cell_text_colour!(obj::wxGrid, row::Integer, col::Integer, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_cell_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGrid_SetCellTextColour(obj.ptr, Cint(row), Cint(col), colour_ptr)
     nothing
 end
 
 function set_cell_value!(obj::wxGrid, row::Integer, col::Integer, str::AbstractString)
+    obj.ptr == C_NULL && error("set_cell_value! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxGrid_SetCellValue(obj.ptr, Cint(row), Cint(col), str_ws.ptr)
@@ -1019,17 +1229,20 @@ function set_cell_value!(obj::wxGrid, row::Integer, col::Integer, str::AbstractS
 end
 
 function set_col_attr!(obj::wxGrid, col::Integer, attr::Union{wxGridCellAttr, Nothing})
+    obj.ptr == C_NULL && error("set_col_attr! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxGrid_SetColAttr(obj.ptr, Cint(col), attr_ptr)
     nothing
 end
 
 function set_col_format_bool!(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("set_col_format_bool! called on a released object")
     KwxFFI.wxGrid_SetColFormatBool(obj.ptr, Cint(col))
     nothing
 end
 
 function set_col_format_custom!(obj::wxGrid, col::Integer, typeName::AbstractString)
+    obj.ptr == C_NULL && error("set_col_format_custom! called on a released object")
     typeName_ws = wxString(typeName)
     try
         KwxFFI.wxGrid_SetColFormatCustom(obj.ptr, Cint(col), typeName_ws.ptr)
@@ -1040,26 +1253,31 @@ function set_col_format_custom!(obj::wxGrid, col::Integer, typeName::AbstractStr
 end
 
 function set_col_format_float!(obj::wxGrid, col::Integer, width::Integer, precision::Integer)
+    obj.ptr == C_NULL && error("set_col_format_float! called on a released object")
     KwxFFI.wxGrid_SetColFormatFloat(obj.ptr, Cint(col), Cint(width), Cint(precision))
     nothing
 end
 
 function set_col_format_number!(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("set_col_format_number! called on a released object")
     KwxFFI.wxGrid_SetColFormatNumber(obj.ptr, Cint(col))
     nothing
 end
 
 function set_col_label_alignment!(obj::wxGrid, horiz::Integer, vert::Integer)
+    obj.ptr == C_NULL && error("set_col_label_alignment! called on a released object")
     KwxFFI.wxGrid_SetColLabelAlignment(obj.ptr, Cint(horiz), Cint(vert))
     nothing
 end
 
 function set_col_label_size!(obj::wxGrid, height::Integer)
+    obj.ptr == C_NULL && error("set_col_label_size! called on a released object")
     KwxFFI.wxGrid_SetColLabelSize(obj.ptr, Cint(height))
     nothing
 end
 
 function set_col_label_value!(obj::wxGrid, col::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_col_label_value! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxGrid_SetColLabelValue(obj.ptr, Cint(col), label_ws.ptr)
@@ -1070,116 +1288,137 @@ function set_col_label_value!(obj::wxGrid, col::Integer, label::AbstractString)
 end
 
 function set_col_minimal_width!(obj::wxGrid, col::Integer, width::Integer)
+    obj.ptr == C_NULL && error("set_col_minimal_width! called on a released object")
     KwxFFI.wxGrid_SetColMinimalWidth(obj.ptr, Cint(col), Cint(width))
     nothing
 end
 
 function set_col_size!(obj::wxGrid, col::Integer, width::Integer)
+    obj.ptr == C_NULL && error("set_col_size! called on a released object")
     KwxFFI.wxGrid_SetColSize(obj.ptr, Cint(col), Cint(width))
     nothing
 end
 
 function set_default_cell_alignment!(obj::wxGrid, horiz::Integer, vert::Integer)
+    obj.ptr == C_NULL && error("set_default_cell_alignment! called on a released object")
     KwxFFI.wxGrid_SetDefaultCellAlignment(obj.ptr, Cint(horiz), Cint(vert))
     nothing
 end
 
 function set_default_cell_background_colour!(obj::wxGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_default_cell_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGrid_SetDefaultCellBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_default_cell_font!(obj::wxGrid, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_default_cell_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxGrid_SetDefaultCellFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_default_cell_text_colour!(obj::wxGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_default_cell_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGrid_SetDefaultCellTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_default_col_size!(obj::wxGrid, width::Integer, resizeExistingCols::Bool)
+    obj.ptr == C_NULL && error("set_default_col_size! called on a released object")
     KwxFFI.wxGrid_SetDefaultColSize(obj.ptr, Cint(width), Cint(resizeExistingCols))
     nothing
 end
 
 function set_default_editor!(obj::wxGrid, editor::Union{wxGridCellEditorBase, Nothing})
+    obj.ptr == C_NULL && error("set_default_editor! called on a released object")
     editor_ptr = isnothing(editor) ? C_NULL : editor.ptr
     KwxFFI.wxGrid_SetDefaultEditor(obj.ptr, editor_ptr)
     nothing
 end
 
 function set_default_renderer!(obj::wxGrid, renderer::Union{wxGridCellRendererBase, Nothing})
+    obj.ptr == C_NULL && error("set_default_renderer! called on a released object")
     renderer_ptr = isnothing(renderer) ? C_NULL : renderer.ptr
     KwxFFI.wxGrid_SetDefaultRenderer(obj.ptr, renderer_ptr)
     nothing
 end
 
 function set_default_row_size!(obj::wxGrid, height::Integer, resizeExistingRows::Bool)
+    obj.ptr == C_NULL && error("set_default_row_size! called on a released object")
     KwxFFI.wxGrid_SetDefaultRowSize(obj.ptr, Cint(height), Cint(resizeExistingRows))
     nothing
 end
 
 function set_grid_cursor!(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("set_grid_cursor! called on a released object")
     KwxFFI.wxGrid_SetGridCursor(obj.ptr, Cint(row), Cint(col))
     nothing
 end
 
 function set_grid_line_colour!(obj::wxGrid, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_grid_line_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxGrid_SetGridLineColour(obj.ptr, col_ptr)
     nothing
 end
 
 function set_label_background_colour!(obj::wxGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_label_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGrid_SetLabelBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_label_font!(obj::wxGrid, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_label_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxGrid_SetLabelFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_label_text_colour!(obj::wxGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_label_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGrid_SetLabelTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_margins!(obj::wxGrid, extraWidth::Integer, extraHeight::Integer)
+    obj.ptr == C_NULL && error("set_margins! called on a released object")
     KwxFFI.wxGrid_SetMargins(obj.ptr, Cint(extraWidth), Cint(extraHeight))
     nothing
 end
 
 function set_read_only!(obj::wxGrid, row::Integer, col::Integer, isReadOnly::Bool)
+    obj.ptr == C_NULL && error("set_read_only! called on a released object")
     KwxFFI.wxGrid_SetReadOnly(obj.ptr, Cint(row), Cint(col), Cint(isReadOnly))
     nothing
 end
 
 function set_row_attr!(obj::wxGrid, row::Integer, attr::Union{wxGridCellAttr, Nothing})
+    obj.ptr == C_NULL && error("set_row_attr! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxGrid_SetRowAttr(obj.ptr, Cint(row), attr_ptr)
     nothing
 end
 
 function set_row_label_alignment!(obj::wxGrid, horiz::Integer, vert::Integer)
+    obj.ptr == C_NULL && error("set_row_label_alignment! called on a released object")
     KwxFFI.wxGrid_SetRowLabelAlignment(obj.ptr, Cint(horiz), Cint(vert))
     nothing
 end
 
 function set_row_label_size!(obj::wxGrid, width::Integer)
+    obj.ptr == C_NULL && error("set_row_label_size! called on a released object")
     KwxFFI.wxGrid_SetRowLabelSize(obj.ptr, Cint(width))
     nothing
 end
 
 function set_row_label_value!(obj::wxGrid, row::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_row_label_value! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxGrid_SetRowLabelValue(obj.ptr, Cint(row), label_ws.ptr)
@@ -1190,43 +1429,51 @@ function set_row_label_value!(obj::wxGrid, row::Integer, label::AbstractString)
 end
 
 function set_row_minimal_height!(obj::wxGrid, row::Integer, width::Integer)
+    obj.ptr == C_NULL && error("set_row_minimal_height! called on a released object")
     KwxFFI.wxGrid_SetRowMinimalHeight(obj.ptr, Cint(row), Cint(width))
     nothing
 end
 
 function set_row_size!(obj::wxGrid, row::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_row_size! called on a released object")
     KwxFFI.wxGrid_SetRowSize(obj.ptr, Cint(row), Cint(height))
     nothing
 end
 
 function set_selection_background!(obj::wxGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_selection_background! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGrid_SetSelectionBackground(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_selection_foreground!(obj::wxGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_selection_foreground! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGrid_SetSelectionForeground(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_selection_mode!(obj::wxGrid, selmode::Integer)
+    obj.ptr == C_NULL && error("set_selection_mode! called on a released object")
     KwxFFI.wxGrid_SetSelectionMode(obj.ptr, Cint(selmode))
     nothing
 end
 
 function set_table(obj::wxGrid, table::Union{wxGridTableBaseBase, Nothing}, takeOwnership::Bool, selmode::Integer)
+    obj.ptr == C_NULL && error("set_table called on a released object")
     table_ptr = isnothing(table) ? C_NULL : table.ptr
     return KwxFFI.wxGrid_SetTable(obj.ptr, table_ptr, Cint(takeOwnership), Cint(selmode)) != 0
 end
 
 function show_cell_edit_control!(obj::wxGrid)
+    obj.ptr == C_NULL && error("show_cell_edit_control! called on a released object")
     KwxFFI.wxGrid_ShowCellEditControl(obj.ptr)
     nothing
 end
 
 function string_to_lines(obj::wxGrid, value::AbstractString, lines::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("string_to_lines called on a released object")
     value_ws = wxString(value)
     _result = try
         Int(KwxFFI.wxGrid_StringToLines(obj.ptr, value_ws.ptr, lines))
@@ -1237,306 +1484,370 @@ function string_to_lines(obj::wxGrid, value::AbstractString, lines::Ptr{Cvoid})
 end
 
 function x_to_col(obj::wxGrid, x::Integer, clipToMinMax::Bool)
+    obj.ptr == C_NULL && error("x_to_col called on a released object")
     return Int(KwxFFI.wxGrid_XToCol(obj.ptr, Cint(x), Cint(clipToMinMax)))
 end
 
 function x_to_edge_of_col(obj::wxGrid, x::Integer)
+    obj.ptr == C_NULL && error("x_to_edge_of_col called on a released object")
     return Int(KwxFFI.wxGrid_XToEdgeOfCol(obj.ptr, Cint(x)))
 end
 
 function xy_to_cell!(obj::wxGrid, x::Integer, y::Integer, row::Ref{Int32}, col::Ref{Int32})
+    obj.ptr == C_NULL && error("xy_to_cell! called on a released object")
     GC.@preserve row col KwxFFI.wxGrid_XYToCell(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Int32}, row), Base.unsafe_convert(Ptr{Int32}, col))
     nothing
 end
 
 function y_to_edge_of_row(obj::wxGrid, y::Integer)
+    obj.ptr == C_NULL && error("y_to_edge_of_row called on a released object")
     return Int(KwxFFI.wxGrid_YToEdgeOfRow(obj.ptr, Cint(y)))
 end
 
 function y_to_row(obj::wxGrid, y::Integer, clipToMinMax::Bool)
+    obj.ptr == C_NULL && error("y_to_row called on a released object")
     return Int(KwxFFI.wxGrid_YToRow(obj.ptr, Cint(y), Cint(clipToMinMax)))
 end
 
 function get_selected_cells!(obj::wxGrid, array::Union{wxGridCellCoordsArray, Nothing})
+    obj.ptr == C_NULL && error("get_selected_cells! called on a released object")
     array_ptr = isnothing(array) ? C_NULL : array.ptr
     KwxFFI.wxGrid_GetSelectedCells(obj.ptr, array_ptr)
     nothing
 end
 
 function get_selection_block_top_left!(obj::wxGrid, array::Union{wxGridCellCoordsArray, Nothing})
+    obj.ptr == C_NULL && error("get_selection_block_top_left! called on a released object")
     array_ptr = isnothing(array) ? C_NULL : array.ptr
     KwxFFI.wxGrid_GetSelectionBlockTopLeft(obj.ptr, array_ptr)
     nothing
 end
 
 function get_selection_block_bottom_right!(obj::wxGrid, array::Union{wxGridCellCoordsArray, Nothing})
+    obj.ptr == C_NULL && error("get_selection_block_bottom_right! called on a released object")
     array_ptr = isnothing(array) ? C_NULL : array.ptr
     KwxFFI.wxGrid_GetSelectionBlockBottomRight(obj.ptr, array_ptr)
     nothing
 end
 
 function get_selected_blocks!(obj::wxGrid, array::Union{wxGridBlockCoordsArray, Nothing})
+    obj.ptr == C_NULL && error("get_selected_blocks! called on a released object")
     array_ptr = isnothing(array) ? C_NULL : array.ptr
     KwxFFI.wxGrid_GetSelectedBlocks(obj.ptr, array_ptr)
     nothing
 end
 
 function get_selected_rows(obj::wxGrid, array::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_selected_rows called on a released object")
     return Int(KwxFFI.wxGrid_GetSelectedRows(obj.ptr, array))
 end
 
 function get_selected_cols(obj::wxGrid, array::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_selected_cols called on a released object")
     return Int(KwxFFI.wxGrid_GetSelectedCols(obj.ptr, array))
 end
 
 function get_cell_size!(obj::wxGrid, row::Integer, col::Integer, srow::Ref{Int32}, scol::Ref{Int32})
+    obj.ptr == C_NULL && error("get_cell_size! called on a released object")
     GC.@preserve srow scol KwxFFI.wxGrid_GetCellSize(obj.ptr, Cint(row), Cint(col), Base.unsafe_convert(Ptr{Int32}, srow), Base.unsafe_convert(Ptr{Int32}, scol))
     nothing
 end
 
 function set_cell_size!(obj::wxGrid, row::Integer, col::Integer, srow::Integer, scol::Integer)
+    obj.ptr == C_NULL && error("set_cell_size! called on a released object")
     KwxFFI.wxGrid_SetCellSize(obj.ptr, Cint(row), Cint(col), Cint(srow), Cint(scol))
     nothing
 end
 
 function freeze_to(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("freeze_to called on a released object")
     return KwxFFI.wxGrid_FreezeTo(obj.ptr, Cint(row), Cint(col)) != 0
 end
 
 function is_frozen(obj::wxGrid)
+    obj.ptr == C_NULL && error("is_frozen called on a released object")
     return KwxFFI.wxGrid_IsFrozen(obj.ptr) != 0
 end
 
 function set_grid_frozen_border_colour!(obj::wxGrid, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_grid_frozen_border_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxGrid_SetGridFrozenBorderColour(obj.ptr, col_ptr)
     nothing
 end
 
 function use_native_col_header(obj::wxGrid, native::Bool)
+    obj.ptr == C_NULL && error("use_native_col_header called on a released object")
     return KwxFFI.wxGrid_UseNativeColHeader(obj.ptr, Cint(native)) != 0
 end
 
 function set_use_native_col_labels!(obj::wxGrid, native::Bool)
+    obj.ptr == C_NULL && error("set_use_native_col_labels! called on a released object")
     KwxFFI.wxGrid_SetUseNativeColLabels(obj.ptr, Cint(native))
     nothing
 end
 
 function enable_hiding_columns(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_hiding_columns called on a released object")
     return KwxFFI.wxGrid_EnableHidingColumns(obj.ptr, Cint(enable)) != 0
 end
 
 function can_hide_columns(obj::wxGrid)
+    obj.ptr == C_NULL && error("can_hide_columns called on a released object")
     return KwxFFI.wxGrid_CanHideColumns(obj.ptr) != 0
 end
 
 function enable_drag_row_move(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_drag_row_move called on a released object")
     return KwxFFI.wxGrid_EnableDragRowMove(obj.ptr, Cint(enable)) != 0
 end
 
 function enable_drag_col_move(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_drag_col_move called on a released object")
     return KwxFFI.wxGrid_EnableDragColMove(obj.ptr, Cint(enable)) != 0
 end
 
 function enable_drag_cell!(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_drag_cell! called on a released object")
     KwxFFI.wxGrid_EnableDragCell(obj.ptr, Cint(enable))
     nothing
 end
 
 function enable_drag_row_label_size!(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_drag_row_label_size! called on a released object")
     KwxFFI.wxGrid_EnableDragRowLabelSize(obj.ptr, Cint(enable))
     nothing
 end
 
 function enable_drag_col_label_size!(obj::wxGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_drag_col_label_size! called on a released object")
     KwxFFI.wxGrid_EnableDragColLabelSize(obj.ptr, Cint(enable))
     nothing
 end
 
 function set_tab_behaviour!(obj::wxGrid, behaviour::Integer)
+    obj.ptr == C_NULL && error("set_tab_behaviour! called on a released object")
     KwxFFI.wxGrid_SetTabBehaviour(obj.ptr, Cint(behaviour))
     nothing
 end
 
 function set_cell_overflow!(obj::wxGrid, row::Integer, col::Integer, allow::Bool)
+    obj.ptr == C_NULL && error("set_cell_overflow! called on a released object")
     KwxFFI.wxGrid_SetCellOverflow(obj.ptr, Cint(row), Cint(col), Cint(allow))
     nothing
 end
 
 function set_default_cell_overflow!(obj::wxGrid, allow::Bool)
+    obj.ptr == C_NULL && error("set_default_cell_overflow! called on a released object")
     KwxFFI.wxGrid_SetDefaultCellOverflow(obj.ptr, Cint(allow))
     nothing
 end
 
 function set_cell_fit_mode!(obj::wxGrid, row::Integer, col::Integer, fitMode::Union{wxGridFitMode, Nothing})
+    obj.ptr == C_NULL && error("set_cell_fit_mode! called on a released object")
     fitMode_ptr = isnothing(fitMode) ? C_NULL : fitMode.ptr
     KwxFFI.wxGrid_SetCellFitMode(obj.ptr, Cint(row), Cint(col), fitMode_ptr)
     nothing
 end
 
 function set_default_cell_fit_mode!(obj::wxGrid, fitMode::Union{wxGridFitMode, Nothing})
+    obj.ptr == C_NULL && error("set_default_cell_fit_mode! called on a released object")
     fitMode_ptr = isnothing(fitMode) ? C_NULL : fitMode.ptr
     KwxFFI.wxGrid_SetDefaultCellFitMode(obj.ptr, fitMode_ptr)
     nothing
 end
 
 function get_corner_label_alignment!(obj::wxGrid, horiz::Ref{Int32}, vert::Ref{Int32})
+    obj.ptr == C_NULL && error("get_corner_label_alignment! called on a released object")
     GC.@preserve horiz vert KwxFFI.wxGrid_GetCornerLabelAlignment(obj.ptr, Base.unsafe_convert(Ptr{Int32}, horiz), Base.unsafe_convert(Ptr{Int32}, vert))
     nothing
 end
 
 function set_corner_label_alignment!(obj::wxGrid, horiz::Integer, vert::Integer)
+    obj.ptr == C_NULL && error("set_corner_label_alignment! called on a released object")
     KwxFFI.wxGrid_SetCornerLabelAlignment(obj.ptr, Cint(horiz), Cint(vert))
     nothing
 end
 
 function get_corner_label_text_orientation(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_corner_label_text_orientation called on a released object")
     return Int(KwxFFI.wxGrid_GetCornerLabelTextOrientation(obj.ptr))
 end
 
 function set_corner_label_text_orientation!(obj::wxGrid, textOrientation::Integer)
+    obj.ptr == C_NULL && error("set_corner_label_text_orientation! called on a released object")
     KwxFFI.wxGrid_SetCornerLabelTextOrientation(obj.ptr, Cint(textOrientation))
     nothing
 end
 
 function get_cell_highlight_pen_width(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_cell_highlight_pen_width called on a released object")
     return Int(KwxFFI.wxGrid_GetCellHighlightPenWidth(obj.ptr))
 end
 
 function set_cell_highlight_pen_width!(obj::wxGrid, width::Integer)
+    obj.ptr == C_NULL && error("set_cell_highlight_pen_width! called on a released object")
     KwxFFI.wxGrid_SetCellHighlightPenWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function get_cell_highlight_ro_pen_width(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_cell_highlight_ro_pen_width called on a released object")
     return Int(KwxFFI.wxGrid_GetCellHighlightROPenWidth(obj.ptr))
 end
 
 function set_cell_highlight_ro_pen_width!(obj::wxGrid, width::Integer)
+    obj.ptr == C_NULL && error("set_cell_highlight_ro_pen_width! called on a released object")
     KwxFFI.wxGrid_SetCellHighlightROPenWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function deselect_cell!(obj::wxGrid, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("deselect_cell! called on a released object")
     KwxFFI.wxGrid_DeselectCell(obj.ptr, Cint(row), Cint(col))
     nothing
 end
 
 function deselect_col!(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("deselect_col! called on a released object")
     KwxFFI.wxGrid_DeselectCol(obj.ptr, Cint(col))
     nothing
 end
 
 function deselect_row!(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("deselect_row! called on a released object")
     KwxFFI.wxGrid_DeselectRow(obj.ptr, Cint(row))
     nothing
 end
 
 function disable_overlay_selection!(obj::wxGrid)
+    obj.ptr == C_NULL && error("disable_overlay_selection! called on a released object")
     KwxFFI.wxGrid_DisableOverlaySelection(obj.ptr)
     nothing
 end
 
 function force_refresh!(obj::wxGrid)
+    obj.ptr == C_NULL && error("force_refresh! called on a released object")
     KwxFFI.wxGrid_ForceRefresh(obj.ptr)
     nothing
 end
 
 function auto_size_row_label_size!(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("auto_size_row_label_size! called on a released object")
     KwxFFI.wxGrid_AutoSizeRowLabelSize(obj.ptr, Cint(row))
     nothing
 end
 
 function auto_size_col_label_size!(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("auto_size_col_label_size! called on a released object")
     KwxFFI.wxGrid_AutoSizeColLabelSize(obj.ptr, Cint(col))
     nothing
 end
 
 function disable_row_resize!(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("disable_row_resize! called on a released object")
     KwxFFI.wxGrid_DisableRowResize(obj.ptr, Cint(row))
     nothing
 end
 
 function hide_col!(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("hide_col! called on a released object")
     KwxFFI.wxGrid_HideCol(obj.ptr, Cint(col))
     nothing
 end
 
 function show_col!(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("show_col! called on a released object")
     KwxFFI.wxGrid_ShowCol(obj.ptr, Cint(col))
     nothing
 end
 
 function hide_row!(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("hide_row! called on a released object")
     KwxFFI.wxGrid_HideRow(obj.ptr, Cint(row))
     nothing
 end
 
 function show_row!(obj::wxGrid, row::Integer)
+    obj.ptr == C_NULL && error("show_row! called on a released object")
     KwxFFI.wxGrid_ShowRow(obj.ptr, Cint(row))
     nothing
 end
 
 function set_attr!(obj::wxGrid, row::Integer, col::Integer, attr::Union{wxGridCellAttr, Nothing})
+    obj.ptr == C_NULL && error("set_attr! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxGrid_SetAttr(obj.ptr, Cint(row), Cint(col), attr_ptr)
     nothing
 end
 
 function assign_table!(obj::wxGrid, table::Union{wxGridTableBaseBase, Nothing}, selmode::Integer)
+    obj.ptr == C_NULL && error("assign_table! called on a released object")
     table_ptr = isnothing(table) ? C_NULL : table.ptr
     KwxFFI.wxGrid_AssignTable(obj.ptr, table_ptr, Cint(selmode))
     nothing
 end
 
 function get_row_pos(obj::wxGrid, idx::Integer)
+    obj.ptr == C_NULL && error("get_row_pos called on a released object")
     return Int(KwxFFI.wxGrid_GetRowPos(obj.ptr, Cint(idx)))
 end
 
 function get_col_pos(obj::wxGrid, idx::Integer)
+    obj.ptr == C_NULL && error("get_col_pos called on a released object")
     return Int(KwxFFI.wxGrid_GetColPos(obj.ptr, Cint(idx)))
 end
 
 function get_row_at(obj::wxGrid, pos::Integer)
+    obj.ptr == C_NULL && error("get_row_at called on a released object")
     return Int(KwxFFI.wxGrid_GetRowAt(obj.ptr, Cint(pos)))
 end
 
 function get_col_at(obj::wxGrid, pos::Integer)
+    obj.ptr == C_NULL && error("get_col_at called on a released object")
     return Int(KwxFFI.wxGrid_GetColAt(obj.ptr, Cint(pos)))
 end
 
 function set_col_pos!(obj::wxGrid, idx::Integer, pos::Integer)
+    obj.ptr == C_NULL && error("set_col_pos! called on a released object")
     KwxFFI.wxGrid_SetColPos(obj.ptr, Cint(idx), Cint(pos))
     nothing
 end
 
 function reset_col_pos!(obj::wxGrid)
+    obj.ptr == C_NULL && error("reset_col_pos! called on a released object")
     KwxFFI.wxGrid_ResetColPos(obj.ptr)
     nothing
 end
 
 function get_selection_mode(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_selection_mode called on a released object")
     return Int(KwxFFI.wxGrid_GetSelectionMode(obj.ptr))
 end
 
 function get_sorting_column(obj::wxGrid)
+    obj.ptr == C_NULL && error("get_sorting_column called on a released object")
     return Int(KwxFFI.wxGrid_GetSortingColumn(obj.ptr))
 end
 
 function is_sorting_by(obj::wxGrid, col::Integer)
+    obj.ptr == C_NULL && error("is_sorting_by called on a released object")
     return KwxFFI.wxGrid_IsSortingBy(obj.ptr, Cint(col)) != 0
 end
 
 function is_sort_order_ascending(obj::wxGrid)
+    obj.ptr == C_NULL && error("is_sort_order_ascending called on a released object")
     return KwxFFI.wxGrid_IsSortOrderAscending(obj.ptr) != 0
 end
 
 function set_sorting_column!(obj::wxGrid, col::Integer, ascending::Bool)
+    obj.ptr == C_NULL && error("set_sorting_column! called on a released object")
     KwxFFI.wxGrid_SetSortingColumn(obj.ptr, Cint(col), Cint(ascending))
     nothing
 end
 
 function render!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, x::Integer, y::Integer, width::Integer, height::Integer, topLeftRow::Integer, topLeftCol::Integer, bottomRightRow::Integer, bottomRightCol::Integer, style::Integer)
+    obj.ptr == C_NULL && error("render! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxGrid_Render(obj.ptr, dc_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(topLeftRow), Cint(topLeftCol), Cint(bottomRightRow), Cint(bottomRightCol), Cint(style))
     nothing

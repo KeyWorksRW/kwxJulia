@@ -3,7 +3,7 @@
 function wxDir()
     ptr = KwxFFI.wxDir_Create()
     ptr == C_NULL && error("Failed to create wxDir")
-    obj = wxDir(ptr)
+    obj = _wx_attach_finalizer(wxDir(ptr), true)
     return obj
 end
 
@@ -15,17 +15,23 @@ function wxDir(directory::AbstractString)
         Base.delete!(directory_ws)
     end
     ptr == C_NULL && error("Failed to create wxDir")
-    obj = wxDir(ptr)
+    obj = _wx_attach_finalizer(wxDir(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDir)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDir_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :open)
 function Base.open(obj::wxDir, directory::AbstractString)
+    obj.ptr == C_NULL && error("Base.open called on a released object")
     directory_ws = wxString(directory)
     _result = try
         KwxFFI.wxDir_Open(obj.ptr, directory_ws.ptr) != 0
@@ -35,24 +41,31 @@ function Base.open(obj::wxDir, directory::AbstractString)
     return _result
 end
 
+end
+
 function close!(obj::wxDir)
+    obj.ptr == C_NULL && error("close! called on a released object")
     KwxFFI.wxDir_Close(obj.ptr)
     nothing
 end
 
 function is_opened(obj::wxDir)
+    obj.ptr == C_NULL && error("is_opened called on a released object")
     return KwxFFI.wxDir_IsOpened(obj.ptr) != 0
 end
 
 function get_name(obj::wxDir)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDir_GetName(obj.ptr))
 end
 
 function get_name_with_sep(obj::wxDir)
+    obj.ptr == C_NULL && error("get_name_with_sep called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDir_GetNameWithSep(obj.ptr))
 end
 
 function get_first(obj::wxDir, filename::AbstractString, spec::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("get_first called on a released object")
     filename_ws = wxString(filename)
     spec_ws = wxString(spec)
     _result = try
@@ -65,6 +78,7 @@ function get_first(obj::wxDir, filename::AbstractString, spec::AbstractString, f
 end
 
 function get_next(obj::wxDir, filename::AbstractString)
+    obj.ptr == C_NULL && error("get_next called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxDir_GetNext(obj.ptr, filename_ws.ptr) != 0
@@ -75,6 +89,7 @@ function get_next(obj::wxDir, filename::AbstractString)
 end
 
 function has_files(obj::wxDir, spec::AbstractString)
+    obj.ptr == C_NULL && error("has_files called on a released object")
     spec_ws = wxString(spec)
     _result = try
         KwxFFI.wxDir_HasFiles(obj.ptr, spec_ws.ptr) != 0
@@ -85,6 +100,7 @@ function has_files(obj::wxDir, spec::AbstractString)
 end
 
 function has_sub_dirs(obj::wxDir, spec::AbstractString)
+    obj.ptr == C_NULL && error("has_sub_dirs called on a released object")
     spec_ws = wxString(spec)
     _result = try
         KwxFFI.wxDir_HasSubDirs(obj.ptr, spec_ws.ptr) != 0
@@ -95,6 +111,7 @@ function has_sub_dirs(obj::wxDir, spec::AbstractString)
 end
 
 function traverse(obj::wxDir, sink::Union{wxDirTraverser, Nothing}, spec::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("traverse called on a released object")
     sink_ptr = isnothing(sink) ? C_NULL : sink.ptr
     spec_ws = wxString(spec)
     _result = try

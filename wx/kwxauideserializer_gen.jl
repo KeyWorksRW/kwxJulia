@@ -4,47 +4,58 @@ function kwxAuiDeserializer(manager::Union{wxAuiManager, Nothing}, pObject::Ptr{
     manager_ptr = isnothing(manager) ? C_NULL : manager.ptr
     ptr = KwxFFI.kwxAuiDeserializer_Create(manager_ptr, pObject)
     ptr == C_NULL && error("Failed to create kwxAuiDeserializer")
-    obj = kwxAuiDeserializer(ptr)
+    obj = _wx_attach_finalizer(kwxAuiDeserializer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxAuiDeserializer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxAuiDeserializer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_before_load!(obj::kwxAuiDeserializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_before_load! called on a released object")
     KwxFFI.kwxAuiDeserializer_SetOnBeforeLoad(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_load_panes!(obj::kwxAuiDeserializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_load_panes! called on a released object")
     KwxFFI.kwxAuiDeserializer_SetOnLoadPanes(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_load_notebook_tabs!(obj::kwxAuiDeserializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_load_notebook_tabs! called on a released object")
     KwxFFI.kwxAuiDeserializer_SetOnLoadNotebookTabs(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_create_pane_window!(obj::kwxAuiDeserializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_create_pane_window! called on a released object")
     KwxFFI.kwxAuiDeserializer_SetOnCreatePaneWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_handle_orphaned_page!(obj::kwxAuiDeserializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_handle_orphaned_page! called on a released object")
     KwxFFI.kwxAuiDeserializer_SetOnHandleOrphanedPage(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_after_load!(obj::kwxAuiDeserializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_after_load! called on a released object")
     KwxFFI.kwxAuiDeserializer_SetOnAfterLoad(obj.ptr, pFunction)
     nothing
 end
 
 function set_error!(obj::kwxAuiDeserializer, message::AbstractString)
+    obj.ptr == C_NULL && error("set_error! called on a released object")
     message_ws = wxString(message)
     try
         KwxFFI.kwxAuiDeserializer_SetError(obj.ptr, message_ws.ptr)
@@ -55,24 +66,29 @@ function set_error!(obj::kwxAuiDeserializer, message::AbstractString)
 end
 
 function get_error(obj::kwxAuiDeserializer)
+    obj.ptr == C_NULL && error("get_error called on a released object")
     return _wx_take_wxstring(KwxFFI.kwxAuiDeserializer_GetError(obj.ptr))
 end
 
 function has_error(obj::kwxAuiDeserializer)
+    obj.ptr == C_NULL && error("has_error called on a released object")
     return KwxFFI.kwxAuiDeserializer_HasError(obj.ptr) != 0
 end
 
 function clear_error!(obj::kwxAuiDeserializer)
+    obj.ptr == C_NULL && error("clear_error! called on a released object")
     KwxFFI.kwxAuiDeserializer_ClearError(obj.ptr)
     nothing
 end
 
 function before_load!(obj::kwxAuiDeserializer)
+    obj.ptr == C_NULL && error("before_load! called on a released object")
     KwxFFI.kwxAuiDeserializer_BeforeLoad(obj.ptr)
     nothing
 end
 
 function after_load!(obj::kwxAuiDeserializer)
+    obj.ptr == C_NULL && error("after_load! called on a released object")
     KwxFFI.kwxAuiDeserializer_AfterLoad(obj.ptr)
     nothing
 end

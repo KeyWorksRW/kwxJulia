@@ -3,17 +3,22 @@
 function kwxEvtHandler_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxEvtHandler_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxEvtHandler")
-    obj = kwxEvtHandler(ptr)
+    obj = _wx_attach_finalizer(kwxEvtHandler(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxEvtHandler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxEvtHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_process_event!(obj::kwxEvtHandler, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_process_event! called on a released object")
     KwxFFI.kwxEvtHandler_SetOnProcessEvent(obj.ptr, pFunction)
     nothing
 end

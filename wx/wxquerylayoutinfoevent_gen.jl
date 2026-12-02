@@ -3,51 +3,61 @@
 function wxQueryLayoutInfoEvent(id::Integer)
     ptr = KwxFFI.wxQueryLayoutInfoEvent_Create(Cint(id))
     ptr == C_NULL && error("Failed to create wxQueryLayoutInfoEvent")
-    obj = wxQueryLayoutInfoEvent(ptr)
+    obj = _wx_attach_finalizer(wxQueryLayoutInfoEvent(ptr), true)
     return obj
 end
 
 function get_alignment(obj::wxQueryLayoutInfoEvent)
+    obj.ptr == C_NULL && error("get_alignment called on a released object")
     return Int(KwxFFI.wxQueryLayoutInfoEvent_GetAlignment(obj.ptr))
 end
 
 function get_flags(obj::wxQueryLayoutInfoEvent)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxQueryLayoutInfoEvent_GetFlags(obj.ptr))
 end
 
 function get_orientation(obj::wxQueryLayoutInfoEvent)
+    obj.ptr == C_NULL && error("get_orientation called on a released object")
     return Int(KwxFFI.wxQueryLayoutInfoEvent_GetOrientation(obj.ptr))
 end
 
 function get_requested_length(obj::wxQueryLayoutInfoEvent)
+    obj.ptr == C_NULL && error("get_requested_length called on a released object")
     return Int(KwxFFI.wxQueryLayoutInfoEvent_GetRequestedLength(obj.ptr))
 end
 
 function get_size(obj::wxQueryLayoutInfoEvent)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxQueryLayoutInfoEvent_GetSize(obj.ptr); owned = true)
 end
 
 function set_alignment!(obj::wxQueryLayoutInfoEvent, align::Integer)
+    obj.ptr == C_NULL && error("set_alignment! called on a released object")
     KwxFFI.wxQueryLayoutInfoEvent_SetAlignment(obj.ptr, Cint(align))
     nothing
 end
 
 function set_flags!(obj::wxQueryLayoutInfoEvent, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxQueryLayoutInfoEvent_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_orientation!(obj::wxQueryLayoutInfoEvent, orient::Integer)
+    obj.ptr == C_NULL && error("set_orientation! called on a released object")
     KwxFFI.wxQueryLayoutInfoEvent_SetOrientation(obj.ptr, Cint(orient))
     nothing
 end
 
 function set_requested_length!(obj::wxQueryLayoutInfoEvent, length::Integer)
+    obj.ptr == C_NULL && error("set_requested_length! called on a released object")
     KwxFFI.wxQueryLayoutInfoEvent_SetRequestedLength(obj.ptr, Cint(length))
     nothing
 end
 
 function set_size!(obj::wxQueryLayoutInfoEvent, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_size! called on a released object")
     KwxFFI.wxQueryLayoutInfoEvent_SetSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end

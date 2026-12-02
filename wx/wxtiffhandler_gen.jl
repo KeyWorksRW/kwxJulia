@@ -3,7 +3,7 @@
 function wxTIFFHandler()
     ptr = KwxFFI.wxTIFFHandler_Create()
     ptr == C_NULL && error("Failed to create wxTIFFHandler")
-    obj = wxTIFFHandler(ptr)
+    obj = _wx_attach_finalizer(wxTIFFHandler(ptr), true)
     return obj
 end
 

@@ -3,7 +3,7 @@
 function wxGenericAnimationCtrl()
     ptr = KwxFFI.wxGenericAnimationCtrl_CreateCompatibleAnimation()
     ptr == C_NULL && error("Failed to create wxGenericAnimationCtrl")
-    obj = wxGenericAnimationCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericAnimationCtrl(ptr, Any[], Any[]), false)
     return obj
 end
 
@@ -17,17 +17,19 @@ function wxGenericAnimationCtrl(parent::Union{wxWindow, Nothing}, id::Integer, a
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxGenericAnimationCtrl")
-    obj = wxGenericAnimationCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericAnimationCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function init!(obj::wxGenericAnimationCtrl)
+    obj.ptr == C_NULL && error("init! called on a released object")
     KwxFFI.wxGenericAnimationCtrl_Init(obj.ptr)
     nothing
 end
 
 function create(obj::wxGenericAnimationCtrl, parent::Union{wxWindow, Nothing}, id::Integer, anim::Union{wxAnimation, Nothing}, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer, name::AbstractString)
+    obj.ptr == C_NULL && error("create called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     anim_ptr = isnothing(anim) ? C_NULL : anim.ptr
     name_ws = wxString(name)
@@ -40,6 +42,7 @@ function create(obj::wxGenericAnimationCtrl, parent::Union{wxWindow, Nothing}, i
 end
 
 function load_file(obj::wxGenericAnimationCtrl, filename::AbstractString, type_::Integer)
+    obj.ptr == C_NULL && error("load_file called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxGenericAnimationCtrl_LoadFile(obj.ptr, filename_ws.ptr, Cint(type_)) != 0
@@ -50,78 +53,93 @@ function load_file(obj::wxGenericAnimationCtrl, filename::AbstractString, type_:
 end
 
 function load(obj::wxGenericAnimationCtrl, stream::Union{wxInputStreamBase, Nothing}, type_::Integer)
+    obj.ptr == C_NULL && error("load called on a released object")
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     return KwxFFI.wxGenericAnimationCtrl_Load(obj.ptr, stream_ptr, Cint(type_)) != 0
 end
 
 function stop!(obj::wxGenericAnimationCtrl)
+    obj.ptr == C_NULL && error("stop! called on a released object")
     KwxFFI.wxGenericAnimationCtrl_Stop(obj.ptr)
     nothing
 end
 
 function play(obj::wxGenericAnimationCtrl)
+    obj.ptr == C_NULL && error("play called on a released object")
     return KwxFFI.wxGenericAnimationCtrl_Play(obj.ptr) != 0
 end
 
 function is_playing(obj::wxGenericAnimationCtrl)
+    obj.ptr == C_NULL && error("is_playing called on a released object")
     return KwxFFI.wxGenericAnimationCtrl_IsPlaying(obj.ptr) != 0
 end
 
 function set_animation!(obj::wxGenericAnimationCtrl, animations::Union{wxAnimationBundle, Nothing})
+    obj.ptr == C_NULL && error("set_animation! called on a released object")
     animations_ptr = isnothing(animations) ? C_NULL : animations.ptr
     KwxFFI.wxGenericAnimationCtrl_SetAnimation(obj.ptr, animations_ptr)
     nothing
 end
 
 function set_inactive_bitmap!(obj::wxGenericAnimationCtrl, bmp::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_inactive_bitmap! called on a released object")
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     KwxFFI.wxGenericAnimationCtrl_SetInactiveBitmap(obj.ptr, bmp_ptr)
     nothing
 end
 
 function set_background_colour(obj::wxGenericAnimationCtrl, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     return KwxFFI.wxGenericAnimationCtrl_SetBackgroundColour(obj.ptr, col_ptr) != 0
 end
 
 function on_paint!(obj::wxGenericAnimationCtrl, event::Union{wxPaintEvent, Nothing})
+    obj.ptr == C_NULL && error("on_paint! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxGenericAnimationCtrl_OnPaint(obj.ptr, event_ptr)
     nothing
 end
 
 function on_timer!(obj::wxGenericAnimationCtrl, event::Union{wxTimerEvent, Nothing})
+    obj.ptr == C_NULL && error("on_timer! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxGenericAnimationCtrl_OnTimer(obj.ptr, event_ptr)
     nothing
 end
 
 function on_size!(obj::wxGenericAnimationCtrl, event::Union{wxSizeEvent, Nothing})
+    obj.ptr == C_NULL && error("on_size! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxGenericAnimationCtrl_OnSize(obj.ptr, event_ptr)
     nothing
 end
 
 function set_use_window_background_colour!(obj::wxGenericAnimationCtrl, useWinBackground::Bool)
+    obj.ptr == C_NULL && error("set_use_window_background_colour! called on a released object")
     KwxFFI.wxGenericAnimationCtrl_SetUseWindowBackgroundColour(obj.ptr, Cint(useWinBackground))
     nothing
 end
 
 function is_using_window_background_colour(obj::wxGenericAnimationCtrl)
+    obj.ptr == C_NULL && error("is_using_window_background_colour called on a released object")
     return KwxFFI.wxGenericAnimationCtrl_IsUsingWindowBackgroundColour(obj.ptr) != 0
 end
 
 function play2(obj::wxGenericAnimationCtrl, looped::Bool)
+    obj.ptr == C_NULL && error("play2 called on a released object")
     return KwxFFI.wxGenericAnimationCtrl_Play2(obj.ptr, Cint(looped)) != 0
 end
 
 function draw_current_frame!(obj::wxGenericAnimationCtrl, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("draw_current_frame! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxGenericAnimationCtrl_DrawCurrentFrame(obj.ptr, dc_ptr)
     nothing
 end
 
 function get_backing_store(obj::wxGenericAnimationCtrl)
+    obj.ptr == C_NULL && error("get_backing_store called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxGenericAnimationCtrl_GetBackingStore(obj.ptr))
 end
 

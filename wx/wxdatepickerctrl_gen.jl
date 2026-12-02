@@ -5,24 +5,27 @@ function wxDatePickerCtrl(parent::Union{wxWindow, Nothing}, id::Integer, date::U
     date_ptr = isnothing(date) ? C_NULL : date.ptr
     ptr = KwxFFI.wxDatePickerCtrl_Create(parent_ptr, Cint(id), date_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxDatePickerCtrl")
-    obj = wxDatePickerCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDatePickerCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_value!(obj::wxDatePickerCtrl, dateTime::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     dateTime_ptr = isnothing(dateTime) ? C_NULL : dateTime.ptr
     KwxFFI.wxDatePickerCtrl_SetValue(obj.ptr, dateTime_ptr)
     nothing
 end
 
 function get_value!(obj::wxDatePickerCtrl, dateTime::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_value! called on a released object")
     dateTime_ptr = isnothing(dateTime) ? C_NULL : dateTime.ptr
     KwxFFI.wxDatePickerCtrl_GetValue(obj.ptr, dateTime_ptr)
     nothing
 end
 
 function set_range!(obj::wxDatePickerCtrl, dt1::Union{wxDateTime, Nothing}, dt2::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("set_range! called on a released object")
     dt1_ptr = isnothing(dt1) ? C_NULL : dt1.ptr
     dt2_ptr = isnothing(dt2) ? C_NULL : dt2.ptr
     KwxFFI.wxDatePickerCtrl_SetRange(obj.ptr, dt1_ptr, dt2_ptr)
@@ -30,12 +33,14 @@ function set_range!(obj::wxDatePickerCtrl, dt1::Union{wxDateTime, Nothing}, dt2:
 end
 
 function get_range(obj::wxDatePickerCtrl, dt1::Union{wxDateTime, Nothing}, dt2::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_range called on a released object")
     dt1_ptr = isnothing(dt1) ? C_NULL : dt1.ptr
     dt2_ptr = isnothing(dt2) ? C_NULL : dt2.ptr
     return KwxFFI.wxDatePickerCtrl_GetRange(obj.ptr, dt1_ptr, dt2_ptr) != 0
 end
 
 function set_null_text!(obj::wxDatePickerCtrl, text::AbstractString)
+    obj.ptr == C_NULL && error("set_null_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxDatePickerCtrl_SetNullText(obj.ptr, text_ws.ptr)

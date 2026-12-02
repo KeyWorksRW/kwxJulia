@@ -11,6 +11,7 @@ function wxGridCellEnumEditor_Ctor(choices::AbstractString)
 end
 
 function create!(obj::wxGridCellEnumEditor, parent::Union{wxWindow, Nothing}, window_id::Integer, evt_handler::Union{wxEvtHandler, Nothing})
+    obj.ptr == C_NULL && error("create! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     evt_handler_ptr = isnothing(evt_handler) ? C_NULL : evt_handler.ptr
     KwxFFI.wxGridCellEnumEditor_Create(obj.ptr, parent_ptr, Cint(window_id), evt_handler_ptr)
@@ -18,6 +19,7 @@ function create!(obj::wxGridCellEnumEditor, parent::Union{wxWindow, Nothing}, wi
 end
 
 function set_parameters!(obj::wxGridCellEnumEditor, params::AbstractString)
+    obj.ptr == C_NULL && error("set_parameters! called on a released object")
     params_ws = wxString(params)
     try
         KwxFFI.wxGridCellEnumEditor_SetParameters(obj.ptr, params_ws.ptr)
@@ -27,9 +29,13 @@ function set_parameters!(obj::wxGridCellEnumEditor, params::AbstractString)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridCellEnumEditor)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridCellEnumEditor_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

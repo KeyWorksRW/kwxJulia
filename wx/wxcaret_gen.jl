@@ -4,14 +4,18 @@ function wxCaret(window::Union{wxWindow, Nothing}, width::Integer, height::Integ
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     ptr = KwxFFI.wxCaret_Create(window_ptr, Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxCaret")
-    obj = wxCaret(ptr)
+    obj = _wx_attach_finalizer(wxCaret(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCaret)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCaret_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxCaret_GetBlinkTime()
@@ -19,31 +23,38 @@ function wxCaret_GetBlinkTime()
 end
 
 function get_position(obj::wxCaret)
+    obj.ptr == C_NULL && error("get_position called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxCaret_GetPosition(obj.ptr); owned = true)
 end
 
 function get_size(obj::wxCaret)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxCaret_GetSize(obj.ptr); owned = true)
 end
 
 function get_window(obj::wxCaret)
+    obj.ptr == C_NULL && error("get_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxCaret_GetWindow(obj.ptr))
 end
 
 function hide!(obj::wxCaret)
+    obj.ptr == C_NULL && error("hide! called on a released object")
     KwxFFI.wxCaret_Hide(obj.ptr)
     nothing
 end
 
 function is_ok(obj::wxCaret)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxCaret_IsOk(obj.ptr) != 0
 end
 
 function is_visible(obj::wxCaret)
+    obj.ptr == C_NULL && error("is_visible called on a released object")
     return KwxFFI.wxCaret_IsVisible(obj.ptr) != 0
 end
 
 function move!(obj::wxCaret, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("move! called on a released object")
     KwxFFI.wxCaret_Move(obj.ptr, Cint(x), Cint(y))
     nothing
 end
@@ -54,29 +65,35 @@ function wxCaret_SetBlinkTime(milliseconds::Integer)
 end
 
 function set_size!(obj::wxCaret, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_size! called on a released object")
     KwxFFI.wxCaret_SetSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function show!(obj::wxCaret)
+    obj.ptr == C_NULL && error("show! called on a released object")
     KwxFFI.wxCaret_Show(obj.ptr)
     nothing
 end
 
 function get_position_point(obj::wxCaret)
+    obj.ptr == C_NULL && error("get_position_point called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxCaret_GetPositionPoint(obj.ptr); owned = true)
 end
 
 function get_size_value(obj::wxCaret)
+    obj.ptr == C_NULL && error("get_size_value called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxCaret_GetSizeValue(obj.ptr); owned = true)
 end
 
 function on_kill_focus!(obj::wxCaret)
+    obj.ptr == C_NULL && error("on_kill_focus! called on a released object")
     KwxFFI.wxCaret_OnKillFocus(obj.ptr)
     nothing
 end
 
 function on_set_focus!(obj::wxCaret)
+    obj.ptr == C_NULL && error("on_set_focus! called on a released object")
     KwxFFI.wxCaret_OnSetFocus(obj.ptr)
     nothing
 end

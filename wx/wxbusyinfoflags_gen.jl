@@ -3,29 +3,33 @@
 function wxBusyInfoFlags()
     ptr = KwxFFI.wxBusyInfoFlags_Create()
     ptr == C_NULL && error("Failed to create wxBusyInfoFlags")
-    obj = wxBusyInfoFlags(ptr)
+    obj = _wx_attach_finalizer(wxBusyInfoFlags(ptr), true)
     return obj
 end
 
 function parent!(obj::wxBusyInfoFlags, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("parent! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxBusyInfoFlags_Parent(obj.ptr, parent_ptr)
     nothing
 end
 
 function set_parent!(obj::wxBusyInfoFlags, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_parent! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxBusyInfoFlags_SetParent(obj.ptr, parent_ptr)
     nothing
 end
 
 function set_icon!(obj::wxBusyInfoFlags, icon::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_icon! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxBusyInfoFlags_SetIcon(obj.ptr, icon_ptr)
     nothing
 end
 
 function set_title!(obj::wxBusyInfoFlags, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxBusyInfoFlags_SetTitle(obj.ptr, title_ws.ptr)
@@ -36,6 +40,7 @@ function set_title!(obj::wxBusyInfoFlags, title::AbstractString)
 end
 
 function set_text!(obj::wxBusyInfoFlags, text::AbstractString)
+    obj.ptr == C_NULL && error("set_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxBusyInfoFlags_SetText(obj.ptr, text_ws.ptr)
@@ -46,29 +51,37 @@ function set_text!(obj::wxBusyInfoFlags, text::AbstractString)
 end
 
 function set_foreground!(obj::wxBusyInfoFlags, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_foreground! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxBusyInfoFlags_SetForeground(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_background!(obj::wxBusyInfoFlags, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxBusyInfoFlags_SetBackground(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_transparency!(obj::wxBusyInfoFlags, alpha::Integer)
+    obj.ptr == C_NULL && error("set_transparency! called on a released object")
     KwxFFI.wxBusyInfoFlags_SetTransparency(obj.ptr, Cuchar(alpha))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBusyInfoFlags)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxBusyInfoFlags_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function label!(obj::wxBusyInfoFlags, label::AbstractString)
+    obj.ptr == C_NULL && error("label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxBusyInfoFlags_Label(obj.ptr, label_ws.ptr)
@@ -79,6 +92,7 @@ function label!(obj::wxBusyInfoFlags, label::AbstractString)
 end
 
 function text!(obj::wxBusyInfoFlags, text::AbstractString)
+    obj.ptr == C_NULL && error("text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxBusyInfoFlags_Text(obj.ptr, text_ws.ptr)
@@ -89,6 +103,7 @@ function text!(obj::wxBusyInfoFlags, text::AbstractString)
 end
 
 function title!(obj::wxBusyInfoFlags, title::AbstractString)
+    obj.ptr == C_NULL && error("title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxBusyInfoFlags_Title(obj.ptr, title_ws.ptr)

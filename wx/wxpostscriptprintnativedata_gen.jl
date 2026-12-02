@@ -3,13 +3,17 @@
 function wxPostScriptPrintNativeData()
     ptr = KwxFFI.wxPostScriptPrintNativeData_Create()
     ptr == C_NULL && error("Failed to create wxPostScriptPrintNativeData")
-    obj = wxPostScriptPrintNativeData(ptr)
+    obj = _wx_attach_finalizer(wxPostScriptPrintNativeData(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPostScriptPrintNativeData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPostScriptPrintNativeData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

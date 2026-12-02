@@ -4,21 +4,27 @@ function kwxDocVector(manager::Union{wxDocManager, Nothing})
     manager_ptr = isnothing(manager) ? C_NULL : manager.ptr
     ptr = KwxFFI.kwxDocVector_Create(manager_ptr)
     ptr == C_NULL && error("Failed to create kwxDocVector")
-    obj = kwxDocVector(ptr)
+    obj = _wx_attach_finalizer(kwxDocVector(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxDocVector)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxDocVector_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::kwxDocVector)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return KwxFFI.kwxDocVector_GetCount(obj.ptr)
 end
 
 function get_document(obj::kwxDocVector, index::Integer)
+    obj.ptr == C_NULL && error("get_document called on a released object")
     return _wx_wrap(wxDocument, KwxFFI.kwxDocVector_GetDocument(obj.ptr, Csize_t(index)))
 end
 

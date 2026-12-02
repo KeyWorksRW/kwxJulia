@@ -3,7 +3,7 @@
 function wxConfigBase()
     ptr = KwxFFI.wxConfigBase_Create()
     ptr == C_NULL && error("Failed to create wxConfigBase")
-    obj = wxConfigBase(ptr)
+    obj = _wx_attach_finalizer(wxConfigBase(ptr), true)
     return obj
 end
 
@@ -12,6 +12,7 @@ function wxConfigBase_Get()
 end
 
 function set!(obj::wxConfigBaseBase)
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxConfigBase_Set(obj.ptr)
     nothing
 end
@@ -31,6 +32,7 @@ function wxConfigBase_DontCreateOnDemand()
 end
 
 function read_long(obj::wxConfigBaseBase, key::AbstractString, def_val::Integer)
+    obj.ptr == C_NULL && error("read_long called on a released object")
     key_ws = wxString(key)
     _result = try
         Int(KwxFFI.wxConfigBase_ReadLong(obj.ptr, key_ws.ptr, Clong(def_val)))
@@ -41,6 +43,7 @@ function read_long(obj::wxConfigBaseBase, key::AbstractString, def_val::Integer)
 end
 
 function read_as_bool(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Int32})
+    obj.ptr == C_NULL && error("read_as_bool called on a released object")
     key_ws = wxString(key)
     _result = try
         GC.@preserve value KwxFFI.wxConfigBase_ReadAsBool(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cint}, value)) != 0
@@ -51,6 +54,7 @@ function read_as_bool(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Int
 end
 
 function read_as_bool_default(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Int32}, def_val::Bool)
+    obj.ptr == C_NULL && error("read_as_bool_default called on a released object")
     key_ws = wxString(key)
     _result = try
         GC.@preserve value KwxFFI.wxConfigBase_ReadAsBoolDefault(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cint}, value), Cint(def_val)) != 0
@@ -61,6 +65,7 @@ function read_as_bool_default(obj::wxConfigBaseBase, key::AbstractString, value:
 end
 
 function read_as_int(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Int32})
+    obj.ptr == C_NULL && error("read_as_int called on a released object")
     key_ws = wxString(key)
     _result = try
         GC.@preserve value KwxFFI.wxConfigBase_ReadAsInt(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cint}, value)) != 0
@@ -71,6 +76,7 @@ function read_as_int(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Int3
 end
 
 function read_as_int_default(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Int32}, def_val::Integer)
+    obj.ptr == C_NULL && error("read_as_int_default called on a released object")
     key_ws = wxString(key)
     _result = try
         GC.@preserve value KwxFFI.wxConfigBase_ReadAsIntDefault(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cint}, value), Cint(def_val)) != 0
@@ -81,6 +87,7 @@ function read_as_int_default(obj::wxConfigBaseBase, key::AbstractString, value::
 end
 
 function read_as_long_default(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Clong}, def_val::Integer)
+    obj.ptr == C_NULL && error("read_as_long_default called on a released object")
     key_ws = wxString(key)
     _result = try
         GC.@preserve value KwxFFI.wxConfigBase_ReadAsLongDefault(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Clong}, value), Clong(def_val)) != 0
@@ -91,6 +98,7 @@ function read_as_long_default(obj::wxConfigBaseBase, key::AbstractString, value:
 end
 
 function read_as_long(obj::wxConfigBaseBase, key::AbstractString, def_val::Integer)
+    obj.ptr == C_NULL && error("read_as_long called on a released object")
     key_ws = wxString(key)
     _result = try
         Int(KwxFFI.wxConfigBase_ReadAsLong(obj.ptr, key_ws.ptr, Clong(def_val)))
@@ -101,6 +109,7 @@ function read_as_long(obj::wxConfigBaseBase, key::AbstractString, def_val::Integ
 end
 
 function read_as_double(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Cdouble})
+    obj.ptr == C_NULL && error("read_as_double called on a released object")
     key_ws = wxString(key)
     _result = try
         GC.@preserve value KwxFFI.wxConfigBase_ReadAsDouble(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cdouble}, value)) != 0
@@ -111,6 +120,7 @@ function read_as_double(obj::wxConfigBaseBase, key::AbstractString, value::Ref{C
 end
 
 function read_as_double_default(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Cdouble}, def_val::Float64)
+    obj.ptr == C_NULL && error("read_as_double_default called on a released object")
     key_ws = wxString(key)
     _result = try
         GC.@preserve value KwxFFI.wxConfigBase_ReadAsDoubleDefault(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Cdouble}, value), Cdouble(def_val)) != 0
@@ -121,6 +131,7 @@ function read_as_double_default(obj::wxConfigBaseBase, key::AbstractString, valu
 end
 
 function read_as_long_long(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Clonglong})
+    obj.ptr == C_NULL && error("read_as_long_long called on a released object")
     key_ws = wxString(key)
     _result = try
         GC.@preserve value KwxFFI.wxConfigBase_ReadAsLongLong(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Clonglong}, value)) != 0
@@ -131,6 +142,7 @@ function read_as_long_long(obj::wxConfigBaseBase, key::AbstractString, value::Re
 end
 
 function read_as_long_long_default(obj::wxConfigBaseBase, key::AbstractString, value::Ref{Clonglong}, def_val::Int64)
+    obj.ptr == C_NULL && error("read_as_long_long_default called on a released object")
     key_ws = wxString(key)
     _result = try
         GC.@preserve value KwxFFI.wxConfigBase_ReadAsLongLongDefault(obj.ptr, key_ws.ptr, Base.unsafe_convert(Ptr{Clonglong}, value), Clonglong(def_val)) != 0
@@ -141,6 +153,7 @@ function read_as_long_long_default(obj::wxConfigBaseBase, key::AbstractString, v
 end
 
 function read_as_string(obj::wxConfigBaseBase, key::AbstractString, def_val::AbstractString)
+    obj.ptr == C_NULL && error("read_as_string called on a released object")
     key_ws = wxString(key)
     _result = try
         _wx_take_cstring(GC.@preserve def_val KwxFFI.wxConfigBase_ReadAsString(obj.ptr, key_ws.ptr, Base.unsafe_convert(Cstring, def_val)))
@@ -151,6 +164,7 @@ function read_as_string(obj::wxConfigBaseBase, key::AbstractString, def_val::Abs
 end
 
 function read_with_default(obj::wxConfigBaseBase, key::AbstractString, def_val::AbstractString)
+    obj.ptr == C_NULL && error("read_with_default called on a released object")
     key_ws = wxString(key)
     def_val_ws = wxString(def_val)
     _result = try
@@ -163,6 +177,7 @@ function read_with_default(obj::wxConfigBaseBase, key::AbstractString, def_val::
 end
 
 function read_long_long(obj::wxConfigBaseBase, key::AbstractString, def_val::Int64)
+    obj.ptr == C_NULL && error("read_long_long called on a released object")
     key_ws = wxString(key)
     _result = try
         Int64(KwxFFI.wxConfigBase_ReadLongLong(obj.ptr, key_ws.ptr, Clonglong(def_val)))
@@ -173,6 +188,7 @@ function read_long_long(obj::wxConfigBaseBase, key::AbstractString, def_val::Int
 end
 
 function write_u_long(obj::wxConfigBaseBase, key::AbstractString, value::Integer)
+    obj.ptr == C_NULL && error("write_u_long called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_WriteULong(obj.ptr, key_ws.ptr, Culong(value)) != 0
@@ -183,6 +199,7 @@ function write_u_long(obj::wxConfigBaseBase, key::AbstractString, value::Integer
 end
 
 function write_long_long(obj::wxConfigBaseBase, key::AbstractString, value::Int64)
+    obj.ptr == C_NULL && error("write_long_long called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_WriteLongLong(obj.ptr, key_ws.ptr, Clonglong(value)) != 0
@@ -193,6 +210,7 @@ function write_long_long(obj::wxConfigBaseBase, key::AbstractString, value::Int6
 end
 
 function write_u_long_long(obj::wxConfigBaseBase, key::AbstractString, value::Int64)
+    obj.ptr == C_NULL && error("write_u_long_long called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_WriteULongLong(obj.ptr, key_ws.ptr, Clonglong(value)) != 0
@@ -203,11 +221,14 @@ function write_u_long_long(obj::wxConfigBaseBase, key::AbstractString, value::In
 end
 
 function un_share!(obj::wxConfigBaseBase)
+    obj.ptr == C_NULL && error("un_share! called on a released object")
     KwxFFI.wxConfigBase_UnShare(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :read)
 function Base.read(obj::wxConfigBaseBase, key::AbstractString, pStr::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("Base.read called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_Read(obj.ptr, key_ws.ptr, pStr) != 0
@@ -217,7 +238,11 @@ function Base.read(obj::wxConfigBaseBase, key::AbstractString, pStr::Ptr{Cvoid})
     return _result
 end
 
+end
+
+if isdefined(Base, :write)
 function Base.write(obj::wxConfigBaseBase, key::AbstractString, value::AbstractString)
+    obj.ptr == C_NULL && error("Base.write called on a released object")
     key_ws = wxString(key)
     value_ws = wxString(value)
     _result = try
@@ -229,17 +254,25 @@ function Base.write(obj::wxConfigBaseBase, key::AbstractString, value::AbstractS
     return _result
 end
 
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxConfigBaseBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxConfigBase_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function delete_all(obj::wxConfigBaseBase)
+    obj.ptr == C_NULL && error("delete_all called on a released object")
     return KwxFFI.wxConfigBase_DeleteAll(obj.ptr) != 0
 end
 
 function delete_entry(obj::wxConfigBaseBase, key::AbstractString, bDeleteGroupIfEmpty::Bool)
+    obj.ptr == C_NULL && error("delete_entry called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_DeleteEntry(obj.ptr, key_ws.ptr, Cint(bDeleteGroupIfEmpty)) != 0
@@ -250,6 +283,7 @@ function delete_entry(obj::wxConfigBaseBase, key::AbstractString, bDeleteGroupIf
 end
 
 function delete_group(obj::wxConfigBaseBase, key::AbstractString)
+    obj.ptr == C_NULL && error("delete_group called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_DeleteGroup(obj.ptr, key_ws.ptr) != 0
@@ -260,6 +294,7 @@ function delete_group(obj::wxConfigBaseBase, key::AbstractString)
 end
 
 function exists(obj::wxConfigBaseBase, strName::AbstractString)
+    obj.ptr == C_NULL && error("exists called on a released object")
     strName_ws = wxString(strName)
     _result = try
         KwxFFI.wxConfigBase_Exists(obj.ptr, strName_ws.ptr) != 0
@@ -270,6 +305,7 @@ function exists(obj::wxConfigBaseBase, strName::AbstractString)
 end
 
 function expand_env_vars(obj::wxConfigBaseBase, str::AbstractString)
+    obj.ptr == C_NULL && error("expand_env_vars called on a released object")
     str_ws = wxString(str)
     _result = try
         _wx_take_wxstring(KwxFFI.wxConfigBase_ExpandEnvVars(obj.ptr, str_ws.ptr))
@@ -279,15 +315,21 @@ function expand_env_vars(obj::wxConfigBaseBase, str::AbstractString)
     return _result
 end
 
+if isdefined(Base, :flush)
 function Base.flush(obj::wxConfigBaseBase, bCurrentOnly::Bool)
+    obj.ptr == C_NULL && error("Base.flush called on a released object")
     return KwxFFI.wxConfigBase_Flush(obj.ptr, Cint(bCurrentOnly)) != 0
 end
 
+end
+
 function get_app_name(obj::wxConfigBaseBase)
+    obj.ptr == C_NULL && error("get_app_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxConfigBase_GetAppName(obj.ptr))
 end
 
 function get_entry_type(obj::wxConfigBaseBase, name::AbstractString)
+    obj.ptr == C_NULL && error("get_entry_type called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.wxConfigBase_GetEntryType(obj.ptr, name_ws.ptr))
@@ -298,42 +340,52 @@ function get_entry_type(obj::wxConfigBaseBase, name::AbstractString)
 end
 
 function get_first_entry(obj::wxConfigBaseBase, lIndex::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_first_entry called on a released object")
     return _wx_take_wxstring(KwxFFI.wxConfigBase_GetFirstEntry(obj.ptr, lIndex))
 end
 
 function get_first_group(obj::wxConfigBaseBase, lIndex::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_first_group called on a released object")
     return _wx_take_wxstring(KwxFFI.wxConfigBase_GetFirstGroup(obj.ptr, lIndex))
 end
 
 function get_next_entry(obj::wxConfigBaseBase, lIndex::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_next_entry called on a released object")
     return _wx_take_wxstring(KwxFFI.wxConfigBase_GetNextEntry(obj.ptr, lIndex))
 end
 
 function get_next_group(obj::wxConfigBaseBase, lIndex::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_next_group called on a released object")
     return _wx_take_wxstring(KwxFFI.wxConfigBase_GetNextGroup(obj.ptr, lIndex))
 end
 
 function get_number_of_entries(obj::wxConfigBaseBase, bRecursive::Bool)
+    obj.ptr == C_NULL && error("get_number_of_entries called on a released object")
     return Int(KwxFFI.wxConfigBase_GetNumberOfEntries(obj.ptr, Cint(bRecursive)))
 end
 
 function get_number_of_groups(obj::wxConfigBaseBase, bRecursive::Bool)
+    obj.ptr == C_NULL && error("get_number_of_groups called on a released object")
     return Int(KwxFFI.wxConfigBase_GetNumberOfGroups(obj.ptr, Cint(bRecursive)))
 end
 
 function get_path(obj::wxConfigBaseBase)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxConfigBase_GetPath(obj.ptr))
 end
 
 function get_style(obj::wxConfigBaseBase)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxConfigBase_GetStyle(obj.ptr))
 end
 
 function get_vendor_name(obj::wxConfigBaseBase)
+    obj.ptr == C_NULL && error("get_vendor_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxConfigBase_GetVendorName(obj.ptr))
 end
 
 function has_entry(obj::wxConfigBaseBase, strName::AbstractString)
+    obj.ptr == C_NULL && error("has_entry called on a released object")
     strName_ws = wxString(strName)
     _result = try
         KwxFFI.wxConfigBase_HasEntry(obj.ptr, strName_ws.ptr) != 0
@@ -344,6 +396,7 @@ function has_entry(obj::wxConfigBaseBase, strName::AbstractString)
 end
 
 function has_group(obj::wxConfigBaseBase, strName::AbstractString)
+    obj.ptr == C_NULL && error("has_group called on a released object")
     strName_ws = wxString(strName)
     _result = try
         KwxFFI.wxConfigBase_HasGroup(obj.ptr, strName_ws.ptr) != 0
@@ -354,14 +407,17 @@ function has_group(obj::wxConfigBaseBase, strName::AbstractString)
 end
 
 function is_expanding_env_vars(obj::wxConfigBaseBase)
+    obj.ptr == C_NULL && error("is_expanding_env_vars called on a released object")
     return KwxFFI.wxConfigBase_IsExpandingEnvVars(obj.ptr) != 0
 end
 
 function is_recording_defaults(obj::wxConfigBaseBase)
+    obj.ptr == C_NULL && error("is_recording_defaults called on a released object")
     return KwxFFI.wxConfigBase_IsRecordingDefaults(obj.ptr) != 0
 end
 
 function read_bool(obj::wxConfigBaseBase, key::AbstractString, defVal::Bool)
+    obj.ptr == C_NULL && error("read_bool called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_ReadBool(obj.ptr, key_ws.ptr, Cint(defVal)) != 0
@@ -372,6 +428,7 @@ function read_bool(obj::wxConfigBaseBase, key::AbstractString, defVal::Bool)
 end
 
 function read_double(obj::wxConfigBaseBase, key::AbstractString, defVal::Float64)
+    obj.ptr == C_NULL && error("read_double called on a released object")
     key_ws = wxString(key)
     _result = try
         Float64(KwxFFI.wxConfigBase_ReadDouble(obj.ptr, key_ws.ptr, Cdouble(defVal)))
@@ -382,6 +439,7 @@ function read_double(obj::wxConfigBaseBase, key::AbstractString, defVal::Float64
 end
 
 function read_integer(obj::wxConfigBaseBase, key::AbstractString, defVal::Integer)
+    obj.ptr == C_NULL && error("read_integer called on a released object")
     key_ws = wxString(key)
     _result = try
         Int(KwxFFI.wxConfigBase_ReadInteger(obj.ptr, key_ws.ptr, Cint(defVal)))
@@ -392,6 +450,7 @@ function read_integer(obj::wxConfigBaseBase, key::AbstractString, defVal::Intege
 end
 
 function read_string(obj::wxConfigBaseBase, key::AbstractString, defVal::AbstractString)
+    obj.ptr == C_NULL && error("read_string called on a released object")
     key_ws = wxString(key)
     defVal_ws = wxString(defVal)
     _result = try
@@ -404,6 +463,7 @@ function read_string(obj::wxConfigBaseBase, key::AbstractString, defVal::Abstrac
 end
 
 function rename_entry(obj::wxConfigBaseBase, oldName::AbstractString, newName::AbstractString)
+    obj.ptr == C_NULL && error("rename_entry called on a released object")
     oldName_ws = wxString(oldName)
     newName_ws = wxString(newName)
     _result = try
@@ -416,6 +476,7 @@ function rename_entry(obj::wxConfigBaseBase, oldName::AbstractString, newName::A
 end
 
 function rename_group(obj::wxConfigBaseBase, oldName::AbstractString, newName::AbstractString)
+    obj.ptr == C_NULL && error("rename_group called on a released object")
     oldName_ws = wxString(oldName)
     newName_ws = wxString(newName)
     _result = try
@@ -428,6 +489,7 @@ function rename_group(obj::wxConfigBaseBase, oldName::AbstractString, newName::A
 end
 
 function set_app_name!(obj::wxConfigBaseBase, appName::AbstractString)
+    obj.ptr == C_NULL && error("set_app_name! called on a released object")
     appName_ws = wxString(appName)
     try
         KwxFFI.wxConfigBase_SetAppName(obj.ptr, appName_ws.ptr)
@@ -438,11 +500,13 @@ function set_app_name!(obj::wxConfigBaseBase, appName::AbstractString)
 end
 
 function set_expand_env_vars!(obj::wxConfigBaseBase, bDoIt::Bool)
+    obj.ptr == C_NULL && error("set_expand_env_vars! called on a released object")
     KwxFFI.wxConfigBase_SetExpandEnvVars(obj.ptr, Cint(bDoIt))
     nothing
 end
 
 function set_path!(obj::wxConfigBaseBase, strPath::AbstractString)
+    obj.ptr == C_NULL && error("set_path! called on a released object")
     strPath_ws = wxString(strPath)
     try
         KwxFFI.wxConfigBase_SetPath(obj.ptr, strPath_ws.ptr)
@@ -453,16 +517,19 @@ function set_path!(obj::wxConfigBaseBase, strPath::AbstractString)
 end
 
 function set_record_defaults!(obj::wxConfigBaseBase, bDoIt::Bool)
+    obj.ptr == C_NULL && error("set_record_defaults! called on a released object")
     KwxFFI.wxConfigBase_SetRecordDefaults(obj.ptr, Cint(bDoIt))
     nothing
 end
 
 function set_style!(obj::wxConfigBaseBase, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxConfigBase_SetStyle(obj.ptr, Cint(style))
     nothing
 end
 
 function set_vendor_name!(obj::wxConfigBaseBase, vendorName::AbstractString)
+    obj.ptr == C_NULL && error("set_vendor_name! called on a released object")
     vendorName_ws = wxString(vendorName)
     try
         KwxFFI.wxConfigBase_SetVendorName(obj.ptr, vendorName_ws.ptr)
@@ -473,6 +540,7 @@ function set_vendor_name!(obj::wxConfigBaseBase, vendorName::AbstractString)
 end
 
 function write_bool(obj::wxConfigBaseBase, key::AbstractString, value::Bool)
+    obj.ptr == C_NULL && error("write_bool called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_WriteBool(obj.ptr, key_ws.ptr, Cint(value)) != 0
@@ -483,6 +551,7 @@ function write_bool(obj::wxConfigBaseBase, key::AbstractString, value::Bool)
 end
 
 function write_double(obj::wxConfigBaseBase, key::AbstractString, value::Float64)
+    obj.ptr == C_NULL && error("write_double called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_WriteDouble(obj.ptr, key_ws.ptr, Cdouble(value)) != 0
@@ -493,6 +562,7 @@ function write_double(obj::wxConfigBaseBase, key::AbstractString, value::Float64
 end
 
 function write_integer(obj::wxConfigBaseBase, key::AbstractString, value::Integer)
+    obj.ptr == C_NULL && error("write_integer called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_WriteInteger(obj.ptr, key_ws.ptr, Cint(value)) != 0
@@ -503,6 +573,7 @@ function write_integer(obj::wxConfigBaseBase, key::AbstractString, value::Intege
 end
 
 function write_long(obj::wxConfigBaseBase, key::AbstractString, value::Integer)
+    obj.ptr == C_NULL && error("write_long called on a released object")
     key_ws = wxString(key)
     _result = try
         KwxFFI.wxConfigBase_WriteLong(obj.ptr, key_ws.ptr, Clong(value)) != 0
@@ -513,6 +584,7 @@ function write_long(obj::wxConfigBaseBase, key::AbstractString, value::Integer)
 end
 
 function write_string(obj::wxConfigBaseBase, key::AbstractString, value::AbstractString)
+    obj.ptr == C_NULL && error("write_string called on a released object")
     key_ws = wxString(key)
     value_ws = wxString(value)
     _result = try

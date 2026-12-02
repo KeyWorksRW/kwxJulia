@@ -3,25 +3,32 @@
 function wxTreeListItem()
     ptr = KwxFFI.wxTreeListItem_Create()
     ptr == C_NULL && error("Failed to create wxTreeListItem")
-    obj = wxTreeListItem(ptr)
+    obj = _wx_attach_finalizer(wxTreeListItem(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTreeListItem)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTreeListItem_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_ok(obj::wxTreeListItem)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxTreeListItem_IsOk(obj.ptr) != 0
 end
 
 function clone(obj::wxTreeListItem)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return _wx_wrap(wxTreeListItem, KwxFFI.wxTreeListItem_Clone(obj.ptr))
 end
 
 function unset!(obj::wxTreeListItem)
+    obj.ptr == C_NULL && error("unset! called on a released object")
     KwxFFI.wxTreeListItem_Unset(obj.ptr)
     nothing
 end

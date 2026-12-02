@@ -13,44 +13,52 @@ function wxFileCtrl(parent::Union{wxWindow, Nothing}, id::Integer, defaultDirect
         Base.delete!(wildCard_ws)
     end
     ptr == C_NULL && error("Failed to create wxFileCtrl")
-    obj = wxFileCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxFileCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_directory(obj::wxFileCtrl)
+    obj.ptr == C_NULL && error("get_directory called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileCtrl_GetDirectory(obj.ptr))
 end
 
 function get_filename(obj::wxFileCtrl)
+    obj.ptr == C_NULL && error("get_filename called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileCtrl_GetFilename(obj.ptr))
 end
 
 function get_filenames!(obj::wxFileCtrl, filenames::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("get_filenames! called on a released object")
     filenames_ptr = isnothing(filenames) ? C_NULL : filenames.ptr
     KwxFFI.wxFileCtrl_GetFilenames(obj.ptr, filenames_ptr)
     nothing
 end
 
 function get_filter_index(obj::wxFileCtrl)
+    obj.ptr == C_NULL && error("get_filter_index called on a released object")
     return Int(KwxFFI.wxFileCtrl_GetFilterIndex(obj.ptr))
 end
 
 function get_path(obj::wxFileCtrl)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileCtrl_GetPath(obj.ptr))
 end
 
 function get_paths!(obj::wxFileCtrl, paths::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("get_paths! called on a released object")
     paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
     KwxFFI.wxFileCtrl_GetPaths(obj.ptr, paths_ptr)
     nothing
 end
 
 function get_wildcard(obj::wxFileCtrl)
+    obj.ptr == C_NULL && error("get_wildcard called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileCtrl_GetWildcard(obj.ptr))
 end
 
 function set_directory(obj::wxFileCtrl, directory::AbstractString)
+    obj.ptr == C_NULL && error("set_directory called on a released object")
     directory_ws = wxString(directory)
     _result = try
         KwxFFI.wxFileCtrl_SetDirectory(obj.ptr, directory_ws.ptr) != 0
@@ -61,6 +69,7 @@ function set_directory(obj::wxFileCtrl, directory::AbstractString)
 end
 
 function set_filename(obj::wxFileCtrl, filename::AbstractString)
+    obj.ptr == C_NULL && error("set_filename called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxFileCtrl_SetFilename(obj.ptr, filename_ws.ptr) != 0
@@ -71,6 +80,7 @@ function set_filename(obj::wxFileCtrl, filename::AbstractString)
 end
 
 function set_path(obj::wxFileCtrl, path::AbstractString)
+    obj.ptr == C_NULL && error("set_path called on a released object")
     path_ws = wxString(path)
     _result = try
         KwxFFI.wxFileCtrl_SetPath(obj.ptr, path_ws.ptr) != 0
@@ -81,11 +91,13 @@ function set_path(obj::wxFileCtrl, path::AbstractString)
 end
 
 function set_filter_index!(obj::wxFileCtrl, filterIndex::Integer)
+    obj.ptr == C_NULL && error("set_filter_index! called on a released object")
     KwxFFI.wxFileCtrl_SetFilterIndex(obj.ptr, Cint(filterIndex))
     nothing
 end
 
 function set_wildcard!(obj::wxFileCtrl, wildCard::AbstractString)
+    obj.ptr == C_NULL && error("set_wildcard! called on a released object")
     wildCard_ws = wxString(wildCard)
     try
         KwxFFI.wxFileCtrl_SetWildcard(obj.ptr, wildCard_ws.ptr)
@@ -96,6 +108,7 @@ function set_wildcard!(obj::wxFileCtrl, wildCard::AbstractString)
 end
 
 function show_hidden!(obj::wxFileCtrl, show::Bool)
+    obj.ptr == C_NULL && error("show_hidden! called on a released object")
     KwxFFI.wxFileCtrl_ShowHidden(obj.ptr, Cint(show))
     nothing
 end

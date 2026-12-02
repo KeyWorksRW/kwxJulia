@@ -4,7 +4,7 @@ function kwxScrolledWindow(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxScrolledWindow_Create(pObject, parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create kwxScrolledWindow")
-    obj = kwxScrolledWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxScrolledWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -13,33 +13,41 @@ function kwxScrolledWindow(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxScrolledWindow_CreateDefault(pObject, parent_ptr, Cint(id))
     ptr == C_NULL && error("Failed to create kwxScrolledWindow")
-    obj = kwxScrolledWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxScrolledWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxScrolledWindow)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxScrolledWindow_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_on_draw!(obj::kwxScrolledWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_draw! called on a released object")
     KwxFFI.kwxScrolledWindow_SetOnOnDraw(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_size_available_for_scroll_target!(obj::kwxScrolledWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_size_available_for_scroll_target! called on a released object")
     KwxFFI.kwxScrolledWindow_SetOnGetSizeAvailableForScrollTarget(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_should_scroll_to_child_on_focus!(obj::kwxScrolledWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_should_scroll_to_child_on_focus! called on a released object")
     KwxFFI.kwxScrolledWindow_SetOnShouldScrollToChildOnFocus(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_scroll_window!(obj::kwxScrolledWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_scroll_window! called on a released object")
     KwxFFI.kwxScrolledWindow_SetOnScrollWindow(obj.ptr, pFunction)
     nothing
 end

@@ -3,27 +3,34 @@
 function wxAuiToolBarItemArray()
     ptr = KwxFFI.wxAuiToolBarItemArray_Create()
     ptr == C_NULL && error("Failed to create wxAuiToolBarItemArray")
-    obj = wxAuiToolBarItemArray(ptr)
+    obj = _wx_attach_finalizer(wxAuiToolBarItemArray(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiToolBarItemArray)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiToolBarItemArray_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxAuiToolBarItemArray)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxAuiToolBarItemArray_GetCount(obj.ptr))
 end
 
 function add!(obj::wxAuiToolBarItemArray, item::Union{wxAuiToolBarItem, Nothing})
+    obj.ptr == C_NULL && error("add! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxAuiToolBarItemArray_Add(obj.ptr, item_ptr)
     nothing
 end
 
 function item(obj::wxAuiToolBarItemArray, index::Integer)
+    obj.ptr == C_NULL && error("item called on a released object")
     return _wx_wrap(wxAuiToolBarItem, KwxFFI.wxAuiToolBarItemArray_Item(obj.ptr, Cint(index)); owned = true)
 end
 

@@ -6,38 +6,48 @@ function wxRearrangeList(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     ptr = KwxFFI.wxRearrangeList_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), order_ptr, items_ptr, Cint(style))
     ptr == C_NULL && error("Failed to create wxRearrangeList")
-    obj = wxRearrangeList(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRearrangeList(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRearrangeList)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRearrangeList_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_current_order(obj::wxRearrangeList)
+    obj.ptr == C_NULL && error("get_current_order called on a released object")
     return _wx_wrap(wxArrayInt, KwxFFI.wxRearrangeList_GetCurrentOrder(obj.ptr); owned = true)
 end
 
 function can_move_current_up(obj::wxRearrangeList)
+    obj.ptr == C_NULL && error("can_move_current_up called on a released object")
     return KwxFFI.wxRearrangeList_CanMoveCurrentUp(obj.ptr) != 0
 end
 
 function can_move_current_down(obj::wxRearrangeList)
+    obj.ptr == C_NULL && error("can_move_current_down called on a released object")
     return KwxFFI.wxRearrangeList_CanMoveCurrentDown(obj.ptr) != 0
 end
 
 function move_current_up(obj::wxRearrangeList)
+    obj.ptr == C_NULL && error("move_current_up called on a released object")
     return KwxFFI.wxRearrangeList_MoveCurrentUp(obj.ptr) != 0
 end
 
 function move_current_down(obj::wxRearrangeList)
+    obj.ptr == C_NULL && error("move_current_down called on a released object")
     return KwxFFI.wxRearrangeList_MoveCurrentDown(obj.ptr) != 0
 end
 
 function check!(obj::wxRearrangeList, item::Integer, check::Bool)
+    obj.ptr == C_NULL && error("check! called on a released object")
     KwxFFI.wxRearrangeList_Check(obj.ptr, Cuint(item), Cint(check))
     nothing
 end

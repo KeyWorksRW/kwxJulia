@@ -3,7 +3,7 @@
 function wxValidator()
     ptr = KwxFFI.wxValidator_Create()
     ptr == C_NULL && error("Failed to create wxValidator")
-    obj = wxValidator(ptr)
+    obj = _wx_attach_finalizer(wxValidator(ptr), true)
     return obj
 end
 
@@ -11,13 +11,18 @@ function wxValidator_IsSilent()
     return KwxFFI.wxValidator_IsSilent() != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxValidatorBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxValidator_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_window(obj::wxValidatorBase)
+    obj.ptr == C_NULL && error("get_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxValidator_GetWindow(obj.ptr))
 end
 
@@ -27,40 +32,48 @@ function wxValidator_SuppressBellOnError(doIt::Bool)
 end
 
 function set_window!(obj::wxValidatorBase, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_window! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     KwxFFI.wxValidator_SetWindow(obj.ptr, win_ptr)
     nothing
 end
 
 function transfer_from_window(obj::wxValidatorBase)
+    obj.ptr == C_NULL && error("transfer_from_window called on a released object")
     return KwxFFI.wxValidator_TransferFromWindow(obj.ptr) != 0
 end
 
 function transfer_to_window(obj::wxValidatorBase)
+    obj.ptr == C_NULL && error("transfer_to_window called on a released object")
     return KwxFFI.wxValidator_TransferToWindow(obj.ptr) != 0
 end
 
 function validate(obj::wxValidatorBase, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("validate called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return KwxFFI.wxValidator_Validate(obj.ptr, parent_ptr) != 0
 end
 
 function set_on_clone!(obj::wxValidatorBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_clone! called on a released object")
     KwxFFI.wxValidator_SetOnClone(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_validate!(obj::wxValidatorBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_validate! called on a released object")
     KwxFFI.wxValidator_SetOnValidate(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_from_window!(obj::wxValidatorBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_from_window! called on a released object")
     KwxFFI.wxValidator_SetOnTransferFromWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_to_window!(obj::wxValidatorBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_to_window! called on a released object")
     KwxFFI.wxValidator_SetOnTransferToWindow(obj.ptr, pFunction)
     nothing
 end

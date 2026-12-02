@@ -3,15 +3,17 @@
 function wxFileDialogRadioButton_Create(impl::Ptr{Cvoid})
     ptr = KwxFFI.wxFileDialogRadioButton_Create(impl)
     ptr == C_NULL && error("Failed to create wxFileDialogRadioButton")
-    obj = wxFileDialogRadioButton(ptr)
+    obj = _wx_attach_finalizer(wxFileDialogRadioButton(ptr), true)
     return obj
 end
 
 function get_value(obj::wxFileDialogRadioButton)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return KwxFFI.wxFileDialogRadioButton_GetValue(obj.ptr) != 0
 end
 
 function set_value!(obj::wxFileDialogRadioButton, value::Bool)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxFileDialogRadioButton_SetValue(obj.ptr, Cint(value))
     nothing
 end

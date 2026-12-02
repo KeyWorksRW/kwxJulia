@@ -3,7 +3,7 @@
 function wxDataViewDateRenderer(variantType::AbstractString, mode::Integer, align::Integer)
     ptr = GC.@preserve variantType KwxFFI.wxDataViewDateRenderer_Create(Base.unsafe_convert(Cstring, variantType), Cint(mode), Cint(align))
     ptr == C_NULL && error("Failed to create wxDataViewDateRenderer")
-    obj = wxDataViewDateRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewDateRenderer(ptr), true)
     return obj
 end
 

@@ -3,21 +3,24 @@
 function kwxGridCellRendererHook_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxGridCellRendererHook_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxGridCellRendererHook")
-    obj = kwxGridCellRendererHook(ptr)
+    obj = _wx_attach_finalizer(kwxGridCellRendererHook(ptr), false)
     return obj
 end
 
 function set_on_draw!(obj::kwxGridCellRendererHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_draw! called on a released object")
     KwxFFI.kwxGridCellRendererHook_SetOnDraw(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_best_size!(obj::kwxGridCellRendererHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_best_size! called on a released object")
     KwxFFI.kwxGridCellRendererHook_SetOnGetBestSize(obj.ptr, pFunction)
     nothing
 end
 
 function set_get_best_size_result!(obj::kwxGridCellRendererHook, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_get_best_size_result! called on a released object")
     KwxFFI.kwxGridCellRendererHook_SetGetBestSizeResult(obj.ptr, Cint(width), Cint(height))
     nothing
 end

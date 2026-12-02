@@ -9,29 +9,37 @@ function wxTextInputStream(inputStream::Union{wxInputStreamBase, Nothing}, sep::
         Base.delete!(sep_ws)
     end
     ptr == C_NULL && error("Failed to create wxTextInputStream")
-    obj = wxTextInputStream(ptr)
+    obj = _wx_attach_finalizer(wxTextInputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTextInputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTextInputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function read_line(obj::wxTextInputStream)
+    obj.ptr == C_NULL && error("read_line called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextInputStream_ReadLine(obj.ptr))
 end
 
 function get_input_stream(obj::wxTextInputStream)
+    obj.ptr == C_NULL && error("get_input_stream called on a released object")
     return _wx_wrap(wxInputStream, KwxFFI.wxTextInputStream_GetInputStream(obj.ptr))
 end
 
 function get_string_separators(obj::wxTextInputStream)
+    obj.ptr == C_NULL && error("get_string_separators called on a released object")
     return _wx_take_cstring(KwxFFI.wxTextInputStream_GetStringSeparators(obj.ptr))
 end
 
 function set_string_separators!(obj::wxTextInputStream, separators::AbstractString)
+    obj.ptr == C_NULL && error("set_string_separators! called on a released object")
     separators_ws = wxString(separators)
     try
         KwxFFI.wxTextInputStream_SetStringSeparators(obj.ptr, separators_ws.ptr)
@@ -42,42 +50,52 @@ function set_string_separators!(obj::wxTextInputStream, separators::AbstractStri
 end
 
 function read16(obj::wxTextInputStream, base::Integer)
+    obj.ptr == C_NULL && error("read16 called on a released object")
     return KwxFFI.wxTextInputStream_Read16(obj.ptr, Cint(base))
 end
 
 function read16s(obj::wxTextInputStream, base::Integer)
+    obj.ptr == C_NULL && error("read16s called on a released object")
     return KwxFFI.wxTextInputStream_Read16S(obj.ptr, Cint(base))
 end
 
 function read32(obj::wxTextInputStream, base::Integer)
+    obj.ptr == C_NULL && error("read32 called on a released object")
     return KwxFFI.wxTextInputStream_Read32(obj.ptr, Cint(base))
 end
 
 function read32s(obj::wxTextInputStream, base::Integer)
+    obj.ptr == C_NULL && error("read32s called on a released object")
     return KwxFFI.wxTextInputStream_Read32S(obj.ptr, Cint(base))
 end
 
 function read64(obj::wxTextInputStream, base::Integer)
+    obj.ptr == C_NULL && error("read64 called on a released object")
     return Int64(KwxFFI.wxTextInputStream_Read64(obj.ptr, Cint(base)))
 end
 
 function read64s(obj::wxTextInputStream, base::Integer)
+    obj.ptr == C_NULL && error("read64s called on a released object")
     return Int64(KwxFFI.wxTextInputStream_Read64S(obj.ptr, Cint(base)))
 end
 
 function read8(obj::wxTextInputStream, base::Integer)
+    obj.ptr == C_NULL && error("read8 called on a released object")
     return KwxFFI.wxTextInputStream_Read8(obj.ptr, Cint(base))
 end
 
 function read8s(obj::wxTextInputStream, base::Integer)
+    obj.ptr == C_NULL && error("read8s called on a released object")
     return KwxFFI.wxTextInputStream_Read8S(obj.ptr, Cint(base))
 end
 
 function read_double(obj::wxTextInputStream)
+    obj.ptr == C_NULL && error("read_double called on a released object")
     return Float64(KwxFFI.wxTextInputStream_ReadDouble(obj.ptr))
 end
 
 function read_word(obj::wxTextInputStream)
+    obj.ptr == C_NULL && error("read_word called on a released object")
     return _wx_take_cstring(KwxFFI.wxTextInputStream_ReadWord(obj.ptr))
 end
 

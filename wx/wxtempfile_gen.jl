@@ -3,7 +3,7 @@
 function wxTempFile()
     ptr = KwxFFI.wxTempFile_Create()
     ptr == C_NULL && error("Failed to create wxTempFile")
-    obj = wxTempFile(ptr)
+    obj = _wx_attach_finalizer(wxTempFile(ptr), true)
     return obj
 end
 
@@ -15,17 +15,23 @@ function wxTempFile(file_name::AbstractString)
         Base.delete!(file_name_ws)
     end
     ptr == C_NULL && error("Failed to create wxTempFile")
-    obj = wxTempFile(ptr)
+    obj = _wx_attach_finalizer(wxTempFile(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTempFile)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTempFile_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :open)
 function Base.open(obj::wxTempFile, file_name::AbstractString)
+    obj.ptr == C_NULL && error("Base.open called on a released object")
     file_name_ws = wxString(file_name)
     _result = try
         KwxFFI.wxTempFile_Open(obj.ptr, file_name_ws.ptr) != 0
@@ -35,27 +41,41 @@ function Base.open(obj::wxTempFile, file_name::AbstractString)
     return _result
 end
 
+end
+
 function is_opened(obj::wxTempFile)
+    obj.ptr == C_NULL && error("is_opened called on a released object")
     return KwxFFI.wxTempFile_IsOpened(obj.ptr) != 0
 end
 
+if isdefined(Base, :length)
 function Base.length(obj::wxTempFile)
+    obj.ptr == C_NULL && error("Base.length called on a released object")
     return Int(KwxFFI.wxTempFile_Length(obj.ptr))
 end
 
+end
+
+if isdefined(Base, :seek)
 function Base.seek(obj::wxTempFile, offset::Integer, seek_mode::Integer)
+    obj.ptr == C_NULL && error("Base.seek called on a released object")
     return Int(KwxFFI.wxTempFile_Seek(obj.ptr, Cint(offset), Cint(seek_mode)))
 end
 
+end
+
 function tell(obj::wxTempFile)
+    obj.ptr == C_NULL && error("tell called on a released object")
     return Int(KwxFFI.wxTempFile_Tell(obj.ptr))
 end
 
 function write_bytes(obj::wxTempFile, buffer::Ptr{Cvoid}, size::Integer)
+    obj.ptr == C_NULL && error("write_bytes called on a released object")
     return KwxFFI.wxTempFile_WriteBytes(obj.ptr, buffer, Cint(size)) != 0
 end
 
 function write_text(obj::wxTempFile, text::AbstractString)
+    obj.ptr == C_NULL && error("write_text called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxTempFile_WriteText(obj.ptr, text_ws.ptr) != 0
@@ -65,15 +85,21 @@ function write_text(obj::wxTempFile, text::AbstractString)
     return _result
 end
 
+if isdefined(Base, :flush)
 function Base.flush(obj::wxTempFile)
+    obj.ptr == C_NULL && error("Base.flush called on a released object")
     return KwxFFI.wxTempFile_Flush(obj.ptr) != 0
 end
 
+end
+
 function commit(obj::wxTempFile)
+    obj.ptr == C_NULL && error("commit called on a released object")
     return KwxFFI.wxTempFile_Commit(obj.ptr) != 0
 end
 
 function discard!(obj::wxTempFile)
+    obj.ptr == C_NULL && error("discard! called on a released object")
     KwxFFI.wxTempFile_Discard(obj.ptr)
     nothing
 end

@@ -5,19 +5,24 @@ function wxDCTextColourChanger(dc::Union{wxDCBase, Nothing}, colour::Union{wxCol
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     ptr = KwxFFI.wxDCTextColourChanger_Create(dc_ptr, colour_ptr)
     ptr == C_NULL && error("Failed to create wxDCTextColourChanger")
-    obj = wxDCTextColourChanger(ptr)
+    obj = _wx_attach_finalizer(wxDCTextColourChanger(ptr), true)
     return obj
 end
 
 function set!(obj::wxDCTextColourChanger, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxDCTextColourChanger_Set(obj.ptr, colour_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDCTextColourChanger)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDCTextColourChanger_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

@@ -3,17 +3,22 @@
 function wxInitializer()
     ptr = KwxFFI.wxInitializer_Create()
     ptr == C_NULL && error("Failed to create wxInitializer")
-    obj = wxInitializer(ptr)
+    obj = _wx_attach_finalizer(wxInitializer(ptr), true)
     return obj
 end
 
 function is_ok(obj::wxInitializer)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxInitializer_IsOk(obj.ptr) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxInitializer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxInitializer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

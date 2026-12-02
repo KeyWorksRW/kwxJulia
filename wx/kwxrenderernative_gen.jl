@@ -3,22 +3,28 @@
 function kwxRendererNative_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxRendererNative_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxRendererNative")
-    obj = kwxRendererNative(ptr)
+    obj = _wx_attach_finalizer(kwxRendererNative(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxRendererNative)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxRendererNative_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_draw_header_button!(obj::kwxRendererNative, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_draw_header_button! called on a released object")
     KwxFFI.kwxRendererNative_SetOnDrawHeaderButton(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_version!(obj::kwxRendererNative, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_version! called on a released object")
     KwxFFI.kwxRendererNative_SetOnGetVersion(obj.ptr, pFunction)
     nothing
 end

@@ -5,39 +5,48 @@ function wxGenericColourDialog(parent::Union{wxWindow, Nothing}, data::Union{wxC
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     ptr = KwxFFI.wxGenericColourDialog_Create(parent_ptr, data_ptr)
     ptr == C_NULL && error("Failed to create wxGenericColourDialog")
-    obj = wxGenericColourDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericColourDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_colour_data!(obj::wxGenericColourDialog, ref::Union{wxColourData, Nothing})
+    obj.ptr == C_NULL && error("get_colour_data! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGenericColourDialog_GetColourData(obj.ptr, ref_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGenericColourDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGenericColourDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function calculate_measurements!(obj::wxGenericColourDialog)
+    obj.ptr == C_NULL && error("calculate_measurements! called on a released object")
     KwxFFI.wxGenericColourDialog_CalculateMeasurements(obj.ptr)
     nothing
 end
 
 function initialize_colours!(obj::wxGenericColourDialog)
+    obj.ptr == C_NULL && error("initialize_colours! called on a released object")
     KwxFFI.wxGenericColourDialog_InitializeColours(obj.ptr)
     nothing
 end
 
 function on_basic_colour_click!(obj::wxGenericColourDialog, which::Integer)
+    obj.ptr == C_NULL && error("on_basic_colour_click! called on a released object")
     KwxFFI.wxGenericColourDialog_OnBasicColourClick(obj.ptr, Cint(which))
     nothing
 end
 
 function on_custom_colour_click!(obj::wxGenericColourDialog, which::Integer)
+    obj.ptr == C_NULL && error("on_custom_colour_click! called on a released object")
     KwxFFI.wxGenericColourDialog_OnCustomColourClick(obj.ptr, Cint(which))
     nothing
 end

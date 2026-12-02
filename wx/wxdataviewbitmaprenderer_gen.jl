@@ -3,14 +3,14 @@
 function wxDataViewBitmapRenderer()
     ptr = KwxFFI.wxDataViewBitmapRenderer_CreateDefault()
     ptr == C_NULL && error("Failed to create wxDataViewBitmapRenderer")
-    obj = wxDataViewBitmapRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewBitmapRenderer(ptr), true)
     return obj
 end
 
 function wxDataViewBitmapRenderer(variantType::AbstractString, mode::Integer, align::Integer)
     ptr = GC.@preserve variantType KwxFFI.wxDataViewBitmapRenderer_Create(Base.unsafe_convert(Cstring, variantType), Cint(mode), Cint(align))
     ptr == C_NULL && error("Failed to create wxDataViewBitmapRenderer")
-    obj = wxDataViewBitmapRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewBitmapRenderer(ptr), true)
     return obj
 end
 

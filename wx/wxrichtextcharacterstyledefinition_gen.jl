@@ -8,13 +8,17 @@ function wxRichTextCharacterStyleDefinition(name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextCharacterStyleDefinition")
-    obj = wxRichTextCharacterStyleDefinition(ptr)
+    obj = _wx_attach_finalizer(wxRichTextCharacterStyleDefinition(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextCharacterStyleDefinition)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextCharacterStyleDefinition_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

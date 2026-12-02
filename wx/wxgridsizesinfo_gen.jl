@@ -3,21 +3,27 @@
 function wxGridSizesInfo()
     ptr = KwxFFI.wxGridSizesInfo_CreateDefault()
     ptr == C_NULL && error("Failed to create wxGridSizesInfo")
-    obj = wxGridSizesInfo(ptr)
+    obj = _wx_attach_finalizer(wxGridSizesInfo(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridSizesInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridSizesInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_size(obj::wxGridSizesInfo, pos::Integer)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return Int(KwxFFI.wxGridSizesInfo_GetSize(obj.ptr, Cint(pos)))
 end
 
 function get_default_size(obj::wxGridSizesInfo)
+    obj.ptr == C_NULL && error("get_default_size called on a released object")
     return Int(KwxFFI.wxGridSizesInfo_GetDefaultSize(obj.ptr))
 end
 

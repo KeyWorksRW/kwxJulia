@@ -4,7 +4,7 @@ function wxAnimationCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxAnimationCtrl_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxAnimationCtrl")
-    obj = wxAnimationCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxAnimationCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -14,45 +14,53 @@ function wxAnimationCtrl(parent::Union{wxWindow, Nothing}, id::Integer, anim::Un
     anim_ptr = isnothing(anim) ? C_NULL : anim.ptr
     ptr = KwxFFI.wxAnimationCtrl_CreateWithAnimation(parent_ptr, Cint(id), anim_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxAnimationCtrl")
-    obj = wxAnimationCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxAnimationCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function is_using_window_background_colour(obj::wxAnimationCtrl)
+    obj.ptr == C_NULL && error("is_using_window_background_colour called on a released object")
     return KwxFFI.wxAnimationCtrl_IsUsingWindowBackgroundColour(obj.ptr) != 0
 end
 
 function set_use_window_background_colour!(obj::wxAnimationCtrl, useWinBackground::Bool)
+    obj.ptr == C_NULL && error("set_use_window_background_colour! called on a released object")
     KwxFFI.wxAnimationCtrl_SetUseWindowBackgroundColour(obj.ptr, Cint(useWinBackground))
     nothing
 end
 
 function play_ex(obj::wxAnimationCtrl, looped::Bool)
+    obj.ptr == C_NULL && error("play_ex called on a released object")
     return KwxFFI.wxAnimationCtrl_PlayEx(obj.ptr, Cint(looped)) != 0
 end
 
 function get_backing_store(obj::wxAnimationCtrl)
+    obj.ptr == C_NULL && error("get_backing_store called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxAnimationCtrl_GetBackingStore(obj.ptr); owned = true)
 end
 
 function get_animation!(obj::wxAnimationCtrl, anim::Union{wxAnimation, Nothing})
+    obj.ptr == C_NULL && error("get_animation! called on a released object")
     anim_ptr = isnothing(anim) ? C_NULL : anim.ptr
     KwxFFI.wxAnimationCtrl_GetAnimation(obj.ptr, anim_ptr)
     nothing
 end
 
 function get_inactive_bitmap!(obj::wxAnimationCtrl, bmp::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_inactive_bitmap! called on a released object")
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     KwxFFI.wxAnimationCtrl_GetInactiveBitmap(obj.ptr, bmp_ptr)
     nothing
 end
 
 function is_playing(obj::wxAnimationCtrl)
+    obj.ptr == C_NULL && error("is_playing called on a released object")
     return KwxFFI.wxAnimationCtrl_IsPlaying(obj.ptr) != 0
 end
 
 function load_file(obj::wxAnimationCtrl, filename::AbstractString, type_::Integer)
+    obj.ptr == C_NULL && error("load_file called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxAnimationCtrl_LoadFile(obj.ptr, filename_ws.ptr, Cint(type_)) != 0
@@ -63,32 +71,38 @@ function load_file(obj::wxAnimationCtrl, filename::AbstractString, type_::Intege
 end
 
 function load(obj::wxAnimationCtrl, stream::Union{wxInputStreamBase, Nothing}, type_::Integer)
+    obj.ptr == C_NULL && error("load called on a released object")
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     return KwxFFI.wxAnimationCtrl_Load(obj.ptr, stream_ptr, Cint(type_)) != 0
 end
 
 function play(obj::wxAnimationCtrl)
+    obj.ptr == C_NULL && error("play called on a released object")
     return KwxFFI.wxAnimationCtrl_Play(obj.ptr) != 0
 end
 
 function set_animation!(obj::wxAnimationCtrl, anim::Union{wxAnimation, Nothing})
+    obj.ptr == C_NULL && error("set_animation! called on a released object")
     anim_ptr = isnothing(anim) ? C_NULL : anim.ptr
     KwxFFI.wxAnimationCtrl_SetAnimation(obj.ptr, anim_ptr)
     nothing
 end
 
 function set_inactive_bitmap!(obj::wxAnimationCtrl, bmp::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_inactive_bitmap! called on a released object")
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     KwxFFI.wxAnimationCtrl_SetInactiveBitmap(obj.ptr, bmp_ptr)
     nothing
 end
 
 function stop!(obj::wxAnimationCtrl)
+    obj.ptr == C_NULL && error("stop! called on a released object")
     KwxFFI.wxAnimationCtrl_Stop(obj.ptr)
     nothing
 end
 
 function create_animation!(obj::wxAnimationCtrl, anim::Union{wxAnimation, Nothing})
+    obj.ptr == C_NULL && error("create_animation! called on a released object")
     anim_ptr = isnothing(anim) ? C_NULL : anim.ptr
     KwxFFI.wxAnimationCtrl_CreateAnimation(obj.ptr, anim_ptr)
     nothing
@@ -101,28 +115,33 @@ function wxAnimationCtrl_GetCompatibleAnimation(anim::Union{wxAnimation, Nothing
 end
 
 function set_animation_bundle!(obj::wxAnimationCtrl, bundle::Union{wxAnimationBundle, Nothing})
+    obj.ptr == C_NULL && error("set_animation_bundle! called on a released object")
     bundle_ptr = isnothing(bundle) ? C_NULL : bundle.ptr
     KwxFFI.wxAnimationCtrl_SetAnimationBundle(obj.ptr, bundle_ptr)
     nothing
 end
 
 function set_animation!(obj::wxAnimationCtrl, animations::wxAnimationBundle)
+    obj.ptr == C_NULL && error("set_animation! called on a released object")
     animations_ptr = isnothing(animations) ? C_NULL : animations.ptr
     KwxFFI.wxAnimationCtrlBase_SetAnimation(obj.ptr, animations_ptr)
     nothing
 end
 
 function get_animation(obj::wxAnimationCtrl)
+    obj.ptr == C_NULL && error("get_animation called on a released object")
     return _wx_wrap(wxAnimation, KwxFFI.wxAnimationCtrlBase_GetAnimation(obj.ptr); owned = true)
 end
 
 function set_inactive_bitmap!(obj::wxAnimationCtrl, bmp::wxBitmapBundle)
+    obj.ptr == C_NULL && error("set_inactive_bitmap! called on a released object")
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     KwxFFI.wxAnimationCtrlBase_SetInactiveBitmap(obj.ptr, bmp_ptr)
     nothing
 end
 
 function get_inactive_bitmap(obj::wxAnimationCtrl)
+    obj.ptr == C_NULL && error("get_inactive_bitmap called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxAnimationCtrlBase_GetInactiveBitmap(obj.ptr); owned = true)
 end
 

@@ -4,39 +4,49 @@ function wxCustomDataObject(format::Union{wxDataFormat, Nothing})
     format_ptr = isnothing(format) ? C_NULL : format.ptr
     ptr = KwxFFI.wxCustomDataObject_Create(format_ptr)
     ptr == C_NULL && error("Failed to create wxCustomDataObject")
-    obj = wxCustomDataObject(ptr)
+    obj = _wx_attach_finalizer(wxCustomDataObject(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCustomDataObject)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCustomDataObject_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function take_data!(obj::wxCustomDataObject, size::Integer, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("take_data! called on a released object")
     KwxFFI.wxCustomDataObject_TakeData(obj.ptr, Csize_t(size), data)
     nothing
 end
 
 function alloc(obj::wxCustomDataObject, size::Integer)
+    obj.ptr == C_NULL && error("alloc called on a released object")
     return KwxFFI.wxCustomDataObject_Alloc(obj.ptr, Csize_t(size))
 end
 
 function free!(obj::wxCustomDataObject)
+    obj.ptr == C_NULL && error("free! called on a released object")
     KwxFFI.wxCustomDataObject_Free(obj.ptr)
     nothing
 end
 
 function get_size(obj::wxCustomDataObject)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return KwxFFI.wxCustomDataObject_GetSize(obj.ptr)
 end
 
 function get_data(obj::wxCustomDataObject)
+    obj.ptr == C_NULL && error("get_data called on a released object")
     return KwxFFI.wxCustomDataObject_GetData(obj.ptr)
 end
 
 function set_data(obj::wxCustomDataObject, size::Integer, buffer::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_data called on a released object")
     return KwxFFI.wxCustomDataObject_SetData(obj.ptr, Csize_t(size), buffer) != 0
 end
 

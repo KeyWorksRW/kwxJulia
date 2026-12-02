@@ -4,17 +4,23 @@ function wxSecretStore_GetDefault()
     return _wx_wrap(wxSecretStore, KwxFFI.wxSecretStore_GetDefault(); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSecretStore)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSecretStore_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_ok(obj::wxSecretStore)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxSecretStore_IsOk(obj.ptr) != 0
 end
 
 function is_ok_with_error(obj::wxSecretStore, error_message::AbstractString)
+    obj.ptr == C_NULL && error("is_ok_with_error called on a released object")
     error_message_ws = wxString(error_message)
     _result = try
         KwxFFI.wxSecretStore_IsOkWithError(obj.ptr, error_message_ws.ptr) != 0
@@ -25,6 +31,7 @@ function is_ok_with_error(obj::wxSecretStore, error_message::AbstractString)
 end
 
 function save(obj::wxSecretStore, service::AbstractString, username::AbstractString, password::Union{wxSecretValue, Nothing})
+    obj.ptr == C_NULL && error("save called on a released object")
     service_ws = wxString(service)
     username_ws = wxString(username)
     password_ptr = isnothing(password) ? C_NULL : password.ptr
@@ -38,6 +45,7 @@ function save(obj::wxSecretStore, service::AbstractString, username::AbstractStr
 end
 
 function load(obj::wxSecretStore, service::AbstractString, username::AbstractString, password::Union{wxSecretValue, Nothing})
+    obj.ptr == C_NULL && error("load called on a released object")
     service_ws = wxString(service)
     username_ws = wxString(username)
     password_ptr = isnothing(password) ? C_NULL : password.ptr
@@ -51,6 +59,7 @@ function load(obj::wxSecretStore, service::AbstractString, username::AbstractStr
 end
 
 function delete_secret(obj::wxSecretStore, service::AbstractString)
+    obj.ptr == C_NULL && error("delete_secret called on a released object")
     service_ws = wxString(service)
     _result = try
         KwxFFI.wxSecretStore_DeleteSecret(obj.ptr, service_ws.ptr) != 0

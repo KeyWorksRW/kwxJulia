@@ -4,35 +4,44 @@ function wxDataObjectSimple(format::Union{wxDataFormat, Nothing})
     format_ptr = isnothing(format) ? C_NULL : format.ptr
     ptr = KwxFFI.wxDataObjectSimple_Create(format_ptr)
     ptr == C_NULL && error("Failed to create wxDataObjectSimple")
-    obj = wxDataObjectSimple(ptr)
+    obj = _wx_attach_finalizer(wxDataObjectSimple(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDataObjectSimpleBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDataObjectSimple_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_format(obj::wxDataObjectSimpleBase)
+    obj.ptr == C_NULL && error("get_format called on a released object")
     return _wx_wrap(wxDataFormat, KwxFFI.wxDataObjectSimple_GetFormat(obj.ptr); owned = true)
 end
 
 function set_format!(obj::wxDataObjectSimpleBase, format::Union{wxDataFormat, Nothing})
+    obj.ptr == C_NULL && error("set_format! called on a released object")
     format_ptr = isnothing(format) ? C_NULL : format.ptr
     KwxFFI.wxDataObjectSimple_SetFormat(obj.ptr, format_ptr)
     nothing
 end
 
 function get_data_size(obj::wxDataObjectSimpleBase)
+    obj.ptr == C_NULL && error("get_data_size called on a released object")
     return KwxFFI.wxDataObjectSimple_GetDataSize(obj.ptr)
 end
 
 function get_data_here(obj::wxDataObjectSimpleBase, buffer::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_data_here called on a released object")
     return KwxFFI.wxDataObjectSimple_GetDataHere(obj.ptr, buffer) != 0
 end
 
 function set_data(obj::wxDataObjectSimpleBase, len::Integer, buffer::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_data called on a released object")
     return KwxFFI.wxDataObjectSimple_SetData(obj.ptr, Csize_t(len), buffer) != 0
 end
 

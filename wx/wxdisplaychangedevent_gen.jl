@@ -3,7 +3,7 @@
 function wxDisplayChangedEvent()
     ptr = KwxFFI.wxDisplayChangedEvent_CreateDefault()
     ptr == C_NULL && error("Failed to create wxDisplayChangedEvent")
-    obj = wxDisplayChangedEvent(ptr)
+    obj = _wx_attach_finalizer(wxDisplayChangedEvent(ptr), true)
     return obj
 end
 

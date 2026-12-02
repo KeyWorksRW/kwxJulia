@@ -8,17 +8,22 @@ function wxRichTextParagraphStyleDefinition(name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextParagraphStyleDefinition")
-    obj = wxRichTextParagraphStyleDefinition(ptr)
+    obj = _wx_attach_finalizer(wxRichTextParagraphStyleDefinition(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextParagraphStyleDefinitionBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextParagraphStyleDefinition_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_next_style!(obj::wxRichTextParagraphStyleDefinitionBase, name::AbstractString)
+    obj.ptr == C_NULL && error("set_next_style! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxRichTextParagraphStyleDefinition_SetNextStyle(obj.ptr, name_ws.ptr)
@@ -29,11 +34,16 @@ function set_next_style!(obj::wxRichTextParagraphStyleDefinitionBase, name::Abst
 end
 
 function get_next_style(obj::wxRichTextParagraphStyleDefinitionBase)
+    obj.ptr == C_NULL && error("get_next_style called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextParagraphStyleDefinition_GetNextStyle(obj.ptr))
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxRichTextParagraphStyleDefinitionBase, def::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     KwxFFI.wxRichTextParagraphStyleDefinition_Copy(obj.ptr, def)
     nothing
+end
+
 end
 

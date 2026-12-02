@@ -3,7 +3,7 @@
 function wxWebSession()
     ptr = KwxFFI.wxWebSession_CreateDefault()
     ptr == C_NULL && error("Failed to create wxWebSession")
-    obj = wxWebSession(ptr)
+    obj = _wx_attach_finalizer(wxWebSession(ptr), true)
     return obj
 end
 
@@ -11,7 +11,19 @@ function wxWebSession(other::Union{wxWebSession, Nothing})
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     ptr = KwxFFI.wxWebSession_Create(other_ptr)
     ptr == C_NULL && error("Failed to create wxWebSession")
-    obj = wxWebSession(ptr)
+    obj = _wx_attach_finalizer(wxWebSession(ptr), true)
+    return obj
+end
+
+function wxWebSession(backend::AbstractString)
+    backend_ws = wxString(backend)
+    ptr = try
+        KwxFFI.wxWebSession_New(backend_ws.ptr)
+    finally
+        Base.delete!(backend_ws)
+    end
+    ptr == C_NULL && error("Failed to create wxWebSession")
+    obj = _wx_attach_finalizer(wxWebSession(ptr), true)
     return obj
 end
 
@@ -19,17 +31,8 @@ function wxWebSession_GetDefault()
     return _wx_wrap(wxWebSession, KwxFFI.wxWebSession_GetDefault())
 end
 
-function wxWebSession_New(backend::AbstractString)
-    backend_ws = wxString(backend)
-    _result = try
-        _wx_wrap(wxWebSession, KwxFFI.wxWebSession_New(backend_ws.ptr); owned = true)
-    finally
-        Base.delete!(backend_ws)
-    end
-    return _result
-end
-
 function create_request(obj::wxWebSession, handler::Union{wxEvtHandler, Nothing}, url::AbstractString, id::Integer)
+    obj.ptr == C_NULL && error("create_request called on a released object")
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     url_ws = wxString(url)
     _result = try
@@ -41,10 +44,12 @@ function create_request(obj::wxWebSession, handler::Union{wxEvtHandler, Nothing}
 end
 
 function enable_persistent_storage(obj::wxWebSession, enable::Bool)
+    obj.ptr == C_NULL && error("enable_persistent_storage called on a released object")
     return KwxFFI.wxWebSession_EnablePersistentStorage(obj.ptr, Cint(enable)) != 0
 end
 
 function add_common_header!(obj::wxWebSession, name::AbstractString, value::AbstractString)
+    obj.ptr == C_NULL && error("add_common_header! called on a released object")
     name_ws = wxString(name)
     value_ws = wxString(value)
     try
@@ -57,23 +62,28 @@ function add_common_header!(obj::wxWebSession, name::AbstractString, value::Abst
 end
 
 function close!(obj::wxWebSession)
+    obj.ptr == C_NULL && error("close! called on a released object")
     KwxFFI.wxWebSession_Close(obj.ptr)
     nothing
 end
 
 function get_library_version_info(obj::wxWebSession)
+    obj.ptr == C_NULL && error("get_library_version_info called on a released object")
     return _wx_wrap(wxVersionInfo, KwxFFI.wxWebSession_GetLibraryVersionInfo(obj.ptr); owned = true)
 end
 
 function get_temp_dir(obj::wxWebSession)
+    obj.ptr == C_NULL && error("get_temp_dir called on a released object")
     return _wx_take_cstring(KwxFFI.wxWebSession_GetTempDir(obj.ptr))
 end
 
 function is_opened(obj::wxWebSession)
+    obj.ptr == C_NULL && error("is_opened called on a released object")
     return KwxFFI.wxWebSession_IsOpened(obj.ptr) != 0
 end
 
 function set_base_url(obj::wxWebSession, url::AbstractString)
+    obj.ptr == C_NULL && error("set_base_url called on a released object")
     url_ws = wxString(url)
     _result = try
         KwxFFI.wxWebSession_SetBaseURL(obj.ptr, url_ws.ptr) != 0
@@ -84,6 +94,7 @@ function set_base_url(obj::wxWebSession, url::AbstractString)
 end
 
 function set_temp_dir!(obj::wxWebSession, dir::AbstractString)
+    obj.ptr == C_NULL && error("set_temp_dir! called on a released object")
     dir_ws = wxString(dir)
     try
         KwxFFI.wxWebSession_SetTempDir(obj.ptr, dir_ws.ptr)

@@ -9,14 +9,17 @@ function wxTextProofOptions_Disable()
 end
 
 function spell_check(obj::wxTextProofOptions, enable::Bool)
+    obj.ptr == C_NULL && error("spell_check called on a released object")
     return _wx_wrap(wxTextProofOptions, KwxFFI.wxTextProofOptions_SpellCheck(obj.ptr, Cint(enable)))
 end
 
 function grammar_check(obj::wxTextProofOptions, enable::Bool)
+    obj.ptr == C_NULL && error("grammar_check called on a released object")
     return _wx_wrap(wxTextProofOptions, KwxFFI.wxTextProofOptions_GrammarCheck(obj.ptr, Cint(enable)))
 end
 
 function language(obj::wxTextProofOptions, lang::AbstractString)
+    obj.ptr == C_NULL && error("language called on a released object")
     lang_ws = wxString(lang)
     _result = try
         _wx_wrap(wxTextProofOptions, KwxFFI.wxTextProofOptions_Language(obj.ptr, lang_ws.ptr))
@@ -27,18 +30,22 @@ function language(obj::wxTextProofOptions, lang::AbstractString)
 end
 
 function is_spell_check_enabled(obj::wxTextProofOptions)
+    obj.ptr == C_NULL && error("is_spell_check_enabled called on a released object")
     return KwxFFI.wxTextProofOptions_IsSpellCheckEnabled(obj.ptr) != 0
 end
 
 function is_grammar_check_enabled(obj::wxTextProofOptions)
+    obj.ptr == C_NULL && error("is_grammar_check_enabled called on a released object")
     return KwxFFI.wxTextProofOptions_IsGrammarCheckEnabled(obj.ptr) != 0
 end
 
 function get_lang(obj::wxTextProofOptions)
+    obj.ptr == C_NULL && error("get_lang called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextProofOptions_GetLang(obj.ptr))
 end
 
 function any_checks_enabled(obj::wxTextProofOptions)
+    obj.ptr == C_NULL && error("any_checks_enabled called on a released object")
     return KwxFFI.wxTextProofOptions_AnyChecksEnabled(obj.ptr) != 0
 end
 

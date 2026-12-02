@@ -4,61 +4,73 @@ function wxGraphicsPenInfo(colour::Union{wxColour, Nothing}, width::Float64, sty
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     ptr = KwxFFI.wxGraphicsPenInfo_Create(colour_ptr, Cdouble(width), Cint(style))
     ptr == C_NULL && error("Failed to create wxGraphicsPenInfo")
-    obj = wxGraphicsPenInfo(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsPenInfo(ptr), true)
     return obj
 end
 
 function wxGraphicsPenInfo()
     ptr = KwxFFI.wxGraphicsPenInfo_CreateDefault()
     ptr == C_NULL && error("Failed to create wxGraphicsPenInfo")
-    obj = wxGraphicsPenInfo(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsPenInfo(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGraphicsPenInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_colour!(obj::wxGraphicsPenInfo, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGraphicsPenInfo_SetColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_style!(obj::wxGraphicsPenInfo, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxGraphicsPenInfo_SetStyle(obj.ptr, Cint(style))
     nothing
 end
 
 function set_stipple!(obj::wxGraphicsPenInfo, stipple::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_stipple! called on a released object")
     stipple_ptr = isnothing(stipple) ? C_NULL : stipple.ptr
     KwxFFI.wxGraphicsPenInfo_SetStipple(obj.ptr, stipple_ptr)
     nothing
 end
 
 function set_dashes!(obj::wxGraphicsPenInfo, nb_dashes::Integer, dash::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_dashes! called on a released object")
     KwxFFI.wxGraphicsPenInfo_SetDashes(obj.ptr, Cint(nb_dashes), dash)
     nothing
 end
 
 function set_join!(obj::wxGraphicsPenInfo, join::Integer)
+    obj.ptr == C_NULL && error("set_join! called on a released object")
     KwxFFI.wxGraphicsPenInfo_SetJoin(obj.ptr, Cint(join))
     nothing
 end
 
 function set_cap!(obj::wxGraphicsPenInfo, cap::Integer)
+    obj.ptr == C_NULL && error("set_cap! called on a released object")
     KwxFFI.wxGraphicsPenInfo_SetCap(obj.ptr, Cint(cap))
     nothing
 end
 
 function set_width!(obj::wxGraphicsPenInfo, width::Float64)
+    obj.ptr == C_NULL && error("set_width! called on a released object")
     KwxFFI.wxGraphicsPenInfo_SetWidth(obj.ptr, Cdouble(width))
     nothing
 end
 
 function set_linear_gradient!(obj::wxGraphicsPenInfo, x1::Float64, y1::Float64, x2::Float64, y2::Float64, c1::Union{wxColour, Nothing}, c2::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_linear_gradient! called on a released object")
     c1_ptr = isnothing(c1) ? C_NULL : c1.ptr
     c2_ptr = isnothing(c2) ? C_NULL : c2.ptr
     KwxFFI.wxGraphicsPenInfo_SetLinearGradient(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2), c1_ptr, c2_ptr)
@@ -66,12 +78,14 @@ function set_linear_gradient!(obj::wxGraphicsPenInfo, x1::Float64, y1::Float64, 
 end
 
 function set_linear_gradient_stops!(obj::wxGraphicsPenInfo, x1::Float64, y1::Float64, x2::Float64, y2::Float64, stops::Union{wxGraphicsGradientStops, Nothing})
+    obj.ptr == C_NULL && error("set_linear_gradient_stops! called on a released object")
     stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
     KwxFFI.wxGraphicsPenInfo_SetLinearGradientStops(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2), stops_ptr)
     nothing
 end
 
 function set_radial_gradient!(obj::wxGraphicsPenInfo, startX::Float64, startY::Float64, endX::Float64, endY::Float64, radius::Float64, oColor::Union{wxColour, Nothing}, cColor::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_radial_gradient! called on a released object")
     oColor_ptr = isnothing(oColor) ? C_NULL : oColor.ptr
     cColor_ptr = isnothing(cColor) ? C_NULL : cColor.ptr
     KwxFFI.wxGraphicsPenInfo_SetRadialGradient(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), oColor_ptr, cColor_ptr)
@@ -79,17 +93,20 @@ function set_radial_gradient!(obj::wxGraphicsPenInfo, startX::Float64, startY::F
 end
 
 function set_radial_gradient_stops!(obj::wxGraphicsPenInfo, startX::Float64, startY::Float64, endX::Float64, endY::Float64, radius::Float64, stops::Union{wxGraphicsGradientStops, Nothing})
+    obj.ptr == C_NULL && error("set_radial_gradient_stops! called on a released object")
     stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
     KwxFFI.wxGraphicsPenInfo_SetRadialGradientStops(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), stops_ptr)
     nothing
 end
 
 function join!(obj::wxGraphicsPenInfo, join::Integer)
+    obj.ptr == C_NULL && error("join! called on a released object")
     KwxFFI.wxGraphicsPenInfo_Join(obj.ptr, Cint(join))
     nothing
 end
 
 function linear_gradient!(obj::wxGraphicsPenInfo, x_start::Float64, y_start::Float64, x_end::Float64, y_end::Float64, start_colour::Union{wxColour, Nothing}, end_colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("linear_gradient! called on a released object")
     start_colour_ptr = isnothing(start_colour) ? C_NULL : start_colour.ptr
     end_colour_ptr = isnothing(end_colour) ? C_NULL : end_colour.ptr
     KwxFFI.wxGraphicsPenInfo_LinearGradient(obj.ptr, Cdouble(x_start), Cdouble(y_start), Cdouble(x_end), Cdouble(y_end), start_colour_ptr, end_colour_ptr)
@@ -97,12 +114,14 @@ function linear_gradient!(obj::wxGraphicsPenInfo, x_start::Float64, y_start::Flo
 end
 
 function linear_gradient_stops!(obj::wxGraphicsPenInfo, x_start::Float64, y_start::Float64, x_end::Float64, y_end::Float64, stops::Union{wxGraphicsGradientStops, Nothing})
+    obj.ptr == C_NULL && error("linear_gradient_stops! called on a released object")
     stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
     KwxFFI.wxGraphicsPenInfo_LinearGradientStops(obj.ptr, Cdouble(x_start), Cdouble(y_start), Cdouble(x_end), Cdouble(y_end), stops_ptr)
     nothing
 end
 
 function radial_gradient!(obj::wxGraphicsPenInfo, start_x::Float64, start_y::Float64, end_x::Float64, end_y::Float64, radius::Float64, outer_colour::Union{wxColour, Nothing}, centre_colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("radial_gradient! called on a released object")
     outer_colour_ptr = isnothing(outer_colour) ? C_NULL : outer_colour.ptr
     centre_colour_ptr = isnothing(centre_colour) ? C_NULL : centre_colour.ptr
     KwxFFI.wxGraphicsPenInfo_RadialGradient(obj.ptr, Cdouble(start_x), Cdouble(start_y), Cdouble(end_x), Cdouble(end_y), Cdouble(radius), outer_colour_ptr, centre_colour_ptr)
@@ -110,80 +129,99 @@ function radial_gradient!(obj::wxGraphicsPenInfo, start_x::Float64, start_y::Flo
 end
 
 function radial_gradient_stops!(obj::wxGraphicsPenInfo, start_x::Float64, start_y::Float64, end_x::Float64, end_y::Float64, radius::Float64, stops::Union{wxGraphicsGradientStops, Nothing})
+    obj.ptr == C_NULL && error("radial_gradient_stops! called on a released object")
     stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
     KwxFFI.wxGraphicsPenInfo_RadialGradientStops(obj.ptr, Cdouble(start_x), Cdouble(start_y), Cdouble(end_x), Cdouble(end_y), Cdouble(radius), stops_ptr)
     nothing
 end
 
 function get_cap(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_cap called on a released object")
     return Int(KwxFFI.wxGraphicsPenInfo_GetCap(obj.ptr))
 end
 
 function get_colour(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxGraphicsPenInfo_GetColour(obj.ptr); owned = true)
 end
 
 function get_dash_count(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_dash_count called on a released object")
     return Int(KwxFFI.wxGraphicsPenInfo_GetDashCount(obj.ptr))
 end
 
 function get_gradient_type(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_gradient_type called on a released object")
     return Int(KwxFFI.wxGraphicsPenInfo_GetGradientType(obj.ptr))
 end
 
 function get_join(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_join called on a released object")
     return Int(KwxFFI.wxGraphicsPenInfo_GetJoin(obj.ptr))
 end
 
 function get_stipple(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_stipple called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxGraphicsPenInfo_GetStipple(obj.ptr); owned = true)
 end
 
 function get_style(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxGraphicsPenInfo_GetStyle(obj.ptr))
 end
 
 function is_transparent(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("is_transparent called on a released object")
     return KwxFFI.wxGraphicsPenInfo_IsTransparent(obj.ptr) != 0
 end
 
 function get_width(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Float64(KwxFFI.wxGraphicsPenInfo_GetWidth(obj.ptr))
 end
 
 function get_x1(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_x1 called on a released object")
     return Float64(KwxFFI.wxGraphicsPenInfo_GetX1(obj.ptr))
 end
 
 function get_y1(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_y1 called on a released object")
     return Float64(KwxFFI.wxGraphicsPenInfo_GetY1(obj.ptr))
 end
 
 function get_x2(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_x2 called on a released object")
     return Float64(KwxFFI.wxGraphicsPenInfo_GetX2(obj.ptr))
 end
 
 function get_y2(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_y2 called on a released object")
     return Float64(KwxFFI.wxGraphicsPenInfo_GetY2(obj.ptr))
 end
 
 function get_start_x(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_start_x called on a released object")
     return Float64(KwxFFI.wxGraphicsPenInfo_GetStartX(obj.ptr))
 end
 
 function get_start_y(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_start_y called on a released object")
     return Float64(KwxFFI.wxGraphicsPenInfo_GetStartY(obj.ptr))
 end
 
 function get_end_x(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_end_x called on a released object")
     return Float64(KwxFFI.wxGraphicsPenInfo_GetEndX(obj.ptr))
 end
 
 function get_end_y(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_end_y called on a released object")
     return Float64(KwxFFI.wxGraphicsPenInfo_GetEndY(obj.ptr))
 end
 
 function get_radius(obj::wxGraphicsPenInfo)
+    obj.ptr == C_NULL && error("get_radius called on a released object")
     return Float64(KwxFFI.wxGraphicsPenInfo_GetRadius(obj.ptr))
 end
 

@@ -3,21 +3,27 @@
 function wxSpinDoubleEvent(command_type::Integer, win_id::Integer, value::Float64)
     ptr = KwxFFI.wxSpinDoubleEvent_Create(Cint(command_type), Cint(win_id), Cdouble(value))
     ptr == C_NULL && error("Failed to create wxSpinDoubleEvent")
-    obj = wxSpinDoubleEvent(ptr)
+    obj = _wx_attach_finalizer(wxSpinDoubleEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSpinDoubleEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSpinDoubleEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_value(obj::wxSpinDoubleEvent)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return Float64(KwxFFI.wxSpinDoubleEvent_GetValue(obj.ptr))
 end
 
 function set_value!(obj::wxSpinDoubleEvent, value::Float64)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxSpinDoubleEvent_SetValue(obj.ptr, Cdouble(value))
     nothing
 end

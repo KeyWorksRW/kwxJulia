@@ -3,17 +3,22 @@
 function wxPropertyGridXmlHandler()
     ptr = KwxFFI.wxPropertyGridXmlHandler_Create()
     ptr == C_NULL && error("Failed to create wxPropertyGridXmlHandler")
-    obj = wxPropertyGridXmlHandler(ptr)
+    obj = _wx_attach_finalizer(wxPropertyGridXmlHandler(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPropertyGridXmlHandler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPropertyGridXmlHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_style!(obj::wxPropertyGridXmlHandler, name::AbstractString, value::Integer)
+    obj.ptr == C_NULL && error("add_style! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxPropertyGridXmlHandler_AddStyle(obj.ptr, name_ws.ptr, Cint(value))
@@ -24,6 +29,7 @@ function add_style!(obj::wxPropertyGridXmlHandler, name::AbstractString, value::
 end
 
 function add_window_styles!(obj::wxPropertyGridXmlHandler)
+    obj.ptr == C_NULL && error("add_window_styles! called on a released object")
     KwxFFI.wxPropertyGridXmlHandler_AddWindowStyles(obj.ptr)
     nothing
 end

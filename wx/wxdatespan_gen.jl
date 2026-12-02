@@ -3,89 +3,104 @@
 function wxDateSpan(years::Integer, months::Integer)
     ptr = KwxFFI.wxDateSpan_Create(Cint(years), Cint(months))
     ptr == C_NULL && error("Failed to create wxDateSpan")
-    obj = wxDateSpan(ptr)
+    obj = _wx_attach_finalizer(wxDateSpan(ptr), true)
     return obj
 end
 
 function wxDateSpan(years::Integer)
     ptr = KwxFFI.wxDateSpan_CreateFromYears(Cint(years))
     ptr == C_NULL && error("Failed to create wxDateSpan")
-    obj = wxDateSpan(ptr)
+    obj = _wx_attach_finalizer(wxDateSpan(ptr), true)
     return obj
 end
 
 function wxDateSpan_CreateFromMonths(months::Integer)
     ptr = KwxFFI.wxDateSpan_CreateFromMonths(Cint(months))
     ptr == C_NULL && error("Failed to create wxDateSpan")
-    obj = wxDateSpan(ptr)
+    obj = _wx_attach_finalizer(wxDateSpan(ptr), true)
     return obj
 end
 
 function wxDateSpan_CreateFromWeeks(weeks::Integer)
     ptr = KwxFFI.wxDateSpan_CreateFromWeeks(Cint(weeks))
     ptr == C_NULL && error("Failed to create wxDateSpan")
-    obj = wxDateSpan(ptr)
+    obj = _wx_attach_finalizer(wxDateSpan(ptr), true)
     return obj
 end
 
 function wxDateSpan_CreateFromDays(days::Integer)
     ptr = KwxFFI.wxDateSpan_CreateFromDays(Cint(days))
     ptr == C_NULL && error("Failed to create wxDateSpan")
-    obj = wxDateSpan(ptr)
+    obj = _wx_attach_finalizer(wxDateSpan(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDateSpan)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDateSpan_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_years!(obj::wxDateSpan, years::Integer)
+    obj.ptr == C_NULL && error("set_years! called on a released object")
     KwxFFI.wxDateSpan_SetYears(obj.ptr, Cint(years))
     nothing
 end
 
 function set_months!(obj::wxDateSpan, months::Integer)
+    obj.ptr == C_NULL && error("set_months! called on a released object")
     KwxFFI.wxDateSpan_SetMonths(obj.ptr, Cint(months))
     nothing
 end
 
 function set_weeks!(obj::wxDateSpan, weeks::Integer)
+    obj.ptr == C_NULL && error("set_weeks! called on a released object")
     KwxFFI.wxDateSpan_SetWeeks(obj.ptr, Cint(weeks))
     nothing
 end
 
 function set_days!(obj::wxDateSpan, days::Integer)
+    obj.ptr == C_NULL && error("set_days! called on a released object")
     KwxFFI.wxDateSpan_SetDays(obj.ptr, Cint(days))
     nothing
 end
 
 function get_years(obj::wxDateSpan)
+    obj.ptr == C_NULL && error("get_years called on a released object")
     return Int(KwxFFI.wxDateSpan_GetYears(obj.ptr))
 end
 
 function get_months(obj::wxDateSpan)
+    obj.ptr == C_NULL && error("get_months called on a released object")
     return Int(KwxFFI.wxDateSpan_GetMonths(obj.ptr))
 end
 
 function get_total_months(obj::wxDateSpan)
+    obj.ptr == C_NULL && error("get_total_months called on a released object")
     return Int(KwxFFI.wxDateSpan_GetTotalMonths(obj.ptr))
 end
 
 function get_weeks(obj::wxDateSpan)
+    obj.ptr == C_NULL && error("get_weeks called on a released object")
     return Int(KwxFFI.wxDateSpan_GetWeeks(obj.ptr))
 end
 
 function get_days(obj::wxDateSpan)
+    obj.ptr == C_NULL && error("get_days called on a released object")
     return Int(KwxFFI.wxDateSpan_GetDays(obj.ptr))
 end
 
 function get_total_days(obj::wxDateSpan)
+    obj.ptr == C_NULL && error("get_total_days called on a released object")
     return Int(KwxFFI.wxDateSpan_GetTotalDays(obj.ptr))
 end
 
 function add!(obj::wxDateSpan, other::Union{wxDateSpan, Nothing}, ref::Union{wxDateSpan, Nothing})
+    obj.ptr == C_NULL && error("add! called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateSpan_Add(obj.ptr, other_ptr, ref_ptr)
@@ -93,12 +108,14 @@ function add!(obj::wxDateSpan, other::Union{wxDateSpan, Nothing}, ref::Union{wxD
 end
 
 function add_in_place!(obj::wxDateSpan, other::Union{wxDateSpan, Nothing})
+    obj.ptr == C_NULL && error("add_in_place! called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     KwxFFI.wxDateSpan_AddInPlace(obj.ptr, other_ptr)
     nothing
 end
 
 function subtract!(obj::wxDateSpan, other::Union{wxDateSpan, Nothing}, ref::Union{wxDateSpan, Nothing})
+    obj.ptr == C_NULL && error("subtract! called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateSpan_Subtract(obj.ptr, other_ptr, ref_ptr)
@@ -106,34 +123,40 @@ function subtract!(obj::wxDateSpan, other::Union{wxDateSpan, Nothing}, ref::Unio
 end
 
 function subtract_in_place!(obj::wxDateSpan, other::Union{wxDateSpan, Nothing})
+    obj.ptr == C_NULL && error("subtract_in_place! called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     KwxFFI.wxDateSpan_SubtractInPlace(obj.ptr, other_ptr)
     nothing
 end
 
 function negate!(obj::wxDateSpan, ref::Union{wxDateSpan, Nothing})
+    obj.ptr == C_NULL && error("negate! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateSpan_Negate(obj.ptr, ref_ptr)
     nothing
 end
 
 function negate_in_place!(obj::wxDateSpan)
+    obj.ptr == C_NULL && error("negate_in_place! called on a released object")
     KwxFFI.wxDateSpan_NegateInPlace(obj.ptr)
     nothing
 end
 
 function multiply!(obj::wxDateSpan, factor::Integer, ref::Union{wxDateSpan, Nothing})
+    obj.ptr == C_NULL && error("multiply! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxDateSpan_Multiply(obj.ptr, Cint(factor), ref_ptr)
     nothing
 end
 
 function multiply_in_place!(obj::wxDateSpan, factor::Integer)
+    obj.ptr == C_NULL && error("multiply_in_place! called on a released object")
     KwxFFI.wxDateSpan_MultiplyInPlace(obj.ptr, Cint(factor))
     nothing
 end
 
 function is_equal_to(obj::wxDateSpan, other::Union{wxDateSpan, Nothing})
+    obj.ptr == C_NULL && error("is_equal_to called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxDateSpan_IsEqualTo(obj.ptr, other_ptr) != 0
 end
@@ -171,6 +194,7 @@ function wxDateSpan_Years(years::Integer)
 end
 
 function neg!(obj::wxDateSpan)
+    obj.ptr == C_NULL && error("neg! called on a released object")
     KwxFFI.wxDateSpan_Neg(obj.ptr)
     nothing
 end

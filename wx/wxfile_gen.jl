@@ -8,24 +8,30 @@ function wxFile(file_name::AbstractString, mode::Integer)
         Base.delete!(file_name_ws)
     end
     ptr == C_NULL && error("Failed to create wxFile")
-    obj = wxFile(ptr)
+    obj = _wx_attach_finalizer(wxFile(ptr), true)
     return obj
 end
 
 function wxFile()
     ptr = KwxFFI.wxFile_CreateDefault()
     ptr == C_NULL && error("Failed to create wxFile")
-    obj = wxFile(ptr)
+    obj = _wx_attach_finalizer(wxFile(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFile)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFile_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :open)
 function Base.open(obj::wxFile, file_name::AbstractString, mode::Integer)
+    obj.ptr == C_NULL && error("Base.open called on a released object")
     file_name_ws = wxString(file_name)
     _result = try
         KwxFFI.wxFile_Open(obj.ptr, file_name_ws.ptr, Cint(mode)) != 0
@@ -35,7 +41,10 @@ function Base.open(obj::wxFile, file_name::AbstractString, mode::Integer)
     return _result
 end
 
+end
+
 function create_on_disk(obj::wxFile, file_name::AbstractString, overwrite::Bool)
+    obj.ptr == C_NULL && error("create_on_disk called on a released object")
     file_name_ws = wxString(file_name)
     _result = try
         KwxFFI.wxFile_CreateOnDisk(obj.ptr, file_name_ws.ptr, Cint(overwrite)) != 0
@@ -45,48 +54,83 @@ function create_on_disk(obj::wxFile, file_name::AbstractString, overwrite::Bool)
     return _result
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxFile)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxFile_Close(obj.ptr) != 0
 end
 
+end
+
 function is_opened(obj::wxFile)
+    obj.ptr == C_NULL && error("is_opened called on a released object")
     return KwxFFI.wxFile_IsOpened(obj.ptr) != 0
 end
 
+if isdefined(Base, :eof)
 function Base.eof(obj::wxFile)
+    obj.ptr == C_NULL && error("Base.eof called on a released object")
     return KwxFFI.wxFile_Eof(obj.ptr) != 0
 end
 
+end
+
+if isdefined(Base, :error)
 function Base.error(obj::wxFile)
+    obj.ptr == C_NULL && error("Base.error called on a released object")
     return KwxFFI.wxFile_Error(obj.ptr) != 0
 end
 
+end
+
+if isdefined(Base, :flush)
 function Base.flush(obj::wxFile)
+    obj.ptr == C_NULL && error("Base.flush called on a released object")
     return KwxFFI.wxFile_Flush(obj.ptr) != 0
 end
 
+end
+
 function get_last_error(obj::wxFile)
+    obj.ptr == C_NULL && error("get_last_error called on a released object")
     return Int(KwxFFI.wxFile_GetLastError(obj.ptr))
 end
 
+if isdefined(Base, :read)
 function Base.read(obj::wxFile, buffer::Ptr{Cvoid}, count::Integer)
+    obj.ptr == C_NULL && error("Base.read called on a released object")
     return Int64(KwxFFI.wxFile_Read(obj.ptr, buffer, Csize_t(count)))
 end
 
+end
+
+if isdefined(Base, :write)
 function Base.write(obj::wxFile, buffer::Ptr{Cvoid}, count::Integer)
+    obj.ptr == C_NULL && error("Base.write called on a released object")
     return KwxFFI.wxFile_Write(obj.ptr, buffer, Csize_t(count))
 end
 
+end
+
+if isdefined(Base, :seek)
 function Base.seek(obj::wxFile, offset::Int64, mode::Integer)
+    obj.ptr == C_NULL && error("Base.seek called on a released object")
     return Int64(KwxFFI.wxFile_Seek(obj.ptr, Clonglong(offset), Cint(mode)))
 end
 
+end
+
 function tell(obj::wxFile)
+    obj.ptr == C_NULL && error("tell called on a released object")
     return Int64(KwxFFI.wxFile_Tell(obj.ptr))
 end
 
+if isdefined(Base, :length)
 function Base.length(obj::wxFile)
+    obj.ptr == C_NULL && error("Base.length called on a released object")
     return Int64(KwxFFI.wxFile_Length(obj.ptr))
+end
+
 end
 
 function wxFile_Exists(file_name::AbstractString)
@@ -110,24 +154,35 @@ function wxFile_Access(file_name::AbstractString, mode::Integer)
 end
 
 function attach!(obj::wxFile, file_descriptor::Integer)
+    obj.ptr == C_NULL && error("attach! called on a released object")
     KwxFFI.wxFile_Attach(obj.ptr, Cint(file_descriptor))
     nothing
 end
 
+if isdefined(Base, :detach)
 function Base.detach(obj::wxFile)
+    obj.ptr == C_NULL && error("Base.detach called on a released object")
     return Int(KwxFFI.wxFile_Detach(obj.ptr))
 end
 
-function fd(obj::wxFile)
+end
+
+if isdefined(Base, :fd)
+function Base.fd(obj::wxFile)
+    obj.ptr == C_NULL && error("Base.fd called on a released object")
     return Int(KwxFFI.wxFile_fd(obj.ptr))
 end
 
+end
+
 function clear_last_error!(obj::wxFile)
+    obj.ptr == C_NULL && error("clear_last_error! called on a released object")
     KwxFFI.wxFile_ClearLastError(obj.ptr)
     nothing
 end
 
 function get_kind(obj::wxFile)
+    obj.ptr == C_NULL && error("get_kind called on a released object")
     return Int(KwxFFI.wxFile_GetKind(obj.ptr))
 end
 

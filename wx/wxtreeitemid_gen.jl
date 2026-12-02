@@ -3,41 +3,50 @@
 function wxTreeItemId(value::Integer)
     ptr = KwxFFI.wxTreeItemId_CreateFromValue(Cint(value))
     ptr == C_NULL && error("Failed to create wxTreeItemId")
-    obj = wxTreeItemId(ptr)
+    obj = _wx_attach_finalizer(wxTreeItemId(ptr), true)
     return obj
 end
 
 function wxTreeItemId()
     ptr = KwxFFI.wxTreeItemId_Create()
     ptr == C_NULL && error("Failed to create wxTreeItemId")
-    obj = wxTreeItemId(ptr)
+    obj = _wx_attach_finalizer(wxTreeItemId(ptr), true)
     return obj
 end
 
 function clone(obj::wxTreeItemId)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return _wx_wrap(wxTreeItemId, KwxFFI.wxTreeItemId_Clone(obj.ptr))
 end
 
 function get_value(obj::wxTreeItemId)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return KwxFFI.wxTreeItemId_GetValue(obj.ptr)
 end
 
 function unset!(obj::wxTreeItemId)
+    obj.ptr == C_NULL && error("unset! called on a released object")
     KwxFFI.wxTreeItemId_Unset(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTreeItemId)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTreeItemId_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_ok(obj::wxTreeItemId)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxTreeItemId_IsOk(obj.ptr) != 0
 end
 
 function get_id(obj::wxTreeItemId)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return KwxFFI.wxTreeItemId_GetID(obj.ptr)
 end
 

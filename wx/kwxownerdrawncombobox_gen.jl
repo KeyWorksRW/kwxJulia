@@ -3,7 +3,7 @@
 function kwxOwnerDrawnComboBox_CreateDefault(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxOwnerDrawnComboBox_CreateDefault(pObject)
     ptr == C_NULL && error("Failed to create kwxOwnerDrawnComboBox")
-    obj = kwxOwnerDrawnComboBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxOwnerDrawnComboBox(ptr, Any[], Any[]), false)
     return obj
 end
 
@@ -16,12 +16,13 @@ function kwxOwnerDrawnComboBox(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Noth
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create kwxOwnerDrawnComboBox")
-    obj = kwxOwnerDrawnComboBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxOwnerDrawnComboBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function create(obj::kwxOwnerDrawnComboBox, parent::Union{wxWindow, Nothing}, id::Integer, value::AbstractString, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer)
+    obj.ptr == C_NULL && error("create called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     value_ws = wxString(value)
     _result = try
@@ -33,22 +34,55 @@ function create(obj::kwxOwnerDrawnComboBox, parent::Union{wxWindow, Nothing}, id
 end
 
 function set_on_draw_item!(obj::kwxOwnerDrawnComboBox, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_draw_item! called on a released object")
     KwxFFI.kwxOwnerDrawnComboBox_SetOnDrawItem(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_draw_background!(obj::kwxOwnerDrawnComboBox, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_draw_background! called on a released object")
     KwxFFI.kwxOwnerDrawnComboBox_SetOnDrawBackground(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_measure_item!(obj::kwxOwnerDrawnComboBox, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_measure_item! called on a released object")
     KwxFFI.kwxOwnerDrawnComboBox_SetOnMeasureItem(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_measure_item_width!(obj::kwxOwnerDrawnComboBox, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_measure_item_width! called on a released object")
     KwxFFI.kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(obj.ptr, pFunction)
+    nothing
+end
+
+function set_on_draw_item_with_data!(obj::kwxOwnerDrawnComboBox, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_draw_item_with_data! called on a released object")
+    KwxFFI.kwxOwnerDrawnComboBox_SetOnDrawItemWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
+function set_on_draw_background_with_data!(obj::kwxOwnerDrawnComboBox, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_draw_background_with_data! called on a released object")
+    KwxFFI.kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
+function get_pending_item(obj::kwxOwnerDrawnComboBox)
+    obj.ptr == C_NULL && error("get_pending_item called on a released object")
+    return Int(KwxFFI.kwxOwnerDrawnComboBox_GetPendingItem(obj.ptr))
+end
+
+function get_pending_flags(obj::kwxOwnerDrawnComboBox)
+    obj.ptr == C_NULL && error("get_pending_flags called on a released object")
+    return Int(KwxFFI.kwxOwnerDrawnComboBox_GetPendingFlags(obj.ptr))
+end
+
+function call_base_on_draw_background!(obj::kwxOwnerDrawnComboBox, dc::Union{wxDCBase, Nothing}, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("call_base_on_draw_background! called on a released object")
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    KwxFFI.kwxOwnerDrawnComboBox_CallBaseOnDrawBackground(obj.ptr, dc_ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 

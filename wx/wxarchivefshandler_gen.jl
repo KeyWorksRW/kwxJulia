@@ -3,11 +3,12 @@
 function wxArchiveFSHandler()
     ptr = KwxFFI.wxArchiveFSHandler_CreateDefault()
     ptr == C_NULL && error("Failed to create wxArchiveFSHandler")
-    obj = wxArchiveFSHandler(ptr)
+    obj = _wx_attach_finalizer(wxArchiveFSHandler(ptr), true)
     return obj
 end
 
 function can_open(obj::wxArchiveFSHandler, location::AbstractString)
+    obj.ptr == C_NULL && error("can_open called on a released object")
     location_ws = wxString(location)
     _result = try
         KwxFFI.wxArchiveFSHandler_CanOpen(obj.ptr, location_ws.ptr) != 0
@@ -18,6 +19,7 @@ function can_open(obj::wxArchiveFSHandler, location::AbstractString)
 end
 
 function open_file(obj::wxArchiveFSHandler, fs::Union{wxFileSystem, Nothing}, location::AbstractString)
+    obj.ptr == C_NULL && error("open_file called on a released object")
     fs_ptr = isnothing(fs) ? C_NULL : fs.ptr
     location_ws = wxString(location)
     _result = try
@@ -29,6 +31,7 @@ function open_file(obj::wxArchiveFSHandler, fs::Union{wxFileSystem, Nothing}, lo
 end
 
 function find_first(obj::wxArchiveFSHandler, spec::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("find_first called on a released object")
     spec_ws = wxString(spec)
     _result = try
         _wx_take_wxstring(KwxFFI.wxArchiveFSHandler_FindFirst(obj.ptr, spec_ws.ptr, Cint(flags)))
@@ -39,10 +42,12 @@ function find_first(obj::wxArchiveFSHandler, spec::AbstractString, flags::Intege
 end
 
 function find_next(obj::wxArchiveFSHandler)
+    obj.ptr == C_NULL && error("find_next called on a released object")
     return _wx_take_wxstring(KwxFFI.wxArchiveFSHandler_FindNext(obj.ptr))
 end
 
 function cleanup!(obj::wxArchiveFSHandler)
+    obj.ptr == C_NULL && error("cleanup! called on a released object")
     KwxFFI.wxArchiveFSHandler_Cleanup(obj.ptr)
     nothing
 end

@@ -3,33 +3,42 @@
 function wxPGChoices()
     ptr = KwxFFI.wxPGChoices_Create()
     ptr == C_NULL && error("Failed to create wxPGChoices")
-    obj = wxPGChoices(ptr)
+    obj = _wx_attach_finalizer(wxPGChoices(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPGChoices)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPGChoices_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxPGChoices)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return KwxFFI.wxPGChoices_GetCount(obj.ptr)
 end
 
 function get_label(obj::wxPGChoices, index::Integer)
+    obj.ptr == C_NULL && error("get_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPGChoices_GetLabel(obj.ptr, Cuint(index)))
 end
 
 function get_value(obj::wxPGChoices, index::Integer)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return Int(KwxFFI.wxPGChoices_GetValue(obj.ptr, Cuint(index)))
 end
 
 function item(obj::wxPGChoices, index::Integer)
+    obj.ptr == C_NULL && error("item called on a released object")
     return _wx_wrap(wxPGChoiceEntry, KwxFFI.wxPGChoices_Item(obj.ptr, Cuint(index)))
 end
 
 function add(obj::wxPGChoices, label::AbstractString, value::Integer)
+    obj.ptr == C_NULL && error("add called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxPGChoiceEntry, KwxFFI.wxPGChoices_Add(obj.ptr, label_ws.ptr, Cint(value)))
@@ -40,6 +49,7 @@ function add(obj::wxPGChoices, label::AbstractString, value::Integer)
 end
 
 function add_as_sorted(obj::wxPGChoices, label::AbstractString, value::Integer)
+    obj.ptr == C_NULL && error("add_as_sorted called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxPGChoiceEntry, KwxFFI.wxPGChoices_AddAsSorted(obj.ptr, label_ws.ptr, Cint(value)))
@@ -50,6 +60,7 @@ function add_as_sorted(obj::wxPGChoices, label::AbstractString, value::Integer)
 end
 
 function add_strings!(obj::wxPGChoices, labels::Union{wxArrayStringBase, Nothing}, values::Union{wxArrayInt, Nothing})
+    obj.ptr == C_NULL && error("add_strings! called on a released object")
     labels_ptr = isnothing(labels) ? C_NULL : labels.ptr
     values_ptr = isnothing(values) ? C_NULL : values.ptr
     KwxFFI.wxPGChoices_AddStrings(obj.ptr, labels_ptr, values_ptr)
@@ -57,6 +68,7 @@ function add_strings!(obj::wxPGChoices, labels::Union{wxArrayStringBase, Nothing
 end
 
 function set!(obj::wxPGChoices, labels::Union{wxArrayStringBase, Nothing}, values::Union{wxArrayInt, Nothing})
+    obj.ptr == C_NULL && error("set! called on a released object")
     labels_ptr = isnothing(labels) ? C_NULL : labels.ptr
     values_ptr = isnothing(values) ? C_NULL : values.ptr
     KwxFFI.wxPGChoices_Set(obj.ptr, labels_ptr, values_ptr)
@@ -64,11 +76,13 @@ function set!(obj::wxPGChoices, labels::Union{wxArrayStringBase, Nothing}, value
 end
 
 function remove_at!(obj::wxPGChoices, index::Integer, count::Integer)
+    obj.ptr == C_NULL && error("remove_at! called on a released object")
     KwxFFI.wxPGChoices_RemoveAt(obj.ptr, Cuint(index), Cuint(count))
     nothing
 end
 
 function index(obj::wxPGChoices, label::AbstractString)
+    obj.ptr == C_NULL && error("index called on a released object")
     label_ws = wxString(label)
     _result = try
         Int(KwxFFI.wxPGChoices_Index(obj.ptr, label_ws.ptr))
@@ -79,27 +93,36 @@ function index(obj::wxPGChoices, label::AbstractString)
 end
 
 function index_value(obj::wxPGChoices, value::Integer)
+    obj.ptr == C_NULL && error("index_value called on a released object")
     return Int(KwxFFI.wxPGChoices_IndexValue(obj.ptr, Cint(value)))
 end
 
 function clear!(obj::wxPGChoices)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxPGChoices_Clear(obj.ptr)
     nothing
 end
 
 function is_ok(obj::wxPGChoices)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxPGChoices_IsOk(obj.ptr) != 0
 end
 
+if isdefined(Base, :copy)
 function Base.copy(obj::wxPGChoices)
+    obj.ptr == C_NULL && error("Base.copy called on a released object")
     return _wx_wrap(wxPGChoices, KwxFFI.wxPGChoices_Copy(obj.ptr))
 end
 
+end
+
 function get_id(obj::wxPGChoices)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return KwxFFI.wxPGChoices_GetId(obj.ptr)
 end
 
 function get_labels(obj::wxPGChoices)
+    obj.ptr == C_NULL && error("get_labels called on a released object")
     return _wx_wrap(wxArrayString, KwxFFI.wxPGChoices_GetLabels(obj.ptr); owned = true)
 end
 

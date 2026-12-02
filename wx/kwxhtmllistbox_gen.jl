@@ -4,23 +4,29 @@ function kwxHtmlListBox(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}, i
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxHtmlListBox_Create(pObject, parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create kwxHtmlListBox")
-    obj = kwxHtmlListBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxHtmlListBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxHtmlListBox)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxHtmlListBox_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_on_get_item!(obj::kwxHtmlListBox, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_get_item! called on a released object")
     KwxFFI.kwxHtmlListBox_SetOnOnGetItem(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_selected_text_colour!(obj::kwxHtmlListBox, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_selected_text_colour! called on a released object")
     KwxFFI.kwxHtmlListBox_SetOnGetSelectedTextColour(obj.ptr, pFunction)
     nothing
 end

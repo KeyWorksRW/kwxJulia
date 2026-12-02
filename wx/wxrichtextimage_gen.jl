@@ -4,7 +4,7 @@ function wxRichTextImage(parent::Union{wxRichTextObjectBase, Nothing})
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxRichTextImage_Create(parent_ptr)
     ptr == C_NULL && error("Failed to create wxRichTextImage")
-    obj = wxRichTextImage(ptr)
+    obj = _wx_attach_finalizer(wxRichTextImage(ptr), true)
     return obj
 end
 
@@ -14,7 +14,7 @@ function wxRichTextImage(image::Union{wxImage, Nothing}, parent::Union{wxRichTex
     charStyle_ptr = isnothing(charStyle) ? C_NULL : charStyle.ptr
     ptr = KwxFFI.wxRichTextImage_CreateFromImage(image_ptr, parent_ptr, charStyle_ptr)
     ptr == C_NULL && error("Failed to create wxRichTextImage")
-    obj = wxRichTextImage(ptr)
+    obj = _wx_attach_finalizer(wxRichTextImage(ptr), true)
     return obj
 end
 
@@ -23,52 +23,64 @@ function wxRichTextImage(imageBlock::Ptr{Cvoid}, parent::Union{wxRichTextObjectB
     charStyle_ptr = isnothing(charStyle) ? C_NULL : charStyle.ptr
     ptr = KwxFFI.wxRichTextImage_CreateFromImageBlock(imageBlock, parent_ptr, charStyle_ptr)
     ptr == C_NULL && error("Failed to create wxRichTextImage")
-    obj = wxRichTextImage(ptr)
+    obj = _wx_attach_finalizer(wxRichTextImage(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextImage)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextImage_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_image_cache!(obj::wxRichTextImage, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_image_cache! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxRichTextImage_GetImageCache(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function set_image_cache!(obj::wxRichTextImage, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_image_cache! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxRichTextImage_SetImageCache(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function get_image_block(obj::wxRichTextImage)
+    obj.ptr == C_NULL && error("get_image_block called on a released object")
     return _wx_wrap(wxRichTextImageBlock, KwxFFI.wxRichTextImage_GetImageBlock(obj.ptr))
 end
 
 function get_original_image_size!(obj::wxRichTextImage, w::Ref{Int32}, h::Ref{Int32})
+    obj.ptr == C_NULL && error("get_original_image_size! called on a released object")
     GC.@preserve w h KwxFFI.wxRichTextImage_GetOriginalImageSize(obj.ptr, Base.unsafe_convert(Ptr{Int32}, w), Base.unsafe_convert(Ptr{Int32}, h))
     nothing
 end
 
 function set_original_image_size!(obj::wxRichTextImage, w::Integer, h::Integer)
+    obj.ptr == C_NULL && error("set_original_image_size! called on a released object")
     KwxFFI.wxRichTextImage_SetOriginalImageSize(obj.ptr, Cint(w), Cint(h))
     nothing
 end
 
 function get_image_state(obj::wxRichTextImage)
+    obj.ptr == C_NULL && error("get_image_state called on a released object")
     return Int(KwxFFI.wxRichTextImage_GetImageState(obj.ptr))
 end
 
 function set_image_state!(obj::wxRichTextImage, state::Integer)
+    obj.ptr == C_NULL && error("set_image_state! called on a released object")
     KwxFFI.wxRichTextImage_SetImageState(obj.ptr, Cint(state))
     nothing
 end
 
 function reset_image_cache!(obj::wxRichTextImage)
+    obj.ptr == C_NULL && error("reset_image_cache! called on a released object")
     KwxFFI.wxRichTextImage_ResetImageCache(obj.ptr)
     nothing
 end

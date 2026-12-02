@@ -3,33 +3,41 @@
 function kwxPGTextCtrlEditor_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxPGTextCtrlEditor_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxPGTextCtrlEditor")
-    obj = kwxPGTextCtrlEditor(ptr)
+    obj = _wx_attach_finalizer(kwxPGTextCtrlEditor(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxPGTextCtrlEditor)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxPGTextCtrlEditor_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_create_controls!(obj::kwxPGTextCtrlEditor, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_create_controls! called on a released object")
     KwxFFI.kwxPGTextCtrlEditor_SetOnCreateControls(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_event!(obj::kwxPGTextCtrlEditor, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_event! called on a released object")
     KwxFFI.kwxPGTextCtrlEditor_SetOnOnEvent(obj.ptr, pFunction)
     nothing
 end
 
 function set_create_controls_result!(obj::kwxPGTextCtrlEditor, secondary::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_create_controls_result! called on a released object")
     secondary_ptr = isnothing(secondary) ? C_NULL : secondary.ptr
     KwxFFI.kwxPGTextCtrlEditor_SetCreateControlsResult(obj.ptr, secondary_ptr)
     nothing
 end
 
 function set_on_event_result!(obj::kwxPGTextCtrlEditor, result::Bool)
+    obj.ptr == C_NULL && error("set_on_event_result! called on a released object")
     KwxFFI.kwxPGTextCtrlEditor_SetOnEventResult(obj.ptr, Cint(result))
     nothing
 end

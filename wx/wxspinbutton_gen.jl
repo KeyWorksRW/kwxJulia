@@ -4,57 +4,68 @@ function wxSpinButton(parent::Union{wxWindow, Nothing}, id::Integer, left::Integ
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxSpinButton_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxSpinButton")
-    obj = wxSpinButton(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSpinButton(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_range!(obj::wxSpinButton, minVal::Ref{Int32}, maxVal::Ref{Int32})
+    obj.ptr == C_NULL && error("get_range! called on a released object")
     GC.@preserve minVal maxVal KwxFFI.wxSpinButton_GetRange(obj.ptr, Base.unsafe_convert(Ptr{Cint}, minVal), Base.unsafe_convert(Ptr{Cint}, maxVal))
     nothing
 end
 
 function is_vertical(obj::wxSpinButton)
+    obj.ptr == C_NULL && error("is_vertical called on a released object")
     return KwxFFI.wxSpinButton_IsVertical(obj.ptr) != 0
 end
 
 function get_increment(obj::wxSpinButton)
+    obj.ptr == C_NULL && error("get_increment called on a released object")
     return Int(KwxFFI.wxSpinButton_GetIncrement(obj.ptr))
 end
 
 function set_min!(obj::wxSpinButton, minVal::Integer)
+    obj.ptr == C_NULL && error("set_min! called on a released object")
     KwxFFI.wxSpinButton_SetMin(obj.ptr, Cint(minVal))
     nothing
 end
 
 function set_max!(obj::wxSpinButton, maxVal::Integer)
+    obj.ptr == C_NULL && error("set_max! called on a released object")
     KwxFFI.wxSpinButton_SetMax(obj.ptr, Cint(maxVal))
     nothing
 end
 
 function set_increment!(obj::wxSpinButton, value::Integer)
+    obj.ptr == C_NULL && error("set_increment! called on a released object")
     KwxFFI.wxSpinButton_SetIncrement(obj.ptr, Cint(value))
     nothing
 end
 
 function get_max(obj::wxSpinButton)
+    obj.ptr == C_NULL && error("get_max called on a released object")
     return Int(KwxFFI.wxSpinButton_GetMax(obj.ptr))
 end
 
 function get_min(obj::wxSpinButton)
+    obj.ptr == C_NULL && error("get_min called on a released object")
     return Int(KwxFFI.wxSpinButton_GetMin(obj.ptr))
 end
 
 function get_value(obj::wxSpinButton)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return Int(KwxFFI.wxSpinButton_GetValue(obj.ptr))
 end
 
 function set_range!(obj::wxSpinButton, minVal::Integer, maxVal::Integer)
+    obj.ptr == C_NULL && error("set_range! called on a released object")
     KwxFFI.wxSpinButton_SetRange(obj.ptr, Cint(minVal), Cint(maxVal))
     nothing
 end
 
 function set_value!(obj::wxSpinButton, val::Integer)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxSpinButton_SetValue(obj.ptr, Cint(val))
     nothing
 end

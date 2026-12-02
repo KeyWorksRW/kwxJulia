@@ -10,16 +10,18 @@ function wxRichToolTip(title::AbstractString, message::AbstractString)
         Base.delete!(message_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichToolTip")
-    obj = wxRichToolTip(ptr)
+    obj = _wx_attach_finalizer(wxRichToolTip(ptr), true)
     return obj
 end
 
 function set_tip_kind!(obj::wxRichToolTip, tipKind::Integer)
+    obj.ptr == C_NULL && error("set_tip_kind! called on a released object")
     KwxFFI.wxRichToolTip_SetTipKind(obj.ptr, Cint(tipKind))
     nothing
 end
 
 function set_background_colour!(obj::wxRichToolTip, colour::Union{wxColour, Nothing}, colour_end::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     colour_end_ptr = isnothing(colour_end) ? C_NULL : colour_end.ptr
     KwxFFI.wxRichToolTip_SetBackgroundColour(obj.ptr, colour_ptr, colour_end_ptr)
@@ -27,43 +29,53 @@ function set_background_colour!(obj::wxRichToolTip, colour::Union{wxColour, Noth
 end
 
 function set_background_colour_single!(obj::wxRichToolTip, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour_single! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichToolTip_SetBackgroundColourSingle(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_icon!(obj::wxRichToolTip, icon::Integer)
+    obj.ptr == C_NULL && error("set_icon! called on a released object")
     KwxFFI.wxRichToolTip_SetIcon(obj.ptr, Cint(icon))
     nothing
 end
 
 function set_icon_bitmap!(obj::wxRichToolTip, icon::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_icon_bitmap! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxRichToolTip_SetIconBitmap(obj.ptr, icon_ptr)
     nothing
 end
 
 function set_icon_bundle!(obj::wxRichToolTip, icon::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_icon_bundle! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxRichToolTip_SetIconBundle(obj.ptr, icon_ptr)
     nothing
 end
 
 function set_timeout!(obj::wxRichToolTip, milliseconds::Integer, show_delay::Integer)
+    obj.ptr == C_NULL && error("set_timeout! called on a released object")
     KwxFFI.wxRichToolTip_SetTimeout(obj.ptr, Cuint(milliseconds), Cuint(show_delay))
     nothing
 end
 
 function show_for!(obj::wxRichToolTip, win::Union{wxWindow, Nothing}, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("show_for! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
     KwxFFI.wxRichToolTip_ShowFor(obj.ptr, win_ptr, rect_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichToolTip)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichToolTip_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

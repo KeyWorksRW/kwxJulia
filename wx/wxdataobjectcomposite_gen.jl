@@ -3,22 +3,28 @@
 function wxDataObjectComposite()
     ptr = KwxFFI.wxDataObjectComposite_Create()
     ptr == C_NULL && error("Failed to create wxDataObjectComposite")
-    obj = wxDataObjectComposite(ptr)
+    obj = _wx_attach_finalizer(wxDataObjectComposite(ptr), true)
     return obj
 end
 
 function add!(obj::wxDataObjectCompositeBase, data::Ptr{Cvoid}, preferred::Integer)
+    obj.ptr == C_NULL && error("add! called on a released object")
     KwxFFI.wxDataObjectComposite_Add(obj.ptr, data, Cint(preferred))
     nothing
 end
 
 function get_received_format(obj::wxDataObjectCompositeBase)
+    obj.ptr == C_NULL && error("get_received_format called on a released object")
     return _wx_wrap(wxDataFormat, KwxFFI.wxDataObjectComposite_GetReceivedFormat(obj.ptr); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDataObjectCompositeBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDataObjectComposite_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

@@ -3,11 +3,12 @@
 function wxSVGAttributes()
     ptr = KwxFFI.wxSVGAttributes_Create()
     ptr == C_NULL && error("Failed to create wxSVGAttributes")
-    obj = wxSVGAttributes(ptr)
+    obj = _wx_attach_finalizer(wxSVGAttributes(ptr), true)
     return obj
 end
 
 function role!(obj::wxSVGAttributes, role::AbstractString)
+    obj.ptr == C_NULL && error("role! called on a released object")
     role_ws = wxString(role)
     try
         KwxFFI.wxSVGAttributes_Role(obj.ptr, role_ws.ptr)
@@ -18,6 +19,7 @@ function role!(obj::wxSVGAttributes, role::AbstractString)
 end
 
 function aria_label!(obj::wxSVGAttributes, label::AbstractString)
+    obj.ptr == C_NULL && error("aria_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxSVGAttributes_AriaLabel(obj.ptr, label_ws.ptr)
@@ -27,13 +29,18 @@ function aria_label!(obj::wxSVGAttributes, label::AbstractString)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSVGAttributes_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_role!(obj::wxSVGAttributes, role::AbstractString)
+    obj.ptr == C_NULL && error("set_role! called on a released object")
     role_ws = wxString(role)
     try
         KwxFFI.wxSVGAttributes_SetRole(obj.ptr, role_ws.ptr)
@@ -44,6 +51,7 @@ function set_role!(obj::wxSVGAttributes, role::AbstractString)
 end
 
 function set_aria_label!(obj::wxSVGAttributes, label::AbstractString)
+    obj.ptr == C_NULL && error("set_aria_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxSVGAttributes_SetAriaLabel(obj.ptr, label_ws.ptr)
@@ -54,6 +62,7 @@ function set_aria_label!(obj::wxSVGAttributes, label::AbstractString)
 end
 
 function set_aria_labelled_by!(obj::wxSVGAttributes, id::AbstractString)
+    obj.ptr == C_NULL && error("set_aria_labelled_by! called on a released object")
     id_ws = wxString(id)
     try
         KwxFFI.wxSVGAttributes_SetAriaLabelledBy(obj.ptr, id_ws.ptr)
@@ -64,6 +73,7 @@ function set_aria_labelled_by!(obj::wxSVGAttributes, id::AbstractString)
 end
 
 function set_aria_described_by!(obj::wxSVGAttributes, id::AbstractString)
+    obj.ptr == C_NULL && error("set_aria_described_by! called on a released object")
     id_ws = wxString(id)
     try
         KwxFFI.wxSVGAttributes_SetAriaDescribedBy(obj.ptr, id_ws.ptr)
@@ -74,11 +84,13 @@ function set_aria_described_by!(obj::wxSVGAttributes, id::AbstractString)
 end
 
 function set_aria_hidden!(obj::wxSVGAttributes, hidden::Bool)
+    obj.ptr == C_NULL && error("set_aria_hidden! called on a released object")
     KwxFFI.wxSVGAttributes_SetAriaHidden(obj.ptr, Cint(hidden))
     nothing
 end
 
 function set_aria_details!(obj::wxSVGAttributes, id::AbstractString)
+    obj.ptr == C_NULL && error("set_aria_details! called on a released object")
     id_ws = wxString(id)
     try
         KwxFFI.wxSVGAttributes_SetAriaDetails(obj.ptr, id_ws.ptr)
@@ -89,6 +101,7 @@ function set_aria_details!(obj::wxSVGAttributes, id::AbstractString)
 end
 
 function set_aria_role_description!(obj::wxSVGAttributes, description::AbstractString)
+    obj.ptr == C_NULL && error("set_aria_role_description! called on a released object")
     description_ws = wxString(description)
     try
         KwxFFI.wxSVGAttributes_SetAriaRoleDescription(obj.ptr, description_ws.ptr)
@@ -99,6 +112,7 @@ function set_aria_role_description!(obj::wxSVGAttributes, description::AbstractS
 end
 
 function set_id!(obj::wxSVGAttributes, id::AbstractString)
+    obj.ptr == C_NULL && error("set_id! called on a released object")
     id_ws = wxString(id)
     try
         KwxFFI.wxSVGAttributes_SetId(obj.ptr, id_ws.ptr)
@@ -109,6 +123,7 @@ function set_id!(obj::wxSVGAttributes, id::AbstractString)
 end
 
 function set_class!(obj::wxSVGAttributes, className::AbstractString)
+    obj.ptr == C_NULL && error("set_class! called on a released object")
     className_ws = wxString(className)
     try
         KwxFFI.wxSVGAttributes_SetClass(obj.ptr, className_ws.ptr)
@@ -119,6 +134,7 @@ function set_class!(obj::wxSVGAttributes, className::AbstractString)
 end
 
 function add!(obj::wxSVGAttributes, name::AbstractString, value::AbstractString)
+    obj.ptr == C_NULL && error("add! called on a released object")
     name_ws = wxString(name)
     value_ws = wxString(value)
     try
@@ -131,6 +147,7 @@ function add!(obj::wxSVGAttributes, name::AbstractString, value::AbstractString)
 end
 
 function get_attribute(obj::wxSVGAttributes, name::AbstractString)
+    obj.ptr == C_NULL && error("get_attribute called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_take_wxstring(KwxFFI.wxSVGAttributes_GetAttribute(obj.ptr, name_ws.ptr))
@@ -141,50 +158,62 @@ function get_attribute(obj::wxSVGAttributes, name::AbstractString)
 end
 
 function get_as_string(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("get_as_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGAttributes_GetAsString(obj.ptr))
 end
 
 function get_role(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("get_role called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGAttributes_GetRole(obj.ptr))
 end
 
 function get_aria_label(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("get_aria_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGAttributes_GetAriaLabel(obj.ptr))
 end
 
 function get_aria_labelled_by(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("get_aria_labelled_by called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGAttributes_GetAriaLabelledBy(obj.ptr))
 end
 
 function get_aria_described_by(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("get_aria_described_by called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGAttributes_GetAriaDescribedBy(obj.ptr))
 end
 
 function is_aria_hidden(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("is_aria_hidden called on a released object")
     return KwxFFI.wxSVGAttributes_IsAriaHidden(obj.ptr) != 0
 end
 
 function get_aria_details(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("get_aria_details called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGAttributes_GetAriaDetails(obj.ptr))
 end
 
 function get_aria_role_description(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("get_aria_role_description called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGAttributes_GetAriaRoleDescription(obj.ptr))
 end
 
 function get_id(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGAttributes_GetId(obj.ptr))
 end
 
 function get_class(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("get_class called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGAttributes_GetClass(obj.ptr))
 end
 
 function is_empty(obj::wxSVGAttributes)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxSVGAttributes_IsEmpty(obj.ptr) != 0
 end
 
 function aria_described_by!(obj::wxSVGAttributes, id::AbstractString)
+    obj.ptr == C_NULL && error("aria_described_by! called on a released object")
     id_ws = wxString(id)
     try
         KwxFFI.wxSVGAttributes_AriaDescribedBy(obj.ptr, id_ws.ptr)
@@ -195,6 +224,7 @@ function aria_described_by!(obj::wxSVGAttributes, id::AbstractString)
 end
 
 function aria_details!(obj::wxSVGAttributes, id::AbstractString)
+    obj.ptr == C_NULL && error("aria_details! called on a released object")
     id_ws = wxString(id)
     try
         KwxFFI.wxSVGAttributes_AriaDetails(obj.ptr, id_ws.ptr)
@@ -205,11 +235,13 @@ function aria_details!(obj::wxSVGAttributes, id::AbstractString)
 end
 
 function aria_hidden!(obj::wxSVGAttributes, hidden::Bool)
+    obj.ptr == C_NULL && error("aria_hidden! called on a released object")
     KwxFFI.wxSVGAttributes_AriaHidden(obj.ptr, Cint(hidden))
     nothing
 end
 
 function aria_labelled_by!(obj::wxSVGAttributes, id::AbstractString)
+    obj.ptr == C_NULL && error("aria_labelled_by! called on a released object")
     id_ws = wxString(id)
     try
         KwxFFI.wxSVGAttributes_AriaLabelledBy(obj.ptr, id_ws.ptr)
@@ -220,6 +252,7 @@ function aria_labelled_by!(obj::wxSVGAttributes, id::AbstractString)
 end
 
 function aria_role_description!(obj::wxSVGAttributes, desc::AbstractString)
+    obj.ptr == C_NULL && error("aria_role_description! called on a released object")
     desc_ws = wxString(desc)
     try
         KwxFFI.wxSVGAttributes_AriaRoleDescription(obj.ptr, desc_ws.ptr)
@@ -230,6 +263,7 @@ function aria_role_description!(obj::wxSVGAttributes, desc::AbstractString)
 end
 
 function class!(obj::wxSVGAttributes, className::AbstractString)
+    obj.ptr == C_NULL && error("class! called on a released object")
     className_ws = wxString(className)
     try
         KwxFFI.wxSVGAttributes_Class(obj.ptr, className_ws.ptr)
@@ -240,6 +274,7 @@ function class!(obj::wxSVGAttributes, className::AbstractString)
 end
 
 function id!(obj::wxSVGAttributes, id::AbstractString)
+    obj.ptr == C_NULL && error("id! called on a released object")
     id_ws = wxString(id)
     try
         KwxFFI.wxSVGAttributes_Id(obj.ptr, id_ws.ptr)

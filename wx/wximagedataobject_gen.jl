@@ -4,30 +4,36 @@ function wxImageDataObject(image::Union{wxImage, Nothing})
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     ptr = KwxFFI.ImageDataObject_Create(image_ptr)
     ptr == C_NULL && error("Failed to create wxImageDataObject")
-    obj = wxImageDataObject(ptr)
+    obj = _wx_attach_finalizer(wxImageDataObject(ptr), true)
     return obj
 end
 
 function wxImageDataObject()
     ptr = KwxFFI.ImageDataObject_CreateEmpty()
     ptr == C_NULL && error("Failed to create wxImageDataObject")
-    obj = wxImageDataObject(ptr)
+    obj = _wx_attach_finalizer(wxImageDataObject(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxImageDataObject)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.ImageDataObject_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_image!(obj::wxImageDataObject, image::Union{wxImage, Nothing})
+    obj.ptr == C_NULL && error("set_image! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     KwxFFI.ImageDataObject_SetImage(obj.ptr, image_ptr)
     nothing
 end
 
 function get_image(obj::wxImageDataObject)
+    obj.ptr == C_NULL && error("get_image called on a released object")
     return _wx_wrap(wxImage, KwxFFI.ImageDataObject_GetImage(obj.ptr); owned = true)
 end
 

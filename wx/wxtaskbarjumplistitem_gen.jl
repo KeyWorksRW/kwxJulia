@@ -17,24 +17,28 @@ function wxTaskBarJumpListItem(parentCategory::Union{wxTaskBarJumpListCategory, 
         Base.delete!(iconPath_ws)
     end
     ptr == C_NULL && error("Failed to create wxTaskBarJumpListItem")
-    obj = wxTaskBarJumpListItem(ptr)
+    obj = _wx_attach_finalizer(wxTaskBarJumpListItem(ptr), true)
     return obj
 end
 
 function get_type(obj::wxTaskBarJumpListItem)
+    obj.ptr == C_NULL && error("get_type called on a released object")
     return Int(KwxFFI.wxTaskBarJumpListItem_GetType(obj.ptr))
 end
 
 function set_type!(obj::wxTaskBarJumpListItem, type_::Integer)
+    obj.ptr == C_NULL && error("set_type! called on a released object")
     KwxFFI.wxTaskBarJumpListItem_SetType(obj.ptr, Cint(type_))
     nothing
 end
 
 function get_title(obj::wxTaskBarJumpListItem)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTaskBarJumpListItem_GetTitle(obj.ptr))
 end
 
 function set_title!(obj::wxTaskBarJumpListItem, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxTaskBarJumpListItem_SetTitle(obj.ptr, title_ws.ptr)
@@ -45,10 +49,12 @@ function set_title!(obj::wxTaskBarJumpListItem, title::AbstractString)
 end
 
 function get_file_path(obj::wxTaskBarJumpListItem)
+    obj.ptr == C_NULL && error("get_file_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTaskBarJumpListItem_GetFilePath(obj.ptr))
 end
 
 function set_file_path!(obj::wxTaskBarJumpListItem, filePath::AbstractString)
+    obj.ptr == C_NULL && error("set_file_path! called on a released object")
     filePath_ws = wxString(filePath)
     try
         KwxFFI.wxTaskBarJumpListItem_SetFilePath(obj.ptr, filePath_ws.ptr)
@@ -59,10 +65,12 @@ function set_file_path!(obj::wxTaskBarJumpListItem, filePath::AbstractString)
 end
 
 function get_arguments(obj::wxTaskBarJumpListItem)
+    obj.ptr == C_NULL && error("get_arguments called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTaskBarJumpListItem_GetArguments(obj.ptr))
 end
 
 function set_arguments!(obj::wxTaskBarJumpListItem, arguments::AbstractString)
+    obj.ptr == C_NULL && error("set_arguments! called on a released object")
     arguments_ws = wxString(arguments)
     try
         KwxFFI.wxTaskBarJumpListItem_SetArguments(obj.ptr, arguments_ws.ptr)
@@ -73,10 +81,12 @@ function set_arguments!(obj::wxTaskBarJumpListItem, arguments::AbstractString)
 end
 
 function get_tooltip(obj::wxTaskBarJumpListItem)
+    obj.ptr == C_NULL && error("get_tooltip called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTaskBarJumpListItem_GetTooltip(obj.ptr))
 end
 
 function set_tooltip!(obj::wxTaskBarJumpListItem, tooltip::AbstractString)
+    obj.ptr == C_NULL && error("set_tooltip! called on a released object")
     tooltip_ws = wxString(tooltip)
     try
         KwxFFI.wxTaskBarJumpListItem_SetTooltip(obj.ptr, tooltip_ws.ptr)
@@ -87,10 +97,12 @@ function set_tooltip!(obj::wxTaskBarJumpListItem, tooltip::AbstractString)
 end
 
 function get_icon_path(obj::wxTaskBarJumpListItem)
+    obj.ptr == C_NULL && error("get_icon_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTaskBarJumpListItem_GetIconPath(obj.ptr))
 end
 
 function set_icon_path!(obj::wxTaskBarJumpListItem, iconPath::AbstractString)
+    obj.ptr == C_NULL && error("set_icon_path! called on a released object")
     iconPath_ws = wxString(iconPath)
     try
         KwxFFI.wxTaskBarJumpListItem_SetIconPath(obj.ptr, iconPath_ws.ptr)
@@ -101,19 +113,23 @@ function set_icon_path!(obj::wxTaskBarJumpListItem, iconPath::AbstractString)
 end
 
 function get_icon_index(obj::wxTaskBarJumpListItem)
+    obj.ptr == C_NULL && error("get_icon_index called on a released object")
     return Int(KwxFFI.wxTaskBarJumpListItem_GetIconIndex(obj.ptr))
 end
 
 function set_icon_index!(obj::wxTaskBarJumpListItem, iconIndex::Integer)
+    obj.ptr == C_NULL && error("set_icon_index! called on a released object")
     KwxFFI.wxTaskBarJumpListItem_SetIconIndex(obj.ptr, Cint(iconIndex))
     nothing
 end
 
 function get_category(obj::wxTaskBarJumpListItem)
+    obj.ptr == C_NULL && error("get_category called on a released object")
     return _wx_wrap(wxTaskBarJumpListCategory, KwxFFI.wxTaskBarJumpListItem_GetCategory(obj.ptr))
 end
 
 function set_category!(obj::wxTaskBarJumpListItem, category::Union{wxTaskBarJumpListCategory, Nothing})
+    obj.ptr == C_NULL && error("set_category! called on a released object")
     category_ptr = isnothing(category) ? C_NULL : category.ptr
     KwxFFI.wxTaskBarJumpListItem_SetCategory(obj.ptr, category_ptr)
     nothing

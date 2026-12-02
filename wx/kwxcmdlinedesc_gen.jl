@@ -3,17 +3,22 @@
 function kwxCmdLineDesc()
     ptr = KwxFFI.kwxCmdLineDesc_Create()
     ptr == C_NULL && error("Failed to create kwxCmdLineDesc")
-    obj = kwxCmdLineDesc(ptr)
+    obj = _wx_attach_finalizer(kwxCmdLineDesc(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxCmdLineDesc)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxCmdLineDesc_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_switch!(obj::kwxCmdLineDesc, name::AbstractString, long_name::AbstractString, description::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("add_switch! called on a released object")
     name_ws = wxString(name)
     long_name_ws = wxString(long_name)
     description_ws = wxString(description)
@@ -28,6 +33,7 @@ function add_switch!(obj::kwxCmdLineDesc, name::AbstractString, long_name::Abstr
 end
 
 function add_option!(obj::kwxCmdLineDesc, name::AbstractString, long_name::AbstractString, description::AbstractString, type_::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("add_option! called on a released object")
     name_ws = wxString(name)
     long_name_ws = wxString(long_name)
     description_ws = wxString(description)
@@ -42,6 +48,7 @@ function add_option!(obj::kwxCmdLineDesc, name::AbstractString, long_name::Abstr
 end
 
 function add_param!(obj::kwxCmdLineDesc, description::AbstractString, type_::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("add_param! called on a released object")
     description_ws = wxString(description)
     try
         KwxFFI.kwxCmdLineDesc_AddParam(obj.ptr, description_ws.ptr, Cint(type_), Cint(flags))

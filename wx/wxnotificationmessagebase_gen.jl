@@ -3,7 +3,7 @@
 function wxNotificationMessageBase()
     ptr = KwxFFI.wxNotificationMessageBase_CreateDefault()
     ptr == C_NULL && error("Failed to create wxNotificationMessageBase")
-    obj = wxNotificationMessageBase(ptr)
+    obj = _wx_attach_finalizer(wxNotificationMessageBase(ptr), true)
     return obj
 end
 
@@ -18,11 +18,12 @@ function wxNotificationMessageBase(title::AbstractString, message::AbstractStrin
         Base.delete!(message_ws)
     end
     ptr == C_NULL && error("Failed to create wxNotificationMessageBase")
-    obj = wxNotificationMessageBase(ptr)
+    obj = _wx_attach_finalizer(wxNotificationMessageBase(ptr), true)
     return obj
 end
 
 function set_title!(obj::wxNotificationMessageBase, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxNotificationMessageBase_SetTitle(obj.ptr, title_ws.ptr)
@@ -33,6 +34,7 @@ function set_title!(obj::wxNotificationMessageBase, title::AbstractString)
 end
 
 function set_message!(obj::wxNotificationMessageBase, message::AbstractString)
+    obj.ptr == C_NULL && error("set_message! called on a released object")
     message_ws = wxString(message)
     try
         KwxFFI.wxNotificationMessageBase_SetMessage(obj.ptr, message_ws.ptr)
@@ -43,23 +45,27 @@ function set_message!(obj::wxNotificationMessageBase, message::AbstractString)
 end
 
 function set_parent!(obj::wxNotificationMessageBase, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_parent! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxNotificationMessageBase_SetParent(obj.ptr, parent_ptr)
     nothing
 end
 
 function set_flags!(obj::wxNotificationMessageBase, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxNotificationMessageBase_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_icon!(obj::wxNotificationMessageBase, icon::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("set_icon! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxNotificationMessageBase_SetIcon(obj.ptr, icon_ptr)
     nothing
 end
 
 function add_action(obj::wxNotificationMessageBase, actionid::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("add_action called on a released object")
     label_ws = wxString(label)
     _result = try
         KwxFFI.wxNotificationMessageBase_AddAction(obj.ptr, Cint(actionid), label_ws.ptr) != 0
@@ -69,11 +75,19 @@ function add_action(obj::wxNotificationMessageBase, actionid::Integer, label::Ab
     return _result
 end
 
+if isdefined(Base, :show)
 function Base.show(obj::wxNotificationMessageBase, timeout::Integer)
+    obj.ptr == C_NULL && error("Base.show called on a released object")
     return KwxFFI.wxNotificationMessageBase_Show(obj.ptr, Cint(timeout)) != 0
 end
 
+end
+
+if isdefined(Base, :close)
 function Base.close(obj::wxNotificationMessageBase)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxNotificationMessageBase_Close(obj.ptr) != 0
+end
+
 end
 

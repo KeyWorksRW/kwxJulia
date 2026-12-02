@@ -8,17 +8,22 @@ function wxPowerResourceBlocker(kind::Integer, reason::AbstractString, blockKind
         Base.delete!(reason_ws)
     end
     ptr == C_NULL && error("Failed to create wxPowerResourceBlocker")
-    obj = wxPowerResourceBlocker(ptr)
+    obj = _wx_attach_finalizer(wxPowerResourceBlocker(ptr), true)
     return obj
 end
 
 function is_in_effect(obj::wxPowerResourceBlocker)
+    obj.ptr == C_NULL && error("is_in_effect called on a released object")
     return KwxFFI.wxPowerResourceBlocker_IsInEffect(obj.ptr) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPowerResourceBlocker)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPowerResourceBlocker_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

@@ -9,7 +9,7 @@ function wxPropertySheetDialog(parent::Union{wxWindow, Nothing}, id::Integer, ti
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxPropertySheetDialog")
-    obj = wxPropertySheetDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPropertySheetDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -17,11 +17,12 @@ end
 function wxPropertySheetDialog()
     ptr = KwxFFI.wxPropertySheetDialog_CreateDefault()
     ptr == C_NULL && error("Failed to create wxPropertySheetDialog")
-    obj = wxPropertySheetDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPropertySheetDialog(ptr, Any[], Any[]), false)
     return obj
 end
 
 function create_ex(obj::wxPropertySheetDialogBase, parent::Union{wxWindow, Nothing}, id::Integer, title::AbstractString, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer)
+    obj.ptr == C_NULL && error("create_ex called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     title_ws = wxString(title)
     _result = try
@@ -33,52 +34,63 @@ function create_ex(obj::wxPropertySheetDialogBase, parent::Union{wxWindow, Nothi
 end
 
 function create_buttons!(obj::wxPropertySheetDialogBase, flags::Integer)
+    obj.ptr == C_NULL && error("create_buttons! called on a released object")
     KwxFFI.wxPropertySheetDialog_CreateButtons(obj.ptr, Cint(flags))
     nothing
 end
 
 function get_book_ctrl(obj::wxPropertySheetDialogBase)
+    obj.ptr == C_NULL && error("get_book_ctrl called on a released object")
     return _wx_wrap(wxBookCtrlBase, KwxFFI.wxPropertySheetDialog_GetBookCtrl(obj.ptr))
 end
 
 function get_inner_sizer(obj::wxPropertySheetDialogBase)
+    obj.ptr == C_NULL && error("get_inner_sizer called on a released object")
     return _wx_ref(wxSizer, KwxFFI.wxPropertySheetDialog_GetInnerSizer(obj.ptr))
 end
 
 function set_inner_sizer!(obj::wxPropertySheetDialogBase, sizer::Union{wxSizer, Nothing})
+    obj.ptr == C_NULL && error("set_inner_sizer! called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     KwxFFI.wxPropertySheetDialog_SetInnerSizer(obj.ptr, sizer_ptr)
     nothing
 end
 
 function layout_dialog!(obj::wxPropertySheetDialogBase, centreFlags::Integer)
+    obj.ptr == C_NULL && error("layout_dialog! called on a released object")
     KwxFFI.wxPropertySheetDialog_LayoutDialog(obj.ptr, Cint(centreFlags))
     nothing
 end
 
 function get_sheet_style(obj::wxPropertySheetDialogBase)
+    obj.ptr == C_NULL && error("get_sheet_style called on a released object")
     return Int(KwxFFI.wxPropertySheetDialog_GetSheetStyle(obj.ptr))
 end
 
 function set_sheet_style!(obj::wxPropertySheetDialogBase, style::Integer)
+    obj.ptr == C_NULL && error("set_sheet_style! called on a released object")
     KwxFFI.wxPropertySheetDialog_SetSheetStyle(obj.ptr, Cint(style))
     nothing
 end
 
 function get_sheet_outer_border(obj::wxPropertySheetDialogBase)
+    obj.ptr == C_NULL && error("get_sheet_outer_border called on a released object")
     return Int(KwxFFI.wxPropertySheetDialog_GetSheetOuterBorder(obj.ptr))
 end
 
 function set_sheet_outer_border!(obj::wxPropertySheetDialogBase, border::Integer)
+    obj.ptr == C_NULL && error("set_sheet_outer_border! called on a released object")
     KwxFFI.wxPropertySheetDialog_SetSheetOuterBorder(obj.ptr, Cint(border))
     nothing
 end
 
 function get_sheet_inner_border(obj::wxPropertySheetDialogBase)
+    obj.ptr == C_NULL && error("get_sheet_inner_border called on a released object")
     return Int(KwxFFI.wxPropertySheetDialog_GetSheetInnerBorder(obj.ptr))
 end
 
 function set_sheet_inner_border!(obj::wxPropertySheetDialogBase, border::Integer)
+    obj.ptr == C_NULL && error("set_sheet_inner_border! called on a released object")
     KwxFFI.wxPropertySheetDialog_SetSheetInnerBorder(obj.ptr, Cint(border))
     nothing
 end

@@ -3,11 +3,12 @@
 function wxCountingOutputStream()
     ptr = KwxFFI.wxCountingOutputStream_Create()
     ptr == C_NULL && error("Failed to create wxCountingOutputStream")
-    obj = wxCountingOutputStream(ptr)
+    obj = _wx_attach_finalizer(wxCountingOutputStream(ptr), true)
     return obj
 end
 
 function ok(obj::wxCountingOutputStream)
+    obj.ptr == C_NULL && error("ok called on a released object")
     return KwxFFI.wxCountingOutputStream_Ok(obj.ptr) != 0
 end
 

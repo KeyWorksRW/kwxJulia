@@ -4,12 +4,13 @@ function wxVScrolledWindow(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxVScrolledWindow_CreateWithHooks(pObject, parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxVScrolledWindow")
-    obj = wxVScrolledWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxVScrolledWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function create(obj::wxVScrolledWindow, parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer, name::AbstractString)
+    obj.ptr == C_NULL && error("create called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     name_ws = wxString(name)
     _result = try
@@ -21,124 +22,152 @@ function create(obj::wxVScrolledWindow, parent::Union{wxWindow, Nothing}, id::In
 end
 
 function get_row_count(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("get_row_count called on a released object")
     return KwxFFI.wxVScrolledWindow_GetRowCount(obj.ptr)
 end
 
 function get_visible_rows_begin(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("get_visible_rows_begin called on a released object")
     return KwxFFI.wxVScrolledWindow_GetVisibleRowsBegin(obj.ptr)
 end
 
 function get_visible_rows_end(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("get_visible_rows_end called on a released object")
     return KwxFFI.wxVScrolledWindow_GetVisibleRowsEnd(obj.ptr)
 end
 
 function is_row_visible(obj::wxVScrolledWindow, row::Integer)
+    obj.ptr == C_NULL && error("is_row_visible called on a released object")
     return KwxFFI.wxVScrolledWindow_IsRowVisible(obj.ptr, Csize_t(row)) != 0
 end
 
 function refresh_row!(obj::wxVScrolledWindow, row::Integer)
+    obj.ptr == C_NULL && error("refresh_row! called on a released object")
     KwxFFI.wxVScrolledWindow_RefreshRow(obj.ptr, Csize_t(row))
     nothing
 end
 
 function refresh_rows!(obj::wxVScrolledWindow, from::Integer, toPos::Integer)
+    obj.ptr == C_NULL && error("refresh_rows! called on a released object")
     KwxFFI.wxVScrolledWindow_RefreshRows(obj.ptr, Csize_t(from), Csize_t(toPos))
     nothing
 end
 
 function scroll_row_pages(obj::wxVScrolledWindow, pages::Integer)
+    obj.ptr == C_NULL && error("scroll_row_pages called on a released object")
     return KwxFFI.wxVScrolledWindow_ScrollRowPages(obj.ptr, Cint(pages)) != 0
 end
 
 function scroll_rows(obj::wxVScrolledWindow, rows::Integer)
+    obj.ptr == C_NULL && error("scroll_rows called on a released object")
     return KwxFFI.wxVScrolledWindow_ScrollRows(obj.ptr, Cint(rows)) != 0
 end
 
 function scroll_to_row(obj::wxVScrolledWindow, row::Integer)
+    obj.ptr == C_NULL && error("scroll_to_row called on a released object")
     return KwxFFI.wxVScrolledWindow_ScrollToRow(obj.ptr, Csize_t(row)) != 0
 end
 
 function set_row_count!(obj::wxVScrolledWindow, rowCount::Integer)
+    obj.ptr == C_NULL && error("set_row_count! called on a released object")
     KwxFFI.wxVScrolledWindow_SetRowCount(obj.ptr, Csize_t(rowCount))
     nothing
 end
 
 function set_on_on_get_row_height!(obj::wxVScrolledWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_get_row_height! called on a released object")
     KwxFFI.wxVScrolledWindow_SetOnOnGetRowHeight(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_get_row_height_with_data!(obj::wxVScrolledWindow, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_get_row_height_with_data! called on a released object")
     KwxFFI.wxVScrolledWindow_SetOnOnGetRowHeightWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_row_height_result!(obj::wxVScrolledWindow, result::Integer)
+    obj.ptr == C_NULL && error("set_on_get_row_height_result! called on a released object")
     KwxFFI.wxVScrolledWindow_SetOnGetRowHeightResult(obj.ptr, Cint(result))
     nothing
 end
 
 function get_pending_row(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("get_pending_row called on a released object")
     return KwxFFI.wxVScrolledWindow_GetPendingRow(obj.ptr)
 end
 
 function get_visible_begin(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("get_visible_begin called on a released object")
     return KwxFFI.wxVScrolledWindow_GetVisibleBegin(obj.ptr)
 end
 
 function get_visible_end(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("get_visible_end called on a released object")
     return KwxFFI.wxVScrolledWindow_GetVisibleEnd(obj.ptr)
 end
 
 function calc_scrolled_position(obj::wxVScrolledWindow, coord::Integer)
+    obj.ptr == C_NULL && error("calc_scrolled_position called on a released object")
     return Int(KwxFFI.wxVScrolledWindow_CalcScrolledPosition(obj.ptr, Cint(coord)))
 end
 
 function calc_unscrolled_position(obj::wxVScrolledWindow, coord::Integer)
+    obj.ptr == C_NULL && error("calc_unscrolled_position called on a released object")
     return Int(KwxFFI.wxVScrolledWindow_CalcUnscrolledPosition(obj.ptr, Cint(coord)))
 end
 
 function disable_keyboard_scrolling!(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("disable_keyboard_scrolling! called on a released object")
     KwxFFI.wxVScrolledWindow_DisableKeyboardScrolling(obj.ptr)
     nothing
 end
 
 function enable_physical_scrolling!(obj::wxVScrolledWindow, scrolling::Bool)
+    obj.ptr == C_NULL && error("enable_physical_scrolling! called on a released object")
     KwxFFI.wxVScrolledWindow_EnablePhysicalScrolling(obj.ptr, Cint(scrolling))
     nothing
 end
 
 function get_target_window(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("get_target_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxVScrolledWindow_GetTargetWindow(obj.ptr))
 end
 
 function is_visible(obj::wxVScrolledWindow, unit::Integer)
+    obj.ptr == C_NULL && error("is_visible called on a released object")
     return KwxFFI.wxVScrolledWindow_IsVisible(obj.ptr, Csize_t(unit)) != 0
 end
 
 function remove_scrollbar!(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("remove_scrollbar! called on a released object")
     KwxFFI.wxVScrolledWindow_RemoveScrollbar(obj.ptr)
     nothing
 end
 
 function get_orientation_target_size(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("get_orientation_target_size called on a released object")
     return Int(KwxFFI.wxVScrolledWindow_GetOrientationTargetSize(obj.ptr))
 end
 
 function get_non_orientation_target_size(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("get_non_orientation_target_size called on a released object")
     return Int(KwxFFI.wxVScrolledWindow_GetNonOrientationTargetSize(obj.ptr))
 end
 
 function get_orientation(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("get_orientation called on a released object")
     return Int(KwxFFI.wxVScrolledWindow_GetOrientation(obj.ptr))
 end
 
 function refresh_all!(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("refresh_all! called on a released object")
     KwxFFI.wxVScrolledWindow_RefreshAll(obj.ptr)
     nothing
 end
 
 function update_scrollbar!(obj::wxVScrolledWindow)
+    obj.ptr == C_NULL && error("update_scrollbar! called on a released object")
     KwxFFI.wxVScrolledWindow_UpdateScrollbar(obj.ptr)
     nothing
 end

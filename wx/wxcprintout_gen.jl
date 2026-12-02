@@ -8,21 +8,27 @@ function wxcPrintout(title::AbstractString)
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxcPrintout")
-    obj = wxcPrintout(ptr)
+    obj = _wx_attach_finalizer(wxcPrintout(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxcPrintout)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxcPrintout_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_evt_handler(obj::wxcPrintout)
+    obj.ptr == C_NULL && error("get_evt_handler called on a released object")
     return _wx_ref(wxEvtHandler, KwxFFI.wxcPrintout_GetEvtHandler(obj.ptr))
 end
 
 function set_page_limits!(obj::wxcPrintout, startPage::Integer, endPage::Integer, fromPage::Integer, toPage::Integer)
+    obj.ptr == C_NULL && error("set_page_limits! called on a released object")
     KwxFFI.wxcPrintout_SetPageLimits(obj.ptr, Cint(startPage), Cint(endPage), Cint(fromPage), Cint(toPage))
     nothing
 end

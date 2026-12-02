@@ -3,18 +3,19 @@
 function wxDocManager(flags::Integer, initialize::Bool)
     ptr = KwxFFI.wxDocManager_Create(Cint(flags), Cint(initialize))
     ptr == C_NULL && error("Failed to create wxDocManager")
-    obj = wxDocManager(ptr)
+    obj = _wx_attach_finalizer(wxDocManager(ptr), true)
     return obj
 end
 
 function wxDocManager()
     ptr = KwxFFI.wxDocManager_CreateDefault()
     ptr == C_NULL && error("Failed to create wxDocManager")
-    obj = wxDocManager(ptr)
+    obj = _wx_attach_finalizer(wxDocManager(ptr), true)
     return obj
 end
 
 function find_document_by_path(obj::wxDocManager, path::AbstractString)
+    obj.ptr == C_NULL && error("find_document_by_path called on a released object")
     path_ws = wxString(path)
     _result = try
         _wx_wrap(wxDocument, KwxFFI.wxDocManager_FindDocumentByPath(obj.ptr, path_ws.ptr))
@@ -25,14 +26,17 @@ function find_document_by_path(obj::wxDocManager, path::AbstractString)
 end
 
 function get_any_usable_view(obj::wxDocManager)
+    obj.ptr == C_NULL && error("get_any_usable_view called on a released object")
     return _wx_wrap(wxView, KwxFFI.wxDocManager_GetAnyUsableView(obj.ptr))
 end
 
 function get_last_directory(obj::wxDocManager)
+    obj.ptr == C_NULL && error("get_last_directory called on a released object")
     return _wx_take_cstring(KwxFFI.wxDocManager_GetLastDirectory(obj.ptr))
 end
 
 function set_last_directory!(obj::wxDocManager, dir::AbstractString)
+    obj.ptr == C_NULL && error("set_last_directory! called on a released object")
     dir_ws = wxString(dir)
     try
         KwxFFI.wxDocManager_SetLastDirectory(obj.ptr, dir_ws.ptr)
@@ -43,36 +47,46 @@ function set_last_directory!(obj::wxDocManager, dir::AbstractString)
 end
 
 function get_documents_vector(obj::wxDocManager)
+    obj.ptr == C_NULL && error("get_documents_vector called on a released object")
     return _wx_wrap(kwxDocVector, KwxFFI.wxDocManager_GetDocumentsVector(obj.ptr); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDocManager)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDocManager_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_document!(obj::wxDocManager, doc::Union{wxDocumentBase, Nothing})
+    obj.ptr == C_NULL && error("add_document! called on a released object")
     doc_ptr = isnothing(doc) ? C_NULL : doc.ptr
     KwxFFI.wxDocManager_AddDocument(obj.ptr, doc_ptr)
     nothing
 end
 
 function associate_template!(obj::wxDocManager, docTemplate::Union{wxDocTemplateBase, Nothing})
+    obj.ptr == C_NULL && error("associate_template! called on a released object")
     docTemplate_ptr = isnothing(docTemplate) ? C_NULL : docTemplate.ptr
     KwxFFI.wxDocManager_AssociateTemplate(obj.ptr, docTemplate_ptr)
     nothing
 end
 
 function clear(obj::wxDocManager, force::Bool)
+    obj.ptr == C_NULL && error("clear called on a released object")
     return KwxFFI.wxDocManager_Clear(obj.ptr, Cint(force)) != 0
 end
 
 function close_documents(obj::wxDocManager, force::Bool)
+    obj.ptr == C_NULL && error("close_documents called on a released object")
     return KwxFFI.wxDocManager_CloseDocuments(obj.ptr, Cint(force)) != 0
 end
 
 function create_document(obj::wxDocManager, path::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("create_document called on a released object")
     path_ws = wxString(path)
     _result = try
         _wx_wrap(wxDocument, KwxFFI.wxDocManager_CreateDocument(obj.ptr, path_ws.ptr, Clong(flags)))
@@ -83,46 +97,55 @@ function create_document(obj::wxDocManager, path::AbstractString, flags::Integer
 end
 
 function create_new_document(obj::wxDocManager)
+    obj.ptr == C_NULL && error("create_new_document called on a released object")
     return _wx_wrap(wxDocument, KwxFFI.wxDocManager_CreateNewDocument(obj.ptr))
 end
 
 function disassociate_template!(obj::wxDocManager, docTemplate::Union{wxDocTemplateBase, Nothing})
+    obj.ptr == C_NULL && error("disassociate_template! called on a released object")
     docTemplate_ptr = isnothing(docTemplate) ? C_NULL : docTemplate.ptr
     KwxFFI.wxDocManager_DisassociateTemplate(obj.ptr, docTemplate_ptr)
     nothing
 end
 
 function file_history_load!(obj::wxDocManager, config::Union{wxConfigBaseBase, Nothing})
+    obj.ptr == C_NULL && error("file_history_load! called on a released object")
     config_ptr = isnothing(config) ? C_NULL : config.ptr
     KwxFFI.wxDocManager_FileHistoryLoad(obj.ptr, config_ptr)
     nothing
 end
 
 function file_history_save!(obj::wxDocManager, config::Union{wxConfigBaseBase, Nothing})
+    obj.ptr == C_NULL && error("file_history_save! called on a released object")
     config_ptr = isnothing(config) ? C_NULL : config.ptr
     KwxFFI.wxDocManager_FileHistorySave(obj.ptr, config_ptr)
     nothing
 end
 
 function file_history_use_menu!(obj::wxDocManager, menu::Union{wxMenu, Nothing})
+    obj.ptr == C_NULL && error("file_history_use_menu! called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     KwxFFI.wxDocManager_FileHistoryUseMenu(obj.ptr, menu_ptr)
     nothing
 end
 
 function get_current_document(obj::wxDocManager)
+    obj.ptr == C_NULL && error("get_current_document called on a released object")
     return _wx_wrap(wxDocument, KwxFFI.wxDocManager_GetCurrentDocument(obj.ptr))
 end
 
 function get_current_view(obj::wxDocManager)
+    obj.ptr == C_NULL && error("get_current_view called on a released object")
     return _wx_wrap(wxView, KwxFFI.wxDocManager_GetCurrentView(obj.ptr))
 end
 
 function get_document_count(obj::wxDocManager)
+    obj.ptr == C_NULL && error("get_document_count called on a released object")
     return Int(KwxFFI.wxDocManager_GetDocumentCount(obj.ptr))
 end
 
 function get_document_at(obj::wxDocManager, pos::Integer)
+    obj.ptr == C_NULL && error("get_document_at called on a released object")
     return _wx_wrap(wxDocument, KwxFFI.wxDocManager_GetDocumentAt(obj.ptr, Cint(pos)))
 end
 
@@ -131,24 +154,29 @@ function wxDocManager_GetDocumentManager()
 end
 
 function get_max_docs_open(obj::wxDocManager)
+    obj.ptr == C_NULL && error("get_max_docs_open called on a released object")
     return Int(KwxFFI.wxDocManager_GetMaxDocsOpen(obj.ptr))
 end
 
 function get_template_at(obj::wxDocManager, pos::Integer)
+    obj.ptr == C_NULL && error("get_template_at called on a released object")
     return _wx_wrap(wxDocTemplate, KwxFFI.wxDocManager_GetTemplateAt(obj.ptr, Cint(pos)))
 end
 
 function get_template_count(obj::wxDocManager)
+    obj.ptr == C_NULL && error("get_template_count called on a released object")
     return Int(KwxFFI.wxDocManager_GetTemplateCount(obj.ptr))
 end
 
 function remove_document!(obj::wxDocManager, doc::Union{wxDocumentBase, Nothing})
+    obj.ptr == C_NULL && error("remove_document! called on a released object")
     doc_ptr = isnothing(doc) ? C_NULL : doc.ptr
     KwxFFI.wxDocManager_RemoveDocument(obj.ptr, doc_ptr)
     nothing
 end
 
 function set_max_docs_open!(obj::wxDocManager, n::Integer)
+    obj.ptr == C_NULL && error("set_max_docs_open! called on a released object")
     KwxFFI.wxDocManager_SetMaxDocsOpen(obj.ptr, Cint(n))
     nothing
 end

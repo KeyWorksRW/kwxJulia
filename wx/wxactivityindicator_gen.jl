@@ -4,21 +4,24 @@ function wxActivityIndicator(parent::Union{wxWindow, Nothing}, id::Integer, x::I
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxActivityIndicator_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxActivityIndicator")
-    obj = wxActivityIndicator(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxActivityIndicator(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function is_running(obj::wxActivityIndicator)
+    obj.ptr == C_NULL && error("is_running called on a released object")
     return KwxFFI.wxActivityIndicator_IsRunning(obj.ptr) != 0
 end
 
 function start!(obj::wxActivityIndicator)
+    obj.ptr == C_NULL && error("start! called on a released object")
     KwxFFI.wxActivityIndicator_Start(obj.ptr)
     nothing
 end
 
 function stop!(obj::wxActivityIndicator)
+    obj.ptr == C_NULL && error("stop! called on a released object")
     KwxFFI.wxActivityIndicator_Stop(obj.ptr)
     nothing
 end

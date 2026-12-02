@@ -3,7 +3,7 @@
 function wxZipEntry()
     ptr = KwxFFI.wxZipEntry_Create()
     ptr == C_NULL && error("Failed to create wxZipEntry")
-    obj = wxZipEntry(ptr)
+    obj = _wx_attach_finalizer(wxZipEntry(ptr), true)
     return obj
 end
 
@@ -15,95 +15,122 @@ function wxZipEntry(entry_name::AbstractString)
         Base.delete!(entry_name_ws)
     end
     ptr == C_NULL && error("Failed to create wxZipEntry")
-    obj = wxZipEntry(ptr)
+    obj = _wx_attach_finalizer(wxZipEntry(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxZipEntry_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function clone(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return _wx_wrap(wxZipEntry, KwxFFI.wxZipEntry_Clone(obj.ptr); owned = true)
 end
 
 function get_size(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return Int64(KwxFFI.wxZipEntry_GetSize(obj.ptr))
 end
 
+if isdefined(Base, :get_offset)
 function Base.get_offset(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("Base.get_offset called on a released object")
     return Int64(KwxFFI.wxZipEntry_GetOffset(obj.ptr))
 end
 
+end
+
 function get_compressed_size(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("get_compressed_size called on a released object")
     return Int64(KwxFFI.wxZipEntry_GetCompressedSize(obj.ptr))
 end
 
 function get_name(obj::wxZipEntry, path_format::Integer)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxZipEntry_GetName(obj.ptr, Cint(path_format)))
 end
 
 function get_internal_name(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("get_internal_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxZipEntry_GetInternalName(obj.ptr))
 end
 
 function get_method(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("get_method called on a released object")
     return Int(KwxFFI.wxZipEntry_GetMethod(obj.ptr))
 end
 
 function get_flags(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxZipEntry_GetFlags(obj.ptr))
 end
 
 function get_crc(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("get_crc called on a released object")
     return KwxFFI.wxZipEntry_GetCrc(obj.ptr)
 end
 
 function get_system_made_by(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("get_system_made_by called on a released object")
     return Int(KwxFFI.wxZipEntry_GetSystemMadeBy(obj.ptr))
 end
 
 function get_external_attributes(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("get_external_attributes called on a released object")
     return KwxFFI.wxZipEntry_GetExternalAttributes(obj.ptr)
 end
 
 function get_mode(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("get_mode called on a released object")
     return Int(KwxFFI.wxZipEntry_GetMode(obj.ptr))
 end
 
 function get_comment(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("get_comment called on a released object")
     return _wx_take_wxstring(KwxFFI.wxZipEntry_GetComment(obj.ptr))
 end
 
 function is_dir(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("is_dir called on a released object")
     return KwxFFI.wxZipEntry_IsDir(obj.ptr) != 0
 end
 
 function is_text(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("is_text called on a released object")
     return KwxFFI.wxZipEntry_IsText(obj.ptr) != 0
 end
 
 function is_read_only(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("is_read_only called on a released object")
     return KwxFFI.wxZipEntry_IsReadOnly(obj.ptr) != 0
 end
 
 function is_made_by_unix(obj::wxZipEntry)
+    obj.ptr == C_NULL && error("is_made_by_unix called on a released object")
     return KwxFFI.wxZipEntry_IsMadeByUnix(obj.ptr) != 0
 end
 
 function set_size!(obj::wxZipEntry, size::Int64)
+    obj.ptr == C_NULL && error("set_size! called on a released object")
     KwxFFI.wxZipEntry_SetSize(obj.ptr, Clonglong(size))
     nothing
 end
 
 function set_method!(obj::wxZipEntry, method::Integer)
+    obj.ptr == C_NULL && error("set_method! called on a released object")
     KwxFFI.wxZipEntry_SetMethod(obj.ptr, Cint(method))
     nothing
 end
 
 function set_comment!(obj::wxZipEntry, comment::AbstractString)
+    obj.ptr == C_NULL && error("set_comment! called on a released object")
     comment_ws = wxString(comment)
     try
         KwxFFI.wxZipEntry_SetComment(obj.ptr, comment_ws.ptr)
@@ -114,21 +141,25 @@ function set_comment!(obj::wxZipEntry, comment::AbstractString)
 end
 
 function set_external_attributes!(obj::wxZipEntry, attributes::Integer)
+    obj.ptr == C_NULL && error("set_external_attributes! called on a released object")
     KwxFFI.wxZipEntry_SetExternalAttributes(obj.ptr, Cint(attributes))
     nothing
 end
 
 function set_system_made_by!(obj::wxZipEntry, system::Integer)
+    obj.ptr == C_NULL && error("set_system_made_by! called on a released object")
     KwxFFI.wxZipEntry_SetSystemMadeBy(obj.ptr, Cint(system))
     nothing
 end
 
 function set_mode!(obj::wxZipEntry, mode::Integer)
+    obj.ptr == C_NULL && error("set_mode! called on a released object")
     KwxFFI.wxZipEntry_SetMode(obj.ptr, Cint(mode))
     nothing
 end
 
 function set_name!(obj::wxZipEntry, entry_name::AbstractString, path_format::Integer)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     entry_name_ws = wxString(entry_name)
     try
         KwxFFI.wxZipEntry_SetName(obj.ptr, entry_name_ws.ptr, Cint(path_format))
@@ -139,16 +170,19 @@ function set_name!(obj::wxZipEntry, entry_name::AbstractString, path_format::Int
 end
 
 function set_is_dir!(obj::wxZipEntry, is_dir::Bool)
+    obj.ptr == C_NULL && error("set_is_dir! called on a released object")
     KwxFFI.wxZipEntry_SetIsDir(obj.ptr, Cint(is_dir))
     nothing
 end
 
 function set_is_read_only!(obj::wxZipEntry, is_read_only::Bool)
+    obj.ptr == C_NULL && error("set_is_read_only! called on a released object")
     KwxFFI.wxZipEntry_SetIsReadOnly(obj.ptr, Cint(is_read_only))
     nothing
 end
 
 function set_is_text!(obj::wxZipEntry, is_text::Bool)
+    obj.ptr == C_NULL && error("set_is_text! called on a released object")
     KwxFFI.wxZipEntry_SetIsText(obj.ptr, Cint(is_text))
     nothing
 end

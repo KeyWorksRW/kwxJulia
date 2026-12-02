@@ -3,15 +3,17 @@
 function wxMoveEvent()
     ptr = KwxFFI.wxMoveEvent_CreateDefault()
     ptr == C_NULL && error("Failed to create wxMoveEvent")
-    obj = wxMoveEvent(ptr)
+    obj = _wx_attach_finalizer(wxMoveEvent(ptr), true)
     return obj
 end
 
 function get_position(obj::wxMoveEvent)
+    obj.ptr == C_NULL && error("get_position called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxMoveEvent_GetPosition(obj.ptr); owned = true)
 end
 
 function get_rect(obj::wxMoveEvent)
+    obj.ptr == C_NULL && error("get_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxMoveEvent_GetRect(obj.ptr); owned = true)
 end
 

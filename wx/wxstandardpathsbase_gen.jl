@@ -5,46 +5,57 @@ function wxStandardPathsBase_Get()
 end
 
 function get_executable_path(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_executable_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetExecutablePath(obj.ptr))
 end
 
 function get_config_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_config_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetConfigDir(obj.ptr))
 end
 
 function get_user_config_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_user_config_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetUserConfigDir(obj.ptr))
 end
 
 function get_data_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_data_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetDataDir(obj.ptr))
 end
 
 function get_local_data_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_local_data_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetLocalDataDir(obj.ptr))
 end
 
 function get_user_data_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_user_data_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetUserDataDir(obj.ptr))
 end
 
 function get_user_local_data_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_user_local_data_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetUserLocalDataDir(obj.ptr))
 end
 
 function get_plugins_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_plugins_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetPluginsDir(obj.ptr))
 end
 
 function get_shared_libraries_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_shared_libraries_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetSharedLibrariesDir(obj.ptr))
 end
 
 function get_resources_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_resources_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetResourcesDir(obj.ptr))
 end
 
 function get_localized_resources_dir(obj::wxStandardPathsBase, lang::AbstractString, category::Integer)
+    obj.ptr == C_NULL && error("get_localized_resources_dir called on a released object")
     lang_ws = wxString(lang)
     _result = try
         _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetLocalizedResourcesDir(obj.ptr, lang_ws.ptr, Cint(category)))
@@ -55,22 +66,27 @@ function get_localized_resources_dir(obj::wxStandardPathsBase, lang::AbstractStr
 end
 
 function get_documents_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_documents_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetDocumentsDir(obj.ptr))
 end
 
 function get_app_documents_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_app_documents_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetAppDocumentsDir(obj.ptr))
 end
 
 function get_temp_dir(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_temp_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetTempDir(obj.ptr))
 end
 
 function get_user_dir(obj::wxStandardPathsBase, userDir::Integer)
+    obj.ptr == C_NULL && error("get_user_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStandardPathsBase_GetUserDir(obj.ptr, Cint(userDir)))
 end
 
 function make_config_file_name(obj::wxStandardPathsBase, basename::AbstractString, conv::Integer)
+    obj.ptr == C_NULL && error("make_config_file_name called on a released object")
     basename_ws = wxString(basename)
     _result = try
         _wx_take_wxstring(KwxFFI.wxStandardPathsBase_MakeConfigFileName(obj.ptr, basename_ws.ptr, Cint(conv)))
@@ -80,22 +96,29 @@ function make_config_file_name(obj::wxStandardPathsBase, basename::AbstractStrin
     return _result
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxStandardPathsBase_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function use_app_info!(obj::wxStandardPathsBase, info::Integer)
+    obj.ptr == C_NULL && error("use_app_info! called on a released object")
     KwxFFI.wxStandardPathsBase_UseAppInfo(obj.ptr, Cint(info))
     nothing
 end
 
 function uses_app_info(obj::wxStandardPathsBase, info::Integer)
+    obj.ptr == C_NULL && error("uses_app_info called on a released object")
     return KwxFFI.wxStandardPathsBase_UsesAppInfo(obj.ptr, Cint(info)) != 0
 end
 
 function append_app_info(obj::wxStandardPathsBase, dir::AbstractString)
+    obj.ptr == C_NULL && error("append_app_info called on a released object")
     dir_ws = wxString(dir)
     _result = try
         _wx_take_wxstring(KwxFFI.wxStandardPathsBase_AppendAppInfo(obj.ptr, dir_ws.ptr))
@@ -106,11 +129,13 @@ function append_app_info(obj::wxStandardPathsBase, dir::AbstractString)
 end
 
 function set_file_layout!(obj::wxStandardPathsBase, layout::Integer)
+    obj.ptr == C_NULL && error("set_file_layout! called on a released object")
     KwxFFI.wxStandardPathsBase_SetFileLayout(obj.ptr, Cint(layout))
     nothing
 end
 
 function get_file_layout(obj::wxStandardPathsBase)
+    obj.ptr == C_NULL && error("get_file_layout called on a released object")
     return Int(KwxFFI.wxStandardPathsBase_GetFileLayout(obj.ptr))
 end
 

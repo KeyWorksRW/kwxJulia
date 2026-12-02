@@ -9,52 +9,64 @@ function kwxFrame(parent::Union{wxWindow, Nothing}, id::Integer, title::Abstract
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create kwxFrame")
-    obj = kwxFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxFrame)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxFrame_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_callback_object!(obj::kwxFrame, object::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_callback_object! called on a released object")
     KwxFFI.kwxFrame_SetCallbackObject(obj.ptr, object)
     nothing
 end
 
 function get_callback_object(obj::kwxFrame)
+    obj.ptr == C_NULL && error("get_callback_object called on a released object")
     return KwxFFI.kwxFrame_GetCallbackObject(obj.ptr)
 end
 
 function set_on_process_event!(obj::kwxFrame, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_process_event! called on a released object")
     KwxFFI.kwxFrame_SetOnProcessEvent(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_process_event_with_data!(obj::kwxFrame, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_process_event_with_data! called on a released object")
     KwxFFI.kwxFrame_SetOnProcessEventWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_process_event_result!(obj::kwxFrame, result::Bool)
+    obj.ptr == C_NULL && error("set_process_event_result! called on a released object")
     KwxFFI.kwxFrame_SetProcessEventResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_on_try_before!(obj::kwxFrame, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_try_before! called on a released object")
     KwxFFI.kwxFrame_SetOnTryBefore(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_try_before_with_data!(obj::kwxFrame, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_try_before_with_data! called on a released object")
     KwxFFI.kwxFrame_SetOnTryBeforeWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_try_before_result!(obj::kwxFrame, result::Bool)
+    obj.ptr == C_NULL && error("set_try_before_result! called on a released object")
     KwxFFI.kwxFrame_SetTryBeforeResult(obj.ptr, Cint(result))
     nothing
 end

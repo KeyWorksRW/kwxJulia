@@ -3,7 +3,7 @@
 function wxURL()
     ptr = KwxFFI.wxURL_Create()
     ptr == C_NULL && error("Failed to create wxURL")
-    obj = wxURL(ptr)
+    obj = _wx_attach_finalizer(wxURL(ptr), true)
     return obj
 end
 
@@ -15,29 +15,37 @@ function wxURL(url::AbstractString)
         Base.delete!(url_ws)
     end
     ptr == C_NULL && error("Failed to create wxURL")
-    obj = wxURL(ptr)
+    obj = _wx_attach_finalizer(wxURL(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxURL)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxURL_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_protocol(obj::wxURL)
+    obj.ptr == C_NULL && error("get_protocol called on a released object")
     return _wx_wrap(wxProtocol, KwxFFI.wxURL_GetProtocol(obj.ptr))
 end
 
 function get_error(obj::wxURL)
+    obj.ptr == C_NULL && error("get_error called on a released object")
     return Int(KwxFFI.wxURL_GetError(obj.ptr))
 end
 
 function get_url(obj::wxURL)
+    obj.ptr == C_NULL && error("get_url called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURL_GetURL(obj.ptr))
 end
 
 function set_url(obj::wxURL, url::AbstractString)
+    obj.ptr == C_NULL && error("set_url called on a released object")
     url_ws = wxString(url)
     _result = try
         Int(KwxFFI.wxURL_SetURL(obj.ptr, url_ws.ptr))
@@ -48,10 +56,12 @@ function set_url(obj::wxURL, url::AbstractString)
 end
 
 function is_ok(obj::wxURL)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxURL_IsOk(obj.ptr) != 0
 end
 
 function get_input_stream(obj::wxURL)
+    obj.ptr == C_NULL && error("get_input_stream called on a released object")
     return _wx_wrap(wxInputStream, KwxFFI.wxURL_GetInputStream(obj.ptr))
 end
 
@@ -66,6 +76,7 @@ function wxURL_SetDefaultProxy(proxy_url::AbstractString)
 end
 
 function set_proxy!(obj::wxURL, proxy_url::AbstractString)
+    obj.ptr == C_NULL && error("set_proxy! called on a released object")
     proxy_url_ws = wxString(proxy_url)
     try
         KwxFFI.wxURL_SetProxy(obj.ptr, proxy_url_ws.ptr)

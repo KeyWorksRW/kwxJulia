@@ -4,30 +4,36 @@ function wxBitmapDataObject(bitmap::Union{wxBitmapBase, Nothing})
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.BitmapDataObject_Create(bitmap_ptr)
     ptr == C_NULL && error("Failed to create wxBitmapDataObject")
-    obj = wxBitmapDataObject(ptr)
+    obj = _wx_attach_finalizer(wxBitmapDataObject(ptr), true)
     return obj
 end
 
 function wxBitmapDataObject()
     ptr = KwxFFI.BitmapDataObject_CreateEmpty()
     ptr == C_NULL && error("Failed to create wxBitmapDataObject")
-    obj = wxBitmapDataObject(ptr)
+    obj = _wx_attach_finalizer(wxBitmapDataObject(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBitmapDataObject)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.BitmapDataObject_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_bitmap!(obj::wxBitmapDataObject, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.BitmapDataObject_GetBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function set_bitmap!(obj::wxBitmapDataObject, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.BitmapDataObject_SetBitmap(obj.ptr, bitmap_ptr)
     nothing

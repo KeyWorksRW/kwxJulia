@@ -3,18 +3,23 @@
 function wxLogGui()
     ptr = KwxFFI.wxLogGui_Create()
     ptr == C_NULL && error("Failed to create wxLogGui")
-    obj = wxLogGui(ptr)
+    obj = _wx_attach_finalizer(wxLogGui(ptr), true)
     return obj
 end
 
 function flush!(obj::wxLogGuiBase)
+    obj.ptr == C_NULL && error("flush! called on a released object")
     KwxFFI.wxLogGui_Flush(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxLogGuiBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxLogGui_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

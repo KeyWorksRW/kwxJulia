@@ -9,7 +9,7 @@ function wxBusyInfo(text::AbstractString, parent::Union{wxWindow, Nothing})
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxBusyInfo")
-    obj = wxBusyInfo(ptr)
+    obj = _wx_attach_finalizer(wxBusyInfo(ptr), true)
     return obj
 end
 
@@ -17,17 +17,22 @@ function wxBusyInfo(flags::Union{wxBusyInfoFlags, Nothing})
     flags_ptr = isnothing(flags) ? C_NULL : flags.ptr
     ptr = KwxFFI.wxBusyInfo_CreateWithFlags(flags_ptr)
     ptr == C_NULL && error("Failed to create wxBusyInfo")
-    obj = wxBusyInfo(ptr)
+    obj = _wx_attach_finalizer(wxBusyInfo(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBusyInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxBusyInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function update_label!(obj::wxBusyInfo, str::AbstractString)
+    obj.ptr == C_NULL && error("update_label! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxBusyInfo_UpdateLabel(obj.ptr, str_ws.ptr)
@@ -38,6 +43,7 @@ function update_label!(obj::wxBusyInfo, str::AbstractString)
 end
 
 function update_text!(obj::wxBusyInfo, str::AbstractString)
+    obj.ptr == C_NULL && error("update_text! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxBusyInfo_UpdateText(obj.ptr, str_ws.ptr)

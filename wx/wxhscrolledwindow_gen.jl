@@ -4,12 +4,13 @@ function wxHScrolledWindow(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxHScrolledWindow_CreateWithHooks(pObject, parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxHScrolledWindow")
-    obj = wxHScrolledWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxHScrolledWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function create(obj::wxHScrolledWindow, parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer, name::AbstractString)
+    obj.ptr == C_NULL && error("create called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     name_ws = wxString(name)
     _result = try
@@ -21,124 +22,152 @@ function create(obj::wxHScrolledWindow, parent::Union{wxWindow, Nothing}, id::In
 end
 
 function get_column_count(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("get_column_count called on a released object")
     return KwxFFI.wxHScrolledWindow_GetColumnCount(obj.ptr)
 end
 
 function get_visible_columns_begin(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("get_visible_columns_begin called on a released object")
     return KwxFFI.wxHScrolledWindow_GetVisibleColumnsBegin(obj.ptr)
 end
 
 function get_visible_columns_end(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("get_visible_columns_end called on a released object")
     return KwxFFI.wxHScrolledWindow_GetVisibleColumnsEnd(obj.ptr)
 end
 
 function is_column_visible(obj::wxHScrolledWindow, column::Integer)
+    obj.ptr == C_NULL && error("is_column_visible called on a released object")
     return KwxFFI.wxHScrolledWindow_IsColumnVisible(obj.ptr, Csize_t(column)) != 0
 end
 
 function refresh_column!(obj::wxHScrolledWindow, column::Integer)
+    obj.ptr == C_NULL && error("refresh_column! called on a released object")
     KwxFFI.wxHScrolledWindow_RefreshColumn(obj.ptr, Csize_t(column))
     nothing
 end
 
 function refresh_columns!(obj::wxHScrolledWindow, from::Integer, toPos::Integer)
+    obj.ptr == C_NULL && error("refresh_columns! called on a released object")
     KwxFFI.wxHScrolledWindow_RefreshColumns(obj.ptr, Csize_t(from), Csize_t(toPos))
     nothing
 end
 
 function scroll_column_pages(obj::wxHScrolledWindow, pages::Integer)
+    obj.ptr == C_NULL && error("scroll_column_pages called on a released object")
     return KwxFFI.wxHScrolledWindow_ScrollColumnPages(obj.ptr, Cint(pages)) != 0
 end
 
 function scroll_columns(obj::wxHScrolledWindow, columns::Integer)
+    obj.ptr == C_NULL && error("scroll_columns called on a released object")
     return KwxFFI.wxHScrolledWindow_ScrollColumns(obj.ptr, Cint(columns)) != 0
 end
 
 function scroll_to_column(obj::wxHScrolledWindow, column::Integer)
+    obj.ptr == C_NULL && error("scroll_to_column called on a released object")
     return KwxFFI.wxHScrolledWindow_ScrollToColumn(obj.ptr, Csize_t(column)) != 0
 end
 
 function set_column_count!(obj::wxHScrolledWindow, columnCount::Integer)
+    obj.ptr == C_NULL && error("set_column_count! called on a released object")
     KwxFFI.wxHScrolledWindow_SetColumnCount(obj.ptr, Csize_t(columnCount))
     nothing
 end
 
 function set_on_on_get_column_width!(obj::wxHScrolledWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_get_column_width! called on a released object")
     KwxFFI.wxHScrolledWindow_SetOnOnGetColumnWidth(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_get_column_width_with_data!(obj::wxHScrolledWindow, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_get_column_width_with_data! called on a released object")
     KwxFFI.wxHScrolledWindow_SetOnOnGetColumnWidthWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_column_width_result!(obj::wxHScrolledWindow, result::Integer)
+    obj.ptr == C_NULL && error("set_on_get_column_width_result! called on a released object")
     KwxFFI.wxHScrolledWindow_SetOnGetColumnWidthResult(obj.ptr, Cint(result))
     nothing
 end
 
 function get_pending_column(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("get_pending_column called on a released object")
     return KwxFFI.wxHScrolledWindow_GetPendingColumn(obj.ptr)
 end
 
 function get_visible_begin(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("get_visible_begin called on a released object")
     return KwxFFI.wxHScrolledWindow_GetVisibleBegin(obj.ptr)
 end
 
 function get_visible_end(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("get_visible_end called on a released object")
     return KwxFFI.wxHScrolledWindow_GetVisibleEnd(obj.ptr)
 end
 
 function calc_scrolled_position(obj::wxHScrolledWindow, coord::Integer)
+    obj.ptr == C_NULL && error("calc_scrolled_position called on a released object")
     return Int(KwxFFI.wxHScrolledWindow_CalcScrolledPosition(obj.ptr, Cint(coord)))
 end
 
 function calc_unscrolled_position(obj::wxHScrolledWindow, coord::Integer)
+    obj.ptr == C_NULL && error("calc_unscrolled_position called on a released object")
     return Int(KwxFFI.wxHScrolledWindow_CalcUnscrolledPosition(obj.ptr, Cint(coord)))
 end
 
 function disable_keyboard_scrolling!(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("disable_keyboard_scrolling! called on a released object")
     KwxFFI.wxHScrolledWindow_DisableKeyboardScrolling(obj.ptr)
     nothing
 end
 
 function enable_physical_scrolling!(obj::wxHScrolledWindow, scrolling::Bool)
+    obj.ptr == C_NULL && error("enable_physical_scrolling! called on a released object")
     KwxFFI.wxHScrolledWindow_EnablePhysicalScrolling(obj.ptr, Cint(scrolling))
     nothing
 end
 
 function get_target_window(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("get_target_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxHScrolledWindow_GetTargetWindow(obj.ptr))
 end
 
 function is_visible(obj::wxHScrolledWindow, unit::Integer)
+    obj.ptr == C_NULL && error("is_visible called on a released object")
     return KwxFFI.wxHScrolledWindow_IsVisible(obj.ptr, Csize_t(unit)) != 0
 end
 
 function remove_scrollbar!(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("remove_scrollbar! called on a released object")
     KwxFFI.wxHScrolledWindow_RemoveScrollbar(obj.ptr)
     nothing
 end
 
 function get_orientation_target_size(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("get_orientation_target_size called on a released object")
     return Int(KwxFFI.wxHScrolledWindow_GetOrientationTargetSize(obj.ptr))
 end
 
 function get_non_orientation_target_size(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("get_non_orientation_target_size called on a released object")
     return Int(KwxFFI.wxHScrolledWindow_GetNonOrientationTargetSize(obj.ptr))
 end
 
 function get_orientation(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("get_orientation called on a released object")
     return Int(KwxFFI.wxHScrolledWindow_GetOrientation(obj.ptr))
 end
 
 function refresh_all!(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("refresh_all! called on a released object")
     KwxFFI.wxHScrolledWindow_RefreshAll(obj.ptr)
     nothing
 end
 
 function update_scrollbar!(obj::wxHScrolledWindow)
+    obj.ptr == C_NULL && error("update_scrollbar! called on a released object")
     KwxFFI.wxHScrolledWindow_UpdateScrollbar(obj.ptr)
     nothing
 end

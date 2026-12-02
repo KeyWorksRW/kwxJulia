@@ -3,17 +3,22 @@
 function kwxClient(kwxObject::Ptr{Cvoid}, connectFunc::Ptr{Cvoid})
     ptr = KwxFFI.kwxClient_Create(kwxObject, connectFunc)
     ptr == C_NULL && error("Failed to create kwxClient")
-    obj = kwxClient(ptr)
+    obj = _wx_attach_finalizer(kwxClient(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxClient)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxClient_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function make_connection!(obj::kwxClient, host::AbstractString, server::Union{wxServerBaseBase, Nothing}, topic::AbstractString)
+    obj.ptr == C_NULL && error("make_connection! called on a released object")
     host_ws = wxString(host)
     server_ptr = isnothing(server) ? C_NULL : server.ptr
     topic_ws = wxString(topic)

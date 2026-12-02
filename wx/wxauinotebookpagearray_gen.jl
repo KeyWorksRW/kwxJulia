@@ -3,21 +3,27 @@
 function wxAuiNotebookPageArray()
     ptr = KwxFFI.wxAuiNotebookPageArray_Create()
     ptr == C_NULL && error("Failed to create wxAuiNotebookPageArray")
-    obj = wxAuiNotebookPageArray(ptr)
+    obj = _wx_attach_finalizer(wxAuiNotebookPageArray(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiNotebookPageArray)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiNotebookPageArray_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxAuiNotebookPageArray)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxAuiNotebookPageArray_GetCount(obj.ptr))
 end
 
 function item(obj::wxAuiNotebookPageArray, index::Integer)
+    obj.ptr == C_NULL && error("item called on a released object")
     return _wx_wrap(wxAuiNotebookPage, KwxFFI.wxAuiNotebookPageArray_Item(obj.ptr, Cint(index)); owned = true)
 end
 

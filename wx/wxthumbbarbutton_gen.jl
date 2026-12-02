@@ -3,7 +3,7 @@
 function wxThumbBarButton()
     ptr = KwxFFI.wxThumbBarButton_CreateDefault()
     ptr == C_NULL && error("Failed to create wxThumbBarButton")
-    obj = wxThumbBarButton(ptr)
+    obj = _wx_attach_finalizer(wxThumbBarButton(ptr), true)
     return obj
 end
 
@@ -16,11 +16,12 @@ function wxThumbBarButton(id::Integer, icon::Union{wxIcon, Nothing}, tooltip::Ab
         Base.delete!(tooltip_ws)
     end
     ptr == C_NULL && error("Failed to create wxThumbBarButton")
-    obj = wxThumbBarButton(ptr)
+    obj = _wx_attach_finalizer(wxThumbBarButton(ptr), true)
     return obj
 end
 
 function create_on_existing(obj::wxThumbBarButton, id::Integer, icon::Union{wxIcon, Nothing}, tooltip::AbstractString, enable::Bool, dismissOnClick::Bool, hasBackground::Bool, shown::Bool, interactive::Bool)
+    obj.ptr == C_NULL && error("create_on_existing called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     tooltip_ws = wxString(tooltip)
     _result = try
@@ -32,84 +33,102 @@ function create_on_existing(obj::wxThumbBarButton, id::Integer, icon::Union{wxIc
 end
 
 function get_id(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return Int(KwxFFI.wxThumbBarButton_GetID(obj.ptr))
 end
 
 function get_icon(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("get_icon called on a released object")
     return _wx_wrap(wxIcon, KwxFFI.wxThumbBarButton_GetIcon(obj.ptr))
 end
 
 function get_tooltip(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("get_tooltip called on a released object")
     return _wx_take_wxstring(KwxFFI.wxThumbBarButton_GetTooltip(obj.ptr))
 end
 
 function is_enable(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("is_enable called on a released object")
     return KwxFFI.wxThumbBarButton_IsEnable(obj.ptr) != 0
 end
 
 function enable!(obj::wxThumbBarButton, enable::Bool)
+    obj.ptr == C_NULL && error("enable! called on a released object")
     KwxFFI.wxThumbBarButton_Enable(obj.ptr, Cint(enable))
     nothing
 end
 
 function disable!(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("disable! called on a released object")
     KwxFFI.wxThumbBarButton_Disable(obj.ptr)
     nothing
 end
 
 function is_dismiss_on_click(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("is_dismiss_on_click called on a released object")
     return KwxFFI.wxThumbBarButton_IsDismissOnClick(obj.ptr) != 0
 end
 
 function enable_dismiss_on_click!(obj::wxThumbBarButton, enable::Bool)
+    obj.ptr == C_NULL && error("enable_dismiss_on_click! called on a released object")
     KwxFFI.wxThumbBarButton_EnableDismissOnClick(obj.ptr, Cint(enable))
     nothing
 end
 
 function disable_dimiss_on_click!(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("disable_dimiss_on_click! called on a released object")
     KwxFFI.wxThumbBarButton_DisableDimissOnClick(obj.ptr)
     nothing
 end
 
 function has_background(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("has_background called on a released object")
     return KwxFFI.wxThumbBarButton_HasBackground(obj.ptr) != 0
 end
 
 function set_has_background!(obj::wxThumbBarButton, has::Bool)
+    obj.ptr == C_NULL && error("set_has_background! called on a released object")
     KwxFFI.wxThumbBarButton_SetHasBackground(obj.ptr, Cint(has))
     nothing
 end
 
 function is_shown(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("is_shown called on a released object")
     return KwxFFI.wxThumbBarButton_IsShown(obj.ptr) != 0
 end
 
 function show!(obj::wxThumbBarButton, shown::Bool)
+    obj.ptr == C_NULL && error("show! called on a released object")
     KwxFFI.wxThumbBarButton_Show(obj.ptr, Cint(shown))
     nothing
 end
 
 function hide!(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("hide! called on a released object")
     KwxFFI.wxThumbBarButton_Hide(obj.ptr)
     nothing
 end
 
 function is_interactive(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("is_interactive called on a released object")
     return KwxFFI.wxThumbBarButton_IsInteractive(obj.ptr) != 0
 end
 
 function set_interactive!(obj::wxThumbBarButton, interactive::Bool)
+    obj.ptr == C_NULL && error("set_interactive! called on a released object")
     KwxFFI.wxThumbBarButton_SetInteractive(obj.ptr, Cint(interactive))
     nothing
 end
 
 function set_parent!(obj::wxThumbBarButton, parent::Union{wxTaskBarButton, Nothing})
+    obj.ptr == C_NULL && error("set_parent! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxThumbBarButton_SetParent(obj.ptr, parent_ptr)
     nothing
 end
 
 function get_parent(obj::wxThumbBarButton)
+    obj.ptr == C_NULL && error("get_parent called on a released object")
     return _wx_wrap(wxTaskBarButton, KwxFFI.wxThumbBarButton_GetParent(obj.ptr))
 end
 

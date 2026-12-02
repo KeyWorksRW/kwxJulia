@@ -8,50 +8,61 @@ function wxDataFormat(name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxDataFormat")
-    obj = wxDataFormat(ptr)
+    obj = _wx_attach_finalizer(wxDataFormat(ptr), true)
     return obj
 end
 
 function wxDataFormat(typ::Integer)
     ptr = KwxFFI.wxDataFormat_CreateFromType(Cint(typ))
     ptr == C_NULL && error("Failed to create wxDataFormat")
-    obj = wxDataFormat(ptr)
+    obj = _wx_attach_finalizer(wxDataFormat(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDataFormat)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDataFormat_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_id(obj::wxDataFormat)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDataFormat_GetId(obj.ptr))
 end
 
 function get_type(obj::wxDataFormat)
+    obj.ptr == C_NULL && error("get_type called on a released object")
     return Int(KwxFFI.wxDataFormat_GetType(obj.ptr))
 end
 
 function is_equal(obj::wxDataFormat, other::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("is_equal called on a released object")
     return KwxFFI.wxDataFormat_IsEqual(obj.ptr, other) != 0
 end
 
 function set_id!(obj::wxDataFormat, id::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_id! called on a released object")
     KwxFFI.wxDataFormat_SetId(obj.ptr, id)
     nothing
 end
 
 function set_type!(obj::wxDataFormat, typ::Integer)
+    obj.ptr == C_NULL && error("set_type! called on a released object")
     KwxFFI.wxDataFormat_SetType(obj.ptr, Cint(typ))
     nothing
 end
 
 function get_format_id(obj::wxDataFormat)
+    obj.ptr == C_NULL && error("get_format_id called on a released object")
     return KwxFFI.wxDataFormat_GetFormatId(obj.ptr)
 end
 
 function is_standard(obj::wxDataFormat)
+    obj.ptr == C_NULL && error("is_standard called on a released object")
     return KwxFFI.wxDataFormat_IsStandard(obj.ptr) != 0
 end
 

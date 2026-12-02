@@ -18,6 +18,7 @@ function wxControl_FindAccelIndex(label::AbstractString)
 end
 
 function should_inherit_colours(obj::wxControl)
+    obj.ptr == C_NULL && error("should_inherit_colours called on a released object")
     return KwxFFI.wxControl_ShouldInheritColours(obj.ptr) != 0
 end
 
@@ -32,24 +33,29 @@ function wxControl_GetLabelTextOf(label::AbstractString)
 end
 
 function get_subcontrols_count(obj::wxControl)
+    obj.ptr == C_NULL && error("get_subcontrols_count called on a released object")
     return Int(KwxFFI.wxControl_GetSubcontrolsCount(obj.ptr))
 end
 
 function get_subcontrol_at(obj::wxControl, index::Integer)
+    obj.ptr == C_NULL && error("get_subcontrol_at called on a released object")
     return Int(KwxFFI.wxControl_GetSubcontrolAt(obj.ptr, Cint(index)))
 end
 
 function command!(obj::wxControl, event::Union{wxEvent, Nothing})
+    obj.ptr == C_NULL && error("command! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxControl_Command(obj.ptr, event_ptr)
     nothing
 end
 
 function get_label(obj::wxControl)
+    obj.ptr == C_NULL && error("get_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxControl_GetLabel(obj.ptr))
 end
 
 function set_label!(obj::wxControl, text::AbstractString)
+    obj.ptr == C_NULL && error("set_label! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxControl_SetLabel(obj.ptr, text_ws.ptr)
@@ -60,6 +66,7 @@ function set_label!(obj::wxControl, text::AbstractString)
 end
 
 function set_label_text!(obj::wxControl, text::AbstractString)
+    obj.ptr == C_NULL && error("set_label_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxControl_SetLabelText(obj.ptr, text_ws.ptr)
@@ -70,10 +77,12 @@ function set_label_text!(obj::wxControl, text::AbstractString)
 end
 
 function get_label_text(obj::wxControl)
+    obj.ptr == C_NULL && error("get_label_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxControl_GetLabelText(obj.ptr))
 end
 
 function set_label_markup(obj::wxControl, markup::AbstractString)
+    obj.ptr == C_NULL && error("set_label_markup called on a released object")
     markup_ws = wxString(markup)
     _result = try
         KwxFFI.wxControl_SetLabelMarkup(obj.ptr, markup_ws.ptr) != 0
@@ -84,10 +93,12 @@ function set_label_markup(obj::wxControl, markup::AbstractString)
 end
 
 function get_alignment(obj::wxControl)
+    obj.ptr == C_NULL && error("get_alignment called on a released object")
     return Int(KwxFFI.wxControl_GetAlignment(obj.ptr))
 end
 
 function get_size_from_text!(obj::wxControl, text::AbstractString, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_size_from_text! called on a released object")
     text_ws = wxString(text)
     try
         GC.@preserve width height KwxFFI.wxControl_GetSizeFromText(obj.ptr, text_ws.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
@@ -98,11 +109,13 @@ function get_size_from_text!(obj::wxControl, text::AbstractString, width::Ref{In
 end
 
 function get_size_from_text_size!(obj::wxControl, xlen::Integer, ylen::Integer, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_size_from_text_size! called on a released object")
     GC.@preserve width height KwxFFI.wxControl_GetSizeFromTextSize(obj.ptr, Cint(xlen), Cint(ylen), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function get_size_from_text_size_wh(obj::wxControl, xlen::Integer, ylen::Integer)
+    obj.ptr == C_NULL && error("get_size_from_text_size_wh called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxControl_GetSizeFromTextSizeWH(obj.ptr, Cint(xlen), Cint(ylen)); owned = true)
 end
 

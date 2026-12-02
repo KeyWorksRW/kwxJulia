@@ -4,31 +4,39 @@ function wxContextHelp(win::Union{wxWindow, Nothing}, beginHelp::Bool)
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.wxContextHelp_Create(win_ptr, Cint(beginHelp))
     ptr == C_NULL && error("Failed to create wxContextHelp")
-    obj = wxContextHelp(ptr)
+    obj = _wx_attach_finalizer(wxContextHelp(ptr), true)
     return obj
 end
 
 function event_loop(obj::wxContextHelp)
+    obj.ptr == C_NULL && error("event_loop called on a released object")
     return KwxFFI.wxContextHelp_EventLoop(obj.ptr) != 0
 end
 
 function set_status!(obj::wxContextHelp, status::Bool)
+    obj.ptr == C_NULL && error("set_status! called on a released object")
     KwxFFI.wxContextHelp_SetStatus(obj.ptr, Cint(status))
     nothing
 end
 
 function begin_context_help(obj::wxContextHelp, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("begin_context_help called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return KwxFFI.wxContextHelp_BeginContextHelp(obj.ptr, win_ptr) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxContextHelp)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxContextHelp_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function end_context_help(obj::wxContextHelp)
+    obj.ptr == C_NULL && error("end_context_help called on a released object")
     return KwxFFI.wxContextHelp_EndContextHelp(obj.ptr) != 0
 end
 

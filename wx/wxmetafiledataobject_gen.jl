@@ -3,7 +3,7 @@
 function wxMetafileDataObject()
     ptr = KwxFFI.wxMetafileDataObject_CreateDefault()
     ptr == C_NULL && error("Failed to create wxMetafileDataObject")
-    obj = wxMetafileDataObject(ptr)
+    obj = _wx_attach_finalizer(wxMetafileDataObject(ptr), true)
     return obj
 end
 
@@ -11,21 +11,27 @@ function wxMetafileDataObject(metafile::Union{wxMetafile, Nothing})
     metafile_ptr = isnothing(metafile) ? C_NULL : metafile.ptr
     ptr = KwxFFI.wxMetafileDataObject_Create(metafile_ptr)
     ptr == C_NULL && error("Failed to create wxMetafileDataObject")
-    obj = wxMetafileDataObject(ptr)
+    obj = _wx_attach_finalizer(wxMetafileDataObject(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMetafileDataObject)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMetafileDataObject_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_metafile(obj::wxMetafileDataObject)
+    obj.ptr == C_NULL && error("get_metafile called on a released object")
     return _wx_wrap(wxMetafile, KwxFFI.wxMetafileDataObject_GetMetafile(obj.ptr); owned = true)
 end
 
 function set_metafile!(obj::wxMetafileDataObject, metafile::Union{wxMetafile, Nothing})
+    obj.ptr == C_NULL && error("set_metafile! called on a released object")
     metafile_ptr = isnothing(metafile) ? C_NULL : metafile.ptr
     KwxFFI.wxMetafileDataObject_SetMetafile(obj.ptr, metafile_ptr)
     nothing

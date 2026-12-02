@@ -7,7 +7,7 @@ function wxWizardPageSimple(parent::Union{wxWizard, Nothing}, prev::Union{wxWiza
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxWizardPageSimple_Create(parent_ptr, prev_ptr, next_ptr, bitmap_ptr)
     ptr == C_NULL && error("Failed to create wxWizardPageSimple")
-    obj = wxWizardPageSimple(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxWizardPageSimple(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -18,36 +18,42 @@ function wxWizardPageSimple(parent::Union{wxWizard, Nothing}, prev::Union{wxWiza
     next_ptr = isnothing(next) ? C_NULL : next.ptr
     ptr = KwxFFI.wxWizardPageSimple_CreateWithBundle(parent_ptr, prev_ptr, next_ptr, bitmap)
     ptr == C_NULL && error("Failed to create wxWizardPageSimple")
-    obj = wxWizardPageSimple(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxWizardPageSimple(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_bitmap(obj::wxWizardPageSimpleBase)
+    obj.ptr == C_NULL && error("get_bitmap called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxWizardPageSimple_GetBitmap(obj.ptr); owned = true)
 end
 
 function get_next(obj::wxWizardPageSimpleBase)
+    obj.ptr == C_NULL && error("get_next called on a released object")
     return _wx_wrap(wxWizardPage, KwxFFI.wxWizardPageSimple_GetNext(obj.ptr))
 end
 
 function get_prev(obj::wxWizardPageSimpleBase)
+    obj.ptr == C_NULL && error("get_prev called on a released object")
     return _wx_wrap(wxWizardPage, KwxFFI.wxWizardPageSimple_GetPrev(obj.ptr))
 end
 
 function set_next!(obj::wxWizardPageSimpleBase, next::Union{wxWizardPageBase, Nothing})
+    obj.ptr == C_NULL && error("set_next! called on a released object")
     next_ptr = isnothing(next) ? C_NULL : next.ptr
     KwxFFI.wxWizardPageSimple_SetNext(obj.ptr, next_ptr)
     nothing
 end
 
 function set_prev!(obj::wxWizardPageSimpleBase, prev::Union{wxWizardPageBase, Nothing})
+    obj.ptr == C_NULL && error("set_prev! called on a released object")
     prev_ptr = isnothing(prev) ? C_NULL : prev.ptr
     KwxFFI.wxWizardPageSimple_SetPrev(obj.ptr, prev_ptr)
     nothing
 end
 
 function chain(obj::wxWizardPageSimpleBase, next::Union{wxWizardPageSimpleBase, Nothing})
+    obj.ptr == C_NULL && error("chain called on a released object")
     next_ptr = isnothing(next) ? C_NULL : next.ptr
     return _wx_wrap(wxWizardPageSimple, KwxFFI.wxWizardPageSimple_Chain(obj.ptr, next_ptr))
 end

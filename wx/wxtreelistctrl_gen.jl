@@ -4,12 +4,13 @@ function wxTreeListCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::Intege
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxTreeListCtrl_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxTreeListCtrl")
-    obj = wxTreeListCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxTreeListCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_item_text_simple!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, text::AbstractString)
+    obj.ptr == C_NULL && error("set_item_text_simple! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     text_ws = wxString(text)
     try
@@ -21,11 +22,13 @@ function set_item_text_simple!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, 
 end
 
 function get_item_data(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_data called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxClientData, KwxFFI.wxTreeListCtrl_GetItemData(obj.ptr, item_ptr))
 end
 
 function set_item_data!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, data::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_item_data! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxTreeListCtrl_SetItemData(obj.ptr, item_ptr, data_ptr)
@@ -33,12 +36,14 @@ function set_item_data!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing
 end
 
 function set_item_comparator!(obj::wxTreeListCtrl, comparator::Union{wxTreeListItemComparator, Nothing})
+    obj.ptr == C_NULL && error("set_item_comparator! called on a released object")
     comparator_ptr = isnothing(comparator) ? C_NULL : comparator.ptr
     KwxFFI.wxTreeListCtrl_SetItemComparator(obj.ptr, comparator_ptr)
     nothing
 end
 
 function append_column(obj::wxTreeListCtrl, title::AbstractString, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_column called on a released object")
     title_ws = wxString(title)
     _result = try
         Int(KwxFFI.wxTreeListCtrl_AppendColumn(obj.ptr, title_ws.ptr, Cint(width), Cint(align), Cint(flags)))
@@ -49,28 +54,34 @@ function append_column(obj::wxTreeListCtrl, title::AbstractString, width::Intege
 end
 
 function get_column_count(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("get_column_count called on a released object")
     return KwxFFI.wxTreeListCtrl_GetColumnCount(obj.ptr)
 end
 
 function delete_column(obj::wxTreeListCtrl, col::Integer)
+    obj.ptr == C_NULL && error("delete_column called on a released object")
     return KwxFFI.wxTreeListCtrl_DeleteColumn(obj.ptr, Cuint(col)) != 0
 end
 
 function clear_columns!(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("clear_columns! called on a released object")
     KwxFFI.wxTreeListCtrl_ClearColumns(obj.ptr)
     nothing
 end
 
 function set_column_width!(obj::wxTreeListCtrl, col::Integer, width::Integer)
+    obj.ptr == C_NULL && error("set_column_width! called on a released object")
     KwxFFI.wxTreeListCtrl_SetColumnWidth(obj.ptr, Cuint(col), Cint(width))
     nothing
 end
 
 function get_column_width(obj::wxTreeListCtrl, col::Integer)
+    obj.ptr == C_NULL && error("get_column_width called on a released object")
     return Int(KwxFFI.wxTreeListCtrl_GetColumnWidth(obj.ptr, Cuint(col)))
 end
 
 function width_for(obj::wxTreeListCtrl, text::AbstractString)
+    obj.ptr == C_NULL && error("width_for called on a released object")
     text_ws = wxString(text)
     _result = try
         Int(KwxFFI.wxTreeListCtrl_WidthFor(obj.ptr, text_ws.ptr))
@@ -81,6 +92,7 @@ function width_for(obj::wxTreeListCtrl, text::AbstractString)
 end
 
 function append_item!(obj::wxTreeListCtrl, parent::Union{wxTreeListItem, Nothing}, text::AbstractString, imageClosed::Integer, imageOpened::Integer, result::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("append_item! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     result_ptr = isnothing(result) ? C_NULL : result.ptr
@@ -93,6 +105,7 @@ function append_item!(obj::wxTreeListCtrl, parent::Union{wxTreeListItem, Nothing
 end
 
 function insert_item!(obj::wxTreeListCtrl, parent::Union{wxTreeListItem, Nothing}, previous::Union{wxTreeListItem, Nothing}, text::AbstractString, imageClosed::Integer, imageOpened::Integer, result::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("insert_item! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     previous_ptr = isnothing(previous) ? C_NULL : previous.ptr
     text_ws = wxString(text)
@@ -106,6 +119,7 @@ function insert_item!(obj::wxTreeListCtrl, parent::Union{wxTreeListItem, Nothing
 end
 
 function prepend_item!(obj::wxTreeListCtrl, parent::Union{wxTreeListItem, Nothing}, text::AbstractString, imageClosed::Integer, imageOpened::Integer, result::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("prepend_item! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     result_ptr = isnothing(result) ? C_NULL : result.ptr
@@ -118,23 +132,27 @@ function prepend_item!(obj::wxTreeListCtrl, parent::Union{wxTreeListItem, Nothin
 end
 
 function delete_item!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("delete_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_DeleteItem(obj.ptr, item_ptr)
     nothing
 end
 
 function delete_all_items!(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("delete_all_items! called on a released object")
     KwxFFI.wxTreeListCtrl_DeleteAllItems(obj.ptr)
     nothing
 end
 
 function get_root_item!(obj::wxTreeListCtrl, result::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("get_root_item! called on a released object")
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxTreeListCtrl_GetRootItem(obj.ptr, result_ptr)
     nothing
 end
 
 function get_item_parent!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, result::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_parent! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxTreeListCtrl_GetItemParent(obj.ptr, item_ptr, result_ptr)
@@ -142,6 +160,7 @@ function get_item_parent!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothi
 end
 
 function get_first_child!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, result::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("get_first_child! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxTreeListCtrl_GetFirstChild(obj.ptr, item_ptr, result_ptr)
@@ -149,6 +168,7 @@ function get_first_child!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothi
 end
 
 function get_next_sibling!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, result::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("get_next_sibling! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxTreeListCtrl_GetNextSibling(obj.ptr, item_ptr, result_ptr)
@@ -156,12 +176,14 @@ function get_next_sibling!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Noth
 end
 
 function get_first_item!(obj::wxTreeListCtrl, result::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("get_first_item! called on a released object")
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxTreeListCtrl_GetFirstItem(obj.ptr, result_ptr)
     nothing
 end
 
 function get_next_item!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, result::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("get_next_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxTreeListCtrl_GetNextItem(obj.ptr, item_ptr, result_ptr)
@@ -169,11 +191,13 @@ function get_next_item!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing
 end
 
 function get_item_text(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, col::Integer)
+    obj.ptr == C_NULL && error("get_item_text called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_take_wxstring(KwxFFI.wxTreeListCtrl_GetItemText(obj.ptr, item_ptr, Cuint(col)))
 end
 
 function set_item_text!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, col::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("set_item_text! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     text_ws = wxString(text)
     try
@@ -185,131 +209,156 @@ function set_item_text!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing
 end
 
 function set_item_image!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, closed::Integer, opened::Integer)
+    obj.ptr == C_NULL && error("set_item_image! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_SetItemImage(obj.ptr, item_ptr, Cint(closed), Cint(opened))
     nothing
 end
 
 function expand!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("expand! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_Expand(obj.ptr, item_ptr)
     nothing
 end
 
 function collapse!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("collapse! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_Collapse(obj.ptr, item_ptr)
     nothing
 end
 
 function is_expanded(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("is_expanded called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxTreeListCtrl_IsExpanded(obj.ptr, item_ptr) != 0
 end
 
 function get_selection!(obj::wxTreeListCtrl, result::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("get_selection! called on a released object")
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxTreeListCtrl_GetSelection(obj.ptr, result_ptr)
     nothing
 end
 
 function select!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("select! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_Select(obj.ptr, item_ptr)
     nothing
 end
 
 function unselect!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("unselect! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_Unselect(obj.ptr, item_ptr)
     nothing
 end
 
 function is_selected(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("is_selected called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxTreeListCtrl_IsSelected(obj.ptr, item_ptr) != 0
 end
 
 function select_all!(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("select_all! called on a released object")
     KwxFFI.wxTreeListCtrl_SelectAll(obj.ptr)
     nothing
 end
 
 function unselect_all!(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("unselect_all! called on a released object")
     KwxFFI.wxTreeListCtrl_UnselectAll(obj.ptr)
     nothing
 end
 
 function ensure_visible!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("ensure_visible! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_EnsureVisible(obj.ptr, item_ptr)
     nothing
 end
 
 function check_item!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, state::Integer)
+    obj.ptr == C_NULL && error("check_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_CheckItem(obj.ptr, item_ptr, Cint(state))
     nothing
 end
 
 function uncheck_item!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("uncheck_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_UncheckItem(obj.ptr, item_ptr)
     nothing
 end
 
 function check_item_recursively!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, state::Integer)
+    obj.ptr == C_NULL && error("check_item_recursively! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_CheckItemRecursively(obj.ptr, item_ptr, Cint(state))
     nothing
 end
 
 function update_item_parent_state_recursively!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("update_item_parent_state_recursively! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxTreeListCtrl_UpdateItemParentStateRecursively(obj.ptr, item_ptr)
     nothing
 end
 
 function get_checked_state(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
+    obj.ptr == C_NULL && error("get_checked_state called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return Int(KwxFFI.wxTreeListCtrl_GetCheckedState(obj.ptr, item_ptr))
 end
 
 function are_all_children_in_state(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing}, state::Integer)
+    obj.ptr == C_NULL && error("are_all_children_in_state called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxTreeListCtrl_AreAllChildrenInState(obj.ptr, item_ptr, Cint(state)) != 0
 end
 
 function set_sort_column!(obj::wxTreeListCtrl, col::Integer, ascendingOrder::Bool)
+    obj.ptr == C_NULL && error("set_sort_column! called on a released object")
     KwxFFI.wxTreeListCtrl_SetSortColumn(obj.ptr, Cuint(col), Cint(ascendingOrder))
     nothing
 end
 
 function get_sort_column(obj::wxTreeListCtrl, col::Ref{Cuint}, ascendingOrder::Ref{Int32})
+    obj.ptr == C_NULL && error("get_sort_column called on a released object")
     return GC.@preserve col ascendingOrder KwxFFI.wxTreeListCtrl_GetSortColumn(obj.ptr, Base.unsafe_convert(Ptr{Cuint}, col), Base.unsafe_convert(Ptr{Cint}, ascendingOrder)) != 0
 end
 
 function get_view(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("get_view called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxTreeListCtrl_GetView(obj.ptr))
 end
 
 function get_data_view(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("get_data_view called on a released object")
     return _wx_wrap(wxDataViewCtrl, KwxFFI.wxTreeListCtrl_GetDataView(obj.ptr))
 end
 
 function get_image_count(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("get_image_count called on a released object")
     return Int(KwxFFI.wxTreeListCtrl_GetImageCount(obj.ptr))
 end
 
 function get_image_list(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("get_image_list called on a released object")
     return _wx_wrap(wxImageList, KwxFFI.wxTreeListCtrl_GetImageList(obj.ptr))
 end
 
 function has_images(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("has_images called on a released object")
     return KwxFFI.wxTreeListCtrl_HasImages(obj.ptr) != 0
 end
 
 function take_ownership!(obj::wxTreeListCtrl)
+    obj.ptr == C_NULL && error("take_ownership! called on a released object")
     KwxFFI.wxTreeListCtrl_TakeOwnership(obj.ptr)
     nothing
 end

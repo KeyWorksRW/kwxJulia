@@ -3,7 +3,7 @@
 function wxJPEGHandler()
     ptr = KwxFFI.wxJPEGHandler_Create()
     ptr == C_NULL && error("Failed to create wxJPEGHandler")
-    obj = wxJPEGHandler(ptr)
+    obj = _wx_attach_finalizer(wxJPEGHandler(ptr), true)
     return obj
 end
 

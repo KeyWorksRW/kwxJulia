@@ -3,28 +3,33 @@
 function wxAcceleratorKeyEvent()
     ptr = KwxFFI.wxAcceleratorKeyEvent_CreateDefault()
     ptr == C_NULL && error("Failed to create wxAcceleratorKeyEvent")
-    obj = wxAcceleratorKeyEvent(ptr)
+    obj = _wx_attach_finalizer(wxAcceleratorKeyEvent(ptr), true)
     return obj
 end
 
 function get_command(obj::wxAcceleratorKeyEvent)
+    obj.ptr == C_NULL && error("get_command called on a released object")
     return Int(KwxFFI.wxAcceleratorKeyEvent_GetCommand(obj.ptr))
 end
 
 function get_menu_item(obj::wxAcceleratorKeyEvent)
+    obj.ptr == C_NULL && error("get_menu_item called on a released object")
     return _wx_wrap(wxMenuItem, KwxFFI.wxAcceleratorKeyEvent_GetMenuItem(obj.ptr))
 end
 
 function use_accelerator!(obj::wxAcceleratorKeyEvent)
+    obj.ptr == C_NULL && error("use_accelerator! called on a released object")
     KwxFFI.wxAcceleratorKeyEvent_UseAccelerator(obj.ptr)
     nothing
 end
 
 function should_use_accelerator(obj::wxAcceleratorKeyEvent)
+    obj.ptr == C_NULL && error("should_use_accelerator called on a released object")
     return KwxFFI.wxAcceleratorKeyEvent_ShouldUseAccelerator(obj.ptr) != 0
 end
 
 function clone(obj::wxAcceleratorKeyEvent)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return wxEvent(KwxFFI.wxAcceleratorKeyEvent_Clone(obj.ptr))
 end
 

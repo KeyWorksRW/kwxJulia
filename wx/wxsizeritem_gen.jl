@@ -3,7 +3,7 @@
 function wxSizerItem(width::Integer, height::Integer, option::Integer, flag::Integer, border::Integer, userData::Ptr{Cvoid})
     ptr = KwxFFI.wxSizerItem_Create(Cint(width), Cint(height), Cint(option), Cint(flag), Cint(border), userData)
     ptr == C_NULL && error("Failed to create wxSizerItem")
-    obj = wxSizerItem(ptr)
+    obj = _wx_attach_finalizer(wxSizerItem(ptr), true)
     return obj
 end
 
@@ -11,190 +11,232 @@ function wxSizerItem(sizer::Union{wxSizer, Nothing}, option::Integer, flag::Inte
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     ptr = KwxFFI.wxSizerItem_CreateInSizer(sizer_ptr, Cint(option), Cint(flag), Cint(border), userData)
     ptr == C_NULL && error("Failed to create wxSizerItem")
-    obj = wxSizerItem(ptr)
+    obj = _wx_attach_finalizer(wxSizerItem(ptr), true)
     return obj
 end
 
 function wxSizerItem(window::Ptr{Cvoid}, option::Integer, flag::Integer, border::Integer, userData::Ptr{Cvoid})
     ptr = KwxFFI.wxSizerItem_CreateInWindow(window, Cint(option), Cint(flag), Cint(border), userData)
     ptr == C_NULL && error("Failed to create wxSizerItem")
-    obj = wxSizerItem(ptr)
+    obj = _wx_attach_finalizer(wxSizerItem(ptr), true)
     return obj
 end
 
 function detach_window!(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("detach_window! called on a released object")
     KwxFFI.wxSizerItem_DetachWindow(obj.ptr)
     nothing
 end
 
 function get_id(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return Int(KwxFFI.wxSizerItem_GetId(obj.ptr))
 end
 
 function set_id!(obj::wxSizerItemBase, id::Integer)
+    obj.ptr == C_NULL && error("set_id! called on a released object")
     KwxFFI.wxSizerItem_SetId(obj.ptr, Cint(id))
     nothing
 end
 
 function get_max_size(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_max_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxSizerItem_GetMaxSize(obj.ptr); owned = true)
 end
 
 function get_max_size_with_border(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_max_size_with_border called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxSizerItem_GetMaxSizeWithBorder(obj.ptr); owned = true)
 end
 
 function get_min_size_with_border(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_min_size_with_border called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxSizerItem_GetMinSizeWithBorder(obj.ptr); owned = true)
 end
 
 function inform_first_direction(obj::wxSizerItemBase, direction::Integer, size::Integer, availableOtherDir::Integer)
+    obj.ptr == C_NULL && error("inform_first_direction called on a released object")
     return KwxFFI.wxSizerItem_InformFirstDirection(obj.ptr, Cint(direction), Cint(size), Cint(availableOtherDir)) != 0
 end
 
 function calc_min(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("calc_min called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxSizerItem_CalcMin(obj.ptr); owned = true)
 end
 
 function set_min_size!(obj::wxSizerItemBase, size::Union{wxSize, Nothing})
+    obj.ptr == C_NULL && error("set_min_size! called on a released object")
     size_ptr = isnothing(size) ? C_NULL : size.ptr
     KwxFFI.wxSizerItem_SetMinSize(obj.ptr, size_ptr)
     nothing
 end
 
 function get_border(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_border called on a released object")
     return Int(KwxFFI.wxSizerItem_GetBorder(obj.ptr))
 end
 
 function get_flag(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_flag called on a released object")
     return Int(KwxFFI.wxSizerItem_GetFlag(obj.ptr))
 end
 
 function get_min_size(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_min_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxSizerItem_GetMinSize(obj.ptr); owned = true)
 end
 
 function get_position(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_position called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxSizerItem_GetPosition(obj.ptr); owned = true)
 end
 
 function get_ratio(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_ratio called on a released object")
     return Float32(KwxFFI.wxSizerItem_GetRatio(obj.ptr))
 end
 
 function get_size(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxSizerItem_GetSize(obj.ptr); owned = true)
 end
 
 function get_sizer(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_sizer called on a released object")
     return _wx_ref(wxSizer, KwxFFI.wxSizerItem_GetSizer(obj.ptr))
 end
 
 function get_user_data(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_user_data called on a released object")
     return KwxFFI.wxSizerItem_GetUserData(obj.ptr)
 end
 
 function get_window(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxSizerItem_GetWindow(obj.ptr))
 end
 
 function is_sizer(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("is_sizer called on a released object")
     return KwxFFI.wxSizerItem_IsSizer(obj.ptr) != 0
 end
 
 function is_spacer(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("is_spacer called on a released object")
     return KwxFFI.wxSizerItem_IsSpacer(obj.ptr) != 0
 end
 
 function is_window(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("is_window called on a released object")
     return KwxFFI.wxSizerItem_IsWindow(obj.ptr) != 0
 end
 
 function set_border!(obj::wxSizerItemBase, border::Integer)
+    obj.ptr == C_NULL && error("set_border! called on a released object")
     KwxFFI.wxSizerItem_SetBorder(obj.ptr, Cint(border))
     nothing
 end
 
 function set_dimension!(obj::wxSizerItemBase, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_dimension! called on a released object")
     KwxFFI.wxSizerItem_SetDimension(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 
 function set_flag!(obj::wxSizerItemBase, flag::Integer)
+    obj.ptr == C_NULL && error("set_flag! called on a released object")
     KwxFFI.wxSizerItem_SetFlag(obj.ptr, Cint(flag))
     nothing
 end
 
 function set_float_ratio!(obj::wxSizerItemBase, ratio::Float32)
+    obj.ptr == C_NULL && error("set_float_ratio! called on a released object")
     KwxFFI.wxSizerItem_SetFloatRatio(obj.ptr, Cfloat(ratio))
     nothing
 end
 
 function set_init_size!(obj::wxSizerItemBase, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_init_size! called on a released object")
     KwxFFI.wxSizerItem_SetInitSize(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function set_ratio!(obj::wxSizerItemBase, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_ratio! called on a released object")
     KwxFFI.wxSizerItem_SetRatio(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function assign_sizer!(obj::wxSizerItemBase, sizer::Union{wxSizer, Nothing})
+    obj.ptr == C_NULL && error("assign_sizer! called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     KwxFFI.wxSizerItem_AssignSizer(obj.ptr, sizer_ptr)
     nothing
 end
 
 function assign_window!(obj::wxSizerItemBase, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("assign_window! called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     KwxFFI.wxSizerItem_AssignWindow(obj.ptr, window_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSizerItem_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function delete_windows!(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("delete_windows! called on a released object")
     KwxFFI.wxSizerItem_DeleteWindows(obj.ptr)
     nothing
 end
 
 function detach_sizer!(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("detach_sizer! called on a released object")
     KwxFFI.wxSizerItem_DetachSizer(obj.ptr)
     nothing
 end
 
 function get_proportion(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_proportion called on a released object")
     return Int(KwxFFI.wxSizerItem_GetProportion(obj.ptr))
 end
 
 function get_rect(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxSizerItem_GetRect(obj.ptr); owned = true)
 end
 
 function get_spacer(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("get_spacer called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxSizerItem_GetSpacer(obj.ptr); owned = true)
 end
 
 function is_shown(obj::wxSizerItemBase)
+    obj.ptr == C_NULL && error("is_shown called on a released object")
     return Int(KwxFFI.wxSizerItem_IsShown(obj.ptr))
 end
 
 function set_proportion!(obj::wxSizerItemBase, proportion::Integer)
+    obj.ptr == C_NULL && error("set_proportion! called on a released object")
     KwxFFI.wxSizerItem_SetProportion(obj.ptr, Cint(proportion))
     nothing
 end
 
 function assign_spacer!(obj::wxSizerItemBase, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("assign_spacer! called on a released object")
     KwxFFI.wxSizerItem_AssignSpacer(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function show!(obj::wxSizerItemBase, show::Integer)
+    obj.ptr == C_NULL && error("show! called on a released object")
     KwxFFI.wxSizerItem_Show(obj.ptr, Cint(show))
     nothing
 end

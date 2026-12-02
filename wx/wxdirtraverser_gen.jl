@@ -3,13 +3,17 @@
 function wxDirTraverser(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
     ptr = KwxFFI.wxDirTraverser_Create(pObject, pFunction)
     ptr == C_NULL && error("Failed to create wxDirTraverser")
-    obj = wxDirTraverser(ptr)
+    obj = _wx_attach_finalizer(wxDirTraverser(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDirTraverser)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDirTraverser_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

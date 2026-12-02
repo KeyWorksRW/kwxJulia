@@ -3,76 +3,87 @@
 function wxGenericValidator(value::Ref{Cint})
     ptr = GC.@preserve value KwxFFI.wxGenericValidator_CreateInt(Base.unsafe_convert(Ptr{Cint}, value))
     ptr == C_NULL && error("Failed to create wxGenericValidator")
-    obj = wxGenericValidator(ptr)
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
     return obj
 end
 
 function wxGenericValidator_CreateBool(value::Ref{Cint})
     ptr = GC.@preserve value KwxFFI.wxGenericValidator_CreateBool(Base.unsafe_convert(Ptr{Cint}, value))
     ptr == C_NULL && error("Failed to create wxGenericValidator")
-    obj = wxGenericValidator(ptr)
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
+    return obj
+end
+
+function wxGenericValidator_CreateBoolPointer(value::Ptr{Cvoid})
+    ptr = KwxFFI.wxGenericValidator_CreateBoolPointer(value)
+    ptr == C_NULL && error("Failed to create wxGenericValidator")
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
     return obj
 end
 
 function wxGenericValidator_CreateString(value::Ptr{Cvoid})
     ptr = KwxFFI.wxGenericValidator_CreateString(value)
     ptr == C_NULL && error("Failed to create wxGenericValidator")
-    obj = wxGenericValidator(ptr)
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
     return obj
 end
 
 function wxGenericValidator_CreateArrayInt(value::Ptr{Cvoid})
     ptr = KwxFFI.wxGenericValidator_CreateArrayInt(value)
     ptr == C_NULL && error("Failed to create wxGenericValidator")
-    obj = wxGenericValidator(ptr)
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
     return obj
 end
 
 function wxGenericValidator_CreateDateTime(value::Ptr{Cvoid})
     ptr = KwxFFI.wxGenericValidator_CreateDateTime(value)
     ptr == C_NULL && error("Failed to create wxGenericValidator")
-    obj = wxGenericValidator(ptr)
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
     return obj
 end
 
 function wxGenericValidator_CreateFileName(value::Ptr{Cvoid})
     ptr = KwxFFI.wxGenericValidator_CreateFileName(value)
     ptr == C_NULL && error("Failed to create wxGenericValidator")
-    obj = wxGenericValidator(ptr)
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
     return obj
 end
 
 function wxGenericValidator_CreateFloat(value::Ptr{Cvoid})
     ptr = KwxFFI.wxGenericValidator_CreateFloat(value)
     ptr == C_NULL && error("Failed to create wxGenericValidator")
-    obj = wxGenericValidator(ptr)
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
     return obj
 end
 
 function wxGenericValidator_CreateDouble(value::Ptr{Cvoid})
     ptr = KwxFFI.wxGenericValidator_CreateDouble(value)
     ptr == C_NULL && error("Failed to create wxGenericValidator")
-    obj = wxGenericValidator(ptr)
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
     return obj
 end
 
 function wxGenericValidator_CreateColour(value::Ptr{Cvoid})
     ptr = KwxFFI.wxGenericValidator_CreateColour(value)
     ptr == C_NULL && error("Failed to create wxGenericValidator")
-    obj = wxGenericValidator(ptr)
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
     return obj
 end
 
 function wxGenericValidator_CreateCheckBoxState(value::Ptr{Cvoid})
     ptr = KwxFFI.wxGenericValidator_CreateCheckBoxState(value)
     ptr == C_NULL && error("Failed to create wxGenericValidator")
-    obj = wxGenericValidator(ptr)
+    obj = _wx_attach_finalizer(wxGenericValidator(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGenericValidator)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGenericValidator_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

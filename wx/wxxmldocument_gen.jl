@@ -3,7 +3,7 @@
 function wxXmlDocument()
     ptr = KwxFFI.wxXmlDocument_Create()
     ptr == C_NULL && error("Failed to create wxXmlDocument")
-    obj = wxXmlDocument(ptr)
+    obj = _wx_attach_finalizer(wxXmlDocument(ptr), true)
     return obj
 end
 
@@ -15,7 +15,7 @@ function wxXmlDocument(file_name::AbstractString, flags::Integer)
         Base.delete!(file_name_ws)
     end
     ptr == C_NULL && error("Failed to create wxXmlDocument")
-    obj = wxXmlDocument(ptr)
+    obj = _wx_attach_finalizer(wxXmlDocument(ptr), true)
     return obj
 end
 
@@ -27,11 +27,12 @@ function wxXmlDocument_CreateFromString(text::AbstractString, flags::Integer)
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxXmlDocument")
-    obj = wxXmlDocument(ptr)
+    obj = _wx_attach_finalizer(wxXmlDocument(ptr), true)
     return obj
 end
 
 function load_file(obj::wxXmlDocument, filename::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("load_file called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxXmlDocument_LoadFile(obj.ptr, filename_ws.ptr, Cint(flags)) != 0
@@ -42,11 +43,13 @@ function load_file(obj::wxXmlDocument, filename::AbstractString, flags::Integer)
 end
 
 function load_stream(obj::wxXmlDocument, stream::Union{wxInputStreamBase, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("load_stream called on a released object")
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     return KwxFFI.wxXmlDocument_LoadStream(obj.ptr, stream_ptr, Cint(flags)) != 0
 end
 
 function save_file(obj::wxXmlDocument, filename::AbstractString, indentstep::Integer)
+    obj.ptr == C_NULL && error("save_file called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxXmlDocument_SaveFile(obj.ptr, filename_ws.ptr, Cint(indentstep)) != 0
@@ -57,21 +60,28 @@ function save_file(obj::wxXmlDocument, filename::AbstractString, indentstep::Int
 end
 
 function save_stream(obj::wxXmlDocument, stream::Union{wxOutputStreamBase, Nothing}, indentstep::Integer)
+    obj.ptr == C_NULL && error("save_stream called on a released object")
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     return KwxFFI.wxXmlDocument_SaveStream(obj.ptr, stream_ptr, Cint(indentstep)) != 0
 end
 
 function get_document_node(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("get_document_node called on a released object")
     return _wx_wrap(wxXmlNode, KwxFFI.wxXmlDocument_GetDocumentNode(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxXmlDocument_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function load(obj::wxXmlDocument, file_name::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("load called on a released object")
     file_name_ws = wxString(file_name)
     _result = try
         KwxFFI.wxXmlDocument_Load(obj.ptr, file_name_ws.ptr, Cint(flags)) != 0
@@ -82,6 +92,7 @@ function load(obj::wxXmlDocument, file_name::AbstractString, flags::Integer)
 end
 
 function load_from_string(obj::wxXmlDocument, text::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("load_from_string called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxXmlDocument_LoadFromString(obj.ptr, text_ws.ptr, Cint(flags)) != 0
@@ -92,6 +103,7 @@ function load_from_string(obj::wxXmlDocument, text::AbstractString, flags::Integ
 end
 
 function save(obj::wxXmlDocument, file_name::AbstractString, indent_step::Integer)
+    obj.ptr == C_NULL && error("save called on a released object")
     file_name_ws = wxString(file_name)
     _result = try
         KwxFFI.wxXmlDocument_Save(obj.ptr, file_name_ws.ptr, Cint(indent_step)) != 0
@@ -102,28 +114,34 @@ function save(obj::wxXmlDocument, file_name::AbstractString, indent_step::Intege
 end
 
 function save_to_string(obj::wxXmlDocument, indent_step::Integer)
+    obj.ptr == C_NULL && error("save_to_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxXmlDocument_SaveToString(obj.ptr, Cint(indent_step)))
 end
 
 function get_root(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("get_root called on a released object")
     return _wx_wrap(wxXmlNode, KwxFFI.wxXmlDocument_GetRoot(obj.ptr))
 end
 
 function set_root!(obj::wxXmlDocument, root::Union{wxXmlNode, Nothing})
+    obj.ptr == C_NULL && error("set_root! called on a released object")
     root_ptr = isnothing(root) ? C_NULL : root.ptr
     KwxFFI.wxXmlDocument_SetRoot(obj.ptr, root_ptr)
     nothing
 end
 
 function detach_root(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("detach_root called on a released object")
     return _wx_wrap(wxXmlNode, KwxFFI.wxXmlDocument_DetachRoot(obj.ptr))
 end
 
 function get_version(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("get_version called on a released object")
     return _wx_take_wxstring(KwxFFI.wxXmlDocument_GetVersion(obj.ptr))
 end
 
 function set_version!(obj::wxXmlDocument, version::AbstractString)
+    obj.ptr == C_NULL && error("set_version! called on a released object")
     version_ws = wxString(version)
     try
         KwxFFI.wxXmlDocument_SetVersion(obj.ptr, version_ws.ptr)
@@ -134,10 +152,12 @@ function set_version!(obj::wxXmlDocument, version::AbstractString)
 end
 
 function get_file_encoding(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("get_file_encoding called on a released object")
     return _wx_take_wxstring(KwxFFI.wxXmlDocument_GetFileEncoding(obj.ptr))
 end
 
 function set_file_encoding!(obj::wxXmlDocument, encoding::AbstractString)
+    obj.ptr == C_NULL && error("set_file_encoding! called on a released object")
     encoding_ws = wxString(encoding)
     try
         KwxFFI.wxXmlDocument_SetFileEncoding(obj.ptr, encoding_ws.ptr)
@@ -148,54 +168,66 @@ function set_file_encoding!(obj::wxXmlDocument, encoding::AbstractString)
 end
 
 function get_file_type(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("get_file_type called on a released object")
     return Int(KwxFFI.wxXmlDocument_GetFileType(obj.ptr))
 end
 
 function set_file_type!(obj::wxXmlDocument, file_type::Integer)
+    obj.ptr == C_NULL && error("set_file_type! called on a released object")
     KwxFFI.wxXmlDocument_SetFileType(obj.ptr, Cint(file_type))
     nothing
 end
 
 function append_to_prolog!(obj::wxXmlDocument, node::Union{wxXmlNode, Nothing})
+    obj.ptr == C_NULL && error("append_to_prolog! called on a released object")
     node_ptr = isnothing(node) ? C_NULL : node.ptr
     KwxFFI.wxXmlDocument_AppendToProlog(obj.ptr, node_ptr)
     nothing
 end
 
 function append_child(obj::wxXmlDocument, child::Union{wxXmlNode, Nothing})
+    obj.ptr == C_NULL && error("append_child called on a released object")
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     return KwxFFI.wxXmlDocument_AppendChild(obj.ptr, child_ptr) != 0
 end
 
 function is_ok(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxXmlDocument_IsOk(obj.ptr) != 0
 end
 
 function get_doctype_root_name(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("get_doctype_root_name called on a released object")
     return _wx_take_cstring(KwxFFI.wxXmlDocument_GetDoctypeRootName(obj.ptr))
 end
 
 function get_doctype_system_id(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("get_doctype_system_id called on a released object")
     return _wx_take_cstring(KwxFFI.wxXmlDocument_GetDoctypeSystemId(obj.ptr))
 end
 
 function get_doctype_public_id(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("get_doctype_public_id called on a released object")
     return _wx_take_cstring(KwxFFI.wxXmlDocument_GetDoctypePublicId(obj.ptr))
 end
 
 function get_doctype_string(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("get_doctype_string called on a released object")
     return _wx_take_cstring(KwxFFI.wxXmlDocument_GetDoctypeString(obj.ptr))
 end
 
 function get_eol(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("get_eol called on a released object")
     return _wx_take_cstring(KwxFFI.wxXmlDocument_GetEOL(obj.ptr))
 end
 
 function detach_document_node(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("detach_document_node called on a released object")
     return _wx_wrap(wxXmlNode, KwxFFI.wxXmlDocument_DetachDocumentNode(obj.ptr); owned = true)
 end
 
 function un_share!(obj::wxXmlDocument)
+    obj.ptr == C_NULL && error("un_share! called on a released object")
     KwxFFI.wxXmlDocument_UnShare(obj.ptr)
     nothing
 end

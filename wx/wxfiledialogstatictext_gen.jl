@@ -3,11 +3,12 @@
 function wxFileDialogStaticText_Create(impl::Ptr{Cvoid})
     ptr = KwxFFI.wxFileDialogStaticText_Create(impl)
     ptr == C_NULL && error("Failed to create wxFileDialogStaticText")
-    obj = wxFileDialogStaticText(ptr)
+    obj = _wx_attach_finalizer(wxFileDialogStaticText(ptr), true)
     return obj
 end
 
 function set_label_text!(obj::wxFileDialogStaticText, text::AbstractString)
+    obj.ptr == C_NULL && error("set_label_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxFileDialogStaticText_SetLabelText(obj.ptr, text_ws.ptr)

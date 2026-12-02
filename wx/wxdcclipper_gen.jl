@@ -4,7 +4,7 @@ function wxDCClipper(dc::Union{wxDCBase, Nothing}, x::Integer, y::Integer, width
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxDCClipper_Create(dc_ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxDCClipper")
-    obj = wxDCClipper(ptr)
+    obj = _wx_attach_finalizer(wxDCClipper(ptr), true)
     return obj
 end
 
@@ -13,7 +13,7 @@ function wxDCClipper(dc::Union{wxDCBase, Nothing}, rect::Union{wxRect, Nothing})
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
     ptr = KwxFFI.wxDCClipper_CreateFromRect(dc_ptr, rect_ptr)
     ptr == C_NULL && error("Failed to create wxDCClipper")
-    obj = wxDCClipper(ptr)
+    obj = _wx_attach_finalizer(wxDCClipper(ptr), true)
     return obj
 end
 
@@ -21,13 +21,17 @@ function wxDCClipper(dc::Union{wxDCBase, Nothing}, region::Ptr{Cvoid})
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxDCClipper_CreateFromRegion(dc_ptr, region)
     ptr == C_NULL && error("Failed to create wxDCClipper")
-    obj = wxDCClipper(ptr)
+    obj = _wx_attach_finalizer(wxDCClipper(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDCClipper)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDCClipper_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

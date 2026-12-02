@@ -15,14 +15,17 @@ function wxGridActivationSource_From2(event::Union{wxMouseEvent, Nothing})
 end
 
 function get_origin(obj::wxGridActivationSource)
+    obj.ptr == C_NULL && error("get_origin called on a released object")
     return Int(KwxFFI.wxGridActivationSource_GetOrigin(obj.ptr))
 end
 
 function get_key_event(obj::wxGridActivationSource)
+    obj.ptr == C_NULL && error("get_key_event called on a released object")
     return _wx_wrap(wxKeyEvent, KwxFFI.wxGridActivationSource_GetKeyEvent(obj.ptr))
 end
 
 function get_mouse_event(obj::wxGridActivationSource)
+    obj.ptr == C_NULL && error("get_mouse_event called on a released object")
     return _wx_wrap(wxMouseEvent, KwxFFI.wxGridActivationSource_GetMouseEvent(obj.ptr))
 end
 

@@ -3,92 +3,112 @@
 function kwxAuiSerializer_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxAuiSerializer_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxAuiSerializer")
-    obj = kwxAuiSerializer(ptr)
+    obj = _wx_attach_finalizer(kwxAuiSerializer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxAuiSerializer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxAuiSerializer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_before_save!(obj::kwxAuiSerializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_before_save! called on a released object")
     KwxFFI.kwxAuiSerializer_SetOnBeforeSave(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_before_save_panes!(obj::kwxAuiSerializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_before_save_panes! called on a released object")
     KwxFFI.kwxAuiSerializer_SetOnBeforeSavePanes(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_save_pane!(obj::kwxAuiSerializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_save_pane! called on a released object")
     KwxFFI.kwxAuiSerializer_SetOnSavePane(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_after_save_panes!(obj::kwxAuiSerializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_after_save_panes! called on a released object")
     KwxFFI.kwxAuiSerializer_SetOnAfterSavePanes(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_before_save_notebooks!(obj::kwxAuiSerializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_before_save_notebooks! called on a released object")
     KwxFFI.kwxAuiSerializer_SetOnBeforeSaveNotebooks(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_after_save_notebooks!(obj::kwxAuiSerializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_after_save_notebooks! called on a released object")
     KwxFFI.kwxAuiSerializer_SetOnAfterSaveNotebooks(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_after_save!(obj::kwxAuiSerializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_after_save! called on a released object")
     KwxFFI.kwxAuiSerializer_SetOnAfterSave(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_before_save_notebook!(obj::kwxAuiSerializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_before_save_notebook! called on a released object")
     KwxFFI.kwxAuiSerializer_SetOnBeforeSaveNotebook(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_save_notebook_tab_control!(obj::kwxAuiSerializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_save_notebook_tab_control! called on a released object")
     KwxFFI.kwxAuiSerializer_SetOnSaveNotebookTabControl(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_after_save_notebook!(obj::kwxAuiSerializer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_after_save_notebook! called on a released object")
     KwxFFI.kwxAuiSerializer_SetOnAfterSaveNotebook(obj.ptr, pFunction)
     nothing
 end
 
 function before_save!(obj::kwxAuiSerializer)
+    obj.ptr == C_NULL && error("before_save! called on a released object")
     KwxFFI.kwxAuiSerializer_BeforeSave(obj.ptr)
     nothing
 end
 
 function before_save_panes!(obj::kwxAuiSerializer)
+    obj.ptr == C_NULL && error("before_save_panes! called on a released object")
     KwxFFI.kwxAuiSerializer_BeforeSavePanes(obj.ptr)
     nothing
 end
 
 function after_save_panes!(obj::kwxAuiSerializer)
+    obj.ptr == C_NULL && error("after_save_panes! called on a released object")
     KwxFFI.kwxAuiSerializer_AfterSavePanes(obj.ptr)
     nothing
 end
 
 function before_save_notebooks!(obj::kwxAuiSerializer)
+    obj.ptr == C_NULL && error("before_save_notebooks! called on a released object")
     KwxFFI.kwxAuiSerializer_BeforeSaveNotebooks(obj.ptr)
     nothing
 end
 
 function after_save_notebooks!(obj::kwxAuiSerializer)
+    obj.ptr == C_NULL && error("after_save_notebooks! called on a released object")
     KwxFFI.kwxAuiSerializer_AfterSaveNotebooks(obj.ptr)
     nothing
 end
 
 function after_save!(obj::kwxAuiSerializer)
+    obj.ptr == C_NULL && error("after_save! called on a released object")
     KwxFFI.kwxAuiSerializer_AfterSave(obj.ptr)
     nothing
 end

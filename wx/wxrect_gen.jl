@@ -3,163 +3,203 @@
 function wxRect(x::Integer, y::Integer, width::Integer, height::Integer)
     ptr = KwxFFI.wxRect_Create(Cint(x), Cint(y), Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxRect")
-    obj = wxRect(ptr)
+    obj = _wx_attach_finalizer(wxRect(ptr), true)
     return obj
 end
 
 function wxRect()
     ptr = KwxFFI.wxRect_CreateDefault()
     ptr == C_NULL && error("Failed to create wxRect")
-    obj = wxRect(ptr)
+    obj = _wx_attach_finalizer(wxRect(ptr), true)
     return obj
 end
 
 function centre_in(obj::wxRect, r::Union{wxRect, Nothing}, dir::Integer)
+    obj.ptr == C_NULL && error("centre_in called on a released object")
     r_ptr = isnothing(r) ? C_NULL : r.ptr
     return _wx_wrap(wxRect, KwxFFI.wxRect_CentreIn(obj.ptr, r_ptr, Cint(dir)); owned = true)
 end
 
+if isdefined(Base, :contains)
 function Base.contains(obj::wxRect, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("Base.contains called on a released object")
     return KwxFFI.wxRect_Contains(obj.ptr, Cint(x), Cint(y)) != 0
 end
 
+end
+
 function deflate(obj::wxRect, dx::Integer, dy::Integer)
+    obj.ptr == C_NULL && error("deflate called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxRect_Deflate(obj.ptr, Cint(dx), Cint(dy)); owned = true)
 end
 
 function get_bottom(obj::wxRect)
+    obj.ptr == C_NULL && error("get_bottom called on a released object")
     return Int(KwxFFI.wxRect_GetBottom(obj.ptr))
 end
 
 function get_bottom_left(obj::wxRect)
+    obj.ptr == C_NULL && error("get_bottom_left called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxRect_GetBottomLeft(obj.ptr); owned = true)
 end
 
 function get_left(obj::wxRect)
+    obj.ptr == C_NULL && error("get_left called on a released object")
     return Int(KwxFFI.wxRect_GetLeft(obj.ptr))
 end
 
 function get_left_top(obj::wxRect)
+    obj.ptr == C_NULL && error("get_left_top called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxRect_GetLeftTop(obj.ptr); owned = true)
 end
 
 function get_position(obj::wxRect)
+    obj.ptr == C_NULL && error("get_position called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxRect_GetPosition(obj.ptr); owned = true)
 end
 
 function get_right(obj::wxRect)
+    obj.ptr == C_NULL && error("get_right called on a released object")
     return Int(KwxFFI.wxRect_GetRight(obj.ptr))
 end
 
 function get_size(obj::wxRect)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxRect_GetSize(obj.ptr); owned = true)
 end
 
 function get_top(obj::wxRect)
+    obj.ptr == C_NULL && error("get_top called on a released object")
     return Int(KwxFFI.wxRect_GetTop(obj.ptr))
 end
 
 function get_top_left(obj::wxRect)
+    obj.ptr == C_NULL && error("get_top_left called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxRect_GetTopLeft(obj.ptr); owned = true)
 end
 
 function get_top_right(obj::wxRect)
+    obj.ptr == C_NULL && error("get_top_right called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxRect_GetTopRight(obj.ptr); owned = true)
 end
 
 function inflate(obj::wxRect, dx::Integer, dy::Integer)
+    obj.ptr == C_NULL && error("inflate called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxRect_Inflate(obj.ptr, Cint(dx), Cint(dy)); owned = true)
 end
 
 function offset!(obj::wxRect, dx::Integer, dy::Integer)
+    obj.ptr == C_NULL && error("offset! called on a released object")
     KwxFFI.wxRect_Offset(obj.ptr, Cint(dx), Cint(dy))
     nothing
 end
 
 function set_left!(obj::wxRect, left::Integer)
+    obj.ptr == C_NULL && error("set_left! called on a released object")
     KwxFFI.wxRect_SetLeft(obj.ptr, Cint(left))
     nothing
 end
 
 function set_position!(obj::wxRect, p::Union{wxPoint, Nothing})
+    obj.ptr == C_NULL && error("set_position! called on a released object")
     p_ptr = isnothing(p) ? C_NULL : p.ptr
     KwxFFI.wxRect_SetPosition(obj.ptr, p_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRect)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRect_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_height(obj::wxRect)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxRect_GetHeight(obj.ptr))
 end
 
 function get_width(obj::wxRect)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxRect_GetWidth(obj.ptr))
 end
 
 function get_x(obj::wxRect)
+    obj.ptr == C_NULL && error("get_x called on a released object")
     return Int(KwxFFI.wxRect_GetX(obj.ptr))
 end
 
 function get_y(obj::wxRect)
+    obj.ptr == C_NULL && error("get_y called on a released object")
     return Int(KwxFFI.wxRect_GetY(obj.ptr))
 end
 
 function set_height!(obj::wxRect, height::Integer)
+    obj.ptr == C_NULL && error("set_height! called on a released object")
     KwxFFI.wxRect_SetHeight(obj.ptr, Cint(height))
     nothing
 end
 
 function set_width!(obj::wxRect, width::Integer)
+    obj.ptr == C_NULL && error("set_width! called on a released object")
     KwxFFI.wxRect_SetWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function set_x!(obj::wxRect, x::Integer)
+    obj.ptr == C_NULL && error("set_x! called on a released object")
     KwxFFI.wxRect_SetX(obj.ptr, Cint(x))
     nothing
 end
 
 function set_y!(obj::wxRect, y::Integer)
+    obj.ptr == C_NULL && error("set_y! called on a released object")
     KwxFFI.wxRect_SetY(obj.ptr, Cint(y))
     nothing
 end
 
 function get_bottom_right(obj::wxRect)
+    obj.ptr == C_NULL && error("get_bottom_right called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxRect_GetBottomRight(obj.ptr); owned = true)
 end
 
 function get_left_bottom(obj::wxRect)
+    obj.ptr == C_NULL && error("get_left_bottom called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxRect_GetLeftBottom(obj.ptr); owned = true)
 end
 
 function get_right_bottom(obj::wxRect)
+    obj.ptr == C_NULL && error("get_right_bottom called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxRect_GetRightBottom(obj.ptr); owned = true)
 end
 
 function get_right_top(obj::wxRect)
+    obj.ptr == C_NULL && error("get_right_top called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxRect_GetRightTop(obj.ptr); owned = true)
 end
 
 function is_empty(obj::wxRect)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxRect_IsEmpty(obj.ptr) != 0
 end
 
 function set_bottom!(obj::wxRect, bottom::Integer)
+    obj.ptr == C_NULL && error("set_bottom! called on a released object")
     KwxFFI.wxRect_SetBottom(obj.ptr, Cint(bottom))
     nothing
 end
 
 function set_right!(obj::wxRect, right::Integer)
+    obj.ptr == C_NULL && error("set_right! called on a released object")
     KwxFFI.wxRect_SetRight(obj.ptr, Cint(right))
     nothing
 end
 
 function set_top!(obj::wxRect, top::Integer)
+    obj.ptr == C_NULL && error("set_top! called on a released object")
     KwxFFI.wxRect_SetTop(obj.ptr, Cint(top))
     nothing
 end

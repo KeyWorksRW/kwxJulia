@@ -3,7 +3,7 @@
 function wxHtmlLinkInfo()
     ptr = KwxFFI.wxHtmlLinkInfo_Create()
     ptr == C_NULL && error("Failed to create wxHtmlLinkInfo")
-    obj = wxHtmlLinkInfo(ptr)
+    obj = _wx_attach_finalizer(wxHtmlLinkInfo(ptr), true)
     return obj
 end
 
@@ -17,35 +17,44 @@ function wxHtmlLinkInfo(href::AbstractString, target::AbstractString)
         Base.delete!(target_ws)
     end
     ptr == C_NULL && error("Failed to create wxHtmlLinkInfo")
-    obj = wxHtmlLinkInfo(ptr)
+    obj = _wx_attach_finalizer(wxHtmlLinkInfo(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHtmlLinkInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHtmlLinkInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_href(obj::wxHtmlLinkInfo)
+    obj.ptr == C_NULL && error("get_href called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlLinkInfo_GetHref(obj.ptr))
 end
 
 function get_target(obj::wxHtmlLinkInfo)
+    obj.ptr == C_NULL && error("get_target called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlLinkInfo_GetTarget(obj.ptr))
 end
 
 function get_event(obj::wxHtmlLinkInfo)
+    obj.ptr == C_NULL && error("get_event called on a released object")
     return _wx_wrap(wxMouseEvent, KwxFFI.wxHtmlLinkInfo_GetEvent(obj.ptr))
 end
 
 function set_event!(obj::wxHtmlLinkInfo, event::Union{wxMouseEvent, Nothing})
+    obj.ptr == C_NULL && error("set_event! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxHtmlLinkInfo_SetEvent(obj.ptr, event_ptr)
     nothing
 end
 
 function get_html_cell(obj::wxHtmlLinkInfo)
+    obj.ptr == C_NULL && error("get_html_cell called on a released object")
     return _wx_wrap(wxHtmlCell, KwxFFI.wxHtmlLinkInfo_GetHtmlCell(obj.ptr))
 end
 

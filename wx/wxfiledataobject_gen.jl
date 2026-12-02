@@ -3,11 +3,12 @@
 function wxFileDataObject(count::Integer, list::Ptr{Cvoid})
     ptr = KwxFFI.FileDataObject_Create(Cint(count), list)
     ptr == C_NULL && error("Failed to create wxFileDataObject")
-    obj = wxFileDataObject(ptr)
+    obj = _wx_attach_finalizer(wxFileDataObject(ptr), true)
     return obj
 end
 
 function add_file!(obj::wxFileDataObject, files::AbstractString)
+    obj.ptr == C_NULL && error("add_file! called on a released object")
     files_ws = wxString(files)
     try
         KwxFFI.FileDataObject_AddFile(obj.ptr, files_ws.ptr)
@@ -17,17 +18,23 @@ function add_file!(obj::wxFileDataObject, files::AbstractString)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFileDataObject)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.FileDataObject_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_filenames(obj::wxFileDataObject, list::Ptr{Cvoid}, capacity::Integer)
+    obj.ptr == C_NULL && error("get_filenames called on a released object")
     return Int(KwxFFI.FileDataObject_GetFilenames(obj.ptr, list, Cint(capacity)))
 end
 
 function get_filenames_array!(obj::wxFileDataObject, filenames::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("get_filenames_array! called on a released object")
     filenames_ptr = isnothing(filenames) ? C_NULL : filenames.ptr
     KwxFFI.wxFileDataObject_GetFilenamesArray(obj.ptr, filenames_ptr)
     nothing

@@ -3,20 +3,23 @@
 function wxPowerEvent()
     ptr = KwxFFI.wxPowerEvent_CreateDefault()
     ptr == C_NULL && error("Failed to create wxPowerEvent")
-    obj = wxPowerEvent(ptr)
+    obj = _wx_attach_finalizer(wxPowerEvent(ptr), true)
     return obj
 end
 
 function veto!(obj::wxPowerEvent)
+    obj.ptr == C_NULL && error("veto! called on a released object")
     KwxFFI.wxPowerEvent_Veto(obj.ptr)
     nothing
 end
 
 function is_vetoed(obj::wxPowerEvent)
+    obj.ptr == C_NULL && error("is_vetoed called on a released object")
     return KwxFFI.wxPowerEvent_IsVetoed(obj.ptr) != 0
 end
 
 function clone(obj::wxPowerEvent)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return wxEvent(KwxFFI.wxPowerEvent_Clone(obj.ptr))
 end
 

@@ -136,6 +136,8 @@ add_custom_command(
             ${CMAKE_SOURCE_DIR}/wx/classes_gen.jl
             ${CMAKE_SOURCE_DIR}/wx/freefuncs_gen.jl
             ${CMAKE_SOURCE_DIR}/wx/KwxFFI_gen.jl
+            ${CMAKE_SOURCE_DIR}/wx/wx_app_gen.jl
+            ${CMAKE_SOURCE_DIR}/wx/wx_events_gen.jl
     # kwxgen no longer falls back to the config file for the input paths, so the
     # headers/defs/output must be explicit. Run from the source root so the
     # remaining config-file settings stay resolvable.
@@ -145,10 +147,18 @@ add_custom_command(
                 --lang    julia
                 --out     ${CMAKE_SOURCE_DIR}/wx
                 --libname kwxJuliaFFI
+    # The app layer lives in the same wx/ tree.  Its target comes from
+    # app_out_path in kwxgen.config.json (resolved relative to that file), so no
+    # --out is passed here; `generate` never writes app output and `generate-app`
+    # never writes the API tree.
+    COMMAND kwxgen generate-app
+                --headers ${kwxFFI_SOURCE_DIR}/include
+                --defs    ${KWXFFI_DEFS}
+                --lang    julia
     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
     DEPENDS kwxgen ${KWXFFI_HEADERS} ${KWXFFI_DEFS}
             ${CMAKE_SOURCE_DIR}/kwxgen.config.json
-    COMMENT "Generating Julia bindings via kwxgen"
+    COMMENT "Generating Julia bindings via kwxgen (API tree and app layer)"
     VERBATIM
 )
 
@@ -160,6 +170,8 @@ add_custom_target( generate_julia_bindings ALL
         ${CMAKE_SOURCE_DIR}/wx/classes_gen.jl
         ${CMAKE_SOURCE_DIR}/wx/freefuncs_gen.jl
         ${CMAKE_SOURCE_DIR}/wx/KwxFFI_gen.jl
+        ${CMAKE_SOURCE_DIR}/wx/wx_app_gen.jl
+        ${CMAKE_SOURCE_DIR}/wx/wx_events_gen.jl
 )
 
 # Define wxWidgets paths (kwxFFI fetches wxWidgets as a subdependency)
@@ -168,21 +180,3 @@ set( WX_SRC_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-src )
 set( WX_BUILD_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-build )
 message( STATUS "wxWidgets sources: " ${WX_SRC_DIR} )
 message( STATUS "wxWidgets build: " ${WX_BUILD_DIR} )
-
-# ###################### kwxApp - compiled into kwxFFI #######################
-# Add kwxApp.cpp directly to the kwxFFI target so it shares the same wxWidgets
-# runtime. Building it as a separate DLL causes dual-runtime issues because
-# wxWidgets is statically linked (wxBUILD_SHARED=OFF): each DLL gets its own
-# copy of wxTheApp, wxTopLevelWindows, event dispatch, etc., which means the
-# event loop in one DLL cannot see windows created through the other.
-#
-# kwxApp.cpp uses SHARED_LIBRARY (already defined on the kwxFFI target) to
-# gate __declspec(dllexport), so these functions become part of kwxffi.dll.
-
-target_sources( kwxFFI PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/cpp/kwxApp.cpp
-)
-
-# kwxApp.cpp needs wxWidgets headers (already on kwxFFI's include path)
-# and the kwxFFI include directory for wrapper.h (also already set).
-# No additional include_directories or link_libraries needed.

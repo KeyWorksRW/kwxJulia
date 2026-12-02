@@ -9,52 +9,62 @@ function wxSpinCtrlDouble(parent::Union{wxWindow, Nothing}, id::Integer, value::
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxSpinCtrlDouble")
-    obj = wxSpinCtrlDouble(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSpinCtrlDouble(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_spin_button(obj::wxSpinCtrlDouble)
+    obj.ptr == C_NULL && error("get_spin_button called on a released object")
     return _wx_wrap(wxSpinButton, KwxFFI.wxSpinCtrlDouble_GetSpinButton(obj.ptr))
 end
 
 function set_focus_ignoring_children!(obj::wxSpinCtrlDouble)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
     KwxFFI.wxSpinCtrlDouble_SetFocusIgnoringChildren(obj.ptr)
     nothing
 end
 
 function set_selection!(obj::wxSpinCtrlDouble, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxSpinCtrlDouble_SetSelection(obj.ptr, Clong(from), Clong(to))
     nothing
 end
 
 function get_base(obj::wxSpinCtrlDouble)
+    obj.ptr == C_NULL && error("get_base called on a released object")
     return Int(KwxFFI.wxSpinCtrlDouble_GetBase(obj.ptr))
 end
 
 function get_snap_to_ticks(obj::wxSpinCtrlDouble)
+    obj.ptr == C_NULL && error("get_snap_to_ticks called on a released object")
     return KwxFFI.wxSpinCtrlDouble_GetSnapToTicks(obj.ptr) != 0
 end
 
 function get_text_value(obj::wxSpinCtrlDouble)
+    obj.ptr == C_NULL && error("get_text_value called on a released object")
     return _wx_take_cstring(KwxFFI.wxSpinCtrlDouble_GetTextValue(obj.ptr))
 end
 
 function set_snap_to_ticks!(obj::wxSpinCtrlDouble, snapToTicks::Bool)
+    obj.ptr == C_NULL && error("set_snap_to_ticks! called on a released object")
     KwxFFI.wxSpinCtrlDouble_SetSnapToTicks(obj.ptr, Cint(snapToTicks))
     nothing
 end
 
 function get_value(obj::wxSpinCtrlDouble)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return Float64(KwxFFI.wxSpinCtrlDouble_GetValue(obj.ptr))
 end
 
 function set_value!(obj::wxSpinCtrlDouble, value::Float64)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxSpinCtrlDouble_SetValue(obj.ptr, Cdouble(value))
     nothing
 end
 
 function set_value_string!(obj::wxSpinCtrlDouble, value::AbstractString)
+    obj.ptr == C_NULL && error("set_value_string! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxSpinCtrlDouble_SetValueString(obj.ptr, value_ws.ptr)
@@ -65,33 +75,40 @@ function set_value_string!(obj::wxSpinCtrlDouble, value::AbstractString)
 end
 
 function set_range!(obj::wxSpinCtrlDouble, minVal::Float64, maxVal::Float64)
+    obj.ptr == C_NULL && error("set_range! called on a released object")
     KwxFFI.wxSpinCtrlDouble_SetRange(obj.ptr, Cdouble(minVal), Cdouble(maxVal))
     nothing
 end
 
 function get_min(obj::wxSpinCtrlDouble)
+    obj.ptr == C_NULL && error("get_min called on a released object")
     return Float64(KwxFFI.wxSpinCtrlDouble_GetMin(obj.ptr))
 end
 
 function get_max(obj::wxSpinCtrlDouble)
+    obj.ptr == C_NULL && error("get_max called on a released object")
     return Float64(KwxFFI.wxSpinCtrlDouble_GetMax(obj.ptr))
 end
 
 function set_increment!(obj::wxSpinCtrlDouble, inc::Float64)
+    obj.ptr == C_NULL && error("set_increment! called on a released object")
     KwxFFI.wxSpinCtrlDouble_SetIncrement(obj.ptr, Cdouble(inc))
     nothing
 end
 
 function get_increment(obj::wxSpinCtrlDouble)
+    obj.ptr == C_NULL && error("get_increment called on a released object")
     return Float64(KwxFFI.wxSpinCtrlDouble_GetIncrement(obj.ptr))
 end
 
 function set_digits!(obj::wxSpinCtrlDouble, digits::Integer)
+    obj.ptr == C_NULL && error("set_digits! called on a released object")
     KwxFFI.wxSpinCtrlDouble_SetDigits(obj.ptr, Cuint(digits))
     nothing
 end
 
 function get_digits(obj::wxSpinCtrlDouble)
+    obj.ptr == C_NULL && error("get_digits called on a released object")
     return KwxFFI.wxSpinCtrlDouble_GetDigits(obj.ptr)
 end
 

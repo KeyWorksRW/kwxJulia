@@ -5,21 +5,27 @@ function wxColourPickerEvent(generator::Union{wxObject, Nothing}, id::Integer, c
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     ptr = KwxFFI.wxColourPickerEvent_Create(generator_ptr, Cint(id), colour_ptr, Cint(command_type))
     ptr == C_NULL && error("Failed to create wxColourPickerEvent")
-    obj = wxColourPickerEvent(ptr)
+    obj = _wx_attach_finalizer(wxColourPickerEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxColourPickerEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxColourPickerEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_colour(obj::wxColourPickerEvent)
+    obj.ptr == C_NULL && error("get_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxColourPickerEvent_GetColour(obj.ptr); owned = true)
 end
 
 function set_colour!(obj::wxColourPickerEvent, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxColourPickerEvent_SetColour(obj.ptr, colour_ptr)
     nothing

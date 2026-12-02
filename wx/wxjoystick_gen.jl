@@ -3,182 +3,228 @@
 function wxJoystick(joystick::Integer)
     ptr = KwxFFI.wxJoystick_Create(Cint(joystick))
     ptr == C_NULL && error("Failed to create wxJoystick")
-    obj = wxJoystick(ptr)
+    obj = _wx_attach_finalizer(wxJoystick(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxJoystick)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxJoystick_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_button_state(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_button_state called on a released object")
     return Int(KwxFFI.wxJoystick_GetButtonState(obj.ptr))
 end
 
 function get_manufacturer_id(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_manufacturer_id called on a released object")
     return Int(KwxFFI.wxJoystick_GetManufacturerId(obj.ptr))
 end
 
 function get_max_axes(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_max_axes called on a released object")
     return Int(KwxFFI.wxJoystick_GetMaxAxes(obj.ptr))
 end
 
 function get_max_buttons(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_max_buttons called on a released object")
     return Int(KwxFFI.wxJoystick_GetMaxButtons(obj.ptr))
 end
 
 function get_movement_threshold(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_movement_threshold called on a released object")
     return Int(KwxFFI.wxJoystick_GetMovementThreshold(obj.ptr))
 end
 
 function get_number_axes(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_number_axes called on a released object")
     return Int(KwxFFI.wxJoystick_GetNumberAxes(obj.ptr))
 end
 
 function get_number_buttons(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_number_buttons called on a released object")
     return Int(KwxFFI.wxJoystick_GetNumberButtons(obj.ptr))
 end
 
 function get_number_joysticks(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_number_joysticks called on a released object")
     return Int(KwxFFI.wxJoystick_GetNumberJoysticks(obj.ptr))
 end
 
 function get_povcts_position(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_povcts_position called on a released object")
     return Int(KwxFFI.wxJoystick_GetPOVCTSPosition(obj.ptr))
 end
 
 function get_pov_position(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_pov_position called on a released object")
     return Int(KwxFFI.wxJoystick_GetPOVPosition(obj.ptr))
 end
 
 function get_polling_max(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_polling_max called on a released object")
     return Int(KwxFFI.wxJoystick_GetPollingMax(obj.ptr))
 end
 
 function get_polling_min(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_polling_min called on a released object")
     return Int(KwxFFI.wxJoystick_GetPollingMin(obj.ptr))
 end
 
 function get_position(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_position called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxJoystick_GetPosition(obj.ptr); owned = true)
 end
 
 function get_product_id(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_product_id called on a released object")
     return Int(KwxFFI.wxJoystick_GetProductId(obj.ptr))
 end
 
 function get_product_name(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_product_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxJoystick_GetProductName(obj.ptr))
 end
 
 function get_rudder_max(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_rudder_max called on a released object")
     return Int(KwxFFI.wxJoystick_GetRudderMax(obj.ptr))
 end
 
 function get_rudder_min(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_rudder_min called on a released object")
     return Int(KwxFFI.wxJoystick_GetRudderMin(obj.ptr))
 end
 
 function get_rudder_position(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_rudder_position called on a released object")
     return Int(KwxFFI.wxJoystick_GetRudderPosition(obj.ptr))
 end
 
 function get_u_max(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_u_max called on a released object")
     return Int(KwxFFI.wxJoystick_GetUMax(obj.ptr))
 end
 
 function get_u_min(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_u_min called on a released object")
     return Int(KwxFFI.wxJoystick_GetUMin(obj.ptr))
 end
 
 function get_u_position(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_u_position called on a released object")
     return Int(KwxFFI.wxJoystick_GetUPosition(obj.ptr))
 end
 
 function get_v_max(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_v_max called on a released object")
     return Int(KwxFFI.wxJoystick_GetVMax(obj.ptr))
 end
 
 function get_v_min(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_v_min called on a released object")
     return Int(KwxFFI.wxJoystick_GetVMin(obj.ptr))
 end
 
 function get_v_position(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_v_position called on a released object")
     return Int(KwxFFI.wxJoystick_GetVPosition(obj.ptr))
 end
 
 function get_x_max(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_x_max called on a released object")
     return Int(KwxFFI.wxJoystick_GetXMax(obj.ptr))
 end
 
 function get_x_min(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_x_min called on a released object")
     return Int(KwxFFI.wxJoystick_GetXMin(obj.ptr))
 end
 
 function get_y_max(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_y_max called on a released object")
     return Int(KwxFFI.wxJoystick_GetYMax(obj.ptr))
 end
 
 function get_y_min(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_y_min called on a released object")
     return Int(KwxFFI.wxJoystick_GetYMin(obj.ptr))
 end
 
 function get_z_max(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_z_max called on a released object")
     return Int(KwxFFI.wxJoystick_GetZMax(obj.ptr))
 end
 
 function get_z_min(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_z_min called on a released object")
     return Int(KwxFFI.wxJoystick_GetZMin(obj.ptr))
 end
 
 function get_z_position(obj::wxJoystick)
+    obj.ptr == C_NULL && error("get_z_position called on a released object")
     return Int(KwxFFI.wxJoystick_GetZPosition(obj.ptr))
 end
 
 function has_pov(obj::wxJoystick)
+    obj.ptr == C_NULL && error("has_pov called on a released object")
     return KwxFFI.wxJoystick_HasPOV(obj.ptr) != 0
 end
 
 function has_pov4dir(obj::wxJoystick)
+    obj.ptr == C_NULL && error("has_pov4dir called on a released object")
     return KwxFFI.wxJoystick_HasPOV4Dir(obj.ptr) != 0
 end
 
 function has_povcts(obj::wxJoystick)
+    obj.ptr == C_NULL && error("has_povcts called on a released object")
     return KwxFFI.wxJoystick_HasPOVCTS(obj.ptr) != 0
 end
 
 function has_rudder(obj::wxJoystick)
+    obj.ptr == C_NULL && error("has_rudder called on a released object")
     return KwxFFI.wxJoystick_HasRudder(obj.ptr) != 0
 end
 
 function has_u(obj::wxJoystick)
+    obj.ptr == C_NULL && error("has_u called on a released object")
     return KwxFFI.wxJoystick_HasU(obj.ptr) != 0
 end
 
 function has_v(obj::wxJoystick)
+    obj.ptr == C_NULL && error("has_v called on a released object")
     return KwxFFI.wxJoystick_HasV(obj.ptr) != 0
 end
 
 function has_z(obj::wxJoystick)
+    obj.ptr == C_NULL && error("has_z called on a released object")
     return KwxFFI.wxJoystick_HasZ(obj.ptr) != 0
 end
 
 function is_ok(obj::wxJoystick)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxJoystick_IsOk(obj.ptr) != 0
 end
 
 function release_capture(obj::wxJoystick)
+    obj.ptr == C_NULL && error("release_capture called on a released object")
     return Int(KwxFFI.wxJoystick_ReleaseCapture(obj.ptr))
 end
 
 function set_capture(obj::wxJoystick, win::Union{wxWindow, Nothing}, pollingFreq::Integer)
+    obj.ptr == C_NULL && error("set_capture called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return Int(KwxFFI.wxJoystick_SetCapture(obj.ptr, win_ptr, Cint(pollingFreq)))
 end
 
 function set_movement_threshold!(obj::wxJoystick, threshold::Integer)
+    obj.ptr == C_NULL && error("set_movement_threshold! called on a released object")
     KwxFFI.wxJoystick_SetMovementThreshold(obj.ptr, Cint(threshold))
     nothing
 end

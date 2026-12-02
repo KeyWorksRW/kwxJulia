@@ -8,11 +8,12 @@ function wxWebViewArchiveHandler(scheme::AbstractString)
         Base.delete!(scheme_ws)
     end
     ptr == C_NULL && error("Failed to create wxWebViewArchiveHandler")
-    obj = wxWebViewArchiveHandler(ptr)
+    obj = _wx_attach_finalizer(wxWebViewArchiveHandler(ptr), true)
     return obj
 end
 
 function get_file(obj::wxWebViewArchiveHandler, uri::AbstractString)
+    obj.ptr == C_NULL && error("get_file called on a released object")
     uri_ws = wxString(uri)
     _result = try
         _wx_wrap(wxFSFile, KwxFFI.wxWebViewArchiveHandler_GetFile(obj.ptr, uri_ws.ptr))

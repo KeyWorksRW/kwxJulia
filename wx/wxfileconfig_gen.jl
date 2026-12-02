@@ -4,7 +4,7 @@ function wxFileConfig(inp::Union{wxInputStreamBase, Nothing})
     inp_ptr = isnothing(inp) ? C_NULL : inp.ptr
     ptr = KwxFFI.wxFileConfig_Create(inp_ptr)
     ptr == C_NULL && error("Failed to create wxFileConfig")
-    obj = wxFileConfig(ptr)
+    obj = _wx_attach_finalizer(wxFileConfig(ptr), true)
     return obj
 end
 
@@ -22,7 +22,7 @@ function wxFileConfig(app_name::AbstractString, vendor_name::AbstractString, loc
         Base.delete!(global_filename_ws)
     end
     ptr == C_NULL && error("Failed to create wxFileConfig")
-    obj = wxFileConfig(ptr)
+    obj = _wx_attach_finalizer(wxFileConfig(ptr), true)
     return obj
 end
 
@@ -47,21 +47,25 @@ function wxFileConfig_GetLocalFileName(file_name::AbstractString, style::Integer
 end
 
 function set_umask!(obj::wxFileConfig, mode::Integer)
+    obj.ptr == C_NULL && error("set_umask! called on a released object")
     KwxFFI.wxFileConfig_SetUmask(obj.ptr, Cint(mode))
     nothing
 end
 
 function save(obj::wxFileConfig, stream::Union{wxOutputStreamBase, Nothing})
+    obj.ptr == C_NULL && error("save called on a released object")
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     return KwxFFI.wxFileConfig_Save(obj.ptr, stream_ptr) != 0
 end
 
 function enable_auto_save!(obj::wxFileConfig)
+    obj.ptr == C_NULL && error("enable_auto_save! called on a released object")
     KwxFFI.wxFileConfig_EnableAutoSave(obj.ptr)
     nothing
 end
 
 function disable_auto_save!(obj::wxFileConfig)
+    obj.ptr == C_NULL && error("disable_auto_save! called on a released object")
     KwxFFI.wxFileConfig_DisableAutoSave(obj.ptr)
     nothing
 end

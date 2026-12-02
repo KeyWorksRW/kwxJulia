@@ -4,7 +4,7 @@ function kwxCustomBackgroundWindow(parent::Union{wxWindow, Nothing}, id::Integer
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxCustomBackgroundWindow_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create kwxCustomBackgroundWindow")
-    obj = kwxCustomBackgroundWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxCustomBackgroundWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -13,18 +13,20 @@ function kwxCustomBackgroundWindow(parent::Union{wxWindow, Nothing}, id::Integer
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxCustomBackgroundWindow_CreateDefault(parent_ptr, Cint(id))
     ptr == C_NULL && error("Failed to create kwxCustomBackgroundWindow")
-    obj = kwxCustomBackgroundWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxCustomBackgroundWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_background_bitmap!(obj::kwxCustomBackgroundWindow, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_background_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.kwxCustomBackgroundWindow_SetBackgroundBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function clear_background_bitmap!(obj::kwxCustomBackgroundWindow)
+    obj.ptr == C_NULL && error("clear_background_bitmap! called on a released object")
     KwxFFI.kwxCustomBackgroundWindow_ClearBackgroundBitmap(obj.ptr)
     nothing
 end

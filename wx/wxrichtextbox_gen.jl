@@ -4,17 +4,22 @@ function wxRichTextBox(parent::Union{wxRichTextObjectBase, Nothing})
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxRichTextBox_Create(parent_ptr)
     ptr == C_NULL && error("Failed to create wxRichTextBox")
-    obj = wxRichTextBox(ptr)
+    obj = _wx_attach_finalizer(wxRichTextBox(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextBoxBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextBox_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_xml_node_name(obj::wxRichTextBoxBase)
+    obj.ptr == C_NULL && error("get_xml_node_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextBox_GetXMLNodeName(obj.ptr))
 end
 

@@ -11,12 +11,13 @@ function wxRichMessageDialog(parent::Union{wxWindow, Nothing}, message::Abstract
         Base.delete!(caption_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichMessageDialog")
-    obj = wxRichMessageDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRichMessageDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function show_check_box!(obj::wxRichMessageDialog, checkBoxText::AbstractString, checked::Bool)
+    obj.ptr == C_NULL && error("show_check_box! called on a released object")
     checkBoxText_ws = wxString(checkBoxText)
     try
         KwxFFI.wxRichMessageDialog_ShowCheckBox(obj.ptr, checkBoxText_ws.ptr, Cint(checked))
@@ -27,10 +28,12 @@ function show_check_box!(obj::wxRichMessageDialog, checkBoxText::AbstractString,
 end
 
 function is_check_box_checked(obj::wxRichMessageDialog)
+    obj.ptr == C_NULL && error("is_check_box_checked called on a released object")
     return KwxFFI.wxRichMessageDialog_IsCheckBoxChecked(obj.ptr) != 0
 end
 
 function show_detailed_text!(obj::wxRichMessageDialog, text::AbstractString)
+    obj.ptr == C_NULL && error("show_detailed_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxRichMessageDialog_ShowDetailedText(obj.ptr, text_ws.ptr)
@@ -41,6 +44,7 @@ function show_detailed_text!(obj::wxRichMessageDialog, text::AbstractString)
 end
 
 function set_footer_text!(obj::wxRichMessageDialog, text::AbstractString)
+    obj.ptr == C_NULL && error("set_footer_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxRichMessageDialog_SetFooterText(obj.ptr, text_ws.ptr)
@@ -51,29 +55,38 @@ function set_footer_text!(obj::wxRichMessageDialog, text::AbstractString)
 end
 
 function set_footer_icon!(obj::wxRichMessageDialog, icon::Integer)
+    obj.ptr == C_NULL && error("set_footer_icon! called on a released object")
     KwxFFI.wxRichMessageDialog_SetFooterIcon(obj.ptr, Cint(icon))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichMessageDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichMessageDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_check_box_text(obj::wxRichMessageDialog)
+    obj.ptr == C_NULL && error("get_check_box_text called on a released object")
     return _wx_take_cstring(KwxFFI.wxRichMessageDialog_GetCheckBoxText(obj.ptr))
 end
 
 function get_detailed_text(obj::wxRichMessageDialog)
+    obj.ptr == C_NULL && error("get_detailed_text called on a released object")
     return _wx_take_cstring(KwxFFI.wxRichMessageDialog_GetDetailedText(obj.ptr))
 end
 
 function get_footer_icon(obj::wxRichMessageDialog)
+    obj.ptr == C_NULL && error("get_footer_icon called on a released object")
     return Int(KwxFFI.wxRichMessageDialog_GetFooterIcon(obj.ptr))
 end
 
 function get_footer_text(obj::wxRichMessageDialog)
+    obj.ptr == C_NULL && error("get_footer_text called on a released object")
     return _wx_take_cstring(KwxFFI.wxRichMessageDialog_GetFooterText(obj.ptr))
 end
 

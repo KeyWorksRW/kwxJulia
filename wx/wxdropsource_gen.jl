@@ -5,7 +5,7 @@ function wxDropSource(data::Union{wxDataObjectBase, Nothing}, win::Union{wxWindo
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.DropSource_Create(data_ptr, win_ptr, copy, move, none)
     ptr == C_NULL && error("Failed to create wxDropSource")
-    obj = wxDropSource(ptr)
+    obj = _wx_attach_finalizer(wxDropSource(ptr), true)
     return obj
 end
 
@@ -14,21 +14,27 @@ function wxDropSource(data::Union{wxDataObjectBase, Nothing}, win::Union{wxWindo
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.DropSource_CreateDefault(data_ptr, win_ptr)
     ptr == C_NULL && error("Failed to create wxDropSource")
-    obj = wxDropSource(ptr)
+    obj = _wx_attach_finalizer(wxDropSource(ptr), true)
     return obj
 end
 
 function do_drag_drop(obj::wxDropSource, flags::Integer)
+    obj.ptr == C_NULL && error("do_drag_drop called on a released object")
     return Int(KwxFFI.wxDropSource_DoDragDrop(obj.ptr, Cint(flags)))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDropSource)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.DropSource_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_data_object(obj::wxDropSource)
+    obj.ptr == C_NULL && error("get_data_object called on a released object")
     return _wx_wrap(wxDataObject, KwxFFI.wxDropSource_GetDataObject(obj.ptr))
 end
 

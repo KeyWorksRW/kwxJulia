@@ -9,22 +9,28 @@ function wxLogWindow(parent::Union{wxFrameBase, Nothing}, title::AbstractString,
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxLogWindow")
-    obj = wxLogWindow(ptr)
+    obj = _wx_attach_finalizer(wxLogWindow(ptr), true)
     return obj
 end
 
 function show!(obj::wxLogWindow, bShow::Bool)
+    obj.ptr == C_NULL && error("show! called on a released object")
     KwxFFI.wxLogWindow_Show(obj.ptr, Cint(bShow))
     nothing
 end
 
 function get_frame(obj::wxLogWindow)
+    obj.ptr == C_NULL && error("get_frame called on a released object")
     return _wx_wrap(wxFrame, KwxFFI.wxLogWindow_GetFrame(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxLogWindow)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxLogWindow_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

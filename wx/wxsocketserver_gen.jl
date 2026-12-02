@@ -4,26 +4,33 @@ function wxSocketServer(address::Union{wxSockAddressBase, Nothing}, flags::Integ
     address_ptr = isnothing(address) ? C_NULL : address.ptr
     ptr = KwxFFI.wxSocketServer_Create(address_ptr, Cint(flags))
     ptr == C_NULL && error("Failed to create wxSocketServer")
-    obj = wxSocketServer(ptr)
+    obj = _wx_attach_finalizer(wxSocketServer(ptr), true)
     return obj
 end
 
 function accept(obj::wxSocketServer, wait::Bool)
+    obj.ptr == C_NULL && error("accept called on a released object")
     return _wx_wrap(wxSocketBase, KwxFFI.wxSocketServer_Accept(obj.ptr, Cint(wait)))
 end
 
 function accept_with(obj::wxSocketServer, socket::Union{wxSocketBaseBase, Nothing}, wait::Bool)
+    obj.ptr == C_NULL && error("accept_with called on a released object")
     socket_ptr = isnothing(socket) ? C_NULL : socket.ptr
     return KwxFFI.wxSocketServer_AcceptWith(obj.ptr, socket_ptr, Cint(wait)) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSocketServer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSocketServer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function wait_for_accept(obj::wxSocketServer, seconds::Integer, millisecond::Integer)
+    obj.ptr == C_NULL && error("wait_for_accept called on a released object")
     return KwxFFI.wxSocketServer_WaitForAccept(obj.ptr, Clong(seconds), Clong(millisecond)) != 0
 end
 

@@ -4,13 +4,17 @@ function wxTaskBarIconEvent(event_type::Integer, task_bar_icon::Union{wxTaskBarI
     task_bar_icon_ptr = isnothing(task_bar_icon) ? C_NULL : task_bar_icon.ptr
     ptr = KwxFFI.wxTaskBarIconEvent_Create(Cint(event_type), task_bar_icon_ptr)
     ptr == C_NULL && error("Failed to create wxTaskBarIconEvent")
-    obj = wxTaskBarIconEvent(ptr)
+    obj = _wx_attach_finalizer(wxTaskBarIconEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTaskBarIconEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTaskBarIconEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

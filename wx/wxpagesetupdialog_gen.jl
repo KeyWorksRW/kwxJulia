@@ -5,21 +5,24 @@ function wxPageSetupDialog(parent::Union{wxWindow, Nothing}, data::Union{wxPageS
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     ptr = KwxFFI.wxPageSetupDialog_Create(parent_ptr, data_ptr)
     ptr == C_NULL && error("Failed to create wxPageSetupDialog")
-    obj = wxPageSetupDialog(ptr)
+    obj = _wx_attach_finalizer(wxPageSetupDialog(ptr), true)
     return obj
 end
 
 function get_page_setup_dialog_data(obj::wxPageSetupDialog)
+    obj.ptr == C_NULL && error("get_page_setup_dialog_data called on a released object")
     return _wx_wrap(wxPageSetupDialogData, KwxFFI.wxPageSetupDialog_GetPageSetupDialogData(obj.ptr); owned = true)
 end
 
 function get_page_setup_data!(obj::wxPageSetupDialog, ref::Union{wxPageSetupDialogData, Nothing})
+    obj.ptr == C_NULL && error("get_page_setup_data! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxPageSetupDialog_GetPageSetupData(obj.ptr, ref_ptr)
     nothing
 end
 
 function show_modal(obj::wxPageSetupDialog)
+    obj.ptr == C_NULL && error("show_modal called on a released object")
     return Int(KwxFFI.wxPageSetupDialog_ShowModal(obj.ptr))
 end
 

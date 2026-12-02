@@ -4,48 +4,62 @@ function wxPrinter(data::Union{wxPrintDialogData, Nothing})
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     ptr = KwxFFI.wxPrinter_Create(data_ptr)
     ptr == C_NULL && error("Failed to create wxPrinter")
-    obj = wxPrinter(ptr)
+    obj = _wx_attach_finalizer(wxPrinter(ptr), true)
     return obj
 end
 
 function create_abort_window(obj::wxPrinter, parent::Union{wxWindow, Nothing}, printout::Union{wxPrintoutBase, Nothing})
+    obj.ptr == C_NULL && error("create_abort_window called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     printout_ptr = isnothing(printout) ? C_NULL : printout.ptr
     return _wx_ref(wxWindow, KwxFFI.wxPrinter_CreateAbortWindow(obj.ptr, parent_ptr, printout_ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPrinter)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPrinter_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_abort(obj::wxPrinter)
+    obj.ptr == C_NULL && error("get_abort called on a released object")
     return KwxFFI.wxPrinter_GetAbort(obj.ptr) != 0
 end
 
 function get_last_error(obj::wxPrinter)
+    obj.ptr == C_NULL && error("get_last_error called on a released object")
     return Int(KwxFFI.wxPrinter_GetLastError(obj.ptr))
 end
 
 function get_print_dialog_data!(obj::wxPrinter, ref::Union{wxPrintDialogData, Nothing})
+    obj.ptr == C_NULL && error("get_print_dialog_data! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxPrinter_GetPrintDialogData(obj.ptr, ref_ptr)
     nothing
 end
 
+if isdefined(Base, :print)
 function Base.print(obj::wxPrinter, parent::Union{wxWindow, Nothing}, printout::Union{wxPrintoutBase, Nothing}, prompt::Bool)
+    obj.ptr == C_NULL && error("Base.print called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     printout_ptr = isnothing(printout) ? C_NULL : printout.ptr
     return KwxFFI.wxPrinter_Print(obj.ptr, parent_ptr, printout_ptr, Cint(prompt)) != 0
 end
 
+end
+
 function print_dialog(obj::wxPrinter, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("print_dialog called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return _wx_wrap(wxDC, KwxFFI.wxPrinter_PrintDialog(obj.ptr, parent_ptr))
 end
 
 function report_error!(obj::wxPrinter, parent::Union{wxWindow, Nothing}, printout::Union{wxPrintoutBase, Nothing}, message::AbstractString)
+    obj.ptr == C_NULL && error("report_error! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     printout_ptr = isnothing(printout) ? C_NULL : printout.ptr
     message_ws = wxString(message)
@@ -58,6 +72,7 @@ function report_error!(obj::wxPrinter, parent::Union{wxWindow, Nothing}, printou
 end
 
 function setup(obj::wxPrinter, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("setup called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return KwxFFI.wxPrinter_Setup(obj.ptr, parent_ptr) != 0
 end

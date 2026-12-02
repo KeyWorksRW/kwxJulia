@@ -8,21 +8,33 @@ function kwxCommand(canUndo::Integer, name::AbstractString, pObject::Ptr{Cvoid},
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create kwxCommand")
-    obj = kwxCommand(ptr)
+    obj = _wx_attach_finalizer(kwxCommand(ptr), true)
     return obj
 end
 
 function can_undo(obj::kwxCommand)
+    obj.ptr == C_NULL && error("can_undo called on a released object")
     return KwxFFI.kwxCommand_CanUndo(obj.ptr) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxCommand)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxCommand_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_name(obj::kwxCommand)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.kwxCommand_GetName(obj.ptr))
+end
+
+function set_do_result!(obj::kwxCommand, result::Bool)
+    obj.ptr == C_NULL && error("set_do_result! called on a released object")
+    KwxFFI.kwxCommand_SetDoResult(obj.ptr, Cint(result))
+    nothing
 end
 

@@ -10,33 +10,39 @@ function wxRibbonPanel(parent::Union{wxWindow, Nothing}, id::Integer, label::Abs
         Base.delete!(label_ws)
     end
     ptr == C_NULL && error("Failed to create wxRibbonPanel")
-    obj = wxRibbonPanel(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRibbonPanel(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_expanded_dummy(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("get_expanded_dummy called on a released object")
     return _wx_wrap(wxRibbonPanel, KwxFFI.wxRibbonPanel_GetExpandedDummy(obj.ptr))
 end
 
 function get_expanded_panel(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("get_expanded_panel called on a released object")
     return _wx_wrap(wxRibbonPanel, KwxFFI.wxRibbonPanel_GetExpandedPanel(obj.ptr))
 end
 
 function get_flags(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxRibbonPanel_GetFlags(obj.ptr))
 end
 
 function hide_if_expanded!(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("hide_if_expanded! called on a released object")
     KwxFFI.wxRibbonPanel_HideIfExpanded(obj.ptr)
     nothing
 end
 
 function has_ext_button(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("has_ext_button called on a released object")
     return KwxFFI.wxRibbonPanel_HasExtButton(obj.ptr) != 0
 end
 
 function set_key_tip!(obj::wxRibbonPanel, keytip::AbstractString)
+    obj.ptr == C_NULL && error("set_key_tip! called on a released object")
     keytip_ws = wxString(keytip)
     try
         KwxFFI.wxRibbonPanel_SetKeyTip(obj.ptr, keytip_ws.ptr)
@@ -47,49 +53,60 @@ function set_key_tip!(obj::wxRibbonPanel, keytip::AbstractString)
 end
 
 function get_key_tip(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("get_key_tip called on a released object")
     return _wx_take_cstring(KwxFFI.wxRibbonPanel_GetKeyTip(obj.ptr))
 end
 
 function get_ext_button_key_tip(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("get_ext_button_key_tip called on a released object")
     return _wx_take_cstring(KwxFFI.wxRibbonPanel_GetExtButtonKeyTip(obj.ptr))
 end
 
 function get_ext_button_rect!(obj::wxRibbonPanel, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_ext_button_rect! called on a released object")
     GC.@preserve x y width height KwxFFI.wxRibbonPanel_GetExtButtonRect(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function get_minimised_icon(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("get_minimised_icon called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxRibbonPanel_GetMinimisedIcon(obj.ptr); owned = true)
 end
 
 function get_minimised_icon_bundle(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("get_minimised_icon_bundle called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxRibbonPanel_GetMinimisedIconBundle(obj.ptr); owned = true)
 end
 
 function has_focusable_items(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("has_focusable_items called on a released object")
     return KwxFFI.wxRibbonPanel_HasFocusableItems(obj.ptr) != 0
 end
 
 function focus_first_item(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("focus_first_item called on a released object")
     return KwxFFI.wxRibbonPanel_FocusFirstItem(obj.ptr) != 0
 end
 
 function focus_last_item(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("focus_last_item called on a released object")
     return KwxFFI.wxRibbonPanel_FocusLastItem(obj.ptr) != 0
 end
 
 function clear_focused_item!(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("clear_focused_item! called on a released object")
     KwxFFI.wxRibbonPanel_ClearFocusedItem(obj.ptr)
     nothing
 end
 
 function activate_focused_item!(obj::wxRibbonPanel, dropdown::Bool)
+    obj.ptr == C_NULL && error("activate_focused_item! called on a released object")
     KwxFFI.wxRibbonPanel_ActivateFocusedItem(obj.ptr, Cint(dropdown))
     nothing
 end
 
 function set_ext_button_key_tip!(obj::wxRibbonPanel, keytip::AbstractString)
+    obj.ptr == C_NULL && error("set_ext_button_key_tip! called on a released object")
     keytip_ws = wxString(keytip)
     try
         KwxFFI.wxRibbonPanel_SetExtButtonKeyTip(obj.ptr, keytip_ws.ptr)
@@ -100,52 +117,64 @@ function set_ext_button_key_tip!(obj::wxRibbonPanel, keytip::AbstractString)
 end
 
 function get_label(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("get_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRibbonPanel_GetLabel(obj.ptr))
 end
 
 function is_minimised(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("is_minimised called on a released object")
     return KwxFFI.wxRibbonPanel_IsMinimised(obj.ptr) != 0
 end
 
 function is_minimised_at_size(obj::wxRibbonPanel, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("is_minimised_at_size called on a released object")
     return KwxFFI.wxRibbonPanel_IsMinimised_AtSize(obj.ptr, Cint(width), Cint(height)) != 0
 end
 
 function is_hovered(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("is_hovered called on a released object")
     return KwxFFI.wxRibbonPanel_IsHovered(obj.ptr) != 0
 end
 
 function is_ext_button_hovered(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("is_ext_button_hovered called on a released object")
     return KwxFFI.wxRibbonPanel_IsExtButtonHovered(obj.ptr) != 0
 end
 
 function can_auto_minimise(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("can_auto_minimise called on a released object")
     return KwxFFI.wxRibbonPanel_CanAutoMinimise(obj.ptr) != 0
 end
 
 function show_expanded(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("show_expanded called on a released object")
     return KwxFFI.wxRibbonPanel_ShowExpanded(obj.ptr) != 0
 end
 
 function hide_expanded(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("hide_expanded called on a released object")
     return KwxFFI.wxRibbonPanel_HideExpanded(obj.ptr) != 0
 end
 
 function realize(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("realize called on a released object")
     return KwxFFI.wxRibbonPanel_Realize(obj.ptr) != 0
 end
 
 function get_min_size(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("get_min_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxRibbonPanel_GetMinSize(obj.ptr); owned = true)
 end
 
 function set_art_provider!(obj::wxRibbonPanel, art::Union{wxRibbonArtProviderBase, Nothing})
+    obj.ptr == C_NULL && error("set_art_provider! called on a released object")
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonPanel_SetArtProvider(obj.ptr, art_ptr)
     nothing
 end
 
 function get_art_provider(obj::wxRibbonPanel)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
     return _wx_wrap(wxRibbonArtProvider, KwxFFI.wxRibbonPanel_GetArtProvider(obj.ptr))
 end
 

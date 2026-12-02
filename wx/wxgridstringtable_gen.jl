@@ -3,29 +3,37 @@
 function wxGridStringTable(num_rows::Integer, num_cols::Integer)
     ptr = KwxFFI.wxGridStringTable_Create(Cint(num_rows), Cint(num_cols))
     ptr == C_NULL && error("Failed to create wxGridStringTable")
-    obj = wxGridStringTable(ptr)
+    obj = _wx_attach_finalizer(wxGridStringTable(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridStringTable)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridStringTable_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_number_rows(obj::wxGridStringTable)
+    obj.ptr == C_NULL && error("get_number_rows called on a released object")
     return Int(KwxFFI.wxGridStringTable_GetNumberRows(obj.ptr))
 end
 
 function get_number_cols(obj::wxGridStringTable)
+    obj.ptr == C_NULL && error("get_number_cols called on a released object")
     return Int(KwxFFI.wxGridStringTable_GetNumberCols(obj.ptr))
 end
 
 function get_value(obj::wxGridStringTable, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGridStringTable_GetValue(obj.ptr, Cint(row), Cint(col)))
 end
 
 function set_value!(obj::wxGridStringTable, row::Integer, col::Integer, value::AbstractString)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxGridStringTable_SetValue(obj.ptr, Cint(row), Cint(col), value_ws.ptr)
@@ -36,35 +44,43 @@ function set_value!(obj::wxGridStringTable, row::Integer, col::Integer, value::A
 end
 
 function clear!(obj::wxGridStringTable)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxGridStringTable_Clear(obj.ptr)
     nothing
 end
 
 function insert_rows(obj::wxGridStringTable, pos::Integer, num_rows::Integer)
+    obj.ptr == C_NULL && error("insert_rows called on a released object")
     return KwxFFI.wxGridStringTable_InsertRows(obj.ptr, Cint(pos), Cint(num_rows)) != 0
 end
 
 function append_rows(obj::wxGridStringTable, num_rows::Integer)
+    obj.ptr == C_NULL && error("append_rows called on a released object")
     return KwxFFI.wxGridStringTable_AppendRows(obj.ptr, Cint(num_rows)) != 0
 end
 
 function delete_rows(obj::wxGridStringTable, pos::Integer, num_rows::Integer)
+    obj.ptr == C_NULL && error("delete_rows called on a released object")
     return KwxFFI.wxGridStringTable_DeleteRows(obj.ptr, Cint(pos), Cint(num_rows)) != 0
 end
 
 function insert_cols(obj::wxGridStringTable, pos::Integer, num_cols::Integer)
+    obj.ptr == C_NULL && error("insert_cols called on a released object")
     return KwxFFI.wxGridStringTable_InsertCols(obj.ptr, Cint(pos), Cint(num_cols)) != 0
 end
 
 function append_cols(obj::wxGridStringTable, num_cols::Integer)
+    obj.ptr == C_NULL && error("append_cols called on a released object")
     return KwxFFI.wxGridStringTable_AppendCols(obj.ptr, Cint(num_cols)) != 0
 end
 
 function delete_cols(obj::wxGridStringTable, pos::Integer, num_cols::Integer)
+    obj.ptr == C_NULL && error("delete_cols called on a released object")
     return KwxFFI.wxGridStringTable_DeleteCols(obj.ptr, Cint(pos), Cint(num_cols)) != 0
 end
 
 function set_row_label_value!(obj::wxGridStringTable, row::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_row_label_value! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxGridStringTable_SetRowLabelValue(obj.ptr, Cint(row), label_ws.ptr)
@@ -75,6 +91,7 @@ function set_row_label_value!(obj::wxGridStringTable, row::Integer, label::Abstr
 end
 
 function set_col_label_value!(obj::wxGridStringTable, col::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_col_label_value! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxGridStringTable_SetColLabelValue(obj.ptr, Cint(col), label_ws.ptr)
@@ -85,10 +102,12 @@ function set_col_label_value!(obj::wxGridStringTable, col::Integer, label::Abstr
 end
 
 function get_row_label_value(obj::wxGridStringTable, row::Integer)
+    obj.ptr == C_NULL && error("get_row_label_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGridStringTable_GetRowLabelValue(obj.ptr, Cint(row)))
 end
 
 function get_col_label_value(obj::wxGridStringTable, col::Integer)
+    obj.ptr == C_NULL && error("get_col_label_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGridStringTable_GetColLabelValue(obj.ptr, Cint(col)))
 end
 

@@ -5,21 +5,27 @@ function wxFontPickerEvent(generator::Union{wxObject, Nothing}, id::Integer, fon
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     ptr = KwxFFI.wxFontPickerEvent_Create(generator_ptr, Cint(id), font_ptr)
     ptr == C_NULL && error("Failed to create wxFontPickerEvent")
-    obj = wxFontPickerEvent(ptr)
+    obj = _wx_attach_finalizer(wxFontPickerEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFontPickerEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFontPickerEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_font(obj::wxFontPickerEvent)
+    obj.ptr == C_NULL && error("get_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxFontPickerEvent_GetFont(obj.ptr); owned = true)
 end
 
 function set_font!(obj::wxFontPickerEvent, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxFontPickerEvent_SetFont(obj.ptr, font_ptr)
     nothing

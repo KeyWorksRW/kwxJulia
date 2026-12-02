@@ -3,17 +3,22 @@
 function wxBusyCursor()
     ptr = KwxFFI.wxBusyCursor_Create()
     ptr == C_NULL && error("Failed to create wxBusyCursor")
-    obj = wxBusyCursor(ptr)
+    obj = _wx_attach_finalizer(wxBusyCursor(ptr), true)
     return obj
 end
 
 function create_with_cursor(obj::wxBusyCursor)
+    obj.ptr == C_NULL && error("create_with_cursor called on a released object")
     return KwxFFI.wxBusyCursor_CreateWithCursor(obj.ptr)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBusyCursor)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxBusyCursor_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

@@ -3,17 +3,22 @@
 function wxNumericPropertyValidator(numeric_type::Integer, base::Integer)
     ptr = KwxFFI.wxNumericPropertyValidator_Create(Cint(numeric_type), Cint(base))
     ptr == C_NULL && error("Failed to create wxNumericPropertyValidator")
-    obj = wxNumericPropertyValidator(ptr)
+    obj = _wx_attach_finalizer(wxNumericPropertyValidator(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxNumericPropertyValidator)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxNumericPropertyValidator_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function validate(obj::wxNumericPropertyValidator, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("validate called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return KwxFFI.wxNumericPropertyValidator_Validate(obj.ptr, parent_ptr) != 0
 end

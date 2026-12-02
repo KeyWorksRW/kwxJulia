@@ -3,7 +3,7 @@
 function wxFileName()
     ptr = KwxFFI.wxFileName_Create()
     ptr == C_NULL && error("Failed to create wxFileName")
-    obj = wxFileName(ptr)
+    obj = _wx_attach_finalizer(wxFileName(ptr), true)
     return obj
 end
 
@@ -15,7 +15,7 @@ function wxFileName(full_path::AbstractString, format::Integer)
         Base.delete!(full_path_ws)
     end
     ptr == C_NULL && error("Failed to create wxFileName")
-    obj = wxFileName(ptr)
+    obj = _wx_attach_finalizer(wxFileName(ptr), true)
     return obj
 end
 
@@ -29,7 +29,7 @@ function wxFileName(path::AbstractString, name::AbstractString, format::Integer)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxFileName")
-    obj = wxFileName(ptr)
+    obj = _wx_attach_finalizer(wxFileName(ptr), true)
     return obj
 end
 
@@ -45,7 +45,7 @@ function wxFileName(path::AbstractString, name::AbstractString, ext::AbstractStr
         Base.delete!(ext_ws)
     end
     ptr == C_NULL && error("Failed to create wxFileName")
-    obj = wxFileName(ptr)
+    obj = _wx_attach_finalizer(wxFileName(ptr), true)
     return obj
 end
 
@@ -63,7 +63,7 @@ function wxFileName(volume::AbstractString, path::AbstractString, name::Abstract
         Base.delete!(ext_ws)
     end
     ptr == C_NULL && error("Failed to create wxFileName")
-    obj = wxFileName(ptr)
+    obj = _wx_attach_finalizer(wxFileName(ptr), true)
     return obj
 end
 
@@ -77,10 +77,14 @@ function wxFileName_SplitPath(fullpath::AbstractString, volume::Ptr{Cvoid}, path
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFileName)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFileName_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxFileName_DirName(dir::AbstractString, format::Integer)
@@ -114,54 +118,67 @@ function wxFileName_URLToFileName(url::AbstractString)
 end
 
 function get_full_path(obj::wxFileName, format::Integer)
+    obj.ptr == C_NULL && error("get_full_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileName_GetFullPath(obj.ptr, Cint(format)))
 end
 
 function get_path(obj::wxFileName, flags::Integer, format::Integer)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileName_GetPath(obj.ptr, Cint(flags), Cint(format)))
 end
 
 function get_path_with_sep(obj::wxFileName, format::Integer)
+    obj.ptr == C_NULL && error("get_path_with_sep called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileName_GetPathWithSep(obj.ptr, Cint(format)))
 end
 
 function get_full_name(obj::wxFileName)
+    obj.ptr == C_NULL && error("get_full_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileName_GetFullName(obj.ptr))
 end
 
 function get_name(obj::wxFileName)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileName_GetName(obj.ptr))
 end
 
 function get_ext(obj::wxFileName)
+    obj.ptr == C_NULL && error("get_ext called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileName_GetExt(obj.ptr))
 end
 
 function get_volume(obj::wxFileName)
+    obj.ptr == C_NULL && error("get_volume called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileName_GetVolume(obj.ptr))
 end
 
 function get_dir_count(obj::wxFileName)
+    obj.ptr == C_NULL && error("get_dir_count called on a released object")
     return KwxFFI.wxFileName_GetDirCount(obj.ptr)
 end
 
 function get_dirs(obj::wxFileName, dirs::Ptr{Cvoid}, capacity::Integer)
+    obj.ptr == C_NULL && error("get_dirs called on a released object")
     return Int(KwxFFI.wxFileName_GetDirs(obj.ptr, dirs, Cint(capacity)))
 end
 
 function has_name(obj::wxFileName)
+    obj.ptr == C_NULL && error("has_name called on a released object")
     return KwxFFI.wxFileName_HasName(obj.ptr) != 0
 end
 
 function has_ext(obj::wxFileName)
+    obj.ptr == C_NULL && error("has_ext called on a released object")
     return KwxFFI.wxFileName_HasExt(obj.ptr) != 0
 end
 
 function has_volume(obj::wxFileName)
+    obj.ptr == C_NULL && error("has_volume called on a released object")
     return KwxFFI.wxFileName_HasVolume(obj.ptr) != 0
 end
 
 function set_path!(obj::wxFileName, path::AbstractString, format::Integer)
+    obj.ptr == C_NULL && error("set_path! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxFileName_SetPath(obj.ptr, path_ws.ptr, Cint(format))
@@ -172,6 +189,7 @@ function set_path!(obj::wxFileName, path::AbstractString, format::Integer)
 end
 
 function set_name!(obj::wxFileName, name::AbstractString)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxFileName_SetName(obj.ptr, name_ws.ptr)
@@ -182,6 +200,7 @@ function set_name!(obj::wxFileName, name::AbstractString)
 end
 
 function set_full_name!(obj::wxFileName, full_name::AbstractString)
+    obj.ptr == C_NULL && error("set_full_name! called on a released object")
     full_name_ws = wxString(full_name)
     try
         KwxFFI.wxFileName_SetFullName(obj.ptr, full_name_ws.ptr)
@@ -192,6 +211,7 @@ function set_full_name!(obj::wxFileName, full_name::AbstractString)
 end
 
 function set_ext!(obj::wxFileName, ext::AbstractString)
+    obj.ptr == C_NULL && error("set_ext! called on a released object")
     ext_ws = wxString(ext)
     try
         KwxFFI.wxFileName_SetExt(obj.ptr, ext_ws.ptr)
@@ -202,16 +222,19 @@ function set_ext!(obj::wxFileName, ext::AbstractString)
 end
 
 function set_empty_ext!(obj::wxFileName)
+    obj.ptr == C_NULL && error("set_empty_ext! called on a released object")
     KwxFFI.wxFileName_SetEmptyExt(obj.ptr)
     nothing
 end
 
 function clear_ext!(obj::wxFileName)
+    obj.ptr == C_NULL && error("clear_ext! called on a released object")
     KwxFFI.wxFileName_ClearExt(obj.ptr)
     nothing
 end
 
 function set_volume!(obj::wxFileName, volume::AbstractString)
+    obj.ptr == C_NULL && error("set_volume! called on a released object")
     volume_ws = wxString(volume)
     try
         KwxFFI.wxFileName_SetVolume(obj.ptr, volume_ws.ptr)
@@ -222,6 +245,7 @@ function set_volume!(obj::wxFileName, volume::AbstractString)
 end
 
 function assign!(obj::wxFileName, full_path::AbstractString, format::Integer)
+    obj.ptr == C_NULL && error("assign! called on a released object")
     full_path_ws = wxString(full_path)
     try
         KwxFFI.wxFileName_Assign(obj.ptr, full_path_ws.ptr, Cint(format))
@@ -232,6 +256,7 @@ function assign!(obj::wxFileName, full_path::AbstractString, format::Integer)
 end
 
 function assign_dir!(obj::wxFileName, dir::AbstractString, format::Integer)
+    obj.ptr == C_NULL && error("assign_dir! called on a released object")
     dir_ws = wxString(dir)
     try
         KwxFFI.wxFileName_AssignDir(obj.ptr, dir_ws.ptr, Cint(format))
@@ -242,6 +267,7 @@ function assign_dir!(obj::wxFileName, dir::AbstractString, format::Integer)
 end
 
 function assign_cwd!(obj::wxFileName, volume::AbstractString)
+    obj.ptr == C_NULL && error("assign_cwd! called on a released object")
     volume_ws = wxString(volume)
     try
         KwxFFI.wxFileName_AssignCwd(obj.ptr, volume_ws.ptr)
@@ -252,16 +278,19 @@ function assign_cwd!(obj::wxFileName, volume::AbstractString)
 end
 
 function assign_home_dir!(obj::wxFileName)
+    obj.ptr == C_NULL && error("assign_home_dir! called on a released object")
     KwxFFI.wxFileName_AssignHomeDir(obj.ptr)
     nothing
 end
 
 function clear!(obj::wxFileName)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxFileName_Clear(obj.ptr)
     nothing
 end
 
 function append_dir(obj::wxFileName, dir::AbstractString)
+    obj.ptr == C_NULL && error("append_dir called on a released object")
     dir_ws = wxString(dir)
     _result = try
         KwxFFI.wxFileName_AppendDir(obj.ptr, dir_ws.ptr) != 0
@@ -272,6 +301,7 @@ function append_dir(obj::wxFileName, dir::AbstractString)
 end
 
 function prepend_dir!(obj::wxFileName, dir::AbstractString)
+    obj.ptr == C_NULL && error("prepend_dir! called on a released object")
     dir_ws = wxString(dir)
     try
         KwxFFI.wxFileName_PrependDir(obj.ptr, dir_ws.ptr)
@@ -282,6 +312,7 @@ function prepend_dir!(obj::wxFileName, dir::AbstractString)
 end
 
 function insert_dir(obj::wxFileName, before::Integer, dir::AbstractString)
+    obj.ptr == C_NULL && error("insert_dir called on a released object")
     dir_ws = wxString(dir)
     _result = try
         KwxFFI.wxFileName_InsertDir(obj.ptr, Csize_t(before), dir_ws.ptr) != 0
@@ -292,16 +323,19 @@ function insert_dir(obj::wxFileName, before::Integer, dir::AbstractString)
 end
 
 function remove_dir!(obj::wxFileName, position::Integer)
+    obj.ptr == C_NULL && error("remove_dir! called on a released object")
     KwxFFI.wxFileName_RemoveDir(obj.ptr, Csize_t(position))
     nothing
 end
 
 function remove_last_dir!(obj::wxFileName)
+    obj.ptr == C_NULL && error("remove_last_dir! called on a released object")
     KwxFFI.wxFileName_RemoveLastDir(obj.ptr)
     nothing
 end
 
 function normalize(obj::wxFileName, flags::Integer, cwd::AbstractString, format::Integer)
+    obj.ptr == C_NULL && error("normalize called on a released object")
     cwd_ws = wxString(cwd)
     _result = try
         KwxFFI.wxFileName_Normalize(obj.ptr, Cint(flags), cwd_ws.ptr, Cint(format)) != 0
@@ -312,6 +346,7 @@ function normalize(obj::wxFileName, flags::Integer, cwd::AbstractString, format:
 end
 
 function make_absolute(obj::wxFileName, cwd::AbstractString, format::Integer)
+    obj.ptr == C_NULL && error("make_absolute called on a released object")
     cwd_ws = wxString(cwd)
     _result = try
         KwxFFI.wxFileName_MakeAbsolute(obj.ptr, cwd_ws.ptr, Cint(format)) != 0
@@ -322,6 +357,7 @@ function make_absolute(obj::wxFileName, cwd::AbstractString, format::Integer)
 end
 
 function make_relative_to(obj::wxFileName, path_base::AbstractString, format::Integer)
+    obj.ptr == C_NULL && error("make_relative_to called on a released object")
     path_base_ws = wxString(path_base)
     _result = try
         KwxFFI.wxFileName_MakeRelativeTo(obj.ptr, path_base_ws.ptr, Cint(format)) != 0
@@ -342,6 +378,7 @@ function wxFileName_MakeSafeRelativePath(path::AbstractString, format::Integer)
 end
 
 function get_absolute_path(obj::wxFileName, cwd::AbstractString, format::Integer)
+    obj.ptr == C_NULL && error("get_absolute_path called on a released object")
     cwd_ws = wxString(cwd)
     _result = try
         _wx_take_wxstring(KwxFFI.wxFileName_GetAbsolutePath(obj.ptr, cwd_ws.ptr, Cint(format)))
@@ -352,6 +389,7 @@ function get_absolute_path(obj::wxFileName, cwd::AbstractString, format::Integer
 end
 
 function replace_env_variable(obj::wxFileName, env_name::AbstractString, replacement_format::AbstractString, format::Integer)
+    obj.ptr == C_NULL && error("replace_env_variable called on a released object")
     env_name_ws = wxString(env_name)
     replacement_format_ws = wxString(replacement_format)
     _result = try
@@ -364,92 +402,120 @@ function replace_env_variable(obj::wxFileName, env_name::AbstractString, replace
 end
 
 function replace_home_dir(obj::wxFileName, format::Integer)
+    obj.ptr == C_NULL && error("replace_home_dir called on a released object")
     return KwxFFI.wxFileName_ReplaceHomeDir(obj.ptr, Cint(format)) != 0
 end
 
 function is_ok(obj::wxFileName)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxFileName_IsOk(obj.ptr) != 0
 end
 
 function is_dir(obj::wxFileName)
+    obj.ptr == C_NULL && error("is_dir called on a released object")
     return KwxFFI.wxFileName_IsDir(obj.ptr) != 0
 end
 
 function is_absolute(obj::wxFileName, format::Integer)
+    obj.ptr == C_NULL && error("is_absolute called on a released object")
     return KwxFFI.wxFileName_IsAbsolute(obj.ptr, Cint(format)) != 0
 end
 
 function is_relative(obj::wxFileName, format::Integer)
+    obj.ptr == C_NULL && error("is_relative called on a released object")
     return KwxFFI.wxFileName_IsRelative(obj.ptr, Cint(format)) != 0
 end
 
 function file_exists(obj::wxFileName)
+    obj.ptr == C_NULL && error("file_exists called on a released object")
     return KwxFFI.wxFileName_FileExists(obj.ptr) != 0
 end
 
 function dir_exists(obj::wxFileName)
+    obj.ptr == C_NULL && error("dir_exists called on a released object")
     return KwxFFI.wxFileName_DirExists(obj.ptr) != 0
 end
 
 function exists(obj::wxFileName, flags::Integer)
+    obj.ptr == C_NULL && error("exists called on a released object")
     return KwxFFI.wxFileName_Exists(obj.ptr, Cint(flags)) != 0
 end
 
 function is_file_readable(obj::wxFileName)
+    obj.ptr == C_NULL && error("is_file_readable called on a released object")
     return KwxFFI.wxFileName_IsFileReadable(obj.ptr) != 0
 end
 
 function is_file_writable(obj::wxFileName)
+    obj.ptr == C_NULL && error("is_file_writable called on a released object")
     return KwxFFI.wxFileName_IsFileWritable(obj.ptr) != 0
 end
 
 function is_file_executable(obj::wxFileName)
+    obj.ptr == C_NULL && error("is_file_executable called on a released object")
     return KwxFFI.wxFileName_IsFileExecutable(obj.ptr) != 0
 end
 
 function is_dir_readable(obj::wxFileName)
+    obj.ptr == C_NULL && error("is_dir_readable called on a released object")
     return KwxFFI.wxFileName_IsDirReadable(obj.ptr) != 0
 end
 
 function is_dir_writable(obj::wxFileName)
+    obj.ptr == C_NULL && error("is_dir_writable called on a released object")
     return KwxFFI.wxFileName_IsDirWritable(obj.ptr) != 0
 end
 
 function same_as(obj::wxFileName, other::Union{wxFileName, Nothing}, format::Integer)
+    obj.ptr == C_NULL && error("same_as called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxFileName_SameAs(obj.ptr, other_ptr, Cint(format)) != 0
 end
 
 function should_follow_link(obj::wxFileName)
+    obj.ptr == C_NULL && error("should_follow_link called on a released object")
     return KwxFFI.wxFileName_ShouldFollowLink(obj.ptr) != 0
 end
 
 function dont_follow_link!(obj::wxFileName)
+    obj.ptr == C_NULL && error("dont_follow_link! called on a released object")
     KwxFFI.wxFileName_DontFollowLink(obj.ptr)
     nothing
 end
 
 function resolve_link(obj::wxFileName)
+    obj.ptr == C_NULL && error("resolve_link called on a released object")
     return _wx_wrap(wxFileName, KwxFFI.wxFileName_ResolveLink(obj.ptr); owned = true)
 end
 
+if isdefined(Base, :mkdir)
 function Base.mkdir(obj::wxFileName, perm::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("Base.mkdir called on a released object")
     return KwxFFI.wxFileName_Mkdir(obj.ptr, Cint(perm), Cint(flags)) != 0
 end
 
+end
+
 function rmdir(obj::wxFileName, flags::Integer)
+    obj.ptr == C_NULL && error("rmdir called on a released object")
     return KwxFFI.wxFileName_Rmdir(obj.ptr, Cint(flags)) != 0
 end
 
 function set_permissions(obj::wxFileName, permissions::Integer)
+    obj.ptr == C_NULL && error("set_permissions called on a released object")
     return KwxFFI.wxFileName_SetPermissions(obj.ptr, Cint(permissions)) != 0
 end
 
+if isdefined(Base, :touch)
 function Base.touch(obj::wxFileName)
+    obj.ptr == C_NULL && error("Base.touch called on a released object")
     return KwxFFI.wxFileName_Touch(obj.ptr) != 0
 end
 
+end
+
 function get_times(obj::wxFileName, access_time::Union{wxDateTime, Nothing}, mod_time::Union{wxDateTime, Nothing}, create_time::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_times called on a released object")
     access_time_ptr = isnothing(access_time) ? C_NULL : access_time.ptr
     mod_time_ptr = isnothing(mod_time) ? C_NULL : mod_time.ptr
     create_time_ptr = isnothing(create_time) ? C_NULL : create_time.ptr
@@ -457,14 +523,17 @@ function get_times(obj::wxFileName, access_time::Union{wxDateTime, Nothing}, mod
 end
 
 function get_modification_time(obj::wxFileName)
+    obj.ptr == C_NULL && error("get_modification_time called on a released object")
     return _wx_wrap(wxDateTime, KwxFFI.wxFileName_GetModificationTime(obj.ptr); owned = true)
 end
 
 function get_size(obj::wxFileName)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return Float64(KwxFFI.wxFileName_GetSize(obj.ptr))
 end
 
 function get_human_readable_size(obj::wxFileName, fail_message::AbstractString, precision::Integer, convention::Integer)
+    obj.ptr == C_NULL && error("get_human_readable_size called on a released object")
     fail_message_ws = wxString(fail_message)
     _result = try
         _wx_take_wxstring(KwxFFI.wxFileName_GetHumanReadableSize(obj.ptr, fail_message_ws.ptr, Cint(precision), Cint(convention)))
@@ -475,6 +544,7 @@ function get_human_readable_size(obj::wxFileName, fail_message::AbstractString, 
 end
 
 function file_name_to_url(obj::wxFileName)
+    obj.ptr == C_NULL && error("file_name_to_url called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileName_FileNameToURL(obj.ptr))
 end
 
@@ -635,6 +705,7 @@ function wxFileName_IsCaseSensitive(format::Integer)
 end
 
 function assign_temp_file_name!(obj::wxFileName, prefix::AbstractString)
+    obj.ptr == C_NULL && error("assign_temp_file_name! called on a released object")
     prefix_ws = wxString(prefix)
     try
         KwxFFI.wxFileName_AssignTempFileName(obj.ptr, prefix_ws.ptr)
@@ -645,6 +716,7 @@ function assign_temp_file_name!(obj::wxFileName, prefix::AbstractString)
 end
 
 function assign_temp_dir_name!(obj::wxFileName, prefix::AbstractString)
+    obj.ptr == C_NULL && error("assign_temp_dir_name! called on a released object")
     prefix_ws = wxString(prefix)
     try
         KwxFFI.wxFileName_AssignTempDirName(obj.ptr, prefix_ws.ptr)
@@ -655,14 +727,17 @@ function assign_temp_dir_name!(obj::wxFileName, prefix::AbstractString)
 end
 
 function get_short_path(obj::wxFileName)
+    obj.ptr == C_NULL && error("get_short_path called on a released object")
     return _wx_take_cstring(KwxFFI.wxFileName_GetShortPath(obj.ptr))
 end
 
 function get_long_path(obj::wxFileName)
+    obj.ptr == C_NULL && error("get_long_path called on a released object")
     return _wx_take_cstring(KwxFFI.wxFileName_GetLongPath(obj.ptr))
 end
 
 function get_shortcut_target(obj::wxFileName, shortcut_path::AbstractString, target_filename::AbstractString, arguments::AbstractString)
+    obj.ptr == C_NULL && error("get_shortcut_target called on a released object")
     shortcut_path_ws = wxString(shortcut_path)
     target_filename_ws = wxString(target_filename)
     arguments_ws = wxString(arguments)

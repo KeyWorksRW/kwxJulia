@@ -11,26 +11,30 @@ function wxDocChildFrame(doc::Union{wxDocumentBase, Nothing}, view::Union{wxView
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxDocChildFrame")
-    obj = wxDocChildFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDocChildFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_document(obj::wxDocChildFrame)
+    obj.ptr == C_NULL && error("get_document called on a released object")
     return _wx_wrap(wxDocument, KwxFFI.wxDocChildFrame_GetDocument(obj.ptr))
 end
 
 function get_view(obj::wxDocChildFrame)
+    obj.ptr == C_NULL && error("get_view called on a released object")
     return _wx_wrap(wxView, KwxFFI.wxDocChildFrame_GetView(obj.ptr))
 end
 
 function set_document!(obj::wxDocChildFrame, doc::Union{wxDocumentBase, Nothing})
+    obj.ptr == C_NULL && error("set_document! called on a released object")
     doc_ptr = isnothing(doc) ? C_NULL : doc.ptr
     KwxFFI.wxDocChildFrame_SetDocument(obj.ptr, doc_ptr)
     nothing
 end
 
 function set_view!(obj::wxDocChildFrame, view::Union{wxViewBase, Nothing})
+    obj.ptr == C_NULL && error("set_view! called on a released object")
     view_ptr = isnothing(view) ? C_NULL : view.ptr
     KwxFFI.wxDocChildFrame_SetView(obj.ptr, view_ptr)
     nothing

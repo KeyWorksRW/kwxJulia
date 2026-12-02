@@ -3,26 +3,33 @@
 function wxCriticalSection()
     ptr = KwxFFI.wxCriticalSection_Create()
     ptr == C_NULL && error("Failed to create wxCriticalSection")
-    obj = wxCriticalSection(ptr)
+    obj = _wx_attach_finalizer(wxCriticalSection(ptr), true)
     return obj
 end
 
 function try_enter(obj::wxCriticalSection)
+    obj.ptr == C_NULL && error("try_enter called on a released object")
     return KwxFFI.wxCriticalSection_TryEnter(obj.ptr) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCriticalSection)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCriticalSection_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function enter!(obj::wxCriticalSection)
+    obj.ptr == C_NULL && error("enter! called on a released object")
     KwxFFI.wxCriticalSection_Enter(obj.ptr)
     nothing
 end
 
 function leave!(obj::wxCriticalSection)
+    obj.ptr == C_NULL && error("leave! called on a released object")
     KwxFFI.wxCriticalSection_Leave(obj.ptr)
     nothing
 end

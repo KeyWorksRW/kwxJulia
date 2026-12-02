@@ -3,207 +3,274 @@
 function wxSocketBase()
     ptr = KwxFFI.wxSocketBase_CreateDefault()
     ptr == C_NULL && error("Failed to create wxSocketBase")
-    obj = wxSocketBase(ptr)
+    obj = _wx_attach_finalizer(wxSocketBase(ptr), true)
     return obj
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxSocketBase_Close(obj.ptr) != 0
 end
 
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSocketBase_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function destroy(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("destroy called on a released object")
     return KwxFFI.wxSocketBase_Destroy(obj.ptr) != 0
 end
 
 function discard(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("discard called on a released object")
     return _wx_wrap(wxSocketBase, KwxFFI.wxSocketBase_Discard(obj.ptr))
 end
 
+if isdefined(Base, :error)
 function Base.error(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("Base.error called on a released object")
     return KwxFFI.wxSocketBase_Error(obj.ptr) != 0
 end
 
+end
+
 function get_client_data(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return KwxFFI.wxSocketBase_GetClientData(obj.ptr)
 end
 
 function get_flags(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxSocketBase_GetFlags(obj.ptr))
 end
 
 function get_local(obj::wxSocketBaseBase, addr::Union{wxSockAddressBase, Nothing})
+    obj.ptr == C_NULL && error("get_local called on a released object")
     addr_ptr = isnothing(addr) ? C_NULL : addr.ptr
     return KwxFFI.wxSocketBase_GetLocal(obj.ptr, addr_ptr) != 0
 end
 
 function get_peer(obj::wxSocketBaseBase, addr::Union{wxSockAddressBase, Nothing})
+    obj.ptr == C_NULL && error("get_peer called on a released object")
     addr_ptr = isnothing(addr) ? C_NULL : addr.ptr
     return KwxFFI.wxSocketBase_GetPeer(obj.ptr, addr_ptr) != 0
 end
 
 function interrupt_wait!(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("interrupt_wait! called on a released object")
     KwxFFI.wxSocketBase_InterruptWait(obj.ptr)
     nothing
 end
 
 function is_connected(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("is_connected called on a released object")
     return KwxFFI.wxSocketBase_IsConnected(obj.ptr) != 0
 end
 
 function is_data(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("is_data called on a released object")
     return KwxFFI.wxSocketBase_IsData(obj.ptr) != 0
 end
 
 function is_disconnected(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("is_disconnected called on a released object")
     return KwxFFI.wxSocketBase_IsDisconnected(obj.ptr) != 0
 end
 
 function is_ok(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxSocketBase_IsOk(obj.ptr) != 0
 end
 
 function last_count(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("last_count called on a released object")
     return KwxFFI.wxSocketBase_LastCount(obj.ptr)
 end
 
 function last_error(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("last_error called on a released object")
     return Int(KwxFFI.wxSocketBase_LastError(obj.ptr))
 end
 
 function notify!(obj::wxSocketBaseBase, notify::Bool)
+    obj.ptr == C_NULL && error("notify! called on a released object")
     KwxFFI.wxSocketBase_Notify(obj.ptr, Cint(notify))
     nothing
 end
 
+if isdefined(Base, :peek)
 function Base.peek(obj::wxSocketBaseBase, buffer::Ptr{Cvoid}, nbytes::Integer)
+    obj.ptr == C_NULL && error("Base.peek called on a released object")
     return _wx_wrap(wxSocketBase, KwxFFI.wxSocketBase_Peek(obj.ptr, buffer, Cint(nbytes)))
 end
 
+end
+
+if isdefined(Base, :read)
 function Base.read(obj::wxSocketBaseBase, buffer::Ptr{Cvoid}, nbytes::Integer)
+    obj.ptr == C_NULL && error("Base.read called on a released object")
     return _wx_wrap(wxSocketBase, KwxFFI.wxSocketBase_Read(obj.ptr, buffer, Cint(nbytes)))
 end
 
+end
+
 function read_msg(obj::wxSocketBaseBase, buffer::Ptr{Cvoid}, nbytes::Integer)
+    obj.ptr == C_NULL && error("read_msg called on a released object")
     return _wx_wrap(wxSocketBase, KwxFFI.wxSocketBase_ReadMsg(obj.ptr, buffer, Cint(nbytes)))
 end
 
 function restore_state!(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("restore_state! called on a released object")
     KwxFFI.wxSocketBase_RestoreState(obj.ptr)
     nothing
 end
 
 function save_state!(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("save_state! called on a released object")
     KwxFFI.wxSocketBase_SaveState(obj.ptr)
     nothing
 end
 
 function set_client_data!(obj::wxSocketBaseBase, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_client_data! called on a released object")
     KwxFFI.wxSocketBase_SetClientData(obj.ptr, data)
     nothing
 end
 
 function set_event_handler!(obj::wxSocketBaseBase, handler::Union{wxEvtHandler, Nothing}, id::Integer)
+    obj.ptr == C_NULL && error("set_event_handler! called on a released object")
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     KwxFFI.wxSocketBase_SetEventHandler(obj.ptr, handler_ptr, Cint(id))
     nothing
 end
 
 function set_flags!(obj::wxSocketBaseBase, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxSocketBase_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_local(obj::wxSocketBaseBase, local_::Union{wxIPV4address, Nothing})
+    obj.ptr == C_NULL && error("set_local called on a released object")
     local__ptr = isnothing(local_) ? C_NULL : local_.ptr
     return KwxFFI.wxSocketBase_SetLocal(obj.ptr, local__ptr) != 0
 end
 
 function set_notify!(obj::wxSocketBaseBase, flags::Integer)
+    obj.ptr == C_NULL && error("set_notify! called on a released object")
     KwxFFI.wxSocketBase_SetNotify(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_timeout!(obj::wxSocketBaseBase, seconds::Integer)
+    obj.ptr == C_NULL && error("set_timeout! called on a released object")
     KwxFFI.wxSocketBase_SetTimeout(obj.ptr, Cint(seconds))
     nothing
 end
 
 function unread(obj::wxSocketBaseBase, buffer::Ptr{Cvoid}, nbytes::Integer)
+    obj.ptr == C_NULL && error("unread called on a released object")
     return _wx_wrap(wxSocketBase, KwxFFI.wxSocketBase_Unread(obj.ptr, buffer, Cint(nbytes)))
 end
 
+if isdefined(Base, :wait)
 function Base.wait(obj::wxSocketBaseBase, seconds::Integer, millisecond::Integer)
+    obj.ptr == C_NULL && error("Base.wait called on a released object")
     return KwxFFI.wxSocketBase_Wait(obj.ptr, Clong(seconds), Clong(millisecond)) != 0
 end
 
+end
+
 function wait_for_lost(obj::wxSocketBaseBase, seconds::Integer, millisecond::Integer)
+    obj.ptr == C_NULL && error("wait_for_lost called on a released object")
     return KwxFFI.wxSocketBase_WaitForLost(obj.ptr, Clong(seconds), Clong(millisecond)) != 0
 end
 
 function wait_for_read(obj::wxSocketBaseBase, seconds::Integer, millisecond::Integer)
+    obj.ptr == C_NULL && error("wait_for_read called on a released object")
     return KwxFFI.wxSocketBase_WaitForRead(obj.ptr, Clong(seconds), Clong(millisecond)) != 0
 end
 
 function wait_for_write(obj::wxSocketBaseBase, seconds::Integer, millisecond::Integer)
+    obj.ptr == C_NULL && error("wait_for_write called on a released object")
     return KwxFFI.wxSocketBase_WaitForWrite(obj.ptr, Clong(seconds), Clong(millisecond)) != 0
 end
 
+if isdefined(Base, :write)
 function Base.write(obj::wxSocketBaseBase, buffer::Ptr{Cvoid}, nbytes::Integer)
+    obj.ptr == C_NULL && error("Base.write called on a released object")
     return _wx_wrap(wxSocketBase, KwxFFI.wxSocketBase_Write(obj.ptr, buffer, Cint(nbytes)))
 end
 
+end
+
 function write_msg(obj::wxSocketBaseBase, buffer::Ptr{Cvoid}, nbytes::Integer)
+    obj.ptr == C_NULL && error("write_msg called on a released object")
     return _wx_wrap(wxSocketBase, KwxFFI.wxSocketBase_WriteMsg(obj.ptr, buffer, Cint(nbytes)))
 end
 
 function get_timeout(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("get_timeout called on a released object")
     return Int(KwxFFI.wxSocketBase_GetTimeout(obj.ptr))
 end
 
 function is_closed(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("is_closed called on a released object")
     return KwxFFI.wxSocketBase_IsClosed(obj.ptr) != 0
 end
 
 function last_read_count(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("last_read_count called on a released object")
     return KwxFFI.wxSocketBase_LastReadCount(obj.ptr)
 end
 
 function last_write_count(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("last_write_count called on a released object")
     return KwxFFI.wxSocketBase_LastWriteCount(obj.ptr)
 end
 
 function get_last_io_size(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("get_last_io_size called on a released object")
     return KwxFFI.wxSocketBase_GetLastIOSize(obj.ptr)
 end
 
 function get_last_io_read_size(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("get_last_io_read_size called on a released object")
     return KwxFFI.wxSocketBase_GetLastIOReadSize(obj.ptr)
 end
 
 function get_last_io_write_size(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("get_last_io_write_size called on a released object")
     return KwxFFI.wxSocketBase_GetLastIOWriteSize(obj.ptr)
 end
 
 function shutdown_output!(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("shutdown_output! called on a released object")
     KwxFFI.wxSocketBase_ShutdownOutput(obj.ptr)
     nothing
 end
 
 function get_option(obj::wxSocketBaseBase, level::Integer, option_name::Integer, option_value::Ptr{Cvoid}, option_length::Ref{Int32})
+    obj.ptr == C_NULL && error("get_option called on a released object")
     return GC.@preserve option_length KwxFFI.wxSocketBase_GetOption(obj.ptr, Cint(level), Cint(option_name), option_value, Base.unsafe_convert(Ptr{Cint}, option_length)) != 0
 end
 
 function set_option(obj::wxSocketBaseBase, level::Integer, option_name::Integer, option_value::Ptr{Cvoid}, option_length::Integer)
+    obj.ptr == C_NULL && error("set_option called on a released object")
     return KwxFFI.wxSocketBase_SetOption(obj.ptr, Cint(level), Cint(option_name), option_value, Cint(option_length)) != 0
 end
 
 function get_event_handler(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("get_event_handler called on a released object")
     return _wx_ref(wxEvtHandler, KwxFFI.wxSocketBase_GetEventHandler(obj.ptr))
 end
 
@@ -221,19 +288,23 @@ function wxSocketBase_IsInitialized()
 end
 
 function get_type(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("get_type called on a released object")
     return Int(KwxFFI.wxSocketBase_GetType(obj.ptr))
 end
 
 function init!(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("init! called on a released object")
     KwxFFI.wxSocketBase_Init(obj.ptr)
     nothing
 end
 
 function is_no_wait(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("is_no_wait called on a released object")
     return KwxFFI.wxSocketBase_IsNoWait(obj.ptr) != 0
 end
 
 function ok(obj::wxSocketBaseBase)
+    obj.ptr == C_NULL && error("ok called on a released object")
     return KwxFFI.wxSocketBase_Ok(obj.ptr) != 0
 end
 

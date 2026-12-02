@@ -3,17 +3,22 @@
 function wxDataViewTreeStore()
     ptr = KwxFFI.wxDataViewTreeStore_Create()
     ptr == C_NULL && error("Failed to create wxDataViewTreeStore")
-    obj = wxDataViewTreeStore(ptr)
+    obj = _wx_attach_finalizer(wxDataViewTreeStore(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDataViewTreeStore)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDataViewTreeStore_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function append_container!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Union{wxBitmapBundle, Nothing}, expanded::Union{wxBitmapBundle, Nothing}, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("append_container! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
@@ -29,6 +34,7 @@ function append_container!(obj::wxDataViewTreeStore, parent::Union{wxDataViewIte
 end
 
 function append_item!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Union{wxBitmapBundle, Nothing}, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("append_item! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
@@ -43,6 +49,7 @@ function append_item!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, No
 end
 
 function prepend_container!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Union{wxBitmapBundle, Nothing}, expanded::Union{wxBitmapBundle, Nothing}, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("prepend_container! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
@@ -58,6 +65,7 @@ function prepend_container!(obj::wxDataViewTreeStore, parent::Union{wxDataViewIt
 end
 
 function prepend_item!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Union{wxBitmapBundle, Nothing}, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("prepend_item! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
@@ -72,6 +80,7 @@ function prepend_item!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, N
 end
 
 function insert_container!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, Nothing}, previous::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Union{wxBitmapBundle, Nothing}, expanded::Union{wxBitmapBundle, Nothing}, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("insert_container! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     previous_ptr = isnothing(previous) ? C_NULL : previous.ptr
     text_ws = wxString(text)
@@ -88,6 +97,7 @@ function insert_container!(obj::wxDataViewTreeStore, parent::Union{wxDataViewIte
 end
 
 function insert_item!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, Nothing}, previous::Union{wxDataViewItem, Nothing}, text::AbstractString, icon::Union{wxBitmapBundle, Nothing}, data::Union{wxClientDataBase, Nothing}, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("insert_item! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     previous_ptr = isnothing(previous) ? C_NULL : previous.ptr
     text_ws = wxString(text)
@@ -103,6 +113,7 @@ function insert_item!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, No
 end
 
 function get_nth_child!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, Nothing}, pos::Integer, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_nth_child! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxDataViewTreeStore_GetNthChild(obj.ptr, parent_ptr, Cuint(pos), result_ptr)
@@ -110,11 +121,13 @@ function get_nth_child!(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, 
 end
 
 function get_child_count(obj::wxDataViewTreeStore, parent::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_child_count called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return Int(KwxFFI.wxDataViewTreeStore_GetChildCount(obj.ptr, parent_ptr))
 end
 
 function set_item_text!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing}, text::AbstractString)
+    obj.ptr == C_NULL && error("set_item_text! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     text_ws = wxString(text)
     try
@@ -126,11 +139,13 @@ function set_item_text!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, No
 end
 
 function get_item_text(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_text called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_take_wxstring(KwxFFI.wxDataViewTreeStore_GetItemText(obj.ptr, item_ptr))
 end
 
 function set_item_icon!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing}, icon::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_item_icon! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxDataViewTreeStore_SetItemIcon(obj.ptr, item_ptr, icon_ptr)
@@ -138,11 +153,13 @@ function set_item_icon!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, No
 end
 
 function get_item_icon(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_icon called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeStore_GetItemIcon(obj.ptr, item_ptr); owned = true)
 end
 
 function set_item_expanded_icon!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing}, icon::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_item_expanded_icon! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxDataViewTreeStore_SetItemExpandedIcon(obj.ptr, item_ptr, icon_ptr)
@@ -150,11 +167,13 @@ function set_item_expanded_icon!(obj::wxDataViewTreeStore, item::Union{wxDataVie
 end
 
 function get_item_expanded_icon(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_expanded_icon called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxIcon, KwxFFI.wxDataViewTreeStore_GetItemExpandedIcon(obj.ptr, item_ptr); owned = true)
 end
 
 function set_item_data!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing}, data::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_item_data! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxDataViewTreeStore_SetItemData(obj.ptr, item_ptr, data_ptr)
@@ -162,23 +181,27 @@ function set_item_data!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, No
 end
 
 function get_item_data(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_data called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return _wx_wrap(wxClientData, KwxFFI.wxDataViewTreeStore_GetItemData(obj.ptr, item_ptr))
 end
 
 function delete_item!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("delete_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewTreeStore_DeleteItem(obj.ptr, item_ptr)
     nothing
 end
 
 function delete_children!(obj::wxDataViewTreeStore, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("delete_children! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewTreeStore_DeleteChildren(obj.ptr, item_ptr)
     nothing
 end
 
 function delete_all_items!(obj::wxDataViewTreeStore)
+    obj.ptr == C_NULL && error("delete_all_items! called on a released object")
     KwxFFI.wxDataViewTreeStore_DeleteAllItems(obj.ptr)
     nothing
 end

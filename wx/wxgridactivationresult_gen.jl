@@ -19,10 +19,12 @@ function wxGridActivationResult_DoEdit()
 end
 
 function get_action(obj::wxGridActivationResult)
+    obj.ptr == C_NULL && error("get_action called on a released object")
     return Int(KwxFFI.wxGridActivationResult_GetAction(obj.ptr))
 end
 
 function get_new_value(obj::wxGridActivationResult)
+    obj.ptr == C_NULL && error("get_new_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGridActivationResult_GetNewValue(obj.ptr))
 end
 

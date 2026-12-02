@@ -9,21 +9,27 @@ function wxFileDirPickerEvent(event_type::Integer, generator::Union{wxObject, No
         Base.delete!(path_ws)
     end
     ptr == C_NULL && error("Failed to create wxFileDirPickerEvent")
-    obj = wxFileDirPickerEvent(ptr)
+    obj = _wx_attach_finalizer(wxFileDirPickerEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFileDirPickerEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFileDirPickerEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_path(obj::wxFileDirPickerEvent)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileDirPickerEvent_GetPath(obj.ptr))
 end
 
 function set_path!(obj::wxFileDirPickerEvent, path::AbstractString)
+    obj.ptr == C_NULL && error("set_path! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxFileDirPickerEvent_SetPath(obj.ptr, path_ws.ptr)

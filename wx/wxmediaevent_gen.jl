@@ -3,13 +3,17 @@
 function wxMediaEvent(command_type::Integer, win_id::Integer)
     ptr = KwxFFI.wxMediaEvent_Create(Cint(command_type), Cint(win_id))
     ptr == C_NULL && error("Failed to create wxMediaEvent")
-    obj = wxMediaEvent(ptr)
+    obj = _wx_attach_finalizer(wxMediaEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMediaEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMediaEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

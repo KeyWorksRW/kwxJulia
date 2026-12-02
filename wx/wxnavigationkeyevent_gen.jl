@@ -3,52 +3,62 @@
 function wxNavigationKeyEvent()
     ptr = KwxFFI.wxNavigationKeyEvent_CreateDefault()
     ptr == C_NULL && error("Failed to create wxNavigationKeyEvent")
-    obj = wxNavigationKeyEvent(ptr)
+    obj = _wx_attach_finalizer(wxNavigationKeyEvent(ptr), true)
     return obj
 end
 
 function get_current_focus(obj::wxNavigationKeyEvent)
+    obj.ptr == C_NULL && error("get_current_focus called on a released object")
     return KwxFFI.wxNavigationKeyEvent_GetCurrentFocus(obj.ptr)
 end
 
 function get_direction(obj::wxNavigationKeyEvent)
+    obj.ptr == C_NULL && error("get_direction called on a released object")
     return KwxFFI.wxNavigationKeyEvent_GetDirection(obj.ptr) != 0
 end
 
 function is_window_change(obj::wxNavigationKeyEvent)
+    obj.ptr == C_NULL && error("is_window_change called on a released object")
     return KwxFFI.wxNavigationKeyEvent_IsWindowChange(obj.ptr) != 0
 end
 
 function set_current_focus!(obj::wxNavigationKeyEvent, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_current_focus! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     KwxFFI.wxNavigationKeyEvent_SetCurrentFocus(obj.ptr, win_ptr)
     nothing
 end
 
 function set_direction!(obj::wxNavigationKeyEvent, bForward::Bool)
+    obj.ptr == C_NULL && error("set_direction! called on a released object")
     KwxFFI.wxNavigationKeyEvent_SetDirection(obj.ptr, Cint(bForward))
     nothing
 end
 
 function set_window_change!(obj::wxNavigationKeyEvent, bIs::Bool)
+    obj.ptr == C_NULL && error("set_window_change! called on a released object")
     KwxFFI.wxNavigationKeyEvent_SetWindowChange(obj.ptr, Cint(bIs))
     nothing
 end
 
 function should_propagate(obj::wxNavigationKeyEvent)
+    obj.ptr == C_NULL && error("should_propagate called on a released object")
     return Int(KwxFFI.wxNavigationKeyEvent_ShouldPropagate(obj.ptr))
 end
 
 function is_from_tab(obj::wxNavigationKeyEvent)
+    obj.ptr == C_NULL && error("is_from_tab called on a released object")
     return KwxFFI.wxNavigationKeyEvent_IsFromTab(obj.ptr) != 0
 end
 
 function set_flags!(obj::wxNavigationKeyEvent, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxNavigationKeyEvent_SetFlags(obj.ptr, Clong(flags))
     nothing
 end
 
 function set_from_tab!(obj::wxNavigationKeyEvent, bIs::Bool)
+    obj.ptr == C_NULL && error("set_from_tab! called on a released object")
     KwxFFI.wxNavigationKeyEvent_SetFromTab(obj.ptr, Cint(bIs))
     nothing
 end

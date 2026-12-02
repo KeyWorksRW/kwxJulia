@@ -9,15 +9,17 @@ function wxDataViewColumn(title::AbstractString, renderer::Union{wxDataViewRende
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxDataViewColumn")
-    obj = wxDataViewColumn(ptr)
+    obj = _wx_attach_finalizer(wxDataViewColumn(ptr), true)
     return obj
 end
 
 function get_title(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDataViewColumn_GetTitle(obj.ptr))
 end
 
 function set_title!(obj::wxDataViewColumn, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxDataViewColumn_SetTitle(obj.ptr, title_ws.ptr)
@@ -28,155 +30,189 @@ function set_title!(obj::wxDataViewColumn, title::AbstractString)
 end
 
 function get_bitmap_bundle(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("get_bitmap_bundle called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxDataViewColumn_GetBitmapBundle(obj.ptr); owned = true)
 end
 
 function set_bitmap!(obj::wxDataViewColumn, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxDataViewColumn_SetBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function get_width(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxDataViewColumn_GetWidth(obj.ptr))
 end
 
 function set_width!(obj::wxDataViewColumn, width::Integer)
+    obj.ptr == C_NULL && error("set_width! called on a released object")
     KwxFFI.wxDataViewColumn_SetWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function get_min_width(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("get_min_width called on a released object")
     return Int(KwxFFI.wxDataViewColumn_GetMinWidth(obj.ptr))
 end
 
 function set_min_width!(obj::wxDataViewColumn, min_width::Integer)
+    obj.ptr == C_NULL && error("set_min_width! called on a released object")
     KwxFFI.wxDataViewColumn_SetMinWidth(obj.ptr, Cint(min_width))
     nothing
 end
 
 function get_alignment(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("get_alignment called on a released object")
     return Int(KwxFFI.wxDataViewColumn_GetAlignment(obj.ptr))
 end
 
 function set_alignment!(obj::wxDataViewColumn, alignment::Integer)
+    obj.ptr == C_NULL && error("set_alignment! called on a released object")
     KwxFFI.wxDataViewColumn_SetAlignment(obj.ptr, Cint(alignment))
     nothing
 end
 
 function get_flags(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxDataViewColumn_GetFlags(obj.ptr))
 end
 
 function set_flags!(obj::wxDataViewColumn, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxDataViewColumn_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_flag!(obj::wxDataViewColumn, flag::Integer)
+    obj.ptr == C_NULL && error("set_flag! called on a released object")
     KwxFFI.wxDataViewColumn_SetFlag(obj.ptr, Cint(flag))
     nothing
 end
 
 function change_flag!(obj::wxDataViewColumn, flag::Integer, set::Bool)
+    obj.ptr == C_NULL && error("change_flag! called on a released object")
     KwxFFI.wxDataViewColumn_ChangeFlag(obj.ptr, Cint(flag), Cint(set))
     nothing
 end
 
 function is_resizeable(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("is_resizeable called on a released object")
     return KwxFFI.wxDataViewColumn_IsResizeable(obj.ptr) != 0
 end
 
 function set_resizeable!(obj::wxDataViewColumn, resizeable::Bool)
+    obj.ptr == C_NULL && error("set_resizeable! called on a released object")
     KwxFFI.wxDataViewColumn_SetResizeable(obj.ptr, Cint(resizeable))
     nothing
 end
 
 function is_sortable(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("is_sortable called on a released object")
     return KwxFFI.wxDataViewColumn_IsSortable(obj.ptr) != 0
 end
 
 function set_sortable!(obj::wxDataViewColumn, sortable::Bool)
+    obj.ptr == C_NULL && error("set_sortable! called on a released object")
     KwxFFI.wxDataViewColumn_SetSortable(obj.ptr, Cint(sortable))
     nothing
 end
 
 function is_reorderable(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("is_reorderable called on a released object")
     return KwxFFI.wxDataViewColumn_IsReorderable(obj.ptr) != 0
 end
 
 function set_reorderable!(obj::wxDataViewColumn, reorderable::Bool)
+    obj.ptr == C_NULL && error("set_reorderable! called on a released object")
     KwxFFI.wxDataViewColumn_SetReorderable(obj.ptr, Cint(reorderable))
     nothing
 end
 
 function is_hidden(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("is_hidden called on a released object")
     return KwxFFI.wxDataViewColumn_IsHidden(obj.ptr) != 0
 end
 
 function set_hidden!(obj::wxDataViewColumn, hidden::Bool)
+    obj.ptr == C_NULL && error("set_hidden! called on a released object")
     KwxFFI.wxDataViewColumn_SetHidden(obj.ptr, Cint(hidden))
     nothing
 end
 
 function is_shown(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("is_shown called on a released object")
     return KwxFFI.wxDataViewColumn_IsShown(obj.ptr) != 0
 end
 
 function is_sort_key(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("is_sort_key called on a released object")
     return KwxFFI.wxDataViewColumn_IsSortKey(obj.ptr) != 0
 end
 
 function set_sort_order!(obj::wxDataViewColumn, ascending::Bool)
+    obj.ptr == C_NULL && error("set_sort_order! called on a released object")
     KwxFFI.wxDataViewColumn_SetSortOrder(obj.ptr, Cint(ascending))
     nothing
 end
 
 function is_sort_order_ascending(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("is_sort_order_ascending called on a released object")
     return KwxFFI.wxDataViewColumn_IsSortOrderAscending(obj.ptr) != 0
 end
 
 function unset_as_sort_key!(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("unset_as_sort_key! called on a released object")
     KwxFFI.wxDataViewColumn_UnsetAsSortKey(obj.ptr)
     nothing
 end
 
 function get_model_column(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("get_model_column called on a released object")
     return KwxFFI.wxDataViewColumn_GetModelColumn(obj.ptr)
 end
 
 function get_renderer(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("get_renderer called on a released object")
     return _wx_wrap(wxDataViewRenderer, KwxFFI.wxDataViewColumn_GetRenderer(obj.ptr))
 end
 
 function clear_flag!(obj::wxDataViewColumn, flag::Integer)
+    obj.ptr == C_NULL && error("clear_flag! called on a released object")
     KwxFFI.wxDataViewColumn_ClearFlag(obj.ptr, Cint(flag))
     nothing
 end
 
 function has_flag(obj::wxDataViewColumn, flag::Integer)
+    obj.ptr == C_NULL && error("has_flag called on a released object")
     return KwxFFI.wxDataViewColumn_HasFlag(obj.ptr, Cint(flag)) != 0
 end
 
 function toggle_flag!(obj::wxDataViewColumn, flag::Integer)
+    obj.ptr == C_NULL && error("toggle_flag! called on a released object")
     KwxFFI.wxDataViewColumn_ToggleFlag(obj.ptr, Cint(flag))
     nothing
 end
 
 function toggle_sort_order!(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("toggle_sort_order! called on a released object")
     KwxFFI.wxDataViewColumn_ToggleSortOrder(obj.ptr)
     nothing
 end
 
 function get_owner(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("get_owner called on a released object")
     return _wx_wrap(wxDataViewCtrl, KwxFFI.wxDataViewColumn_GetOwner(obj.ptr))
 end
 
 function get_bitmap(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("get_bitmap called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxDataViewColumn_GetBitmap(obj.ptr); owned = true)
 end
 
 function wx_get_specified_width(obj::wxDataViewColumn)
+    obj.ptr == C_NULL && error("wx_get_specified_width called on a released object")
     return Int(KwxFFI.wxDataViewColumn_WXGetSpecifiedWidth(obj.ptr))
 end
 

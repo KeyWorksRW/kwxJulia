@@ -5,18 +5,20 @@ function wxColorPickerCtrl(parent::Union{wxWindow, Nothing}, id::Integer, colour
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     ptr = KwxFFI.wxColorPickerCtrl_Create(parent_ptr, Cint(id), colour_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxColorPickerCtrl")
-    obj = wxColorPickerCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxColorPickerCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_colour!(obj::wxColorPickerCtrl, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxColorPickerCtrl_GetColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_colour!(obj::wxColorPickerCtrl, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxColorPickerCtrl_SetColour(obj.ptr, colour_ptr)
     nothing

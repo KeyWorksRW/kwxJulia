@@ -3,17 +3,22 @@
 function kwxPrintout(title::Ptr{Cvoid}, self::Ptr{Cvoid}, fnBeginDocument::Ptr{Cvoid}, fnEndDocument::Ptr{Cvoid}, fnBeginPrinting::Ptr{Cvoid}, fnEndPrinting::Ptr{Cvoid}, fnPreparePrinting::Ptr{Cvoid}, fnPrintPage::Ptr{Cvoid}, fnHasPage::Ptr{Cvoid}, DoOnPageInfo::Ptr{Cvoid})
     ptr = KwxFFI.kwxPrintout_Create(title, self, fnBeginDocument, fnEndDocument, fnBeginPrinting, fnEndPrinting, fnPreparePrinting, fnPrintPage, fnHasPage, DoOnPageInfo)
     ptr == C_NULL && error("Failed to create kwxPrintout")
-    obj = kwxPrintout(ptr)
+    obj = _wx_attach_finalizer(kwxPrintout(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxPrintout)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxPrintout_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_dc(obj::kwxPrintout)
+    obj.ptr == C_NULL && error("get_dc called on a released object")
     return KwxFFI.kwxPrintout_GetDC(obj.ptr)
 end
 
@@ -38,14 +43,17 @@ function kwxPrintout_GetPPIScreen(pObject::Ptr{Cvoid}, x::Ref{Int32}, y::Ref{Int
 end
 
 function get_title(obj::kwxPrintout)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_wxstring(KwxFFI.kwxPrintout_GetTitle(obj.ptr))
 end
 
 function is_preview(obj::kwxPrintout)
+    obj.ptr == C_NULL && error("is_preview called on a released object")
     return KwxFFI.kwxPrintout_IsPreview(obj.ptr) != 0
 end
 
 function set_dc!(obj::kwxPrintout, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("set_dc! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.kwxPrintout_SetDC(obj.ptr, dc_ptr)
     nothing

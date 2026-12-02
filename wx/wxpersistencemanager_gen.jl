@@ -5,50 +5,60 @@ function wxPersistenceManager_Get()
 end
 
 function set!(obj::wxPersistenceManager, manager::Union{wxPersistenceManager, Nothing})
+    obj.ptr == C_NULL && error("set! called on a released object")
     manager_ptr = isnothing(manager) ? C_NULL : manager.ptr
     KwxFFI.wxPersistenceManager_Set(obj.ptr, manager_ptr)
     nothing
 end
 
 function register(obj::wxPersistenceManager, object::Ptr{Cvoid}, persistent_object::Union{wxPersistentObjectBase, Nothing})
+    obj.ptr == C_NULL && error("register called on a released object")
     persistent_object_ptr = isnothing(persistent_object) ? C_NULL : persistent_object.ptr
     return _wx_wrap(wxPersistentObject, KwxFFI.wxPersistenceManager_Register(obj.ptr, object, persistent_object_ptr))
 end
 
 function find(obj::wxPersistenceManager, object::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("find called on a released object")
     return _wx_wrap(wxPersistentObject, KwxFFI.wxPersistenceManager_Find(obj.ptr, object))
 end
 
 function unregister!(obj::wxPersistenceManager, object::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("unregister! called on a released object")
     KwxFFI.wxPersistenceManager_Unregister(obj.ptr, object)
     nothing
 end
 
 function save!(obj::wxPersistenceManager, object::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("save! called on a released object")
     KwxFFI.wxPersistenceManager_Save(obj.ptr, object)
     nothing
 end
 
 function restore(obj::wxPersistenceManager, object::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("restore called on a released object")
     return KwxFFI.wxPersistenceManager_Restore(obj.ptr, object) != 0
 end
 
 function save_and_unregister!(obj::wxPersistenceManager, object::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("save_and_unregister! called on a released object")
     KwxFFI.wxPersistenceManager_SaveAndUnregister(obj.ptr, object)
     nothing
 end
 
 function register_and_restore(obj::wxPersistenceManager, object::Ptr{Cvoid}, persistent_object::Union{wxPersistentObjectBase, Nothing})
+    obj.ptr == C_NULL && error("register_and_restore called on a released object")
     persistent_object_ptr = isnothing(persistent_object) ? C_NULL : persistent_object.ptr
     return KwxFFI.wxPersistenceManager_RegisterAndRestore(obj.ptr, object, persistent_object_ptr) != 0
 end
 
 function disable_saving!(obj::wxPersistenceManager)
+    obj.ptr == C_NULL && error("disable_saving! called on a released object")
     KwxFFI.wxPersistenceManager_DisableSaving(obj.ptr)
     nothing
 end
 
 function disable_restoring!(obj::wxPersistenceManager)
+    obj.ptr == C_NULL && error("disable_restoring! called on a released object")
     KwxFFI.wxPersistenceManager_DisableRestoring(obj.ptr)
     nothing
 end

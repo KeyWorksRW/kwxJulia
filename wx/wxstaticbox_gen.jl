@@ -9,7 +9,7 @@ function wxStaticBox(parent::Union{wxWindow, Nothing}, id::Integer, text::Abstra
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxStaticBox")
-    obj = wxStaticBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxStaticBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -19,12 +19,13 @@ function wxStaticBox(parent::Union{wxWindow, Nothing}, id::Integer, label::Union
     label_ptr = isnothing(label) ? C_NULL : label.ptr
     ptr = KwxFFI.wxStaticBox_CreateWithLabelWindow(parent_ptr, Cint(id), label_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxStaticBox")
-    obj = wxStaticBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxStaticBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_borders_for_sizer!(obj::wxStaticBox, borderTop::Ref{Int32}, borderOther::Ref{Int32})
+    obj.ptr == C_NULL && error("get_borders_for_sizer! called on a released object")
     GC.@preserve borderTop borderOther KwxFFI.wxStaticBox_GetBordersForSizer(obj.ptr, Base.unsafe_convert(Ptr{Cint}, borderTop), Base.unsafe_convert(Ptr{Cint}, borderOther))
     nothing
 end

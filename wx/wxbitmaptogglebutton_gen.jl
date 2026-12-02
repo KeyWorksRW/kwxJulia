@@ -5,25 +5,29 @@ function wxBitmapToggleButton(parent::Union{wxWindow, Nothing}, id::Integer, bit
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxBitmapToggleButton_Create(parent_ptr, Cint(id), bitmap_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxBitmapToggleButton")
-    obj = wxBitmapToggleButton(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxBitmapToggleButton(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function enable(obj::wxBitmapToggleButton, enable::Bool)
+    obj.ptr == C_NULL && error("enable called on a released object")
     return KwxFFI.wxBitmapToggleButton_Enable(obj.ptr, Cint(enable)) != 0
 end
 
 function get_value(obj::wxBitmapToggleButton)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return KwxFFI.wxBitmapToggleButton_GetValue(obj.ptr) != 0
 end
 
 function set_value!(obj::wxBitmapToggleButton, state::Bool)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxBitmapToggleButton_SetValue(obj.ptr, Cint(state))
     nothing
 end
 
 function set_bitmap_label!(obj::wxBitmapToggleButton, bitmap::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_bitmap_label! called on a released object")
     KwxFFI.wxBitmapToggleButton_SetBitmapLabel(obj.ptr, bitmap)
     nothing
 end

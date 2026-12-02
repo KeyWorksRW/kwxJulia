@@ -5,6 +5,7 @@ function wxPrintPaperDatabase_Get()
 end
 
 function find_paper_type(obj::wxPrintPaperDatabase, name::AbstractString)
+    obj.ptr == C_NULL && error("find_paper_type called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxPrintPaperType, KwxFFI.wxPrintPaperDatabase_FindPaperType(obj.ptr, name_ws.ptr))
@@ -15,10 +16,12 @@ function find_paper_type(obj::wxPrintPaperDatabase, name::AbstractString)
 end
 
 function find_paper_type_by_id(obj::wxPrintPaperDatabase, id::Integer)
+    obj.ptr == C_NULL && error("find_paper_type_by_id called on a released object")
     return _wx_wrap(wxPrintPaperType, KwxFFI.wxPrintPaperDatabase_FindPaperTypeById(obj.ptr, Cint(id)))
 end
 
 function find_paper_type_by_platform_id(obj::wxPrintPaperDatabase, id::Integer)
+    obj.ptr == C_NULL && error("find_paper_type_by_platform_id called on a released object")
     return _wx_wrap(wxPrintPaperType, KwxFFI.wxPrintPaperDatabase_FindPaperTypeByPlatformId(obj.ptr, Cint(id)))
 end
 

@@ -4,97 +4,117 @@ function wxSashWindow(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer,
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxSashWindow_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxSashWindow")
-    obj = wxSashWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSashWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_default_border_size(obj::wxSashWindowBase)
+    obj.ptr == C_NULL && error("get_default_border_size called on a released object")
     return Int(KwxFFI.wxSashWindow_GetDefaultBorderSize(obj.ptr))
 end
 
 function get_edge_margin(obj::wxSashWindowBase, edge::Integer)
+    obj.ptr == C_NULL && error("get_edge_margin called on a released object")
     return Int(KwxFFI.wxSashWindow_GetEdgeMargin(obj.ptr, Cint(edge)))
 end
 
 function get_extra_border_size(obj::wxSashWindowBase)
+    obj.ptr == C_NULL && error("get_extra_border_size called on a released object")
     return Int(KwxFFI.wxSashWindow_GetExtraBorderSize(obj.ptr))
 end
 
 function get_maximum_size_x(obj::wxSashWindowBase)
+    obj.ptr == C_NULL && error("get_maximum_size_x called on a released object")
     return Int(KwxFFI.wxSashWindow_GetMaximumSizeX(obj.ptr))
 end
 
 function get_maximum_size_y(obj::wxSashWindowBase)
+    obj.ptr == C_NULL && error("get_maximum_size_y called on a released object")
     return Int(KwxFFI.wxSashWindow_GetMaximumSizeY(obj.ptr))
 end
 
 function get_minimum_size_x(obj::wxSashWindowBase)
+    obj.ptr == C_NULL && error("get_minimum_size_x called on a released object")
     return Int(KwxFFI.wxSashWindow_GetMinimumSizeX(obj.ptr))
 end
 
 function get_minimum_size_y(obj::wxSashWindowBase)
+    obj.ptr == C_NULL && error("get_minimum_size_y called on a released object")
     return Int(KwxFFI.wxSashWindow_GetMinimumSizeY(obj.ptr))
 end
 
 function get_sash_visible(obj::wxSashWindowBase, edge::Integer)
+    obj.ptr == C_NULL && error("get_sash_visible called on a released object")
     return KwxFFI.wxSashWindow_GetSashVisible(obj.ptr, Cint(edge)) != 0
 end
 
 function has_border(obj::wxSashWindowBase, edge::Integer)
+    obj.ptr == C_NULL && error("has_border called on a released object")
     return KwxFFI.wxSashWindow_HasBorder(obj.ptr, Cint(edge)) != 0
 end
 
 function set_default_border_size!(obj::wxSashWindowBase, width::Integer)
+    obj.ptr == C_NULL && error("set_default_border_size! called on a released object")
     KwxFFI.wxSashWindow_SetDefaultBorderSize(obj.ptr, Cint(width))
     nothing
 end
 
 function set_extra_border_size!(obj::wxSashWindowBase, width::Integer)
+    obj.ptr == C_NULL && error("set_extra_border_size! called on a released object")
     KwxFFI.wxSashWindow_SetExtraBorderSize(obj.ptr, Cint(width))
     nothing
 end
 
 function set_maximum_size_x!(obj::wxSashWindowBase, max::Integer)
+    obj.ptr == C_NULL && error("set_maximum_size_x! called on a released object")
     KwxFFI.wxSashWindow_SetMaximumSizeX(obj.ptr, Cint(max))
     nothing
 end
 
 function set_maximum_size_y!(obj::wxSashWindowBase, max::Integer)
+    obj.ptr == C_NULL && error("set_maximum_size_y! called on a released object")
     KwxFFI.wxSashWindow_SetMaximumSizeY(obj.ptr, Cint(max))
     nothing
 end
 
 function set_minimum_size_x!(obj::wxSashWindowBase, min::Integer)
+    obj.ptr == C_NULL && error("set_minimum_size_x! called on a released object")
     KwxFFI.wxSashWindow_SetMinimumSizeX(obj.ptr, Cint(min))
     nothing
 end
 
 function set_minimum_size_y!(obj::wxSashWindowBase, min::Integer)
+    obj.ptr == C_NULL && error("set_minimum_size_y! called on a released object")
     KwxFFI.wxSashWindow_SetMinimumSizeY(obj.ptr, Cint(min))
     nothing
 end
 
 function set_sash_border!(obj::wxSashWindowBase, edge::Integer, border::Bool)
+    obj.ptr == C_NULL && error("set_sash_border! called on a released object")
     KwxFFI.wxSashWindow_SetSashBorder(obj.ptr, Cint(edge), Cint(border))
     nothing
 end
 
 function set_sash_visible!(obj::wxSashWindowBase, edge::Integer, sash::Bool)
+    obj.ptr == C_NULL && error("set_sash_visible! called on a released object")
     KwxFFI.wxSashWindow_SetSashVisible(obj.ptr, Cint(edge), Cint(sash))
     nothing
 end
 
 function sash_hit_test(obj::wxSashWindowBase, x::Integer, y::Integer, tolerance::Integer)
+    obj.ptr == C_NULL && error("sash_hit_test called on a released object")
     return Int(KwxFFI.wxSashWindow_SashHitTest(obj.ptr, Cint(x), Cint(y), Cint(tolerance)))
 end
 
 function size_windows!(obj::wxSashWindowBase)
+    obj.ptr == C_NULL && error("size_windows! called on a released object")
     KwxFFI.wxSashWindow_SizeWindows(obj.ptr)
     nothing
 end
 
 function init_colours!(obj::wxSashWindowBase)
+    obj.ptr == C_NULL && error("init_colours! called on a released object")
     KwxFFI.wxSashWindow_InitColours(obj.ptr)
     nothing
 end

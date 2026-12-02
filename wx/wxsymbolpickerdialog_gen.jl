@@ -15,44 +15,55 @@ function wxSymbolPickerDialog(symbol::AbstractString, fontName::AbstractString, 
         Base.delete!(caption_ws)
     end
     ptr == C_NULL && error("Failed to create wxSymbolPickerDialog")
-    obj = wxSymbolPickerDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSymbolPickerDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSymbolPickerDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSymbolPickerDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_symbol_char(obj::wxSymbolPickerDialog)
+    obj.ptr == C_NULL && error("get_symbol_char called on a released object")
     return Int(KwxFFI.wxSymbolPickerDialog_GetSymbolChar(obj.ptr))
 end
 
 function has_selection(obj::wxSymbolPickerDialog)
+    obj.ptr == C_NULL && error("has_selection called on a released object")
     return KwxFFI.wxSymbolPickerDialog_HasSelection(obj.ptr) != 0
 end
 
 function use_normal_font(obj::wxSymbolPickerDialog)
+    obj.ptr == C_NULL && error("use_normal_font called on a released object")
     return KwxFFI.wxSymbolPickerDialog_UseNormalFont(obj.ptr) != 0
 end
 
 function set_unicode_mode!(obj::wxSymbolPickerDialog, unicodeMode::Bool)
+    obj.ptr == C_NULL && error("set_unicode_mode! called on a released object")
     KwxFFI.wxSymbolPickerDialog_SetUnicodeMode(obj.ptr, Cint(unicodeMode))
     nothing
 end
 
 function show_at_subset!(obj::wxSymbolPickerDialog)
+    obj.ptr == C_NULL && error("show_at_subset! called on a released object")
     KwxFFI.wxSymbolPickerDialog_ShowAtSubset(obj.ptr)
     nothing
 end
 
 function get_symbol(obj::wxSymbolPickerDialog)
+    obj.ptr == C_NULL && error("get_symbol called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSymbolPickerDialog_GetSymbol(obj.ptr))
 end
 
 function set_symbol!(obj::wxSymbolPickerDialog, symbol::AbstractString)
+    obj.ptr == C_NULL && error("set_symbol! called on a released object")
     symbol_ws = wxString(symbol)
     try
         KwxFFI.wxSymbolPickerDialog_SetSymbol(obj.ptr, symbol_ws.ptr)
@@ -63,10 +74,12 @@ function set_symbol!(obj::wxSymbolPickerDialog, symbol::AbstractString)
 end
 
 function get_font_name(obj::wxSymbolPickerDialog)
+    obj.ptr == C_NULL && error("get_font_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSymbolPickerDialog_GetFontName(obj.ptr))
 end
 
 function set_font_name!(obj::wxSymbolPickerDialog, fontName::AbstractString)
+    obj.ptr == C_NULL && error("set_font_name! called on a released object")
     fontName_ws = wxString(fontName)
     try
         KwxFFI.wxSymbolPickerDialog_SetFontName(obj.ptr, fontName_ws.ptr)
@@ -77,19 +90,23 @@ function set_font_name!(obj::wxSymbolPickerDialog, fontName::AbstractString)
 end
 
 function get_from_unicode(obj::wxSymbolPickerDialog)
+    obj.ptr == C_NULL && error("get_from_unicode called on a released object")
     return KwxFFI.wxSymbolPickerDialog_GetFromUnicode(obj.ptr) != 0
 end
 
 function set_from_unicode!(obj::wxSymbolPickerDialog, fromUnicode::Bool)
+    obj.ptr == C_NULL && error("set_from_unicode! called on a released object")
     KwxFFI.wxSymbolPickerDialog_SetFromUnicode(obj.ptr, Cint(fromUnicode))
     nothing
 end
 
 function get_normal_text_font_name(obj::wxSymbolPickerDialog)
+    obj.ptr == C_NULL && error("get_normal_text_font_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSymbolPickerDialog_GetNormalTextFontName(obj.ptr))
 end
 
 function set_normal_text_font_name!(obj::wxSymbolPickerDialog, fontName::AbstractString)
+    obj.ptr == C_NULL && error("set_normal_text_font_name! called on a released object")
     fontName_ws = wxString(fontName)
     try
         KwxFFI.wxSymbolPickerDialog_SetNormalTextFontName(obj.ptr, fontName_ws.ptr)
@@ -100,6 +117,7 @@ function set_normal_text_font_name!(obj::wxSymbolPickerDialog, fontName::Abstrac
 end
 
 function get_bitmap_resource(obj::wxSymbolPickerDialog, name::AbstractString)
+    obj.ptr == C_NULL && error("get_bitmap_resource called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxBitmap, KwxFFI.wxSymbolPickerDialog_GetBitmapResource(obj.ptr, name_ws.ptr); owned = true)
@@ -110,6 +128,7 @@ function get_bitmap_resource(obj::wxSymbolPickerDialog, name::AbstractString)
 end
 
 function get_icon_resource(obj::wxSymbolPickerDialog, name::AbstractString)
+    obj.ptr == C_NULL && error("get_icon_resource called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxIcon, KwxFFI.wxSymbolPickerDialog_GetIconResource(obj.ptr, name_ws.ptr); owned = true)
@@ -120,6 +139,7 @@ function get_icon_resource(obj::wxSymbolPickerDialog, name::AbstractString)
 end
 
 function update_symbol_display!(obj::wxSymbolPickerDialog, updateSymbolList::Bool, showAtSubset::Bool)
+    obj.ptr == C_NULL && error("update_symbol_display! called on a released object")
     KwxFFI.wxSymbolPickerDialog_UpdateSymbolDisplay(obj.ptr, Cint(updateSymbolList), Cint(showAtSubset))
     nothing
 end

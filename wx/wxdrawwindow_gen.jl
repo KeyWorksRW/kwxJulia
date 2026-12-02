@@ -4,7 +4,7 @@ function wxDrawWindow(parent::Union{wxWindow, Nothing}, id::Integer, left::Integ
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxDrawWindow_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxDrawWindow")
-    obj = wxDrawWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDrawWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end

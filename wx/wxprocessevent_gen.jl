@@ -3,15 +3,17 @@
 function wxProcessEvent(id::Integer, pid::Integer, exitcode::Integer)
     ptr = KwxFFI.wxProcessEvent_Create(Cint(id), Cint(pid), Cint(exitcode))
     ptr == C_NULL && error("Failed to create wxProcessEvent")
-    obj = wxProcessEvent(ptr)
+    obj = _wx_attach_finalizer(wxProcessEvent(ptr), true)
     return obj
 end
 
 function get_exit_code(obj::wxProcessEvent)
+    obj.ptr == C_NULL && error("get_exit_code called on a released object")
     return Int(KwxFFI.wxProcessEvent_GetExitCode(obj.ptr))
 end
 
 function get_pid(obj::wxProcessEvent)
+    obj.ptr == C_NULL && error("get_pid called on a released object")
     return Int(KwxFFI.wxProcessEvent_GetPid(obj.ptr))
 end
 

@@ -3,14 +3,14 @@
 function wxImage(width::Integer, height::Integer, data::Ptr{Cvoid}, isStaticData::Bool)
     ptr = KwxFFI.wxImage_CreateFromDataEx(Cint(width), Cint(height), data, Cint(isStaticData))
     ptr == C_NULL && error("Failed to create wxImage")
-    obj = wxImage(ptr)
+    obj = _wx_attach_finalizer(wxImage(ptr), true)
     return obj
 end
 
 function wxImage()
     ptr = KwxFFI.wxImage_CreateDefault()
     ptr == C_NULL && error("Failed to create wxImage")
-    obj = wxImage(ptr)
+    obj = _wx_attach_finalizer(wxImage(ptr), true)
     return obj
 end
 
@@ -18,28 +18,28 @@ function wxImage(bitmap::Union{wxBitmapBase, Nothing})
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxImage_CreateFromBitmap(bitmap_ptr)
     ptr == C_NULL && error("Failed to create wxImage")
-    obj = wxImage(ptr)
+    obj = _wx_attach_finalizer(wxImage(ptr), true)
     return obj
 end
 
 function wxImage(width::Integer, height::Integer, data::Ptr{Cvoid})
     ptr = KwxFFI.wxImage_CreateFromByteString(Cint(width), Cint(height), data)
     ptr == C_NULL && error("Failed to create wxImage")
-    obj = wxImage(ptr)
+    obj = _wx_attach_finalizer(wxImage(ptr), true)
     return obj
 end
 
 function wxImage_CreateFromLazyByteString(width::Integer, height::Integer, data::Ptr{Cvoid})
     ptr = KwxFFI.wxImage_CreateFromLazyByteString(Cint(width), Cint(height), data)
     ptr == C_NULL && error("Failed to create wxImage")
-    obj = wxImage(ptr)
+    obj = _wx_attach_finalizer(wxImage(ptr), true)
     return obj
 end
 
 function wxImage_CreateFromData(width::Integer, height::Integer, data::Ptr{Cvoid})
     ptr = KwxFFI.wxImage_CreateFromData(Cint(width), Cint(height), data)
     ptr == C_NULL && error("Failed to create wxImage")
-    obj = wxImage(ptr)
+    obj = _wx_attach_finalizer(wxImage(ptr), true)
     return obj
 end
 
@@ -51,147 +51,184 @@ function wxImage(name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxImage")
-    obj = wxImage(ptr)
+    obj = _wx_attach_finalizer(wxImage(ptr), true)
     return obj
 end
 
 function wxImage(data::Ptr{Cvoid}, size::Integer, bitmap_type::Integer)
     ptr = KwxFFI.wxImage_CreateFromDataEncoded(data, Csize_t(size), Cint(bitmap_type))
     ptr == C_NULL && error("Failed to create wxImage")
-    obj = wxImage(ptr)
+    obj = _wx_attach_finalizer(wxImage(ptr), true)
     return obj
 end
 
 function wxImage_CreateFromBase64(base64::Ptr{Cvoid}, len::Integer, bitmap_type::Integer)
     ptr = KwxFFI.wxImage_CreateFromBase64(base64, Csize_t(len), Cint(bitmap_type))
     ptr == C_NULL && error("Failed to create wxImage")
-    obj = wxImage(ptr)
+    obj = _wx_attach_finalizer(wxImage(ptr), true)
     return obj
 end
 
 function wxImage(width::Integer, height::Integer)
     ptr = KwxFFI.wxImage_CreateSized(Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxImage")
-    obj = wxImage(ptr)
+    obj = _wx_attach_finalizer(wxImage(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxImage)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxImage_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function create_from_xpm_data(obj::wxImage, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("create_from_xpm_data called on a released object")
     return KwxFFI.wxImage_CreateFromXPMData(obj.ptr, data) != 0
 end
 
 function get_alpha(obj::wxImage, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("get_alpha called on a released object")
     return KwxFFI.wxImage_GetAlpha(obj.ptr, Cint(x), Cint(y))
 end
 
 function clear!(obj::wxImage, value::Integer)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxImage_Clear(obj.ptr, Cint(value))
     nothing
 end
 
+if isdefined(Base, :size)
 function Base.size(obj::wxImage, width::Integer, height::Integer, x::Integer, y::Integer, r::Integer, g::Integer, b::Integer)
+    obj.ptr == C_NULL && error("Base.size called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_Size(obj.ptr, Cint(width), Cint(height), Cint(x), Cint(y), Cint(r), Cint(g), Cint(b)); owned = true)
 end
 
+end
+
 function resample_nearest(obj::wxImage, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("resample_nearest called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleNearest(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function resample_box(obj::wxImage, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("resample_box called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleBox(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function resample_bilinear(obj::wxImage, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("resample_bilinear called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleBilinear(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function resample_bicubic(obj::wxImage, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("resample_bicubic called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_ResampleBicubic(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function blur(obj::wxImage, radius::Integer)
+    obj.ptr == C_NULL && error("blur called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_Blur(obj.ptr, Cint(radius)); owned = true)
 end
 
 function blur_horizontal(obj::wxImage, radius::Integer)
+    obj.ptr == C_NULL && error("blur_horizontal called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_BlurHorizontal(obj.ptr, Cint(radius)); owned = true)
 end
 
 function blur_vertical(obj::wxImage, radius::Integer)
+    obj.ptr == C_NULL && error("blur_vertical called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_BlurVertical(obj.ptr, Cint(radius)); owned = true)
 end
 
 function shrink_by(obj::wxImage, xFactor::Integer, yFactor::Integer)
+    obj.ptr == C_NULL && error("shrink_by called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_ShrinkBy(obj.ptr, Cint(xFactor), Cint(yFactor)); owned = true)
 end
 
+if isdefined(Base, :resize!)
 function Base.resize!(obj::wxImage, width::Integer, height::Integer, x::Integer, y::Integer, r::Integer, g::Integer, b::Integer)
+    obj.ptr == C_NULL && error("Base.resize! called on a released object")
     KwxFFI.wxImage_Resize(obj.ptr, Cint(width), Cint(height), Cint(x), Cint(y), Cint(r), Cint(g), Cint(b))
     nothing
 end
 
+end
+
 function rotate180(obj::wxImage)
+    obj.ptr == C_NULL && error("rotate180 called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_Rotate180(obj.ptr); owned = true)
 end
 
 function convert_to_greyscale(obj::wxImage)
+    obj.ptr == C_NULL && error("convert_to_greyscale called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToGreyscale(obj.ptr); owned = true)
 end
 
 function convert_to_greyscale_ex(obj::wxImage, weightR::Float64, weightG::Float64, weightB::Float64)
+    obj.ptr == C_NULL && error("convert_to_greyscale_ex called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToGreyscaleEx(obj.ptr, Cdouble(weightR), Cdouble(weightG), Cdouble(weightB)); owned = true)
 end
 
 function convert_to_mono(obj::wxImage, r::Integer, g::Integer, b::Integer)
+    obj.ptr == C_NULL && error("convert_to_mono called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToMono(obj.ptr, Cuchar(r), Cuchar(g), Cuchar(b)); owned = true)
 end
 
 function convert_to_disabled(obj::wxImage, brightness::Integer)
+    obj.ptr == C_NULL && error("convert_to_disabled called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_ConvertToDisabled(obj.ptr, Cchar(brightness)); owned = true)
 end
 
 function change_lightness(obj::wxImage, alpha::Integer)
+    obj.ptr == C_NULL && error("change_lightness called on a released object")
     return _wx_wrap(wxImage, KwxFFI.wxImage_ChangeLightness(obj.ptr, Cint(alpha)); owned = true)
 end
 
 function set_rgb_rect!(obj::wxImage, x::Integer, y::Integer, width::Integer, height::Integer, r::Integer, g::Integer, b::Integer)
+    obj.ptr == C_NULL && error("set_rgb_rect! called on a released object")
     KwxFFI.wxImage_SetRGBRect(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cuchar(r), Cuchar(g), Cuchar(b))
     nothing
 end
 
 function set_alpha!(obj::wxImage, x::Integer, y::Integer, alpha::Integer)
+    obj.ptr == C_NULL && error("set_alpha! called on a released object")
     KwxFFI.wxImage_SetAlpha(obj.ptr, Cint(x), Cint(y), Cchar(alpha))
     nothing
 end
 
 function get_alpha_pixel(obj::wxImage, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("get_alpha_pixel called on a released object")
     return KwxFFI.wxImage_GetAlphaPixel(obj.ptr, Cint(x), Cint(y))
 end
 
 function find_first_unused_colour(obj::wxImage, r::Ptr{Cvoid}, g::Ptr{Cvoid}, b::Ptr{Cvoid}, startR::Integer, startG::Integer, startB::Integer)
+    obj.ptr == C_NULL && error("find_first_unused_colour called on a released object")
     return KwxFFI.wxImage_FindFirstUnusedColour(obj.ptr, r, g, b, Cchar(startR), Cchar(startG), Cchar(startB)) != 0
 end
 
 function set_mask_from_image(obj::wxImage, mask::Union{wxImage, Nothing}, mr::Integer, mg::Integer, mb::Integer)
+    obj.ptr == C_NULL && error("set_mask_from_image called on a released object")
     mask_ptr = isnothing(mask) ? C_NULL : mask.ptr
     return KwxFFI.wxImage_SetMaskFromImage(obj.ptr, mask_ptr, Cuchar(mr), Cuchar(mg), Cuchar(mb)) != 0
 end
 
 function convert_alpha_to_mask(obj::wxImage, threshold::Integer)
+    obj.ptr == C_NULL && error("convert_alpha_to_mask called on a released object")
     return KwxFFI.wxImage_ConvertAlphaToMask(obj.ptr, Cchar(threshold)) != 0
 end
 
 function convert_alpha_to_mask_colour(obj::wxImage, mr::Integer, mg::Integer, mb::Integer, threshold::Integer)
+    obj.ptr == C_NULL && error("convert_alpha_to_mask_colour called on a released object")
     return KwxFFI.wxImage_ConvertAlphaToMaskColour(obj.ptr, Cuchar(mr), Cuchar(mg), Cuchar(mb), Cchar(threshold)) != 0
 end
 
 function convert_colour_to_alpha(obj::wxImage, r::Integer, g::Integer, b::Integer)
+    obj.ptr == C_NULL && error("convert_colour_to_alpha called on a released object")
     return KwxFFI.wxImage_ConvertColourToAlpha(obj.ptr, Cuchar(r), Cuchar(g), Cuchar(b)) != 0
 end
 
@@ -205,11 +242,13 @@ function wxImage_GetDefaultLoadFlags()
 end
 
 function set_load_flags!(obj::wxImage, flags::Integer)
+    obj.ptr == C_NULL && error("set_load_flags! called on a released object")
     KwxFFI.wxImage_SetLoadFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function get_load_flags(obj::wxImage)
+    obj.ptr == C_NULL && error("get_load_flags called on a released object")
     return Int(KwxFFI.wxImage_GetLoadFlags(obj.ptr))
 end
 
@@ -224,6 +263,7 @@ function wxImage_GetImageCount(name::AbstractString, type_::Integer)
 end
 
 function save_file_mime(obj::wxImage, name::AbstractString, mimetype::AbstractString)
+    obj.ptr == C_NULL && error("save_file_mime called on a released object")
     name_ws = wxString(name)
     mimetype_ws = wxString(mimetype)
     _result = try
@@ -236,6 +276,7 @@ function save_file_mime(obj::wxImage, name::AbstractString, mimetype::AbstractSt
 end
 
 function load_file_mime(obj::wxImage, name::AbstractString, mimetype::AbstractString, index::Integer)
+    obj.ptr == C_NULL && error("load_file_mime called on a released object")
     name_ws = wxString(name)
     mimetype_ws = wxString(mimetype)
     _result = try
@@ -248,6 +289,7 @@ function load_file_mime(obj::wxImage, name::AbstractString, mimetype::AbstractSt
 end
 
 function load_stream_mime(obj::wxImage, stream::Union{wxInputStreamBase, Nothing}, mimetype::AbstractString, index::Integer)
+    obj.ptr == C_NULL && error("load_stream_mime called on a released object")
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     mimetype_ws = wxString(mimetype)
     _result = try
@@ -259,6 +301,7 @@ function load_stream_mime(obj::wxImage, stream::Union{wxInputStreamBase, Nothing
 end
 
 function save_stream_mime(obj::wxImage, stream::Union{wxOutputStreamBase, Nothing}, mimetype::AbstractString)
+    obj.ptr == C_NULL && error("save_stream_mime called on a released object")
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     mimetype_ws = wxString(mimetype)
     _result = try
@@ -270,75 +313,91 @@ function save_stream_mime(obj::wxImage, stream::Union{wxOutputStreamBase, Nothin
 end
 
 function get_size(obj::wxImage)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxImage_GetSize(obj.ptr); owned = true)
 end
 
 function set_data_rgba!(obj::wxImage, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_data_rgba! called on a released object")
     KwxFFI.wxImage_SetDataRGBA(obj.ptr, data)
     nothing
 end
 
 function get_alpha_data(obj::wxImage)
+    obj.ptr == C_NULL && error("get_alpha_data called on a released object")
     return KwxFFI.wxImage_GetAlphaData(obj.ptr)
 end
 
 function has_alpha(obj::wxImage)
+    obj.ptr == C_NULL && error("has_alpha called on a released object")
     return KwxFFI.wxImage_HasAlpha(obj.ptr) != 0
 end
 
 function set_alpha_data!(obj::wxImage, alpha::Ptr{Cvoid}, staticData::Bool)
+    obj.ptr == C_NULL && error("set_alpha_data! called on a released object")
     KwxFFI.wxImage_SetAlphaData(obj.ptr, alpha, Cint(staticData))
     nothing
 end
 
 function init_alpha!(obj::wxImage)
+    obj.ptr == C_NULL && error("init_alpha! called on a released object")
     KwxFFI.wxImage_InitAlpha(obj.ptr)
     nothing
 end
 
 function clear_alpha!(obj::wxImage)
+    obj.ptr == C_NULL && error("clear_alpha! called on a released object")
     KwxFFI.wxImage_ClearAlpha(obj.ptr)
     nothing
 end
 
 function is_transparent(obj::wxImage, x::Integer, y::Integer, threshold::Integer)
+    obj.ptr == C_NULL && error("is_transparent called on a released object")
     return KwxFFI.wxImage_IsTransparent(obj.ptr, Cint(x), Cint(y), Cchar(threshold)) != 0
 end
 
 function get_or_find_mask_colour(obj::wxImage, r::Ptr{Cvoid}, g::Ptr{Cvoid}, b::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_or_find_mask_colour called on a released object")
     return KwxFFI.wxImage_GetOrFindMaskColour(obj.ptr, r, g, b) != 0
 end
 
 function has_palette(obj::wxImage)
+    obj.ptr == C_NULL && error("has_palette called on a released object")
     return KwxFFI.wxImage_HasPalette(obj.ptr) != 0
 end
 
 function get_palette(obj::wxImage)
+    obj.ptr == C_NULL && error("get_palette called on a released object")
     return _wx_wrap(wxPalette, KwxFFI.wxImage_GetPalette(obj.ptr); owned = true)
 end
 
 function set_palette!(obj::wxImage, palette::Union{wxPalette, Nothing})
+    obj.ptr == C_NULL && error("set_palette! called on a released object")
     palette_ptr = isnothing(palette) ? C_NULL : palette.ptr
     KwxFFI.wxImage_SetPalette(obj.ptr, palette_ptr)
     nothing
 end
 
 function rotate_hue!(obj::wxImage, angle::Float64)
+    obj.ptr == C_NULL && error("rotate_hue! called on a released object")
     KwxFFI.wxImage_RotateHue(obj.ptr, Cdouble(angle))
     nothing
 end
 
 function change_saturation!(obj::wxImage, factor::Float64)
+    obj.ptr == C_NULL && error("change_saturation! called on a released object")
     KwxFFI.wxImage_ChangeSaturation(obj.ptr, Cdouble(factor))
     nothing
 end
 
 function change_brightness!(obj::wxImage, factor::Float64)
+    obj.ptr == C_NULL && error("change_brightness! called on a released object")
     KwxFFI.wxImage_ChangeBrightness(obj.ptr, Cdouble(factor))
     nothing
 end
 
 function change_hsv!(obj::wxImage, angleH::Float64, factorS::Float64, factorV::Float64)
+    obj.ptr == C_NULL && error("change_hsv! called on a released object")
     KwxFFI.wxImage_ChangeHSV(obj.ptr, Cdouble(angleH), Cdouble(factorS), Cdouble(factorV))
     nothing
 end
@@ -424,90 +483,113 @@ function wxImage_CanRead(name::AbstractString)
 end
 
 function convert_to_bitmap!(obj::wxImage, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("convert_to_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxImage_ConvertToBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function convert_to_byte_string(obj::wxImage, type_::Integer, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("convert_to_byte_string called on a released object")
     return Int(KwxFFI.wxImage_ConvertToByteString(obj.ptr, Cint(type_), data))
 end
 
 function convert_to_lazy_byte_string(obj::wxImage, type_::Integer, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("convert_to_lazy_byte_string called on a released object")
     return Int(KwxFFI.wxImage_ConvertToLazyByteString(obj.ptr, Cint(type_), data))
 end
 
 function count_colours(obj::wxImage, stopafter::Integer)
+    obj.ptr == C_NULL && error("count_colours called on a released object")
     return Int(KwxFFI.wxImage_CountColours(obj.ptr, Cint(stopafter)))
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxImage, image::Union{wxImage, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     KwxFFI.wxImage_Copy(obj.ptr, image_ptr)
     nothing
 end
 
+end
+
 function destroy!(obj::wxImage)
+    obj.ptr == C_NULL && error("destroy! called on a released object")
     KwxFFI.wxImage_Destroy(obj.ptr)
     nothing
 end
 
 function get_blue(obj::wxImage, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("get_blue called on a released object")
     return KwxFFI.wxImage_GetBlue(obj.ptr, Cint(x), Cint(y))
 end
 
 function get_data(obj::wxImage)
+    obj.ptr == C_NULL && error("get_data called on a released object")
     return KwxFFI.wxImage_GetData(obj.ptr)
 end
 
 function get_green(obj::wxImage, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("get_green called on a released object")
     return KwxFFI.wxImage_GetGreen(obj.ptr, Cint(x), Cint(y))
 end
 
 function get_height(obj::wxImage)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxImage_GetHeight(obj.ptr))
 end
 
 function get_mask_blue(obj::wxImage)
+    obj.ptr == C_NULL && error("get_mask_blue called on a released object")
     return KwxFFI.wxImage_GetMaskBlue(obj.ptr)
 end
 
 function get_mask_green(obj::wxImage)
+    obj.ptr == C_NULL && error("get_mask_green called on a released object")
     return KwxFFI.wxImage_GetMaskGreen(obj.ptr)
 end
 
 function get_mask_red(obj::wxImage)
+    obj.ptr == C_NULL && error("get_mask_red called on a released object")
     return KwxFFI.wxImage_GetMaskRed(obj.ptr)
 end
 
 function get_red(obj::wxImage, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("get_red called on a released object")
     return KwxFFI.wxImage_GetRed(obj.ptr, Cint(x), Cint(y))
 end
 
 function get_sub_image!(obj::wxImage, x::Integer, y::Integer, width::Integer, height::Integer, image::Union{wxImage, Nothing})
+    obj.ptr == C_NULL && error("get_sub_image! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     KwxFFI.wxImage_GetSubImage(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height), image_ptr)
     nothing
 end
 
 function get_type(obj::wxImage)
+    obj.ptr == C_NULL && error("get_type called on a released object")
     return Int(KwxFFI.wxImage_GetType(obj.ptr))
 end
 
 function set_type!(obj::wxImage, type_::Integer)
+    obj.ptr == C_NULL && error("set_type! called on a released object")
     KwxFFI.wxImage_SetType(obj.ptr, Cint(type_))
     nothing
 end
 
 function get_width(obj::wxImage)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxImage_GetWidth(obj.ptr))
 end
 
 function has_mask(obj::wxImage)
+    obj.ptr == C_NULL && error("has_mask called on a released object")
     return KwxFFI.wxImage_HasMask(obj.ptr) != 0
 end
 
 function get_option(obj::wxImage, name::AbstractString)
+    obj.ptr == C_NULL && error("get_option called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_take_wxstring(KwxFFI.wxImage_GetOption(obj.ptr, name_ws.ptr))
@@ -518,6 +600,7 @@ function get_option(obj::wxImage, name::AbstractString)
 end
 
 function get_option_int(obj::wxImage, name::AbstractString)
+    obj.ptr == C_NULL && error("get_option_int called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.wxImage_GetOptionInt(obj.ptr, name_ws.ptr))
@@ -528,6 +611,7 @@ function get_option_int(obj::wxImage, name::AbstractString)
 end
 
 function has_option(obj::wxImage, name::AbstractString)
+    obj.ptr == C_NULL && error("has_option called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxImage_HasOption(obj.ptr, name_ws.ptr) != 0
@@ -548,16 +632,19 @@ function wxImage_RGBtoHSV(red::Integer, green::Integer, blue::Integer, hue::Ref{
 end
 
 function initialize!(obj::wxImage, width::Integer, height::Integer, clear::Bool)
+    obj.ptr == C_NULL && error("initialize! called on a released object")
     KwxFFI.wxImage_Initialize(obj.ptr, Cint(width), Cint(height), Cint(clear))
     nothing
 end
 
 function initialize_from_data!(obj::wxImage, width::Integer, height::Integer, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("initialize_from_data! called on a released object")
     KwxFFI.wxImage_InitializeFromData(obj.ptr, Cint(width), Cint(height), data)
     nothing
 end
 
 function load_file(obj::wxImage, name::AbstractString, type_::Integer, index::Integer)
+    obj.ptr == C_NULL && error("load_file called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxImage_LoadFile(obj.ptr, name_ws.ptr, Cint(type_), Cint(index)) != 0
@@ -568,58 +655,72 @@ function load_file(obj::wxImage, name::AbstractString, type_::Integer, index::In
 end
 
 function load_stream(obj::wxImage, name::Union{wxInputStreamBase, Nothing}, type_::Integer, index::Integer)
+    obj.ptr == C_NULL && error("load_stream called on a released object")
     name_ptr = isnothing(name) ? C_NULL : name.ptr
     return KwxFFI.wxImage_LoadStream(obj.ptr, name_ptr, Cint(type_), Cint(index)) != 0
 end
 
 function mirror!(obj::wxImage, horizontally::Bool, image::Union{wxImage, Nothing})
+    obj.ptr == C_NULL && error("mirror! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     KwxFFI.wxImage_Mirror(obj.ptr, Cint(horizontally), image_ptr)
     nothing
 end
 
 function is_ok(obj::wxImage)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxImage_IsOk(obj.ptr) != 0
 end
 
 function ok(obj::wxImage)
+    obj.ptr == C_NULL && error("ok called on a released object")
     return KwxFFI.wxImage_Ok(obj.ptr) != 0
 end
 
 function paste!(obj::wxImage, image::Union{wxImage, Nothing}, x::Integer, y::Integer, alphaBlend::Integer)
+    obj.ptr == C_NULL && error("paste! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     KwxFFI.wxImage_Paste(obj.ptr, image_ptr, Cint(x), Cint(y), Cint(alphaBlend))
     nothing
 end
 
+if isdefined(Base, :replace!)
 function Base.replace!(obj::wxImage, r1::Integer, g1::Integer, b1::Integer, r2::Integer, g2::Integer, b2::Integer)
+    obj.ptr == C_NULL && error("Base.replace! called on a released object")
     KwxFFI.wxImage_Replace(obj.ptr, Cuchar(r1), Cuchar(g1), Cuchar(b1), Cuchar(r2), Cuchar(g2), Cuchar(b2))
     nothing
 end
 
+end
+
 function rescale!(obj::wxImage, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("rescale! called on a released object")
     KwxFFI.wxImage_Rescale(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function rescale_ex!(obj::wxImage, width::Integer, height::Integer, quality::Integer)
+    obj.ptr == C_NULL && error("rescale_ex! called on a released object")
     KwxFFI.wxImage_RescaleEx(obj.ptr, Cint(width), Cint(height), Cint(quality))
     nothing
 end
 
 function rotate!(obj::wxImage, angle::Float64, c_x::Integer, c_y::Integer, interpolating::Bool, offset_after_rotation::Ptr{Cvoid}, image::Union{wxImage, Nothing})
+    obj.ptr == C_NULL && error("rotate! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     KwxFFI.wxImage_Rotate(obj.ptr, Cdouble(angle), Cint(c_x), Cint(c_y), Cint(interpolating), offset_after_rotation, image_ptr)
     nothing
 end
 
 function rotate90!(obj::wxImage, clockwise::Bool, image::Union{wxImage, Nothing})
+    obj.ptr == C_NULL && error("rotate90! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     KwxFFI.wxImage_Rotate90(obj.ptr, Cint(clockwise), image_ptr)
     nothing
 end
 
 function save_file(obj::wxImage, name::AbstractString, type_::Integer)
+    obj.ptr == C_NULL && error("save_file called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxImage_SaveFile(obj.ptr, name_ws.ptr, Cint(type_)) != 0
@@ -630,43 +731,51 @@ function save_file(obj::wxImage, name::AbstractString, type_::Integer)
 end
 
 function save_stream(obj::wxImage, stream::Union{wxOutputStreamBase, Nothing}, type_::Integer)
+    obj.ptr == C_NULL && error("save_stream called on a released object")
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     return KwxFFI.wxImage_SaveStream(obj.ptr, stream_ptr, Cint(type_)) != 0
 end
 
 function scale_ex!(obj::wxImage, width::Integer, height::Integer, quality::Integer, image::Union{wxImage, Nothing})
+    obj.ptr == C_NULL && error("scale_ex! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     KwxFFI.wxImage_ScaleEx(obj.ptr, Cint(width), Cint(height), Cint(quality), image_ptr)
     nothing
 end
 
 function scale!(obj::wxImage, width::Integer, height::Integer, image::Union{wxImage, Nothing})
+    obj.ptr == C_NULL && error("scale! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     KwxFFI.wxImage_Scale(obj.ptr, Cint(width), Cint(height), image_ptr)
     nothing
 end
 
 function set_data!(obj::wxImage, data::Ptr{Cvoid}, static_data::Bool)
+    obj.ptr == C_NULL && error("set_data! called on a released object")
     KwxFFI.wxImage_SetData(obj.ptr, data, Cint(static_data))
     nothing
 end
 
 function set_data_and_size!(obj::wxImage, data::Ptr{Cvoid}, new_width::Integer, new_height::Integer, static_data::Bool)
+    obj.ptr == C_NULL && error("set_data_and_size! called on a released object")
     KwxFFI.wxImage_SetDataAndSize(obj.ptr, data, Cint(new_width), Cint(new_height), Cint(static_data))
     nothing
 end
 
 function set_mask!(obj::wxImage, mask::Integer)
+    obj.ptr == C_NULL && error("set_mask! called on a released object")
     KwxFFI.wxImage_SetMask(obj.ptr, Cint(mask))
     nothing
 end
 
 function set_mask_colour!(obj::wxImage, r::Integer, g::Integer, b::Integer)
+    obj.ptr == C_NULL && error("set_mask_colour! called on a released object")
     KwxFFI.wxImage_SetMaskColour(obj.ptr, Cuchar(r), Cuchar(g), Cuchar(b))
     nothing
 end
 
 function set_option!(obj::wxImage, name::AbstractString, value::AbstractString)
+    obj.ptr == C_NULL && error("set_option! called on a released object")
     name_ws = wxString(name)
     value_ws = wxString(value)
     try
@@ -679,6 +788,7 @@ function set_option!(obj::wxImage, name::AbstractString, value::AbstractString)
 end
 
 function set_option_int!(obj::wxImage, name::AbstractString, value::Integer)
+    obj.ptr == C_NULL && error("set_option_int! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxImage_SetOptionInt(obj.ptr, name_ws.ptr, Cint(value))
@@ -689,6 +799,7 @@ function set_option_int!(obj::wxImage, name::AbstractString, value::Integer)
 end
 
 function set_rgb!(obj::wxImage, x::Integer, y::Integer, r::Integer, g::Integer, b::Integer)
+    obj.ptr == C_NULL && error("set_rgb! called on a released object")
     KwxFFI.wxImage_SetRGB(obj.ptr, Cint(x), Cint(y), Cuchar(r), Cuchar(g), Cuchar(b))
     nothing
 end

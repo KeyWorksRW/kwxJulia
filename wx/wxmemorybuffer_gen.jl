@@ -3,44 +3,55 @@
 function wxMemoryBuffer()
     ptr = KwxFFI.wxMemoryBuffer_Create()
     ptr == C_NULL && error("Failed to create wxMemoryBuffer")
-    obj = wxMemoryBuffer(ptr)
+    obj = _wx_attach_finalizer(wxMemoryBuffer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMemoryBuffer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMemoryBuffer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_data(obj::wxMemoryBuffer)
+    obj.ptr == C_NULL && error("get_data called on a released object")
     return KwxFFI.wxMemoryBuffer_GetData(obj.ptr)
 end
 
 function get_data_len(obj::wxMemoryBuffer)
+    obj.ptr == C_NULL && error("get_data_len called on a released object")
     return KwxFFI.wxMemoryBuffer_GetDataLen(obj.ptr)
 end
 
 function get_buf_size(obj::wxMemoryBuffer)
+    obj.ptr == C_NULL && error("get_buf_size called on a released object")
     return KwxFFI.wxMemoryBuffer_GetBufSize(obj.ptr)
 end
 
 function append_data!(obj::wxMemoryBuffer, data::Ptr{Cvoid}, length::Integer)
+    obj.ptr == C_NULL && error("append_data! called on a released object")
     KwxFFI.wxMemoryBuffer_AppendData(obj.ptr, data, Csize_t(length))
     nothing
 end
 
 function append_byte!(obj::wxMemoryBuffer, value::Integer)
+    obj.ptr == C_NULL && error("append_byte! called on a released object")
     KwxFFI.wxMemoryBuffer_AppendByte(obj.ptr, Cchar(value))
     nothing
 end
 
 function set_data_len!(obj::wxMemoryBuffer, length::Integer)
+    obj.ptr == C_NULL && error("set_data_len! called on a released object")
     KwxFFI.wxMemoryBuffer_SetDataLen(obj.ptr, Csize_t(length))
     nothing
 end
 
 function clear!(obj::wxMemoryBuffer)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxMemoryBuffer_Clear(obj.ptr)
     nothing
 end

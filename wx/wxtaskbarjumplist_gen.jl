@@ -8,59 +8,73 @@ function wxTaskBarJumpList(appID::AbstractString)
         Base.delete!(appID_ws)
     end
     ptr == C_NULL && error("Failed to create wxTaskBarJumpList")
-    obj = wxTaskBarJumpList(ptr)
+    obj = _wx_attach_finalizer(wxTaskBarJumpList(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTaskBarJumpList)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTaskBarJumpList_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function show_recent_category!(obj::wxTaskBarJumpList, shown::Bool)
+    obj.ptr == C_NULL && error("show_recent_category! called on a released object")
     KwxFFI.wxTaskBarJumpList_ShowRecentCategory(obj.ptr, Cint(shown))
     nothing
 end
 
 function hide_recent_category!(obj::wxTaskBarJumpList)
+    obj.ptr == C_NULL && error("hide_recent_category! called on a released object")
     KwxFFI.wxTaskBarJumpList_HideRecentCategory(obj.ptr)
     nothing
 end
 
 function show_frequent_category!(obj::wxTaskBarJumpList, shown::Bool)
+    obj.ptr == C_NULL && error("show_frequent_category! called on a released object")
     KwxFFI.wxTaskBarJumpList_ShowFrequentCategory(obj.ptr, Cint(shown))
     nothing
 end
 
 function hide_frequent_category!(obj::wxTaskBarJumpList)
+    obj.ptr == C_NULL && error("hide_frequent_category! called on a released object")
     KwxFFI.wxTaskBarJumpList_HideFrequentCategory(obj.ptr)
     nothing
 end
 
 function get_tasks(obj::wxTaskBarJumpList)
+    obj.ptr == C_NULL && error("get_tasks called on a released object")
     return _wx_wrap(wxTaskBarJumpListCategory, KwxFFI.wxTaskBarJumpList_GetTasks(obj.ptr))
 end
 
 function get_frequent_category(obj::wxTaskBarJumpList)
+    obj.ptr == C_NULL && error("get_frequent_category called on a released object")
     return _wx_wrap(wxTaskBarJumpListCategory, KwxFFI.wxTaskBarJumpList_GetFrequentCategory(obj.ptr))
 end
 
 function get_recent_category(obj::wxTaskBarJumpList)
+    obj.ptr == C_NULL && error("get_recent_category called on a released object")
     return _wx_wrap(wxTaskBarJumpListCategory, KwxFFI.wxTaskBarJumpList_GetRecentCategory(obj.ptr))
 end
 
 function get_custom_categories(obj::wxTaskBarJumpList)
+    obj.ptr == C_NULL && error("get_custom_categories called on a released object")
     return KwxFFI.wxTaskBarJumpList_GetCustomCategories(obj.ptr)
 end
 
 function add_custom_category!(obj::wxTaskBarJumpList, category::Union{wxTaskBarJumpListCategory, Nothing})
+    obj.ptr == C_NULL && error("add_custom_category! called on a released object")
     category_ptr = isnothing(category) ? C_NULL : category.ptr
     KwxFFI.wxTaskBarJumpList_AddCustomCategory(obj.ptr, category_ptr)
     nothing
 end
 
 function remove_custom_category(obj::wxTaskBarJumpList, title::AbstractString)
+    obj.ptr == C_NULL && error("remove_custom_category called on a released object")
     title_ws = wxString(title)
     _result = try
         _wx_wrap(wxTaskBarJumpListCategory, KwxFFI.wxTaskBarJumpList_RemoveCustomCategory(obj.ptr, title_ws.ptr))
@@ -71,6 +85,7 @@ function remove_custom_category(obj::wxTaskBarJumpList, title::AbstractString)
 end
 
 function delete_custom_category!(obj::wxTaskBarJumpList, title::AbstractString)
+    obj.ptr == C_NULL && error("delete_custom_category! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxTaskBarJumpList_DeleteCustomCategory(obj.ptr, title_ws.ptr)

@@ -4,90 +4,107 @@ function wxListCtrl(parent::Union{wxWindow, Nothing}, id::Integer, left::Integer
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxListCtrl_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxListCtrl")
-    obj = wxListCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxListCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function assign_image_list!(obj::wxListCtrlBase, images::Union{wxImageList, Nothing}, which::Integer)
+    obj.ptr == C_NULL && error("assign_image_list! called on a released object")
     images_ptr = isnothing(images) ? C_NULL : images.ptr
     KwxFFI.wxListCtrl_AssignImageList(obj.ptr, images_ptr, Cint(which))
     nothing
 end
 
 function get_column2!(obj::wxListCtrlBase, col::Integer, item::Union{wxListItem, Nothing})
+    obj.ptr == C_NULL && error("get_column2! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxListCtrl_GetColumn2(obj.ptr, Cint(col), item_ptr)
     nothing
 end
 
 function get_item2!(obj::wxListCtrlBase, info::Union{wxListItem, Nothing})
+    obj.ptr == C_NULL && error("get_item2! called on a released object")
     info_ptr = isnothing(info) ? C_NULL : info.ptr
     KwxFFI.wxListCtrl_GetItem2(obj.ptr, info_ptr)
     nothing
 end
 
 function get_item_position2(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("get_item_position2 called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxListCtrl_GetItemPosition2(obj.ptr, Cint(item)); owned = true)
 end
 
 function refresh_items!(obj::wxListCtrlBase, from::Integer, toPos::Integer)
+    obj.ptr == C_NULL && error("refresh_items! called on a released object")
     KwxFFI.wxListCtrl_RefreshItems(obj.ptr, Clong(from), Clong(toPos))
     nothing
 end
 
 function sort_items2(obj::wxListCtrlBase, closure::Union{wxClosure, Nothing})
+    obj.ptr == C_NULL && error("sort_items2 called on a released object")
     closure_ptr = isnothing(closure) ? C_NULL : closure.ptr
     return KwxFFI.wxListCtrl_SortItems2(obj.ptr, closure_ptr) != 0
 end
 
 function get_column_order(obj::wxListCtrlBase, col::Integer)
+    obj.ptr == C_NULL && error("get_column_order called on a released object")
     return Int(KwxFFI.wxListCtrl_GetColumnOrder(obj.ptr, Cint(col)))
 end
 
 function get_column_index_from_order(obj::wxListCtrlBase, order::Integer)
+    obj.ptr == C_NULL && error("get_column_index_from_order called on a released object")
     return Int(KwxFFI.wxListCtrl_GetColumnIndexFromOrder(obj.ptr, Cint(order)))
 end
 
 function set_item_column_image(obj::wxListCtrlBase, item::Integer, column::Integer, image::Integer)
+    obj.ptr == C_NULL && error("set_item_column_image called on a released object")
     return KwxFFI.wxListCtrl_SetItemColumnImage(obj.ptr, Clong(item), Clong(column), Cint(image)) != 0
 end
 
 function set_item_ptr_data(obj::wxListCtrlBase, item::Integer, data::Integer)
+    obj.ptr == C_NULL && error("set_item_ptr_data called on a released object")
     return KwxFFI.wxListCtrl_SetItemPtrData(obj.ptr, Clong(item), Csize_t(data)) != 0
 end
 
 function get_item_ptr_data(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("get_item_ptr_data called on a released object")
     return UInt(KwxFFI.wxListCtrl_GetItemPtrData(obj.ptr, Clong(item)))
 end
 
 function get_item_text_colour(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("get_item_text_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxListCtrl_GetItemTextColour(obj.ptr, Clong(item)); owned = true)
 end
 
 function set_item_text_colour!(obj::wxListCtrlBase, item::Integer, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_item_text_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxListCtrl_SetItemTextColour(obj.ptr, Clong(item), col_ptr)
     nothing
 end
 
 function get_item_background_colour(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("get_item_background_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxListCtrl_GetItemBackgroundColour(obj.ptr, Clong(item)); owned = true)
 end
 
 function set_item_background_colour!(obj::wxListCtrlBase, item::Integer, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_item_background_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxListCtrl_SetItemBackgroundColour(obj.ptr, Clong(item), col_ptr)
     nothing
 end
 
 function set_item_font!(obj::wxListCtrlBase, item::Integer, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_item_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxListCtrl_SetItemFont(obj.ptr, Clong(item), font_ptr)
     nothing
 end
 
 function append_column(obj::wxListCtrlBase, heading::AbstractString, format::Integer, width::Integer)
+    obj.ptr == C_NULL && error("append_column called on a released object")
     heading_ws = wxString(heading)
     _result = try
         Int(KwxFFI.wxListCtrl_AppendColumn(obj.ptr, heading_ws.ptr, Cint(format), Cint(width)))
@@ -98,132 +115,161 @@ function append_column(obj::wxListCtrlBase, heading::AbstractString, format::Int
 end
 
 function is_empty(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxListCtrl_IsEmpty(obj.ptr) != 0
 end
 
 function in_report_view(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("in_report_view called on a released object")
     return KwxFFI.wxListCtrl_InReportView(obj.ptr) != 0
 end
 
 function enable_bell_on_no_match!(obj::wxListCtrlBase, on::Bool)
+    obj.ptr == C_NULL && error("enable_bell_on_no_match! called on a released object")
     KwxFFI.wxListCtrl_EnableBellOnNoMatch(obj.ptr, Cint(on))
     nothing
 end
 
 function enable_alternate_row_colours!(obj::wxListCtrlBase, enable::Bool)
+    obj.ptr == C_NULL && error("enable_alternate_row_colours! called on a released object")
     KwxFFI.wxListCtrl_EnableAlternateRowColours(obj.ptr, Cint(enable))
     nothing
 end
 
 function set_alternate_row_colour!(obj::wxListCtrlBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_alternate_row_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxListCtrl_SetAlternateRowColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function get_alternate_row_colour(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("get_alternate_row_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxListCtrl_GetAlternateRowColour(obj.ptr); owned = true)
 end
 
 function extend_rules_and_alternate_colour!(obj::wxListCtrlBase, extend::Bool)
+    obj.ptr == C_NULL && error("extend_rules_and_alternate_colour! called on a released object")
     KwxFFI.wxListCtrl_ExtendRulesAndAlternateColour(obj.ptr, Cint(extend))
     nothing
 end
 
 function remove_sort_indicator!(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("remove_sort_indicator! called on a released object")
     KwxFFI.wxListCtrl_RemoveSortIndicator(obj.ptr)
     nothing
 end
 
 function get_updated_ascending_sort_indicator(obj::wxListCtrlBase, col::Integer)
+    obj.ptr == C_NULL && error("get_updated_ascending_sort_indicator called on a released object")
     return KwxFFI.wxListCtrl_GetUpdatedAscendingSortIndicator(obj.ptr, Cint(col)) != 0
 end
 
 function enable_system_theme!(obj::wxListCtrlBase, enable::Bool)
+    obj.ptr == C_NULL && error("enable_system_theme! called on a released object")
     KwxFFI.wxListCtrl_EnableSystemTheme(obj.ptr, Cint(enable))
     nothing
 end
 
 function is_system_theme_disabled(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("is_system_theme_disabled called on a released object")
     return KwxFFI.wxListCtrl_IsSystemThemeDisabled(obj.ptr) != 0
 end
 
 function get_columns_order(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("get_columns_order called on a released object")
     return _wx_wrap(wxArrayInt, KwxFFI.wxListCtrl_GetColumnsOrder(obj.ptr); owned = true)
 end
 
 function on_get_item_text(obj::wxListCtrlBase, item::Integer, column::Integer)
+    obj.ptr == C_NULL && error("on_get_item_text called on a released object")
     return _wx_take_cstring(KwxFFI.wxListCtrl_OnGetItemText(obj.ptr, Clong(item), Clong(column)))
 end
 
 function on_get_item_attr(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("on_get_item_attr called on a released object")
     return _wx_wrap(wxItemAttr, KwxFFI.wxListCtrl_OnGetItemAttr(obj.ptr, Clong(item)))
 end
 
 function on_get_item_is_checked(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("on_get_item_is_checked called on a released object")
     return KwxFFI.wxListCtrl_OnGetItemIsChecked(obj.ptr, Clong(item)) != 0
 end
 
 function on_get_item_column_image(obj::wxListCtrlBase, item::Integer, column::Integer)
+    obj.ptr == C_NULL && error("on_get_item_column_image called on a released object")
     return Int(KwxFFI.wxListCtrl_OnGetItemColumnImage(obj.ptr, Clong(item), Clong(column)))
 end
 
 function set_normal_images!(obj::wxListCtrlBase, images::Union{wxBitmapBundleArray, Nothing})
+    obj.ptr == C_NULL && error("set_normal_images! called on a released object")
     images_ptr = isnothing(images) ? C_NULL : images.ptr
     KwxFFI.wxListCtrl_SetNormalImages(obj.ptr, images_ptr)
     nothing
 end
 
 function set_small_images!(obj::wxListCtrlBase, images::Union{wxBitmapBundleArray, Nothing})
+    obj.ptr == C_NULL && error("set_small_images! called on a released object")
     images_ptr = isnothing(images) ? C_NULL : images.ptr
     KwxFFI.wxListCtrl_SetSmallImages(obj.ptr, images_ptr)
     nothing
 end
 
 function set_columns_order(obj::wxListCtrlBase, order::Union{wxArrayInt, Nothing})
+    obj.ptr == C_NULL && error("set_columns_order called on a released object")
     order_ptr = isnothing(order) ? C_NULL : order.ptr
     return KwxFFI.wxListCtrl_SetColumnsOrder(obj.ptr, order_ptr) != 0
 end
 
 function arrange(obj::wxListCtrlBase, flag::Integer)
+    obj.ptr == C_NULL && error("arrange called on a released object")
     return KwxFFI.wxListCtrl_Arrange(obj.ptr, Cint(flag)) != 0
 end
 
 function clear_all!(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("clear_all! called on a released object")
     KwxFFI.wxListCtrl_ClearAll(obj.ptr)
     nothing
 end
 
 function delete_all_columns(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("delete_all_columns called on a released object")
     return KwxFFI.wxListCtrl_DeleteAllColumns(obj.ptr) != 0
 end
 
 function delete_all_items(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("delete_all_items called on a released object")
     return KwxFFI.wxListCtrl_DeleteAllItems(obj.ptr) != 0
 end
 
 function delete_column(obj::wxListCtrlBase, col::Integer)
+    obj.ptr == C_NULL && error("delete_column called on a released object")
     return KwxFFI.wxListCtrl_DeleteColumn(obj.ptr, Cint(col)) != 0
 end
 
 function delete_item(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("delete_item called on a released object")
     return KwxFFI.wxListCtrl_DeleteItem(obj.ptr, Cint(item)) != 0
 end
 
 function edit_label!(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("edit_label! called on a released object")
     KwxFFI.wxListCtrl_EditLabel(obj.ptr, Cint(item))
     nothing
 end
 
 function end_edit_label(obj::wxListCtrlBase, cancel::Integer)
+    obj.ptr == C_NULL && error("end_edit_label called on a released object")
     return KwxFFI.wxListCtrl_EndEditLabel(obj.ptr, Cint(cancel)) != 0
 end
 
 function ensure_visible(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("ensure_visible called on a released object")
     return KwxFFI.wxListCtrl_EnsureVisible(obj.ptr, Cint(item)) != 0
 end
 
 function find_item(obj::wxListCtrlBase, start::Integer, str::AbstractString, partial::Bool)
+    obj.ptr == C_NULL && error("find_item called on a released object")
     str_ws = wxString(str)
     _result = try
         Int(KwxFFI.wxListCtrl_FindItem(obj.ptr, Cint(start), str_ws.ptr, Cint(partial)))
@@ -234,98 +280,121 @@ function find_item(obj::wxListCtrlBase, start::Integer, str::AbstractString, par
 end
 
 function find_item_by_data(obj::wxListCtrlBase, start::Integer, data::Integer)
+    obj.ptr == C_NULL && error("find_item_by_data called on a released object")
     return Int(KwxFFI.wxListCtrl_FindItemByData(obj.ptr, Cint(start), Cint(data)))
 end
 
 function find_item_by_position(obj::wxListCtrlBase, start::Integer, x::Integer, y::Integer, direction::Integer)
+    obj.ptr == C_NULL && error("find_item_by_position called on a released object")
     return Int(KwxFFI.wxListCtrl_FindItemByPosition(obj.ptr, Cint(start), Cint(x), Cint(y), Cint(direction)))
 end
 
 function get_column(obj::wxListCtrlBase, col::Integer, item::Union{wxListItem, Nothing})
+    obj.ptr == C_NULL && error("get_column called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxListCtrl_GetColumn(obj.ptr, Cint(col), item_ptr) != 0
 end
 
 function get_column_count(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("get_column_count called on a released object")
     return Int(KwxFFI.wxListCtrl_GetColumnCount(obj.ptr))
 end
 
 function get_column_width(obj::wxListCtrlBase, col::Integer)
+    obj.ptr == C_NULL && error("get_column_width called on a released object")
     return Int(KwxFFI.wxListCtrl_GetColumnWidth(obj.ptr, Cint(col)))
 end
 
 function get_count_per_page(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("get_count_per_page called on a released object")
     return Int(KwxFFI.wxListCtrl_GetCountPerPage(obj.ptr))
 end
 
 function get_edit_control(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("get_edit_control called on a released object")
     return _wx_wrap(wxTextCtrl, KwxFFI.wxListCtrl_GetEditControl(obj.ptr))
 end
 
 function get_image_list(obj::wxListCtrlBase, which::Integer)
+    obj.ptr == C_NULL && error("get_image_list called on a released object")
     return _wx_wrap(wxImageList, KwxFFI.wxListCtrl_GetImageList(obj.ptr, Cint(which)))
 end
 
 function get_item(obj::wxListCtrlBase, info::Union{wxListItem, Nothing})
+    obj.ptr == C_NULL && error("get_item called on a released object")
     info_ptr = isnothing(info) ? C_NULL : info.ptr
     return KwxFFI.wxListCtrl_GetItem(obj.ptr, info_ptr) != 0
 end
 
 function get_item_count(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("get_item_count called on a released object")
     return Int(KwxFFI.wxListCtrl_GetItemCount(obj.ptr))
 end
 
 function get_item_data(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("get_item_data called on a released object")
     return Int(KwxFFI.wxListCtrl_GetItemData(obj.ptr, Cint(item)))
 end
 
 function get_item_font(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("get_item_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxListCtrl_GetItemFont(obj.ptr, Clong(item)); owned = true)
 end
 
 function get_item_position(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("get_item_position called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxListCtrl_GetItemPosition(obj.ptr, Cint(item)); owned = true)
 end
 
 function get_item_rect(obj::wxListCtrlBase, item::Integer, code::Integer)
+    obj.ptr == C_NULL && error("get_item_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxListCtrl_GetItemRect(obj.ptr, Cint(item), Cint(code)); owned = true)
 end
 
 function get_item_spacing(obj::wxListCtrlBase, isSmall::Bool)
+    obj.ptr == C_NULL && error("get_item_spacing called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxListCtrl_GetItemSpacing(obj.ptr, Cint(isSmall)); owned = true)
 end
 
 function get_item_state(obj::wxListCtrlBase, item::Integer, stateMask::Integer)
+    obj.ptr == C_NULL && error("get_item_state called on a released object")
     return Int(KwxFFI.wxListCtrl_GetItemState(obj.ptr, Cint(item), Cint(stateMask)))
 end
 
 function get_item_text(obj::wxListCtrlBase, item::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_item_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxListCtrl_GetItemText(obj.ptr, Cint(item), Cint(col)))
 end
 
 function get_next_item(obj::wxListCtrlBase, item::Integer, geometry::Integer, state::Integer)
+    obj.ptr == C_NULL && error("get_next_item called on a released object")
     return Int(KwxFFI.wxListCtrl_GetNextItem(obj.ptr, Cint(item), Cint(geometry), Cint(state)))
 end
 
 function get_selected_item_count(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("get_selected_item_count called on a released object")
     return Int(KwxFFI.wxListCtrl_GetSelectedItemCount(obj.ptr))
 end
 
 function get_text_colour!(obj::wxListCtrlBase, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_text_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxListCtrl_GetTextColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_top_item(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("get_top_item called on a released object")
     return Int(KwxFFI.wxListCtrl_GetTopItem(obj.ptr))
 end
 
 function hit_test(obj::wxListCtrlBase, x::Integer, y::Integer, flags::Ptr{Cvoid}, pSubItem::Ref{Clong})
+    obj.ptr == C_NULL && error("hit_test called on a released object")
     return Int(GC.@preserve pSubItem KwxFFI.wxListCtrl_HitTest(obj.ptr, Cint(x), Cint(y), flags, Base.unsafe_convert(Ptr{Clong}, pSubItem)))
 end
 
 function insert_column(obj::wxListCtrlBase, col::Integer, heading::AbstractString, format::Integer, width::Integer)
+    obj.ptr == C_NULL && error("insert_column called on a released object")
     heading_ws = wxString(heading)
     _result = try
         Int(KwxFFI.wxListCtrl_InsertColumn(obj.ptr, Cint(col), heading_ws.ptr, Cint(format), Cint(width)))
@@ -336,16 +405,19 @@ function insert_column(obj::wxListCtrlBase, col::Integer, heading::AbstractStrin
 end
 
 function insert_column_from_info(obj::wxListCtrlBase, col::Integer, info::Union{wxListItem, Nothing})
+    obj.ptr == C_NULL && error("insert_column_from_info called on a released object")
     info_ptr = isnothing(info) ? C_NULL : info.ptr
     return Int(KwxFFI.wxListCtrl_InsertColumnFromInfo(obj.ptr, Cint(col), info_ptr))
 end
 
 function insert_item(obj::wxListCtrlBase, info::Union{wxListItem, Nothing})
+    obj.ptr == C_NULL && error("insert_item called on a released object")
     info_ptr = isnothing(info) ? C_NULL : info.ptr
     return Int(KwxFFI.wxListCtrl_InsertItem(obj.ptr, info_ptr))
 end
 
 function insert_item_with_data(obj::wxListCtrlBase, index::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("insert_item_with_data called on a released object")
     label_ws = wxString(label)
     _result = try
         Int(KwxFFI.wxListCtrl_InsertItemWithData(obj.ptr, Cint(index), label_ws.ptr))
@@ -356,10 +428,12 @@ function insert_item_with_data(obj::wxListCtrlBase, index::Integer, label::Abstr
 end
 
 function insert_item_with_image(obj::wxListCtrlBase, index::Integer, imageIndex::Integer)
+    obj.ptr == C_NULL && error("insert_item_with_image called on a released object")
     return Int(KwxFFI.wxListCtrl_InsertItemWithImage(obj.ptr, Cint(index), Cint(imageIndex)))
 end
 
 function insert_item_with_label(obj::wxListCtrlBase, index::Integer, label::AbstractString, imageIndex::Integer)
+    obj.ptr == C_NULL && error("insert_item_with_label called on a released object")
     label_ws = wxString(label)
     _result = try
         Int(KwxFFI.wxListCtrl_InsertItemWithLabel(obj.ptr, Cint(index), label_ws.ptr, Cint(imageIndex)))
@@ -370,44 +444,53 @@ function insert_item_with_label(obj::wxListCtrlBase, index::Integer, label::Abst
 end
 
 function is_virtual(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("is_virtual called on a released object")
     return KwxFFI.wxListCtrl_IsVirtual(obj.ptr) != 0
 end
 
 function refresh_item!(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("refresh_item! called on a released object")
     KwxFFI.wxListCtrl_RefreshItem(obj.ptr, Clong(item))
     nothing
 end
 
 function scroll_list(obj::wxListCtrlBase, dx::Integer, dy::Integer)
+    obj.ptr == C_NULL && error("scroll_list called on a released object")
     return KwxFFI.wxListCtrl_ScrollList(obj.ptr, Cint(dx), Cint(dy)) != 0
 end
 
 function set_background_colour(obj::wxListCtrlBase, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     return KwxFFI.wxListCtrl_SetBackgroundColour(obj.ptr, col_ptr) != 0
 end
 
 function set_column(obj::wxListCtrlBase, col::Integer, item::Union{wxListItem, Nothing})
+    obj.ptr == C_NULL && error("set_column called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxListCtrl_SetColumn(obj.ptr, Cint(col), item_ptr) != 0
 end
 
 function set_column_width(obj::wxListCtrlBase, col::Integer, width::Integer)
+    obj.ptr == C_NULL && error("set_column_width called on a released object")
     return KwxFFI.wxListCtrl_SetColumnWidth(obj.ptr, Cint(col), Cint(width)) != 0
 end
 
 function set_foreground_colour(obj::wxListCtrlBase, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_foreground_colour called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     return Int(KwxFFI.wxListCtrl_SetForegroundColour(obj.ptr, col_ptr))
 end
 
 function set_image_list!(obj::wxListCtrlBase, imageList::Union{wxImageList, Nothing}, which::Integer)
+    obj.ptr == C_NULL && error("set_image_list! called on a released object")
     imageList_ptr = isnothing(imageList) ? C_NULL : imageList.ptr
     KwxFFI.wxListCtrl_SetImageList(obj.ptr, imageList_ptr, Cint(which))
     nothing
 end
 
 function set_item(obj::wxListCtrlBase, index::Integer, col::Integer, label::AbstractString, imageId::Integer)
+    obj.ptr == C_NULL && error("set_item called on a released object")
     label_ws = wxString(label)
     _result = try
         KwxFFI.wxListCtrl_SetItem(obj.ptr, Cint(index), Cint(col), label_ws.ptr, Cint(imageId)) != 0
@@ -418,27 +501,33 @@ function set_item(obj::wxListCtrlBase, index::Integer, col::Integer, label::Abst
 end
 
 function set_item_data(obj::wxListCtrlBase, item::Integer, data::Integer)
+    obj.ptr == C_NULL && error("set_item_data called on a released object")
     return KwxFFI.wxListCtrl_SetItemData(obj.ptr, Cint(item), Cint(data)) != 0
 end
 
 function set_item_from_info(obj::wxListCtrlBase, info::Union{wxListItem, Nothing})
+    obj.ptr == C_NULL && error("set_item_from_info called on a released object")
     info_ptr = isnothing(info) ? C_NULL : info.ptr
     return KwxFFI.wxListCtrl_SetItemFromInfo(obj.ptr, info_ptr) != 0
 end
 
 function set_item_image(obj::wxListCtrlBase, item::Integer, image::Integer, selImage::Integer)
+    obj.ptr == C_NULL && error("set_item_image called on a released object")
     return KwxFFI.wxListCtrl_SetItemImage(obj.ptr, Cint(item), Cint(image), Cint(selImage)) != 0
 end
 
 function set_item_position(obj::wxListCtrlBase, item::Integer, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_item_position called on a released object")
     return KwxFFI.wxListCtrl_SetItemPosition(obj.ptr, Cint(item), Cint(x), Cint(y)) != 0
 end
 
 function set_item_state(obj::wxListCtrlBase, item::Integer, state::Integer, stateMask::Integer)
+    obj.ptr == C_NULL && error("set_item_state called on a released object")
     return KwxFFI.wxListCtrl_SetItemState(obj.ptr, Cint(item), Cint(state), Cint(stateMask)) != 0
 end
 
 function set_item_text!(obj::wxListCtrlBase, item::Integer, str::AbstractString)
+    obj.ptr == C_NULL && error("set_item_text! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxListCtrl_SetItemText(obj.ptr, Cint(item), str_ws.ptr)
@@ -449,74 +538,90 @@ function set_item_text!(obj::wxListCtrlBase, item::Integer, str::AbstractString)
 end
 
 function set_single_style!(obj::wxListCtrlBase, style::Integer, add::Bool)
+    obj.ptr == C_NULL && error("set_single_style! called on a released object")
     KwxFFI.wxListCtrl_SetSingleStyle(obj.ptr, Cint(style), Cint(add))
     nothing
 end
 
 function set_text_colour!(obj::wxListCtrlBase, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_text_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxListCtrl_SetTextColour(obj.ptr, col_ptr)
     nothing
 end
 
 function set_window_style_flag!(obj::wxListCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("set_window_style_flag! called on a released object")
     KwxFFI.wxListCtrl_SetWindowStyleFlag(obj.ptr, Cint(style))
     nothing
 end
 
 function sort_items(obj::wxListCtrlBase, compareFunc::Ptr{Cvoid}, arg::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("sort_items called on a released object")
     return KwxFFI.wxListCtrl_SortItems(obj.ptr, compareFunc, arg) != 0
 end
 
 function get_sub_item_rect(obj::wxListCtrlBase, item::Integer, subItem::Integer, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32}, code::Integer)
+    obj.ptr == C_NULL && error("get_sub_item_rect called on a released object")
     return GC.@preserve x y width height KwxFFI.wxListCtrl_GetSubItemRect(obj.ptr, Clong(item), Clong(subItem), Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height), Cint(code)) != 0
 end
 
 function get_view_rect!(obj::wxListCtrlBase, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_view_rect! called on a released object")
     GC.@preserve x y width height KwxFFI.wxListCtrl_GetViewRect(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function has_check_boxes(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("has_check_boxes called on a released object")
     return KwxFFI.wxListCtrl_HasCheckBoxes(obj.ptr) != 0
 end
 
 function enable_check_boxes(obj::wxListCtrlBase, enable::Bool)
+    obj.ptr == C_NULL && error("enable_check_boxes called on a released object")
     return KwxFFI.wxListCtrl_EnableCheckBoxes(obj.ptr, Cint(enable)) != 0
 end
 
 function is_item_checked(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("is_item_checked called on a released object")
     return KwxFFI.wxListCtrl_IsItemChecked(obj.ptr, Clong(item)) != 0
 end
 
 function check_item!(obj::wxListCtrlBase, item::Integer, check::Bool)
+    obj.ptr == C_NULL && error("check_item! called on a released object")
     KwxFFI.wxListCtrl_CheckItem(obj.ptr, Clong(item), Cint(check))
     nothing
 end
 
 function show_sort_indicator!(obj::wxListCtrlBase, col::Integer, ascending::Bool)
+    obj.ptr == C_NULL && error("show_sort_indicator! called on a released object")
     KwxFFI.wxListCtrl_ShowSortIndicator(obj.ptr, Cint(col), Cint(ascending))
     nothing
 end
 
 function get_sort_indicator(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("get_sort_indicator called on a released object")
     return Int(KwxFFI.wxListCtrl_GetSortIndicator(obj.ptr))
 end
 
 function is_ascending_sort_indicator(obj::wxListCtrlBase)
+    obj.ptr == C_NULL && error("is_ascending_sort_indicator called on a released object")
     return KwxFFI.wxListCtrl_IsAscendingSortIndicator(obj.ptr) != 0
 end
 
 function is_visible(obj::wxListCtrlBase, item::Integer)
+    obj.ptr == C_NULL && error("is_visible called on a released object")
     return KwxFFI.wxListCtrl_IsVisible(obj.ptr, Clong(item)) != 0
 end
 
 function set_item_count!(obj::wxListCtrlBase, count::Integer)
+    obj.ptr == C_NULL && error("set_item_count! called on a released object")
     KwxFFI.wxListCtrl_SetItemCount(obj.ptr, Clong(count))
     nothing
 end
 
 function set_header_attr(obj::wxListCtrlBase, attr::Union{wxItemAttr, Nothing})
+    obj.ptr == C_NULL && error("set_header_attr called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     return KwxFFI.wxListCtrl_SetHeaderAttr(obj.ptr, attr_ptr) != 0
 end

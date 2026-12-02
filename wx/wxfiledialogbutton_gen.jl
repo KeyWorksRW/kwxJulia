@@ -3,7 +3,7 @@
 function wxFileDialogButton_Create(impl::Ptr{Cvoid})
     ptr = KwxFFI.wxFileDialogButton_Create(impl)
     ptr == C_NULL && error("Failed to create wxFileDialogButton")
-    obj = wxFileDialogButton(ptr)
+    obj = _wx_attach_finalizer(wxFileDialogButton(ptr), true)
     return obj
 end
 

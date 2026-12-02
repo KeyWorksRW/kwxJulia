@@ -3,146 +3,178 @@
 function wxListItem()
     ptr = KwxFFI.wxListItem_Create()
     ptr == C_NULL && error("Failed to create wxListItem")
-    obj = wxListItem(ptr)
+    obj = _wx_attach_finalizer(wxListItem(ptr), true)
     return obj
 end
 
 function clear!(obj::wxListItem)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxListItem_Clear(obj.ptr)
     nothing
 end
 
 function clear_attributes!(obj::wxListItem)
+    obj.ptr == C_NULL && error("clear_attributes! called on a released object")
     KwxFFI.wxListItem_ClearAttributes(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxListItem)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxListItem_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_align(obj::wxListItem)
+    obj.ptr == C_NULL && error("get_align called on a released object")
     return Int(KwxFFI.wxListItem_GetAlign(obj.ptr))
 end
 
 function get_attributes(obj::wxListItem)
+    obj.ptr == C_NULL && error("get_attributes called on a released object")
     return KwxFFI.wxListItem_GetAttributes(obj.ptr)
 end
 
 function get_background_colour!(obj::wxListItem, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_background_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxListItem_GetBackgroundColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_column(obj::wxListItem)
+    obj.ptr == C_NULL && error("get_column called on a released object")
     return Int(KwxFFI.wxListItem_GetColumn(obj.ptr))
 end
 
 function get_data(obj::wxListItem)
+    obj.ptr == C_NULL && error("get_data called on a released object")
     return Int(KwxFFI.wxListItem_GetData(obj.ptr))
 end
 
 function get_font!(obj::wxListItem, ref::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_font! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxListItem_GetFont(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_id(obj::wxListItem)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return Int(KwxFFI.wxListItem_GetId(obj.ptr))
 end
 
 function get_image(obj::wxListItem)
+    obj.ptr == C_NULL && error("get_image called on a released object")
     return Int(KwxFFI.wxListItem_GetImage(obj.ptr))
 end
 
 function get_mask(obj::wxListItem)
+    obj.ptr == C_NULL && error("get_mask called on a released object")
     return Int(KwxFFI.wxListItem_GetMask(obj.ptr))
 end
 
 function get_state(obj::wxListItem)
+    obj.ptr == C_NULL && error("get_state called on a released object")
     return Int(KwxFFI.wxListItem_GetState(obj.ptr))
 end
 
 function get_text(obj::wxListItem)
+    obj.ptr == C_NULL && error("get_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxListItem_GetText(obj.ptr))
 end
 
 function get_text_colour!(obj::wxListItem, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_text_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxListItem_GetTextColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_width(obj::wxListItem)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxListItem_GetWidth(obj.ptr))
 end
 
 function has_attributes(obj::wxListItem)
+    obj.ptr == C_NULL && error("has_attributes called on a released object")
     return KwxFFI.wxListItem_HasAttributes(obj.ptr) != 0
 end
 
 function set_align!(obj::wxListItem, align::Integer)
+    obj.ptr == C_NULL && error("set_align! called on a released object")
     KwxFFI.wxListItem_SetAlign(obj.ptr, Cint(align))
     nothing
 end
 
 function set_background_colour!(obj::wxListItem, colBack::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour! called on a released object")
     colBack_ptr = isnothing(colBack) ? C_NULL : colBack.ptr
     KwxFFI.wxListItem_SetBackgroundColour(obj.ptr, colBack_ptr)
     nothing
 end
 
 function set_column!(obj::wxListItem, col::Integer)
+    obj.ptr == C_NULL && error("set_column! called on a released object")
     KwxFFI.wxListItem_SetColumn(obj.ptr, Cint(col))
     nothing
 end
 
 function set_data!(obj::wxListItem, data::Integer)
+    obj.ptr == C_NULL && error("set_data! called on a released object")
     KwxFFI.wxListItem_SetData(obj.ptr, Cint(data))
     nothing
 end
 
 function set_data_pointer!(obj::wxListItem, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_data_pointer! called on a released object")
     KwxFFI.wxListItem_SetDataPointer(obj.ptr, data)
     nothing
 end
 
 function set_font!(obj::wxListItem, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxListItem_SetFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_id!(obj::wxListItem, id::Integer)
+    obj.ptr == C_NULL && error("set_id! called on a released object")
     KwxFFI.wxListItem_SetId(obj.ptr, Cint(id))
     nothing
 end
 
 function set_image!(obj::wxListItem, image::Integer)
+    obj.ptr == C_NULL && error("set_image! called on a released object")
     KwxFFI.wxListItem_SetImage(obj.ptr, Cint(image))
     nothing
 end
 
 function set_mask!(obj::wxListItem, mask::Integer)
+    obj.ptr == C_NULL && error("set_mask! called on a released object")
     KwxFFI.wxListItem_SetMask(obj.ptr, Cint(mask))
     nothing
 end
 
 function set_state!(obj::wxListItem, state::Integer)
+    obj.ptr == C_NULL && error("set_state! called on a released object")
     KwxFFI.wxListItem_SetState(obj.ptr, Cint(state))
     nothing
 end
 
 function set_state_mask!(obj::wxListItem, stateMask::Integer)
+    obj.ptr == C_NULL && error("set_state_mask! called on a released object")
     KwxFFI.wxListItem_SetStateMask(obj.ptr, Cint(stateMask))
     nothing
 end
 
 function set_text!(obj::wxListItem, text::AbstractString)
+    obj.ptr == C_NULL && error("set_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxListItem_SetText(obj.ptr, text_ws.ptr)
@@ -153,12 +185,14 @@ function set_text!(obj::wxListItem, text::AbstractString)
 end
 
 function set_text_colour!(obj::wxListItem, colText::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_text_colour! called on a released object")
     colText_ptr = isnothing(colText) ? C_NULL : colText.ptr
     KwxFFI.wxListItem_SetTextColour(obj.ptr, colText_ptr)
     nothing
 end
 
 function set_width!(obj::wxListItem, width::Integer)
+    obj.ptr == C_NULL && error("set_width! called on a released object")
     KwxFFI.wxListItem_SetWidth(obj.ptr, Cint(width))
     nothing
 end

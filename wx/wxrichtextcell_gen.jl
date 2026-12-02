@@ -4,37 +4,49 @@ function wxRichTextCell(parent::Union{wxRichTextObjectBase, Nothing})
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxRichTextCell_Create(parent_ptr)
     ptr == C_NULL && error("Failed to create wxRichTextCell")
-    obj = wxRichTextCell(ptr)
+    obj = _wx_attach_finalizer(wxRichTextCell(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextCell)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextCell_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_col_span(obj::wxRichTextCell)
+    obj.ptr == C_NULL && error("get_col_span called on a released object")
     return Int(KwxFFI.wxRichTextCell_GetColSpan(obj.ptr))
 end
 
 function set_col_span!(obj::wxRichTextCell, span::Integer)
+    obj.ptr == C_NULL && error("set_col_span! called on a released object")
     KwxFFI.wxRichTextCell_SetColSpan(obj.ptr, Cint(span))
     nothing
 end
 
 function get_row_span(obj::wxRichTextCell)
+    obj.ptr == C_NULL && error("get_row_span called on a released object")
     return Int(KwxFFI.wxRichTextCell_GetRowSpan(obj.ptr))
 end
 
 function set_row_span!(obj::wxRichTextCell, span::Integer)
+    obj.ptr == C_NULL && error("set_row_span! called on a released object")
     KwxFFI.wxRichTextCell_SetRowSpan(obj.ptr, Cint(span))
     nothing
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxRichTextCell, arg::Union{wxRichTextCell, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     arg_ptr = isnothing(arg) ? C_NULL : arg.ptr
     KwxFFI.wxRichTextCell_Copy(obj.ptr, arg_ptr)
     nothing
+end
+
 end
 

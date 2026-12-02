@@ -3,57 +3,70 @@
 function kwxView_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxView_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxView")
-    obj = kwxView(ptr)
+    obj = _wx_attach_finalizer(kwxView(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxView)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxView_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_on_draw!(obj::kwxView, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_draw! called on a released object")
     KwxFFI.kwxView_SetOnOnDraw(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_close!(obj::kwxView, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_close! called on a released object")
     KwxFFI.kwxView_SetOnOnClose(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_create!(obj::kwxView, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_create! called on a released object")
     KwxFFI.kwxView_SetOnOnCreate(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_update!(obj::kwxView, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_update! called on a released object")
     KwxFFI.kwxView_SetOnOnUpdate(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_create_with_data!(obj::kwxView, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_create_with_data! called on a released object")
     KwxFFI.kwxView_SetOnOnCreateWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_create_result!(obj::kwxView, result::Bool)
+    obj.ptr == C_NULL && error("set_on_create_result! called on a released object")
     KwxFFI.kwxView_SetOnCreateResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_on_on_close_with_data!(obj::kwxView, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_close_with_data! called on a released object")
     KwxFFI.kwxView_SetOnOnCloseWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_close_result!(obj::kwxView, result::Bool)
+    obj.ptr == C_NULL && error("set_on_close_result! called on a released object")
     KwxFFI.kwxView_SetOnCloseResult(obj.ptr, Cint(result))
     nothing
 end
 
 function on_close_base(obj::kwxView, deleteWindow::Bool)
+    obj.ptr == C_NULL && error("on_close_base called on a released object")
     return KwxFFI.kwxView_OnCloseBase(obj.ptr, Cint(deleteWindow)) != 0
 end
 

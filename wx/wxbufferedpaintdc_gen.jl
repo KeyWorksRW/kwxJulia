@@ -4,7 +4,7 @@ function wxBufferedPaintDC(window::Union{wxWindow, Nothing}, style::Integer)
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     ptr = KwxFFI.wxBufferedPaintDC_Create(window_ptr, Cint(style))
     ptr == C_NULL && error("Failed to create wxBufferedPaintDC")
-    obj = wxBufferedPaintDC(ptr)
+    obj = _wx_attach_finalizer(wxBufferedPaintDC(ptr), true)
     return obj
 end
 
@@ -13,26 +13,33 @@ function wxBufferedPaintDC(window::Union{wxWindow, Nothing}, bitmap::Union{wxBit
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxBufferedPaintDC_CreateWithBitmap(window_ptr, bitmap_ptr, Cint(style))
     ptr == C_NULL && error("Failed to create wxBufferedPaintDC")
-    obj = wxBufferedPaintDC(ptr)
+    obj = _wx_attach_finalizer(wxBufferedPaintDC(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBufferedPaintDC)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxBufferedPaintDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_style(obj::wxBufferedPaintDC)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxBufferedPaintDC_GetStyle(obj.ptr))
 end
 
 function set_style!(obj::wxBufferedPaintDC, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxBufferedPaintDC_SetStyle(obj.ptr, Cint(style))
     nothing
 end
 
 function un_mask!(obj::wxBufferedPaintDC)
+    obj.ptr == C_NULL && error("un_mask! called on a released object")
     KwxFFI.wxBufferedPaintDC_UnMask(obj.ptr)
     nothing
 end

@@ -4,37 +4,47 @@ function wxZipInputStream(stream::Union{wxInputStreamBase, Nothing})
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     ptr = KwxFFI.wxZipInputStream_Create(stream_ptr)
     ptr == C_NULL && error("Failed to create wxZipInputStream")
-    obj = wxZipInputStream(ptr)
+    obj = _wx_attach_finalizer(wxZipInputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxZipInputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxZipInputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_next_entry(obj::wxZipInputStream)
+    obj.ptr == C_NULL && error("get_next_entry called on a released object")
     return _wx_wrap(wxZipEntry, KwxFFI.wxZipInputStream_GetNextEntry(obj.ptr); owned = true)
 end
 
 function open_entry(obj::wxZipInputStream, entry::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("open_entry called on a released object")
     return KwxFFI.wxZipInputStream_OpenEntry(obj.ptr, entry) != 0
 end
 
 function close_entry(obj::wxZipInputStream)
+    obj.ptr == C_NULL && error("close_entry called on a released object")
     return KwxFFI.wxZipInputStream_CloseEntry(obj.ptr) != 0
 end
 
 function get_comment(obj::wxZipInputStream)
+    obj.ptr == C_NULL && error("get_comment called on a released object")
     return _wx_take_wxstring(KwxFFI.wxZipInputStream_GetComment(obj.ptr))
 end
 
 function get_total_entries(obj::wxZipInputStream)
+    obj.ptr == C_NULL && error("get_total_entries called on a released object")
     return Int(KwxFFI.wxZipInputStream_GetTotalEntries(obj.ptr))
 end
 
 function get_length(obj::wxZipInputStream)
+    obj.ptr == C_NULL && error("get_length called on a released object")
     return Int64(KwxFFI.wxZipInputStream_GetLength(obj.ptr))
 end
 

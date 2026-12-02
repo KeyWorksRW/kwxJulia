@@ -10,12 +10,13 @@ function wxDocMDIParentFrame(manager::Union{wxDocManager, Nothing}, parent::Unio
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxDocMDIParentFrame")
-    obj = wxDocMDIParentFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDocMDIParentFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_document_manager(obj::wxDocMDIParentFrame)
+    obj.ptr == C_NULL && error("get_document_manager called on a released object")
     return _wx_wrap(wxDocManager, KwxFFI.wxDocMDIParentFrame_GetDocumentManager(obj.ptr))
 end
 

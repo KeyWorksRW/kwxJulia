@@ -3,7 +3,7 @@
 function wxMemoryFSHandler()
     ptr = KwxFFI.wxMemoryFSHandler_Create()
     ptr == C_NULL && error("Failed to create wxMemoryFSHandler")
-    obj = wxMemoryFSHandler(ptr)
+    obj = _wx_attach_finalizer(wxMemoryFSHandler(ptr), true)
     return obj
 end
 

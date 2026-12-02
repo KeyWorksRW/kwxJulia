@@ -3,28 +3,35 @@
 function wxHtmlDCRenderer()
     ptr = KwxFFI.wxHtmlDCRenderer_Create()
     ptr == C_NULL && error("Failed to create wxHtmlDCRenderer")
-    obj = wxHtmlDCRenderer(ptr)
+    obj = _wx_attach_finalizer(wxHtmlDCRenderer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHtmlDCRenderer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHtmlDCRenderer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_dc!(obj::wxHtmlDCRenderer, dc::Union{wxDCBase, Nothing}, pixelScale::Float64, fontScale::Float64)
+    obj.ptr == C_NULL && error("set_dc! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxHtmlDCRenderer_SetDC(obj.ptr, dc_ptr, Cdouble(pixelScale), Cdouble(fontScale))
     nothing
 end
 
 function set_size!(obj::wxHtmlDCRenderer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_size! called on a released object")
     KwxFFI.wxHtmlDCRenderer_SetSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_html_text!(obj::wxHtmlDCRenderer, html::AbstractString, basepath::AbstractString, isdir::Bool)
+    obj.ptr == C_NULL && error("set_html_text! called on a released object")
     html_ws = wxString(html)
     basepath_ws = wxString(basepath)
     try
@@ -37,6 +44,7 @@ function set_html_text!(obj::wxHtmlDCRenderer, html::AbstractString, basepath::A
 end
 
 function set_standard_fonts!(obj::wxHtmlDCRenderer, size::Integer, normalFace::AbstractString, fixedFace::AbstractString)
+    obj.ptr == C_NULL && error("set_standard_fonts! called on a released object")
     normalFace_ws = wxString(normalFace)
     fixedFace_ws = wxString(fixedFace)
     try
@@ -49,15 +57,18 @@ function set_standard_fonts!(obj::wxHtmlDCRenderer, size::Integer, normalFace::A
 end
 
 function find_next_page_break(obj::wxHtmlDCRenderer, pos::Integer)
+    obj.ptr == C_NULL && error("find_next_page_break called on a released object")
     return Int(KwxFFI.wxHtmlDCRenderer_FindNextPageBreak(obj.ptr, Cint(pos)))
 end
 
 function render!(obj::wxHtmlDCRenderer, x::Integer, y::Integer, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("render! called on a released object")
     KwxFFI.wxHtmlDCRenderer_Render(obj.ptr, Cint(x), Cint(y), Cint(from), Cint(to))
     nothing
 end
 
 function get_total_height(obj::wxHtmlDCRenderer)
+    obj.ptr == C_NULL && error("get_total_height called on a released object")
     return Int(KwxFFI.wxHtmlDCRenderer_GetTotalHeight(obj.ptr))
 end
 

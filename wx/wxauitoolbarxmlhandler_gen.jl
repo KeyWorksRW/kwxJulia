@@ -3,17 +3,22 @@
 function wxAuiToolBarXmlHandler()
     ptr = KwxFFI.wxAuiToolBarXmlHandler_Create()
     ptr == C_NULL && error("Failed to create wxAuiToolBarXmlHandler")
-    obj = wxAuiToolBarXmlHandler(ptr)
+    obj = _wx_attach_finalizer(wxAuiToolBarXmlHandler(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiToolBarXmlHandler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiToolBarXmlHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_style!(obj::wxAuiToolBarXmlHandler, name::AbstractString, value::Integer)
+    obj.ptr == C_NULL && error("add_style! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxAuiToolBarXmlHandler_AddStyle(obj.ptr, name_ws.ptr, Cint(value))
@@ -24,6 +29,7 @@ function add_style!(obj::wxAuiToolBarXmlHandler, name::AbstractString, value::In
 end
 
 function add_window_styles!(obj::wxAuiToolBarXmlHandler)
+    obj.ptr == C_NULL && error("add_window_styles! called on a released object")
     KwxFFI.wxAuiToolBarXmlHandler_AddWindowStyles(obj.ptr)
     nothing
 end

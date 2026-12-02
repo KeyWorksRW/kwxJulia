@@ -9,7 +9,7 @@ function wxCheckBox(parent::Union{wxWindow, Nothing}, id::Integer, text::Abstrac
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxCheckBox")
-    obj = wxCheckBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxCheckBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -17,11 +17,12 @@ end
 function wxCheckBox()
     ptr = KwxFFI.wxCheckBox_CreateDefault()
     ptr == C_NULL && error("Failed to create wxCheckBox")
-    obj = wxCheckBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxCheckBox(ptr, Any[], Any[]), false)
     return obj
 end
 
 function create2(obj::wxCheckBox, parent::Union{wxWindow, Nothing}, id::Integer, text::AbstractString, left::Integer, top::Integer, width::Integer, height::Integer, style::Integer)
+    obj.ptr == C_NULL && error("create2 called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     _result = try
@@ -32,39 +33,50 @@ function create2(obj::wxCheckBox, parent::Union{wxWindow, Nothing}, id::Integer,
     return _result
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCheckBox)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCheckBox_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_value(obj::wxCheckBox)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return KwxFFI.wxCheckBox_GetValue(obj.ptr) != 0
 end
 
 function is_checked(obj::wxCheckBox)
+    obj.ptr == C_NULL && error("is_checked called on a released object")
     return KwxFFI.wxCheckBox_IsChecked(obj.ptr) != 0
 end
 
 function set_value!(obj::wxCheckBox, value::Bool)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxCheckBox_SetValue(obj.ptr, Cint(value))
     nothing
 end
 
 function get3state_value(obj::wxCheckBox)
+    obj.ptr == C_NULL && error("get3state_value called on a released object")
     return Int(KwxFFI.wxCheckBox_Get3StateValue(obj.ptr))
 end
 
 function is3state(obj::wxCheckBox)
+    obj.ptr == C_NULL && error("is3state called on a released object")
     return KwxFFI.wxCheckBox_Is3State(obj.ptr) != 0
 end
 
 function set3state_value!(obj::wxCheckBox, state::Integer)
+    obj.ptr == C_NULL && error("set3state_value! called on a released object")
     KwxFFI.wxCheckBox_Set3StateValue(obj.ptr, Cint(state))
     nothing
 end
 
 function is3rd_state_allowed_for_user(obj::wxCheckBox)
+    obj.ptr == C_NULL && error("is3rd_state_allowed_for_user called on a released object")
     return KwxFFI.wxCheckBox_Is3rdStateAllowedForUser(obj.ptr) != 0
 end
 

@@ -4,7 +4,7 @@ function wxBackstageItemList(parent::Union{wxWindow, Nothing}, id::Integer)
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxBackstageItemList_Create(parent_ptr, Cint(id))
     ptr == C_NULL && error("Failed to create wxBackstageItemList")
-    obj = wxBackstageItemList(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxBackstageItemList(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -12,16 +12,18 @@ end
 function wxBackstageItemList()
     ptr = KwxFFI.wxBackstageItemList_CreateDefault()
     ptr == C_NULL && error("Failed to create wxBackstageItemList")
-    obj = wxBackstageItemList(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxBackstageItemList(ptr, Any[], Any[]), false)
     return obj
 end
 
 function create_on_existing(obj::wxBackstageItemListBase, parent::Union{wxWindow, Nothing}, id::Integer)
+    obj.ptr == C_NULL && error("create_on_existing called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return KwxFFI.wxBackstageItemList_CreateOnExisting(obj.ptr, parent_ptr, Cint(id)) != 0
 end
 
 function add_header!(obj::wxBackstageItemListBase, text::AbstractString)
+    obj.ptr == C_NULL && error("add_header! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxBackstageItemList_AddHeader(obj.ptr, text_ws.ptr)
@@ -32,6 +34,7 @@ function add_header!(obj::wxBackstageItemListBase, text::AbstractString)
 end
 
 function add_item(obj::wxBackstageItemListBase, title::AbstractString, subtitle::AbstractString, rightText::AbstractString, icon::Union{wxBitmapBundle, Nothing}, userString::AbstractString)
+    obj.ptr == C_NULL && error("add_item called on a released object")
     title_ws = wxString(title)
     subtitle_ws = wxString(subtitle)
     rightText_ws = wxString(rightText)
@@ -49,24 +52,29 @@ function add_item(obj::wxBackstageItemListBase, title::AbstractString, subtitle:
 end
 
 function clear!(obj::wxBackstageItemListBase)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxBackstageItemList_Clear(obj.ptr)
     nothing
 end
 
 function get_item_count(obj::wxBackstageItemListBase)
+    obj.ptr == C_NULL && error("get_item_count called on a released object")
     return KwxFFI.wxBackstageItemList_GetItemCount(obj.ptr)
 end
 
 function get_item_string(obj::wxBackstageItemListBase, index::Integer)
+    obj.ptr == C_NULL && error("get_item_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxBackstageItemList_GetItemString(obj.ptr, Csize_t(index)))
 end
 
 function set_font(obj::wxBackstageItemListBase, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     return KwxFFI.wxBackstageItemList_SetFont(obj.ptr, font_ptr) != 0
 end
 
 function set_empty_text!(obj::wxBackstageItemListBase, text::AbstractString)
+    obj.ptr == C_NULL && error("set_empty_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxBackstageItemList_SetEmptyText(obj.ptr, text_ws.ptr)

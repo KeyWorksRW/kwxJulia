@@ -3,18 +3,19 @@
 function wxFileHistory(maxFiles::Integer)
     ptr = KwxFFI.wxFileHistory_Create(Cint(maxFiles))
     ptr == C_NULL && error("Failed to create wxFileHistory")
-    obj = wxFileHistory(ptr)
+    obj = _wx_attach_finalizer(wxFileHistory(ptr), true)
     return obj
 end
 
 function wxFileHistory(maxFiles::Integer, idBase::Integer)
     ptr = KwxFFI.wxFileHistory_CreateEx(Cint(maxFiles), Cint(idBase))
     ptr == C_NULL && error("Failed to create wxFileHistory")
-    obj = wxFileHistory(ptr)
+    obj = _wx_attach_finalizer(wxFileHistory(ptr), true)
     return obj
 end
 
 function add_file_to_history!(obj::wxFileHistory, file::AbstractString)
+    obj.ptr == C_NULL && error("add_file_to_history! called on a released object")
     file_ws = wxString(file)
     try
         KwxFFI.wxFileHistory_AddFileToHistory(obj.ptr, file_ws.ptr)
@@ -25,75 +26,93 @@ function add_file_to_history!(obj::wxFileHistory, file::AbstractString)
 end
 
 function add_files_to_menu!(obj::wxFileHistory, menu::Union{wxMenu, Nothing})
+    obj.ptr == C_NULL && error("add_files_to_menu! called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     KwxFFI.wxFileHistory_AddFilesToMenu(obj.ptr, menu_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFileHistory)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFileHistory_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_base_id(obj::wxFileHistory)
+    obj.ptr == C_NULL && error("get_base_id called on a released object")
     return Int(KwxFFI.wxFileHistory_GetBaseId(obj.ptr))
 end
 
 function get_count(obj::wxFileHistory)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxFileHistory_GetCount(obj.ptr))
 end
 
 function get_history_file(obj::wxFileHistory, index::Integer)
+    obj.ptr == C_NULL && error("get_history_file called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileHistory_GetHistoryFile(obj.ptr, Cint(index)))
 end
 
 function get_max_files(obj::wxFileHistory)
+    obj.ptr == C_NULL && error("get_max_files called on a released object")
     return Int(KwxFFI.wxFileHistory_GetMaxFiles(obj.ptr))
 end
 
 function get_menu_path_style(obj::wxFileHistory)
+    obj.ptr == C_NULL && error("get_menu_path_style called on a released object")
     return Int(KwxFFI.wxFileHistory_GetMenuPathStyle(obj.ptr))
 end
 
 function get_menus(obj::wxFileHistory, ref::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_menus called on a released object")
     return Int(KwxFFI.wxFileHistory_GetMenus(obj.ptr, ref))
 end
 
 function load!(obj::wxFileHistory, config::Union{wxConfigBaseBase, Nothing})
+    obj.ptr == C_NULL && error("load! called on a released object")
     config_ptr = isnothing(config) ? C_NULL : config.ptr
     KwxFFI.wxFileHistory_Load(obj.ptr, config_ptr)
     nothing
 end
 
 function remove_file_from_history!(obj::wxFileHistory, index::Integer)
+    obj.ptr == C_NULL && error("remove_file_from_history! called on a released object")
     KwxFFI.wxFileHistory_RemoveFileFromHistory(obj.ptr, Cint(index))
     nothing
 end
 
 function remove_menu!(obj::wxFileHistory, menu::Union{wxMenu, Nothing})
+    obj.ptr == C_NULL && error("remove_menu! called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     KwxFFI.wxFileHistory_RemoveMenu(obj.ptr, menu_ptr)
     nothing
 end
 
 function save!(obj::wxFileHistory, config::Union{wxConfigBaseBase, Nothing})
+    obj.ptr == C_NULL && error("save! called on a released object")
     config_ptr = isnothing(config) ? C_NULL : config.ptr
     KwxFFI.wxFileHistory_Save(obj.ptr, config_ptr)
     nothing
 end
 
 function set_base_id!(obj::wxFileHistory, baseId::Integer)
+    obj.ptr == C_NULL && error("set_base_id! called on a released object")
     KwxFFI.wxFileHistory_SetBaseId(obj.ptr, Cint(baseId))
     nothing
 end
 
 function set_menu_path_style!(obj::wxFileHistory, style::Integer)
+    obj.ptr == C_NULL && error("set_menu_path_style! called on a released object")
     KwxFFI.wxFileHistory_SetMenuPathStyle(obj.ptr, Cint(style))
     nothing
 end
 
 function use_menu!(obj::wxFileHistory, menu::Union{wxMenu, Nothing})
+    obj.ptr == C_NULL && error("use_menu! called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     KwxFFI.wxFileHistory_UseMenu(obj.ptr, menu_ptr)
     nothing

@@ -3,32 +3,38 @@
 function wxBoxSizer(orient::Integer)
     ptr = KwxFFI.wxBoxSizer_Create(Cint(orient))
     ptr == C_NULL && error("Failed to create wxBoxSizer")
-    obj = wxBoxSizer(ptr)
+    obj = _wx_attach_finalizer(wxBoxSizer(ptr), false)
     return obj
 end
 
 function is_vertical(obj::wxBoxSizerBase)
+    obj.ptr == C_NULL && error("is_vertical called on a released object")
     return KwxFFI.wxBoxSizer_IsVertical(obj.ptr) != 0
 end
 
 function set_orientation!(obj::wxBoxSizerBase, orient::Integer)
+    obj.ptr == C_NULL && error("set_orientation! called on a released object")
     KwxFFI.wxBoxSizer_SetOrientation(obj.ptr, Cint(orient))
     nothing
 end
 
 function calc_min(obj::wxBoxSizerBase)
+    obj.ptr == C_NULL && error("calc_min called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxBoxSizer_CalcMin(obj.ptr); owned = true)
 end
 
 function add_spacer(obj::wxBoxSizerBase, size::Integer)
+    obj.ptr == C_NULL && error("add_spacer called on a released object")
     return _wx_wrap(wxSizerItem, KwxFFI.wxBoxSizer_AddSpacer(obj.ptr, Cint(size)))
 end
 
 function get_orientation(obj::wxBoxSizerBase)
+    obj.ptr == C_NULL && error("get_orientation called on a released object")
     return Int(KwxFFI.wxBoxSizer_GetOrientation(obj.ptr))
 end
 
 function recalc_sizes!(obj::wxBoxSizerBase)
+    obj.ptr == C_NULL && error("recalc_sizes! called on a released object")
     KwxFFI.wxBoxSizer_RecalcSizes(obj.ptr)
     nothing
 end

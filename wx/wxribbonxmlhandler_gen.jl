@@ -3,11 +3,12 @@
 function wxRibbonXmlHandler()
     ptr = KwxFFI.wxRibbonXmlHandler_Create()
     ptr == C_NULL && error("Failed to create wxRibbonXmlHandler")
-    obj = wxRibbonXmlHandler(ptr)
+    obj = _wx_attach_finalizer(wxRibbonXmlHandler(ptr), true)
     return obj
 end
 
 function add_style!(obj::wxRibbonXmlHandler, name::AbstractString, value::Integer)
+    obj.ptr == C_NULL && error("add_style! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxRibbonXmlHandler_AddStyle(obj.ptr, name_ws.ptr, Cint(value))
@@ -18,13 +19,18 @@ function add_style!(obj::wxRibbonXmlHandler, name::AbstractString, value::Intege
 end
 
 function add_window_styles!(obj::wxRibbonXmlHandler)
+    obj.ptr == C_NULL && error("add_window_styles! called on a released object")
     KwxFFI.wxRibbonXmlHandler_AddWindowStyles(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRibbonXmlHandler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRibbonXmlHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

@@ -4,103 +4,124 @@ function wxSlider(parent::Union{wxWindow, Nothing}, id::Integer, init::Integer, 
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxSlider_Create(parent_ptr, Cint(id), Cint(init), Cint(minVal), Cint(maxVal), Cint(left), Cint(top), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxSlider")
-    obj = wxSlider(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSlider(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_min!(obj::wxSlider, minValue::Integer)
+    obj.ptr == C_NULL && error("set_min! called on a released object")
     KwxFFI.wxSlider_SetMin(obj.ptr, Cint(minValue))
     nothing
 end
 
 function set_max!(obj::wxSlider, maxValue::Integer)
+    obj.ptr == C_NULL && error("set_max! called on a released object")
     KwxFFI.wxSlider_SetMax(obj.ptr, Cint(maxValue))
     nothing
 end
 
 function clear_sel!(obj::wxSlider)
+    obj.ptr == C_NULL && error("clear_sel! called on a released object")
     KwxFFI.wxSlider_ClearSel(obj.ptr)
     nothing
 end
 
 function clear_ticks!(obj::wxSlider)
+    obj.ptr == C_NULL && error("clear_ticks! called on a released object")
     KwxFFI.wxSlider_ClearTicks(obj.ptr)
     nothing
 end
 
 function get_line_size(obj::wxSlider)
+    obj.ptr == C_NULL && error("get_line_size called on a released object")
     return Int(KwxFFI.wxSlider_GetLineSize(obj.ptr))
 end
 
 function get_max(obj::wxSlider)
+    obj.ptr == C_NULL && error("get_max called on a released object")
     return Int(KwxFFI.wxSlider_GetMax(obj.ptr))
 end
 
 function get_min(obj::wxSlider)
+    obj.ptr == C_NULL && error("get_min called on a released object")
     return Int(KwxFFI.wxSlider_GetMin(obj.ptr))
 end
 
 function get_page_size(obj::wxSlider)
+    obj.ptr == C_NULL && error("get_page_size called on a released object")
     return Int(KwxFFI.wxSlider_GetPageSize(obj.ptr))
 end
 
 function get_sel_end(obj::wxSlider)
+    obj.ptr == C_NULL && error("get_sel_end called on a released object")
     return Int(KwxFFI.wxSlider_GetSelEnd(obj.ptr))
 end
 
 function get_sel_start(obj::wxSlider)
+    obj.ptr == C_NULL && error("get_sel_start called on a released object")
     return Int(KwxFFI.wxSlider_GetSelStart(obj.ptr))
 end
 
 function get_thumb_length(obj::wxSlider)
+    obj.ptr == C_NULL && error("get_thumb_length called on a released object")
     return Int(KwxFFI.wxSlider_GetThumbLength(obj.ptr))
 end
 
 function get_tick_freq(obj::wxSlider)
+    obj.ptr == C_NULL && error("get_tick_freq called on a released object")
     return Int(KwxFFI.wxSlider_GetTickFreq(obj.ptr))
 end
 
 function get_value(obj::wxSlider)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return Int(KwxFFI.wxSlider_GetValue(obj.ptr))
 end
 
 function set_line_size!(obj::wxSlider, lineSize::Integer)
+    obj.ptr == C_NULL && error("set_line_size! called on a released object")
     KwxFFI.wxSlider_SetLineSize(obj.ptr, Cint(lineSize))
     nothing
 end
 
 function set_page_size!(obj::wxSlider, pageSize::Integer)
+    obj.ptr == C_NULL && error("set_page_size! called on a released object")
     KwxFFI.wxSlider_SetPageSize(obj.ptr, Cint(pageSize))
     nothing
 end
 
 function set_range!(obj::wxSlider, minValue::Integer, maxValue::Integer)
+    obj.ptr == C_NULL && error("set_range! called on a released object")
     KwxFFI.wxSlider_SetRange(obj.ptr, Cint(minValue), Cint(maxValue))
     nothing
 end
 
 function set_selection!(obj::wxSlider, minPos::Integer, maxPos::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxSlider_SetSelection(obj.ptr, Cint(minPos), Cint(maxPos))
     nothing
 end
 
 function set_thumb_length!(obj::wxSlider, len::Integer)
+    obj.ptr == C_NULL && error("set_thumb_length! called on a released object")
     KwxFFI.wxSlider_SetThumbLength(obj.ptr, Cint(len))
     nothing
 end
 
 function set_tick!(obj::wxSlider, tickPos::Integer)
+    obj.ptr == C_NULL && error("set_tick! called on a released object")
     KwxFFI.wxSlider_SetTick(obj.ptr, Cint(tickPos))
     nothing
 end
 
 function set_tick_freq!(obj::wxSlider, freq::Integer)
+    obj.ptr == C_NULL && error("set_tick_freq! called on a released object")
     KwxFFI.wxSlider_SetTickFreq(obj.ptr, Cint(freq))
     nothing
 end
 
 function set_value!(obj::wxSlider, value::Integer)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxSlider_SetValue(obj.ptr, Cint(value))
     nothing
 end

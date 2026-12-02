@@ -4,116 +4,142 @@ function wxInfoDC(win::Union{wxWindow, Nothing})
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.wxInfoDC_Create(win_ptr)
     ptr == C_NULL && error("Failed to create wxInfoDC")
-    obj = wxInfoDC(ptr)
+    obj = _wx_attach_finalizer(wxInfoDC(ptr), true)
     return obj
 end
 
 function get_window(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxInfoDC_GetWindow(obj.ptr))
 end
 
 function is_ok(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxInfoDC_IsOk(obj.ptr) != 0
 end
 
 function can_draw_bitmap(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("can_draw_bitmap called on a released object")
     return KwxFFI.wxInfoDC_CanDrawBitmap(obj.ptr) != 0
 end
 
 function can_get_text_extent(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("can_get_text_extent called on a released object")
     return KwxFFI.wxInfoDC_CanGetTextExtent(obj.ptr) != 0
 end
 
 function get_size!(obj::wxInfoDC, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_size! called on a released object")
     GC.@preserve width height KwxFFI.wxInfoDC_GetSize(obj.ptr, Base.unsafe_convert(Ptr{Cint}, width), Base.unsafe_convert(Ptr{Cint}, height))
     nothing
 end
 
 function get_size_value(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_size_value called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxInfoDC_GetSizeValue(obj.ptr); owned = true)
 end
 
 function get_size_mm!(obj::wxInfoDC, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_size_mm! called on a released object")
     GC.@preserve width height KwxFFI.wxInfoDC_GetSizeMM(obj.ptr, Base.unsafe_convert(Ptr{Cint}, width), Base.unsafe_convert(Ptr{Cint}, height))
     nothing
 end
 
 function get_size_mm_value(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_size_mm_value called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxInfoDC_GetSizeMMValue(obj.ptr); owned = true)
 end
 
 function get_depth(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_depth called on a released object")
     return Int(KwxFFI.wxInfoDC_GetDepth(obj.ptr))
 end
 
 function get_ppi(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_ppi called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxInfoDC_GetPPI(obj.ptr); owned = true)
 end
 
 function get_resolution(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_resolution called on a released object")
     return Int(KwxFFI.wxInfoDC_GetResolution(obj.ptr))
 end
 
 function get_content_scale_factor(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_content_scale_factor called on a released object")
     return Float64(KwxFFI.wxInfoDC_GetContentScaleFactor(obj.ptr))
 end
 
 function from_dip(obj::wxInfoDC, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("from_dip called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxInfoDC_FromDIP(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function from_dip2(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("from_dip2 called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxInfoDC_FromDIP2(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function from_dip3(obj::wxInfoDC, d::Integer)
+    obj.ptr == C_NULL && error("from_dip3 called on a released object")
     return Int(KwxFFI.wxInfoDC_FromDIP3(obj.ptr, Cint(d)))
 end
 
 function to_dip(obj::wxInfoDC, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("to_dip called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxInfoDC_ToDIP(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function to_dip2(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("to_dip2 called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxInfoDC_ToDIP2(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function to_dip3(obj::wxInfoDC, d::Integer)
+    obj.ptr == C_NULL && error("to_dip3 called on a released object")
     return Int(KwxFFI.wxInfoDC_ToDIP3(obj.ptr, Cint(d)))
 end
 
 function set_layout_direction!(obj::wxInfoDC, dir::Integer)
+    obj.ptr == C_NULL && error("set_layout_direction! called on a released object")
     KwxFFI.wxInfoDC_SetLayoutDirection(obj.ptr, Cint(dir))
     nothing
 end
 
 function get_layout_direction(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_layout_direction called on a released object")
     return Int(KwxFFI.wxInfoDC_GetLayoutDirection(obj.ptr))
 end
 
 function set_font!(obj::wxInfoDC, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxInfoDC_SetFont(obj.ptr, font_ptr)
     nothing
 end
 
 function get_font(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxInfoDC_GetFont(obj.ptr))
 end
 
 function get_char_height(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_char_height called on a released object")
     return Int(KwxFFI.wxInfoDC_GetCharHeight(obj.ptr))
 end
 
 function get_char_width(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_char_width called on a released object")
     return Int(KwxFFI.wxInfoDC_GetCharWidth(obj.ptr))
 end
 
 function get_font_metrics(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_font_metrics called on a released object")
     return KwxFFI.wxInfoDC_GetFontMetrics(obj.ptr)
 end
 
 function get_text_extent!(obj::wxInfoDC, string::AbstractString, x::Ptr{Cvoid}, y::Ptr{Cvoid}, descent::Ptr{Cvoid}, externalLeading::Ptr{Cvoid}, theFont::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_text_extent! called on a released object")
     string_ws = wxString(string)
     theFont_ptr = isnothing(theFont) ? C_NULL : theFont.ptr
     try
@@ -125,6 +151,7 @@ function get_text_extent!(obj::wxInfoDC, string::AbstractString, x::Ptr{Cvoid}, 
 end
 
 function get_text_extent2(obj::wxInfoDC, string::AbstractString)
+    obj.ptr == C_NULL && error("get_text_extent2 called on a released object")
     string_ws = wxString(string)
     _result = try
         _wx_wrap(wxSize, KwxFFI.wxInfoDC_GetTextExtent2(obj.ptr, string_ws.ptr); owned = true)
@@ -135,6 +162,7 @@ function get_text_extent2(obj::wxInfoDC, string::AbstractString)
 end
 
 function get_multi_line_text_extent!(obj::wxInfoDC, string::AbstractString, width::Ptr{Cvoid}, height::Ptr{Cvoid}, heightLine::Ptr{Cvoid}, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_multi_line_text_extent! called on a released object")
     string_ws = wxString(string)
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     try
@@ -146,6 +174,7 @@ function get_multi_line_text_extent!(obj::wxInfoDC, string::AbstractString, widt
 end
 
 function get_multi_line_text_extent2(obj::wxInfoDC, string::AbstractString)
+    obj.ptr == C_NULL && error("get_multi_line_text_extent2 called on a released object")
     string_ws = wxString(string)
     _result = try
         _wx_wrap(wxSize, KwxFFI.wxInfoDC_GetMultiLineTextExtent2(obj.ptr, string_ws.ptr); owned = true)
@@ -156,6 +185,7 @@ function get_multi_line_text_extent2(obj::wxInfoDC, string::AbstractString)
 end
 
 function get_partial_text_extents(obj::wxInfoDC, text::AbstractString, widths::Union{wxArrayInt, Nothing})
+    obj.ptr == C_NULL && error("get_partial_text_extents called on a released object")
     text_ws = wxString(text)
     widths_ptr = isnothing(widths) ? C_NULL : widths.ptr
     _result = try
@@ -167,150 +197,184 @@ function get_partial_text_extents(obj::wxInfoDC, text::AbstractString, widths::U
 end
 
 function device_to_logical_x(obj::wxInfoDC, x::Integer)
+    obj.ptr == C_NULL && error("device_to_logical_x called on a released object")
     return Int(KwxFFI.wxInfoDC_DeviceToLogicalX(obj.ptr, Cint(x)))
 end
 
 function device_to_logical_y(obj::wxInfoDC, y::Integer)
+    obj.ptr == C_NULL && error("device_to_logical_y called on a released object")
     return Int(KwxFFI.wxInfoDC_DeviceToLogicalY(obj.ptr, Cint(y)))
 end
 
 function device_to_logical_x_rel(obj::wxInfoDC, x::Integer)
+    obj.ptr == C_NULL && error("device_to_logical_x_rel called on a released object")
     return Int(KwxFFI.wxInfoDC_DeviceToLogicalXRel(obj.ptr, Cint(x)))
 end
 
 function device_to_logical_y_rel(obj::wxInfoDC, y::Integer)
+    obj.ptr == C_NULL && error("device_to_logical_y_rel called on a released object")
     return Int(KwxFFI.wxInfoDC_DeviceToLogicalYRel(obj.ptr, Cint(y)))
 end
 
 function device_to_logical(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("device_to_logical called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxInfoDC_DeviceToLogical(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function device_to_logical2(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("device_to_logical2 called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxInfoDC_DeviceToLogical2(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function device_to_logical_rel(obj::wxInfoDC, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("device_to_logical_rel called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxInfoDC_DeviceToLogicalRel(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function device_to_logical_rel2(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("device_to_logical_rel2 called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxInfoDC_DeviceToLogicalRel2(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function logical_to_device_x(obj::wxInfoDC, x::Integer)
+    obj.ptr == C_NULL && error("logical_to_device_x called on a released object")
     return Int(KwxFFI.wxInfoDC_LogicalToDeviceX(obj.ptr, Cint(x)))
 end
 
 function logical_to_device_y(obj::wxInfoDC, y::Integer)
+    obj.ptr == C_NULL && error("logical_to_device_y called on a released object")
     return Int(KwxFFI.wxInfoDC_LogicalToDeviceY(obj.ptr, Cint(y)))
 end
 
 function logical_to_device_x_rel(obj::wxInfoDC, x::Integer)
+    obj.ptr == C_NULL && error("logical_to_device_x_rel called on a released object")
     return Int(KwxFFI.wxInfoDC_LogicalToDeviceXRel(obj.ptr, Cint(x)))
 end
 
 function logical_to_device_y_rel(obj::wxInfoDC, y::Integer)
+    obj.ptr == C_NULL && error("logical_to_device_y_rel called on a released object")
     return Int(KwxFFI.wxInfoDC_LogicalToDeviceYRel(obj.ptr, Cint(y)))
 end
 
 function logical_to_device(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("logical_to_device called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxInfoDC_LogicalToDevice(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function logical_to_device2(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("logical_to_device2 called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxInfoDC_LogicalToDevice2(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function logical_to_device_rel(obj::wxInfoDC, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("logical_to_device_rel called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxInfoDC_LogicalToDeviceRel(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function logical_to_device_rel2(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("logical_to_device_rel2 called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxInfoDC_LogicalToDeviceRel2(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function set_map_mode!(obj::wxInfoDC, mode::Integer)
+    obj.ptr == C_NULL && error("set_map_mode! called on a released object")
     KwxFFI.wxInfoDC_SetMapMode(obj.ptr, Cint(mode))
     nothing
 end
 
 function get_map_mode(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_map_mode called on a released object")
     return Int(KwxFFI.wxInfoDC_GetMapMode(obj.ptr))
 end
 
 function set_user_scale!(obj::wxInfoDC, x::Float64, y::Float64)
+    obj.ptr == C_NULL && error("set_user_scale! called on a released object")
     KwxFFI.wxInfoDC_SetUserScale(obj.ptr, Cdouble(x), Cdouble(y))
     nothing
 end
 
 function get_user_scale!(obj::wxInfoDC, x::Ref{Cdouble}, y::Ref{Cdouble})
+    obj.ptr == C_NULL && error("get_user_scale! called on a released object")
     GC.@preserve x y KwxFFI.wxInfoDC_GetUserScale(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, x), Base.unsafe_convert(Ptr{Cdouble}, y))
     nothing
 end
 
 function set_logical_scale!(obj::wxInfoDC, x::Float64, y::Float64)
+    obj.ptr == C_NULL && error("set_logical_scale! called on a released object")
     KwxFFI.wxInfoDC_SetLogicalScale(obj.ptr, Cdouble(x), Cdouble(y))
     nothing
 end
 
 function get_logical_scale!(obj::wxInfoDC, x::Ref{Cdouble}, y::Ref{Cdouble})
+    obj.ptr == C_NULL && error("get_logical_scale! called on a released object")
     GC.@preserve x y KwxFFI.wxInfoDC_GetLogicalScale(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, x), Base.unsafe_convert(Ptr{Cdouble}, y))
     nothing
 end
 
 function set_logical_origin!(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_logical_origin! called on a released object")
     KwxFFI.wxInfoDC_SetLogicalOrigin(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function get_logical_origin!(obj::wxInfoDC, x::Ptr{Cvoid}, y::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_logical_origin! called on a released object")
     KwxFFI.wxInfoDC_GetLogicalOrigin(obj.ptr, x, y)
     nothing
 end
 
 function get_logical_origin2(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_logical_origin2 called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxInfoDC_GetLogicalOrigin2(obj.ptr); owned = true)
 end
 
 function set_device_origin!(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_device_origin! called on a released object")
     KwxFFI.wxInfoDC_SetDeviceOrigin(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function get_device_origin!(obj::wxInfoDC, x::Ptr{Cvoid}, y::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_device_origin! called on a released object")
     KwxFFI.wxInfoDC_GetDeviceOrigin(obj.ptr, x, y)
     nothing
 end
 
 function get_device_origin2(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_device_origin2 called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxInfoDC_GetDeviceOrigin2(obj.ptr); owned = true)
 end
 
 function set_axis_orientation!(obj::wxInfoDC, xLeftRight::Bool, yBottomUp::Bool)
+    obj.ptr == C_NULL && error("set_axis_orientation! called on a released object")
     KwxFFI.wxInfoDC_SetAxisOrientation(obj.ptr, Cint(xLeftRight), Cint(yBottomUp))
     nothing
 end
 
 function can_use_transform_matrix(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("can_use_transform_matrix called on a released object")
     return KwxFFI.wxInfoDC_CanUseTransformMatrix(obj.ptr) != 0
 end
 
 function set_transform_matrix(obj::wxInfoDC, matrix::Union{wxAffineMatrix2D, Nothing})
+    obj.ptr == C_NULL && error("set_transform_matrix called on a released object")
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
     return KwxFFI.wxInfoDC_SetTransformMatrix(obj.ptr, matrix_ptr) != 0
 end
 
 function get_transform_matrix(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("get_transform_matrix called on a released object")
     return _wx_wrap(wxAffineMatrix2D, KwxFFI.wxInfoDC_GetTransformMatrix(obj.ptr); owned = true)
 end
 
 function reset_transform_matrix!(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("reset_transform_matrix! called on a released object")
     KwxFFI.wxInfoDC_ResetTransformMatrix(obj.ptr)
     nothing
 end
 
 function set_device_local_origin!(obj::wxInfoDC, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_device_local_origin! called on a released object")
     KwxFFI.wxInfoDC_SetDeviceLocalOrigin(obj.ptr, Cint(x), Cint(y))
     nothing
 end

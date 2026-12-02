@@ -8,33 +8,40 @@ function wxAcceleratorTable(resource::AbstractString)
         Base.delete!(resource_ws)
     end
     ptr == C_NULL && error("Failed to create wxAcceleratorTable")
-    obj = wxAcceleratorTable(ptr)
+    obj = _wx_attach_finalizer(wxAcceleratorTable(ptr), true)
     return obj
 end
 
 function wxAcceleratorTable(count::Integer, entries::Ptr{Cvoid})
     ptr = KwxFFI.wxAcceleratorTable_Create(Cint(count), entries)
     ptr == C_NULL && error("Failed to create wxAcceleratorTable")
-    obj = wxAcceleratorTable(ptr)
+    obj = _wx_attach_finalizer(wxAcceleratorTable(ptr), true)
     return obj
 end
 
 function is_ok(obj::wxAcceleratorTable)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxAcceleratorTable_IsOk(obj.ptr) != 0
 end
 
 function get_entry(obj::wxAcceleratorTable, event::Union{wxKeyEventBase, Nothing})
+    obj.ptr == C_NULL && error("get_entry called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return _wx_wrap(wxAcceleratorEntry, KwxFFI.wxAcceleratorTable_GetEntry(obj.ptr, event_ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAcceleratorTable)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAcceleratorTable_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function ok(obj::wxAcceleratorTable)
+    obj.ptr == C_NULL && error("ok called on a released object")
     return KwxFFI.wxAcceleratorTable_Ok(obj.ptr) != 0
 end
 

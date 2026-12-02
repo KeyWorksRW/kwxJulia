@@ -10,15 +10,17 @@ function wxWebViewHistoryItem(url::AbstractString, title::AbstractString)
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxWebViewHistoryItem")
-    obj = wxWebViewHistoryItem(ptr)
+    obj = _wx_attach_finalizer(wxWebViewHistoryItem(ptr), true)
     return obj
 end
 
 function get_url(obj::wxWebViewHistoryItem)
+    obj.ptr == C_NULL && error("get_url called on a released object")
     return _wx_take_wxstring(KwxFFI.wxWebViewHistoryItem_GetUrl(obj.ptr))
 end
 
 function get_title(obj::wxWebViewHistoryItem)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_wxstring(KwxFFI.wxWebViewHistoryItem_GetTitle(obj.ptr))
 end
 

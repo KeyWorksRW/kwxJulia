@@ -3,41 +3,50 @@
 function wxPoint(xx::Integer, yy::Integer)
     ptr = KwxFFI.wxPoint_Create(Cint(xx), Cint(yy))
     ptr == C_NULL && error("Failed to create wxPoint")
-    obj = wxPoint(ptr)
+    obj = _wx_attach_finalizer(wxPoint(ptr), true)
     return obj
 end
 
 function wxPoint()
     ptr = KwxFFI.wxPoint_CreateDefault()
     ptr == C_NULL && error("Failed to create wxPoint")
-    obj = wxPoint(ptr)
+    obj = _wx_attach_finalizer(wxPoint(ptr), true)
     return obj
 end
 
 function is_fully_specified(obj::wxPoint)
+    obj.ptr == C_NULL && error("is_fully_specified called on a released object")
     return KwxFFI.wxPoint_IsFullySpecified(obj.ptr) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPoint)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPoint_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_x(obj::wxPoint)
+    obj.ptr == C_NULL && error("get_x called on a released object")
     return Int(KwxFFI.wxPoint_GetX(obj.ptr))
 end
 
 function get_y(obj::wxPoint)
+    obj.ptr == C_NULL && error("get_y called on a released object")
     return Int(KwxFFI.wxPoint_GetY(obj.ptr))
 end
 
 function set_x!(obj::wxPoint, width::Integer)
+    obj.ptr == C_NULL && error("set_x! called on a released object")
     KwxFFI.wxPoint_SetX(obj.ptr, Cint(width))
     nothing
 end
 
 function set_y!(obj::wxPoint, height::Integer)
+    obj.ptr == C_NULL && error("set_y! called on a released object")
     KwxFFI.wxPoint_SetY(obj.ptr, Cint(height))
     nothing
 end

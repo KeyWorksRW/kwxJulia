@@ -9,19 +9,22 @@ function wxWebCredentials(user::AbstractString, password::Union{wxSecretValue, N
         Base.delete!(user_ws)
     end
     ptr == C_NULL && error("Failed to create wxWebCredentials")
-    obj = wxWebCredentials(ptr)
+    obj = _wx_attach_finalizer(wxWebCredentials(ptr), true)
     return obj
 end
 
 function is_ok(obj::wxWebCredentials)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxWebCredentials_IsOk(obj.ptr) != 0
 end
 
 function get_user(obj::wxWebCredentials)
+    obj.ptr == C_NULL && error("get_user called on a released object")
     return _wx_take_wxstring(KwxFFI.wxWebCredentials_GetUser(obj.ptr))
 end
 
 function get_password(obj::wxWebCredentials)
+    obj.ptr == C_NULL && error("get_password called on a released object")
     return _wx_wrap(wxSecretValue, KwxFFI.wxWebCredentials_GetPassword(obj.ptr))
 end
 

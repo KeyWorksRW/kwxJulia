@@ -3,30 +3,34 @@
 function wxPrintPageRange()
     ptr = KwxFFI.wxPrintPageRange_CreateDefault()
     ptr == C_NULL && error("Failed to create wxPrintPageRange")
-    obj = wxPrintPageRange(ptr)
+    obj = _wx_attach_finalizer(wxPrintPageRange(ptr), true)
     return obj
 end
 
 function wxPrintPageRange(from::Integer, to::Integer)
     ptr = KwxFFI.wxPrintPageRange_Create(Cint(from), Cint(to))
     ptr == C_NULL && error("Failed to create wxPrintPageRange")
-    obj = wxPrintPageRange(ptr)
+    obj = _wx_attach_finalizer(wxPrintPageRange(ptr), true)
     return obj
 end
 
 function is_valid(obj::wxPrintPageRange)
+    obj.ptr == C_NULL && error("is_valid called on a released object")
     return KwxFFI.wxPrintPageRange_IsValid(obj.ptr) != 0
 end
 
 function get_number_of_pages(obj::wxPrintPageRange)
+    obj.ptr == C_NULL && error("get_number_of_pages called on a released object")
     return Int(KwxFFI.wxPrintPageRange_GetNumberOfPages(obj.ptr))
 end
 
 function get_from_page(obj::wxPrintPageRange)
+    obj.ptr == C_NULL && error("get_from_page called on a released object")
     return Int(KwxFFI.wxPrintPageRange_GetFromPage(obj.ptr))
 end
 
 function get_to_page(obj::wxPrintPageRange)
+    obj.ptr == C_NULL && error("get_to_page called on a released object")
     return Int(KwxFFI.wxPrintPageRange_GetToPage(obj.ptr))
 end
 

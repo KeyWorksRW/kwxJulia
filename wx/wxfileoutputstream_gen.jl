@@ -8,32 +8,39 @@ function wxFileOutputStream(ofileName::AbstractString)
         Base.delete!(ofileName_ws)
     end
     ptr == C_NULL && error("Failed to create wxFileOutputStream")
-    obj = wxFileOutputStream(ptr)
+    obj = _wx_attach_finalizer(wxFileOutputStream(ptr), true)
     return obj
 end
 
 function wxFileOutputStream(file_descriptor::Integer)
     ptr = KwxFFI.wxFileOutputStream_CreateFromFd(Cint(file_descriptor))
     ptr == C_NULL && error("Failed to create wxFileOutputStream")
-    obj = wxFileOutputStream(ptr)
+    obj = _wx_attach_finalizer(wxFileOutputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFileOutputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFileOutputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_ok(obj::wxFileOutputStream)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxFileOutputStream_IsOk(obj.ptr) != 0
 end
 
 function ok(obj::wxFileOutputStream)
+    obj.ptr == C_NULL && error("ok called on a released object")
     return KwxFFI.wxFileOutputStream_Ok(obj.ptr) != 0
 end
 
 function get_file(obj::wxFileOutputStream)
+    obj.ptr == C_NULL && error("get_file called on a released object")
     return _wx_wrap(wxFile, KwxFFI.wxFileOutputStream_GetFile(obj.ptr))
 end
 

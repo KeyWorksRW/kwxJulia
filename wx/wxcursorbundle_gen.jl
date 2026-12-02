@@ -4,38 +4,46 @@ function wxCursorBundle(bitmaps::Union{wxBitmapBundle, Nothing}, hotSpotX::Integ
     bitmaps_ptr = isnothing(bitmaps) ? C_NULL : bitmaps.ptr
     ptr = KwxFFI.wxCursorBundle_Create(bitmaps_ptr, Cint(hotSpotX), Cint(hotSpotY))
     ptr == C_NULL && error("Failed to create wxCursorBundle")
-    obj = wxCursorBundle(ptr)
+    obj = _wx_attach_finalizer(wxCursorBundle(ptr), true)
     return obj
 end
 
 function wxCursorBundle()
     ptr = KwxFFI.wxCursorBundle_CreateDefault()
     ptr == C_NULL && error("Failed to create wxCursorBundle")
-    obj = wxCursorBundle(ptr)
+    obj = _wx_attach_finalizer(wxCursorBundle(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCursorBundle)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCursorBundle_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function clear!(obj::wxCursorBundle)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxCursorBundle_Clear(obj.ptr)
     nothing
 end
 
 function is_ok(obj::wxCursorBundle)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxCursorBundle_IsOk(obj.ptr) != 0
 end
 
 function get_cursor_for(obj::wxCursorBundle, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("get_cursor_for called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return _wx_wrap(wxCursor, KwxFFI.wxCursorBundle_GetCursorFor(obj.ptr, window_ptr); owned = true)
 end
 
 function get_cursor_for_main_window(obj::wxCursorBundle)
+    obj.ptr == C_NULL && error("get_cursor_for_main_window called on a released object")
     return _wx_wrap(wxCursor, KwxFFI.wxCursorBundle_GetCursorForMainWindow(obj.ptr); owned = true)
 end
 

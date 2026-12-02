@@ -3,27 +3,34 @@
 function wxLayoutAlgorithm()
     ptr = KwxFFI.wxLayoutAlgorithm_Create()
     ptr == C_NULL && error("Failed to create wxLayoutAlgorithm")
-    obj = wxLayoutAlgorithm(ptr)
+    obj = _wx_attach_finalizer(wxLayoutAlgorithm(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxLayoutAlgorithm)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxLayoutAlgorithm_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function layout_frame(obj::wxLayoutAlgorithm, frame::Union{wxFrameBase, Nothing}, mainWindow::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("layout_frame called on a released object")
     frame_ptr = isnothing(frame) ? C_NULL : frame.ptr
     return KwxFFI.wxLayoutAlgorithm_LayoutFrame(obj.ptr, frame_ptr, mainWindow) != 0
 end
 
 function layout_mdi_frame(obj::wxLayoutAlgorithm, frame::Union{wxFrameBase, Nothing}, x::Integer, y::Integer, width::Integer, height::Integer, use::Integer)
+    obj.ptr == C_NULL && error("layout_mdi_frame called on a released object")
     frame_ptr = isnothing(frame) ? C_NULL : frame.ptr
     return KwxFFI.wxLayoutAlgorithm_LayoutMDIFrame(obj.ptr, frame_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(use)) != 0
 end
 
 function layout_window(obj::wxLayoutAlgorithm, frame::Union{wxFrameBase, Nothing}, mainWindow::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("layout_window called on a released object")
     frame_ptr = isnothing(frame) ? C_NULL : frame.ptr
     return KwxFFI.wxLayoutAlgorithm_LayoutWindow(obj.ptr, frame_ptr, mainWindow) != 0
 end

@@ -3,36 +3,48 @@
 function wxStopWatch()
     ptr = KwxFFI.wxStopWatch_Create()
     ptr == C_NULL && error("Failed to create wxStopWatch")
-    obj = wxStopWatch(ptr)
+    obj = _wx_attach_finalizer(wxStopWatch(ptr), true)
     return obj
 end
 
 function time_in_micro(obj::wxStopWatch)
+    obj.ptr == C_NULL && error("time_in_micro called on a released object")
     return Int64(KwxFFI.wxStopWatch_TimeInMicro(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxStopWatch)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxStopWatch_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function start!(obj::wxStopWatch, msec::Integer)
+    obj.ptr == C_NULL && error("start! called on a released object")
     KwxFFI.wxStopWatch_Start(obj.ptr, Cint(msec))
     nothing
 end
 
 function pause!(obj::wxStopWatch)
+    obj.ptr == C_NULL && error("pause! called on a released object")
     KwxFFI.wxStopWatch_Pause(obj.ptr)
     nothing
 end
 
 function resume!(obj::wxStopWatch)
+    obj.ptr == C_NULL && error("resume! called on a released object")
     KwxFFI.wxStopWatch_Resume(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :time)
 function Base.time(obj::wxStopWatch)
+    obj.ptr == C_NULL && error("Base.time called on a released object")
     return Int(KwxFFI.wxStopWatch_Time(obj.ptr))
+end
+
 end
 

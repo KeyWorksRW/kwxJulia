@@ -3,11 +3,12 @@
 function wxDDEClient()
     ptr = KwxFFI.wxDDEClient_CreateDefault()
     ptr == C_NULL && error("Failed to create wxDDEClient")
-    obj = wxDDEClient(ptr)
+    obj = _wx_attach_finalizer(wxDDEClient(ptr), true)
     return obj
 end
 
 function make_connection(obj::wxDDEClient, host::AbstractString, server::AbstractString, topic::AbstractString)
+    obj.ptr == C_NULL && error("make_connection called on a released object")
     host_ws = wxString(host)
     server_ws = wxString(server)
     topic_ws = wxString(topic)
@@ -22,6 +23,7 @@ function make_connection(obj::wxDDEClient, host::AbstractString, server::Abstrac
 end
 
 function valid_host(obj::wxDDEClient, host::AbstractString)
+    obj.ptr == C_NULL && error("valid_host called on a released object")
     host_ws = wxString(host)
     _result = try
         KwxFFI.wxDDEClient_ValidHost(obj.ptr, host_ws.ptr) != 0
@@ -32,6 +34,7 @@ function valid_host(obj::wxDDEClient, host::AbstractString)
 end
 
 function on_make_connection(obj::wxDDEClient)
+    obj.ptr == C_NULL && error("on_make_connection called on a released object")
     return _wx_wrap(wxConnectionBase, KwxFFI.wxDDEClient_OnMakeConnection(obj.ptr))
 end
 

@@ -3,36 +3,44 @@
 function wxFindReplaceData(flags::Integer)
     ptr = KwxFFI.wxFindReplaceData_Create(Cint(flags))
     ptr == C_NULL && error("Failed to create wxFindReplaceData")
-    obj = wxFindReplaceData(ptr)
+    obj = _wx_attach_finalizer(wxFindReplaceData(ptr), true)
     return obj
 end
 
 function wxFindReplaceData()
     ptr = KwxFFI.wxFindReplaceData_CreateDefault()
     ptr == C_NULL && error("Failed to create wxFindReplaceData")
-    obj = wxFindReplaceData(ptr)
+    obj = _wx_attach_finalizer(wxFindReplaceData(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFindReplaceData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFindReplaceData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_find_string(obj::wxFindReplaceData)
+    obj.ptr == C_NULL && error("get_find_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFindReplaceData_GetFindString(obj.ptr))
 end
 
 function get_flags(obj::wxFindReplaceData)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxFindReplaceData_GetFlags(obj.ptr))
 end
 
 function get_replace_string(obj::wxFindReplaceData)
+    obj.ptr == C_NULL && error("get_replace_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFindReplaceData_GetReplaceString(obj.ptr))
 end
 
 function set_find_string!(obj::wxFindReplaceData, str::AbstractString)
+    obj.ptr == C_NULL && error("set_find_string! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxFindReplaceData_SetFindString(obj.ptr, str_ws.ptr)
@@ -43,11 +51,13 @@ function set_find_string!(obj::wxFindReplaceData, str::AbstractString)
 end
 
 function set_flags!(obj::wxFindReplaceData, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxFindReplaceData_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_replace_string!(obj::wxFindReplaceData, str::AbstractString)
+    obj.ptr == C_NULL && error("set_replace_string! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxFindReplaceData_SetReplaceString(obj.ptr, str_ws.ptr)

@@ -197,46 +197,56 @@ function wxStyledTextEvent_SetY(pObject::Ptr{Cvoid}, val::Integer)
 end
 
 function get_annotations_lines_added(obj::wxStyledTextEvent)
+    obj.ptr == C_NULL && error("get_annotations_lines_added called on a released object")
     return Int(KwxFFI.wxStyledTextEvent_GetAnnotationsLinesAdded(obj.ptr))
 end
 
 function get_drag_flags(obj::wxStyledTextEvent)
+    obj.ptr == C_NULL && error("get_drag_flags called on a released object")
     return Int(KwxFFI.wxStyledTextEvent_GetDragFlags(obj.ptr))
 end
 
 function get_list_completion_method(obj::wxStyledTextEvent)
+    obj.ptr == C_NULL && error("get_list_completion_method called on a released object")
     return Int(KwxFFI.wxStyledTextEvent_GetListCompletionMethod(obj.ptr))
 end
 
 function get_token(obj::wxStyledTextEvent)
+    obj.ptr == C_NULL && error("get_token called on a released object")
     return Int(KwxFFI.wxStyledTextEvent_GetToken(obj.ptr))
 end
 
 function get_updated(obj::wxStyledTextEvent)
+    obj.ptr == C_NULL && error("get_updated called on a released object")
     return Int(KwxFFI.wxStyledTextEvent_GetUpdated(obj.ptr))
 end
 
 function set_annotation_lines_added!(obj::wxStyledTextEvent, val::Integer)
+    obj.ptr == C_NULL && error("set_annotation_lines_added! called on a released object")
     KwxFFI.wxStyledTextEvent_SetAnnotationLinesAdded(obj.ptr, Cint(val))
     nothing
 end
 
 function set_drag_flags!(obj::wxStyledTextEvent, flags::Integer)
+    obj.ptr == C_NULL && error("set_drag_flags! called on a released object")
     KwxFFI.wxStyledTextEvent_SetDragFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_list_completion_method!(obj::wxStyledTextEvent, val::Integer)
+    obj.ptr == C_NULL && error("set_list_completion_method! called on a released object")
     KwxFFI.wxStyledTextEvent_SetListCompletionMethod(obj.ptr, Cint(val))
     nothing
 end
 
 function set_token!(obj::wxStyledTextEvent, val::Integer)
+    obj.ptr == C_NULL && error("set_token! called on a released object")
     KwxFFI.wxStyledTextEvent_SetToken(obj.ptr, Cint(val))
     nothing
 end
 
 function set_updated!(obj::wxStyledTextEvent, val::Integer)
+    obj.ptr == C_NULL && error("set_updated! called on a released object")
     KwxFFI.wxStyledTextEvent_SetUpdated(obj.ptr, Cint(val))
     nothing
 end

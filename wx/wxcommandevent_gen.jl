@@ -3,71 +3,88 @@
 function wxCommandEvent(type_::Integer, id::Integer)
     ptr = KwxFFI.wxCommandEvent_Create(Cint(type_), Cint(id))
     ptr == C_NULL && error("Failed to create wxCommandEvent")
-    obj = wxCommandEvent(ptr)
+    obj = _wx_attach_finalizer(wxCommandEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCommandEventBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCommandEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_client_data(obj::wxCommandEventBase)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return _wx_wrap(wxClientData, KwxFFI.wxCommandEvent_GetClientData(obj.ptr))
 end
 
 function get_client_object(obj::wxCommandEventBase)
+    obj.ptr == C_NULL && error("get_client_object called on a released object")
     return _wx_wrap(wxClientData, KwxFFI.wxCommandEvent_GetClientObject(obj.ptr))
 end
 
 function get_extra_long(obj::wxCommandEventBase)
+    obj.ptr == C_NULL && error("get_extra_long called on a released object")
     return Int(KwxFFI.wxCommandEvent_GetExtraLong(obj.ptr))
 end
 
 function get_int(obj::wxCommandEventBase)
+    obj.ptr == C_NULL && error("get_int called on a released object")
     return Int(KwxFFI.wxCommandEvent_GetInt(obj.ptr))
 end
 
 function get_selection(obj::wxCommandEventBase)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxCommandEvent_GetSelection(obj.ptr))
 end
 
 function get_string(obj::wxCommandEventBase)
+    obj.ptr == C_NULL && error("get_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxCommandEvent_GetString(obj.ptr))
 end
 
 function is_checked(obj::wxCommandEventBase)
+    obj.ptr == C_NULL && error("is_checked called on a released object")
     return KwxFFI.wxCommandEvent_IsChecked(obj.ptr) != 0
 end
 
 function is_selection(obj::wxCommandEventBase)
+    obj.ptr == C_NULL && error("is_selection called on a released object")
     return KwxFFI.wxCommandEvent_IsSelection(obj.ptr) != 0
 end
 
 function set_client_data!(obj::wxCommandEventBase, clientData::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_client_data! called on a released object")
     clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
     KwxFFI.wxCommandEvent_SetClientData(obj.ptr, clientData_ptr)
     nothing
 end
 
 function set_client_object!(obj::wxCommandEventBase, clientObject::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_client_object! called on a released object")
     clientObject_ptr = isnothing(clientObject) ? C_NULL : clientObject.ptr
     KwxFFI.wxCommandEvent_SetClientObject(obj.ptr, clientObject_ptr)
     nothing
 end
 
 function set_extra_long!(obj::wxCommandEventBase, extraLong::Integer)
+    obj.ptr == C_NULL && error("set_extra_long! called on a released object")
     KwxFFI.wxCommandEvent_SetExtraLong(obj.ptr, Clong(extraLong))
     nothing
 end
 
 function set_int!(obj::wxCommandEventBase, intValue::Integer)
+    obj.ptr == C_NULL && error("set_int! called on a released object")
     KwxFFI.wxCommandEvent_SetInt(obj.ptr, Cint(intValue))
     nothing
 end
 
 function set_string!(obj::wxCommandEventBase, str::AbstractString)
+    obj.ptr == C_NULL && error("set_string! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxCommandEvent_SetString(obj.ptr, str_ws.ptr)

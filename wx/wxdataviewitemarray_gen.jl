@@ -3,33 +3,41 @@
 function wxDataViewItemArray()
     ptr = KwxFFI.wxDataViewItemArray_Create()
     ptr == C_NULL && error("Failed to create wxDataViewItemArray")
-    obj = wxDataViewItemArray(ptr)
+    obj = _wx_attach_finalizer(wxDataViewItemArray(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDataViewItemArray)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDataViewItemArray_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxDataViewItemArray)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return KwxFFI.wxDataViewItemArray_GetCount(obj.ptr)
 end
 
 function item!(obj::wxDataViewItemArray, index::Integer, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewItemArray_Item(obj.ptr, Csize_t(index), item_ptr)
     nothing
 end
 
 function add!(obj::wxDataViewItemArray, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("add! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewItemArray_Add(obj.ptr, item_ptr)
     nothing
 end
 
 function clear!(obj::wxDataViewItemArray)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxDataViewItemArray_Clear(obj.ptr)
     nothing
 end
