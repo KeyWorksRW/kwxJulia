@@ -29,6 +29,12 @@ function set_on_exit!(obj::kwxModalDialogHook, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxModalDialogHook, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxModalDialogHook_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function capture_enter_dialog!(obj::kwxModalDialogHook, capture::Bool)
     obj.ptr == C_NULL && error("capture_enter_dialog! called on a released object")
     KwxFFI.kwxModalDialogHook_CaptureEnterDialog(obj.ptr, Cint(capture))

@@ -40,9 +40,12 @@ PGMAN_DEFAULT_STYLE() = ccall((:expPGMAN_DEFAULT_STYLE, libkwxFFI), Cint, ())
 PU_CONTAINS_CONTROLS() = ccall((:expPU_CONTAINS_CONTROLS, libkwxFFI), Cint, ())
 RIBBON_BAR_ALWAYS_SHOW_TABS() = ccall((:expRIBBON_BAR_ALWAYS_SHOW_TABS, libkwxFFI), Cint, ())
 RIBBON_BAR_DEFAULT_STYLE() = ccall((:expRIBBON_BAR_DEFAULT_STYLE, libkwxFFI), Cint, ())
+RIBBON_BAR_EXPANDED() = ccall((:expRIBBON_BAR_EXPANDED, libkwxFFI), Cint, ())
 RIBBON_BAR_FLOW_HORIZONTAL() = ccall((:expRIBBON_BAR_FLOW_HORIZONTAL, libkwxFFI), Cint, ())
 RIBBON_BAR_FLOW_VERTICAL() = ccall((:expRIBBON_BAR_FLOW_VERTICAL, libkwxFFI), Cint, ())
 RIBBON_BAR_FOLDBAR_STYLE() = ccall((:expRIBBON_BAR_FOLDBAR_STYLE, libkwxFFI), Cint, ())
+RIBBON_BAR_MINIMIZED() = ccall((:expRIBBON_BAR_MINIMIZED, libkwxFFI), Cint, ())
+RIBBON_BAR_PINNED() = ccall((:expRIBBON_BAR_PINNED, libkwxFFI), Cint, ())
 RIBBON_BAR_SHOW_HELP_BUTTON() = ccall((:expRIBBON_BAR_SHOW_HELP_BUTTON, libkwxFFI), Cint, ())
 RIBBON_BAR_SHOW_PAGE_ICONS() = ccall((:expRIBBON_BAR_SHOW_PAGE_ICONS, libkwxFFI), Cint, ())
 RIBBON_BAR_SHOW_PAGE_LABELS() = ccall((:expRIBBON_BAR_SHOW_PAGE_LABELS, libkwxFFI), Cint, ())
@@ -345,6 +348,13 @@ App_Appearance_Dark() = ccall((:expwxApp_Appearance_Dark, libkwxFFI), Cint, ())
 App_Appearance_Light() = ccall((:expwxApp_Appearance_Light, libkwxFFI), Cint, ())
 App_Appearance_System() = ccall((:expwxApp_Appearance_System, libkwxFFI), Cint, ())
 BACKINGSTORE() = ccall((:expwxBACKINGSTORE, libkwxFFI), Cint, ())
+BACKSTAGE_BUTTON_CARD() = ccall((:expwxBACKSTAGE_BUTTON_CARD, libkwxFFI), Cint, ())
+BACKSTAGE_BUTTON_TILE() = ccall((:expwxBACKSTAGE_BUTTON_TILE, libkwxFFI), Cint, ())
+BACKSTAGE_BUTTON_WIDE() = ccall((:expwxBACKSTAGE_BUTTON_WIDE, libkwxFFI), Cint, ())
+BACKSTAGE_HEADING_SECTION() = ccall((:expwxBACKSTAGE_HEADING_SECTION, libkwxFFI), Cint, ())
+BACKSTAGE_HEADING_TITLE() = ccall((:expwxBACKSTAGE_HEADING_TITLE, libkwxFFI), Cint, ())
+BACKSTAGE_HIGHLIGHT_FLAT() = ccall((:expwxBACKSTAGE_HIGHLIGHT_FLAT, libkwxFFI), Cint, ())
+BACKSTAGE_HIGHLIGHT_GLOSSY() = ccall((:expwxBACKSTAGE_HIGHLIGHT_GLOSSY, libkwxFFI), Cint, ())
 BACKWARD() = ccall((:expwxBACKWARD, libkwxFFI), Cint, ())
 BATTERY_CRITICAL_STATE() = ccall((:expwxBATTERY_CRITICAL_STATE, libkwxFFI), Cint, ())
 BATTERY_LOW_STATE() = ccall((:expwxBATTERY_LOW_STATE, libkwxFFI), Cint, ())
@@ -1092,6 +1102,8 @@ HD_BITMAP_ON_RIGHT() = ccall((:expwxHD_BITMAP_ON_RIGHT, libkwxFFI), Cint, ())
 HD_DEFAULT_STYLE() = ccall((:expwxHD_DEFAULT_STYLE, libkwxFFI), Cint, ())
 HELP() = ccall((:expwxHELP, libkwxFFI), Cint, ())
 HELP_NETSCAPE() = ccall((:expwxHELP_NETSCAPE, libkwxFFI), Cint, ())
+HELP_SEARCH_ALL() = ccall((:expwxHELP_SEARCH_ALL, libkwxFFI), Cint, ())
+HELP_SEARCH_INDEX() = ccall((:expwxHELP_SEARCH_INDEX, libkwxFFI), Cint, ())
 HF_BOOKMARKS() = ccall((:expwxHF_BOOKMARKS, libkwxFFI), Cint, ())
 HF_CONTENTS() = ccall((:expwxHF_CONTENTS, libkwxFFI), Cint, ())
 HF_DEFAULTSTYLE() = ccall((:expwxHF_DEFAULTSTYLE, libkwxFFI), Cint, ())
@@ -1925,6 +1937,14 @@ PEN_STOCK_MEDIUM_GREY() = ccall((:expwxPEN_STOCK_MEDIUM_GREY, libkwxFFI), Cint, 
 PEN_STOCK_RED() = ccall((:expwxPEN_STOCK_RED, libkwxFFI), Cint, ())
 PEN_STOCK_TRANSPARENT() = ccall((:expwxPEN_STOCK_TRANSPARENT, libkwxFFI), Cint, ())
 PEN_STOCK_WHITE() = ccall((:expwxPEN_STOCK_WHITE, libkwxFFI), Cint, ())
+PGEditor_CheckBox() = ccall((:expwxPGEditor_CheckBox, libkwxFFI), Ptr{Cvoid}, ())
+PGEditor_Choice() = ccall((:expwxPGEditor_Choice, libkwxFFI), Ptr{Cvoid}, ())
+PGEditor_ChoiceAndButton() = ccall((:expwxPGEditor_ChoiceAndButton, libkwxFFI), Ptr{Cvoid}, ())
+PGEditor_ComboBox() = ccall((:expwxPGEditor_ComboBox, libkwxFFI), Ptr{Cvoid}, ())
+PGEditor_DatePickerCtrl() = ccall((:expwxPGEditor_DatePickerCtrl, libkwxFFI), Ptr{Cvoid}, ())
+PGEditor_SpinCtrl() = ccall((:expwxPGEditor_SpinCtrl, libkwxFFI), Ptr{Cvoid}, ())
+PGEditor_TextCtrl() = ccall((:expwxPGEditor_TextCtrl, libkwxFFI), Ptr{Cvoid}, ())
+PGEditor_TextCtrlAndButton() = ccall((:expwxPGEditor_TextCtrlAndButton, libkwxFFI), Ptr{Cvoid}, ())
 PG_ARRAY_DELIMITER() = _wx_constant_wxstring(ccall((:expwxPG_ARRAY_DELIMITER, libkwxFFI), Ptr{Cvoid}, ()))
 PG_ATTR_AUTOCOMPLETE() = _wx_constant_wxstring(ccall((:expwxPG_ATTR_AUTOCOMPLETE, libkwxFFI), Ptr{Cvoid}, ()))
 PG_ATTR_DEFAULT_VALUE() = _wx_constant_wxstring(ccall((:expwxPG_ATTR_DEFAULT_VALUE, libkwxFFI), Ptr{Cvoid}, ()))
@@ -2209,6 +2229,8 @@ ROLE_SYSTEM_TOOLBAR() = ccall((:expwxROLE_SYSTEM_TOOLBAR, libkwxFFI), Cint, ())
 ROLE_SYSTEM_TOOLTIP() = ccall((:expwxROLE_SYSTEM_TOOLTIP, libkwxFFI), Cint, ())
 ROLE_SYSTEM_WHITESPACE() = ccall((:expwxROLE_SYSTEM_WHITESPACE, libkwxFFI), Cint, ())
 ROLE_SYSTEM_WINDOW() = ccall((:expwxROLE_SYSTEM_WINDOW, libkwxFFI), Cint, ())
+RendererVersion_Current_Age() = ccall((:expwxRendererVersion_Current_Age, libkwxFFI), Cint, ())
+RendererVersion_Current_Version() = ccall((:expwxRendererVersion_Current_Version, libkwxFFI), Cint, ())
 RichTextFormattingDialog_Option_AllowPixelFontSize() = ccall((:expwxRichTextFormattingDialog_Option_AllowPixelFontSize, libkwxFFI), Cint, ())
 RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG() = ccall((:expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG, libkwxFFI), Cint, ())
 RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY() = ccall((:expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY, libkwxFFI), Cint, ())
@@ -2935,3 +2957,37 @@ YES() = ccall((:expwxYES, libkwxFFI), Cint, ())
 YES_DEFAULT() = ccall((:expwxYES_DEFAULT, libkwxFFI), Cint, ())
 YES_NO() = ccall((:expwxYES_NO, libkwxFFI), Cint, ())
 ZIP_FORMAT_ZIP64() = ccall((:expwxZIP_FORMAT_ZIP64, libkwxFFI), Cint, ())
+
+const PGPropertyValuesFlags_DontRecurse = 0
+
+const PGPropertyValuesFlags_KeepStructure = 16
+
+const PGPropertyValuesFlags_Recurse = 32
+
+const PGPropertyValuesFlags_IncAttributes = 64
+
+const PGPropertyValuesFlags_RecurseStarts = 128
+
+const PGPropertyValuesFlags_Force = 256
+
+const PGPropertyValuesFlags_SortTopLevelOnly = 512
+
+const PGKeyboardAction_Invalid = 0
+
+const PGKeyboardAction_NextProperty = 1
+
+const PGKeyboardAction_PrevProperty = 2
+
+const PGKeyboardAction_ExpandProperty = 3
+
+const PGKeyboardAction_CollapseProperty = 4
+
+const PGKeyboardAction_CancelEdit = 5
+
+const PGKeyboardAction_Edit = 6
+
+const PGKeyboardAction_PressButton = 7
+
+const Kind_General = 0
+
+const Kind_Advanced = 1

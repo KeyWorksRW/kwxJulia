@@ -23,3 +23,9 @@ function set_on_clone!(obj::kwxEvent, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxEvent, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxEvent_SetHookResult(obj.ptr, result)
+    nothing
+end
+

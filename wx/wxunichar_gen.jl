@@ -65,3 +65,13 @@ function low_surrogate2(obj::wxUniChar)
     return KwxFFI.wxUniChar_LowSurrogate2(obj.ptr)
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxUniChar)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxUniChar_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+

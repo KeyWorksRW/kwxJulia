@@ -35,7 +35,7 @@ function set_item_data!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing
     nothing
 end
 
-function set_item_comparator!(obj::wxTreeListCtrl, comparator::Union{wxTreeListItemComparator, Nothing})
+function set_item_comparator!(obj::wxTreeListCtrl, comparator::Union{wxTreeListItemComparatorBase, Nothing})
     obj.ptr == C_NULL && error("set_item_comparator! called on a released object")
     comparator_ptr = isnothing(comparator) ? C_NULL : comparator.ptr
     KwxFFI.wxTreeListCtrl_SetItemComparator(obj.ptr, comparator_ptr)
@@ -215,6 +215,20 @@ function set_item_image!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothin
     nothing
 end
 
+function set_image_list!(obj::wxTreeListCtrl, imageList::Union{wxImageList, Nothing})
+    obj.ptr == C_NULL && error("set_image_list! called on a released object")
+    imageList_ptr = isnothing(imageList) ? C_NULL : imageList.ptr
+    KwxFFI.wxTreeListCtrl_SetImageList(obj.ptr, imageList_ptr)
+    nothing
+end
+
+function assign_image_list!(obj::wxTreeListCtrl, imageList::Union{wxImageList, Nothing})
+    obj.ptr == C_NULL && error("assign_image_list! called on a released object")
+    imageList_ptr = isnothing(imageList) ? C_NULL : imageList.ptr
+    KwxFFI.wxTreeListCtrl_AssignImageList(obj.ptr, imageList_ptr)
+    nothing
+end
+
 function expand!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})
     obj.ptr == C_NULL && error("expand! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
@@ -240,6 +254,12 @@ function get_selection!(obj::wxTreeListCtrl, result::Union{wxTreeListItem, Nothi
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxTreeListCtrl_GetSelection(obj.ptr, result_ptr)
     nothing
+end
+
+function get_selections(obj::wxTreeListCtrl, selections::Union{wxTreeListItems, Nothing})
+    obj.ptr == C_NULL && error("get_selections called on a released object")
+    selections_ptr = isnothing(selections) ? C_NULL : selections.ptr
+    return KwxFFI.wxTreeListCtrl_GetSelections(obj.ptr, selections_ptr)
 end
 
 function select!(obj::wxTreeListCtrl, item::Union{wxTreeListItem, Nothing})

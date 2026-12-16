@@ -19,15 +19,10 @@ function is_ok(obj::wxSecretStore)
     return KwxFFI.wxSecretStore_IsOk(obj.ptr) != 0
 end
 
-function is_ok_with_error(obj::wxSecretStore, error_message::AbstractString)
+function is_ok_with_error(obj::wxSecretStore, error_message::Union{wxString, Nothing})
     obj.ptr == C_NULL && error("is_ok_with_error called on a released object")
-    error_message_ws = wxString(error_message)
-    _result = try
-        KwxFFI.wxSecretStore_IsOkWithError(obj.ptr, error_message_ws.ptr) != 0
-    finally
-        Base.delete!(error_message_ws)
-    end
-    return _result
+    error_message_ptr = isnothing(error_message) ? C_NULL : error_message.ptr
+    return KwxFFI.wxSecretStore_IsOkWithError(obj.ptr, error_message_ptr) != 0
 end
 
 function save(obj::wxSecretStore, service::AbstractString, username::AbstractString, password::Union{wxSecretValue, Nothing})
@@ -44,16 +39,15 @@ function save(obj::wxSecretStore, service::AbstractString, username::AbstractStr
     return _result
 end
 
-function load(obj::wxSecretStore, service::AbstractString, username::AbstractString, password::Union{wxSecretValue, Nothing})
+function load(obj::wxSecretStore, service::AbstractString, username::Union{wxString, Nothing}, password::Union{wxSecretValue, Nothing})
     obj.ptr == C_NULL && error("load called on a released object")
     service_ws = wxString(service)
-    username_ws = wxString(username)
+    username_ptr = isnothing(username) ? C_NULL : username.ptr
     password_ptr = isnothing(password) ? C_NULL : password.ptr
     _result = try
-        KwxFFI.wxSecretStore_Load(obj.ptr, service_ws.ptr, username_ws.ptr, password_ptr) != 0
+        KwxFFI.wxSecretStore_Load(obj.ptr, service_ws.ptr, username_ptr, password_ptr) != 0
     finally
         Base.delete!(service_ws)
-        Base.delete!(username_ws)
     end
     return _result
 end

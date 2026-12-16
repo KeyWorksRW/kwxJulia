@@ -3,6 +3,16 @@
 function wxStyledTextCtrlMiniMap(parent::Union{wxWindow, Nothing}, edit::Union{wxStyledTextCtrlBase, Nothing})
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     edit_ptr = isnothing(edit) ? C_NULL : edit.ptr
+    ptr = KwxFFI.wxStyledTextCtrlMiniMap_Create(parent_ptr, edit_ptr)
+    ptr == C_NULL && error("Failed to create wxStyledTextCtrlMiniMap")
+    obj = _wx_attach_finalizer(wxStyledTextCtrlMiniMap(ptr, Any[], Any[]), false)
+    isnothing(parent) || push!(parent.children, obj)
+    return obj
+end
+
+function wxStyledTextCtrlMiniMap_CreateDefault(parent::Union{wxWindow, Nothing}, edit::Union{wxStyledTextCtrlBase, Nothing})
+    parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
+    edit_ptr = isnothing(edit) ? C_NULL : edit.ptr
     ptr = KwxFFI.wxStyledTextCtrlMiniMap_CreateDefault(parent_ptr, edit_ptr)
     ptr == C_NULL && error("Failed to create wxStyledTextCtrlMiniMap")
     obj = _wx_attach_finalizer(wxStyledTextCtrlMiniMap(ptr, Any[], Any[]), false)
@@ -10,11 +20,11 @@ function wxStyledTextCtrlMiniMap(parent::Union{wxWindow, Nothing}, edit::Union{w
     return obj
 end
 
-function create(obj::wxStyledTextCtrlMiniMap, parent::Union{wxWindow, Nothing}, edit::Union{wxStyledTextCtrlBase, Nothing})
-    obj.ptr == C_NULL && error("create called on a released object")
+function create_on_existing(obj::wxStyledTextCtrlMiniMap, parent::Union{wxWindow, Nothing}, edit::Union{wxStyledTextCtrlBase, Nothing})
+    obj.ptr == C_NULL && error("create_on_existing called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     edit_ptr = isnothing(edit) ? C_NULL : edit.ptr
-    return KwxFFI.wxStyledTextCtrlMiniMap_Create(obj.ptr, parent_ptr, edit_ptr) != 0
+    return KwxFFI.wxStyledTextCtrlMiniMap_CreateOnExisting(obj.ptr, parent_ptr, edit_ptr) != 0
 end
 
 function set_edit!(obj::wxStyledTextCtrlMiniMap, edit::Union{wxStyledTextCtrlBase, Nothing})

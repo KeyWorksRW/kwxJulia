@@ -28,3 +28,13 @@ function get_password(obj::wxWebCredentials)
     return _wx_wrap(wxSecretValue, KwxFFI.wxWebCredentials_GetPassword(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxWebCredentials)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxWebCredentials_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+

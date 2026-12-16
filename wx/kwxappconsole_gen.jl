@@ -89,6 +89,12 @@ function set_on_rethrow_stored_exception!(obj::kwxAppConsole, pFunction::Ptr{Cvo
     nothing
 end
 
+function set_hook_result!(obj::kwxAppConsole, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxAppConsole_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_on_create_traits!(obj::kwxAppConsole, pFunction::Ptr{Cvoid})
     obj.ptr == C_NULL && error("set_on_create_traits! called on a released object")
     KwxFFI.kwxAppConsole_SetOnCreateTraits(obj.ptr, pFunction)

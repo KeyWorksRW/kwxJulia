@@ -23,3 +23,9 @@ function set_on_process_event!(obj::kwxEvtHandler, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxEvtHandler, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxEvtHandler_SetHookResult(obj.ptr, result)
+    nothing
+end
+

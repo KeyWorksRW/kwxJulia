@@ -37,6 +37,12 @@ function set_on_remove!(obj::kwxAddRemoveAdaptor, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxAddRemoveAdaptor, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxAddRemoveAdaptor_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_items_ctrl!(obj::kwxAddRemoveAdaptor, ctrl::Union{wxWindow, Nothing})
     obj.ptr == C_NULL && error("set_items_ctrl! called on a released object")
     ctrl_ptr = isnothing(ctrl) ? C_NULL : ctrl.ptr

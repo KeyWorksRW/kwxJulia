@@ -132,11 +132,11 @@ function initialize(obj::wxHtmlHelpController, file::AbstractString)
     return _result
 end
 
-function keyword_search(obj::wxHtmlHelpController, keyword::AbstractString)
+function keyword_search(obj::wxHtmlHelpController, keyword::AbstractString, mode::Integer)
     obj.ptr == C_NULL && error("keyword_search called on a released object")
     keyword_ws = wxString(keyword)
     _result = try
-        KwxFFI.wxHtmlHelpController_KeywordSearch(obj.ptr, keyword_ws.ptr) != 0
+        KwxFFI.wxHtmlHelpController_KeywordSearch(obj.ptr, keyword_ws.ptr, Cint(mode)) != 0
     finally
         Base.delete!(keyword_ws)
     end

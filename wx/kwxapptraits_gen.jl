@@ -29,6 +29,12 @@ function set_on_create_renderer!(obj::kwxAppTraits, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxAppTraits, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxAppTraits_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_log_target(obj::kwxAppTraits, target::Union{wxLogBase, Nothing})
     obj.ptr == C_NULL && error("set_log_target called on a released object")
     target_ptr = isnothing(target) ? C_NULL : target.ptr

@@ -24,6 +24,16 @@ function get_number_of_pages(obj::wxPrintPageRange)
     return Int(KwxFFI.wxPrintPageRange_GetNumberOfPages(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxPrintPageRange)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxPrintPageRange_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+
 function get_from_page(obj::wxPrintPageRange)
     obj.ptr == C_NULL && error("get_from_page called on a released object")
     return Int(KwxFFI.wxPrintPageRange_GetFromPage(obj.ptr))

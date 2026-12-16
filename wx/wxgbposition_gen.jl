@@ -36,3 +36,13 @@ function set_col!(obj::wxGBPosition, col::Integer)
     nothing
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxGBPosition)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxGBPosition_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+

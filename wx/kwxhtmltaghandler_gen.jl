@@ -29,6 +29,12 @@ function set_on_handle_tag!(obj::kwxHtmlTagHandler, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxHtmlTagHandler, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxHtmlTagHandler_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_supported_tags!(obj::kwxHtmlTagHandler, tags::AbstractString)
     obj.ptr == C_NULL && error("set_supported_tags! called on a released object")
     tags_ws = wxString(tags)

@@ -29,3 +29,9 @@ function set_on_get_version!(obj::kwxRendererNative, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxRendererNative, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxRendererNative_SetHookResult(obj.ptr, result)
+    nothing
+end
+

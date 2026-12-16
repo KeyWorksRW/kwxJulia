@@ -20,6 +20,14 @@ function draw_header_button(obj::wxRendererNativeBase, win::Union{wxWindow, Noth
     return Int(KwxFFI.wxRendererNative_DrawHeaderButton(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags), Cint(sortArrow), params_ptr))
 end
 
+function draw_header_button_contents(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing}, dc::Union{wxDCBase, Nothing}, left::Integer, top::Integer, width::Integer, height::Integer, flags::Integer, sortArrow::Integer, params::Union{wxHeaderButtonParams, Nothing})
+    obj.ptr == C_NULL && error("draw_header_button_contents called on a released object")
+    win_ptr = isnothing(win) ? C_NULL : win.ptr
+    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
+    params_ptr = isnothing(params) ? C_NULL : params.ptr
+    return Int(KwxFFI.wxRendererNative_DrawHeaderButtonContents(obj.ptr, win_ptr, dc_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(flags), Cint(sortArrow), params_ptr))
+end
+
 function get_header_button_height(obj::wxRendererNativeBase, win::Union{wxWindow, Nothing})
     obj.ptr == C_NULL && error("get_header_button_height called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr

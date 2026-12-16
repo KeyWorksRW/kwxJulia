@@ -209,6 +209,16 @@ function wxPlatform_ClearPlatforms()
     nothing
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxPlatform)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxPlatform_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+
 function wxPlatform_IfNotInt(platform::Integer, value::Integer)
     return _wx_wrap(wxPlatform, KwxFFI.wxPlatform_IfNotInt(Cint(platform), Cint(value)); owned = true)
 end

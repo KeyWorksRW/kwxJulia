@@ -31,6 +31,12 @@ function set_on_transfer_data_to_window!(obj::kwxPanel, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxPanel, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxPanel_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_on_do_get_best_client_size!(obj::kwxPanel, pFunction::Ptr{Cvoid})
     obj.ptr == C_NULL && error("set_on_do_get_best_client_size! called on a released object")
     KwxFFI.kwxPanel_SetOnDoGetBestClientSize(obj.ptr, pFunction)

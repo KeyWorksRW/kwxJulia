@@ -29,3 +29,9 @@ function set_on_open_file!(obj::kwxFileSystemHandler, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxFileSystemHandler, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxFileSystemHandler_SetHookResult(obj.ptr, result)
+    nothing
+end
+

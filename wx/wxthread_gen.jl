@@ -116,6 +116,23 @@ function set_on_exit!(obj::wxThread, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::wxThread, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.wxThread_SetHookResult(obj.ptr, result)
+    nothing
+end
+
+function set_name(obj::wxThread, name::AbstractString)
+    obj.ptr == C_NULL && error("set_name called on a released object")
+    name_ws = wxString(name)
+    _result = try
+        KwxFFI.wxThread_SetName(obj.ptr, name_ws.ptr) != 0
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
 function get_kind(obj::wxThread)
     obj.ptr == C_NULL && error("get_kind called on a released object")
     return Int(KwxFFI.wxThread_GetKind(obj.ptr))

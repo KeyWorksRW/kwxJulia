@@ -57,3 +57,9 @@ function set_on_do_show_popup!(obj::kwxComboCtrl, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxComboCtrl, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxComboCtrl_SetHookResult(obj.ptr, result)
+    nothing
+end
+

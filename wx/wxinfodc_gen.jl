@@ -379,3 +379,13 @@ function set_device_local_origin!(obj::wxInfoDC, x::Integer, y::Integer)
     nothing
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxInfoDC)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxInfoDC_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+

@@ -474,7 +474,7 @@ mutable struct wxTreeCtrlBase <: wxTreeCtrlBaseBase
     ptr::Ptr{Cvoid}
 end
 
-mutable struct wxTreeListItemComparator <: wxObject
+mutable struct wxTreeListItemComparator <: wxTreeListItemComparatorBase
     ptr::Ptr{Cvoid}
 end
 
@@ -1908,6 +1908,10 @@ mutable struct kwxListCtrl <: wxListCtrlBase
     ptr::Ptr{Cvoid}
     children::Vector{Any}
     closures::Vector{Any}
+end
+
+mutable struct kwxTreeListItemComparator <: wxTreeListItemComparatorBase
+    ptr::Ptr{Cvoid}
 end
 
 mutable struct wxHtmlCell <: wxHtmlCellBase
@@ -4525,6 +4529,10 @@ mutable struct wxTreeItemData <: wxClientDataBase
 end
 
 mutable struct wxTreeListItem <: wxObject
+    ptr::Ptr{Cvoid}
+end
+
+mutable struct wxTreeListItems <: wxObject
     ptr::Ptr{Cvoid}
 end
 

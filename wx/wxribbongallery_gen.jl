@@ -46,6 +46,36 @@ function activate_focused_item!(obj::wxRibbonGallery, dropdown::Bool)
     nothing
 end
 
+function append_with_label(obj::wxRibbonGallery, bitmap::Union{wxBitmapBase, Nothing}, id::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("append_with_label called on a released object")
+    bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
+    label_ws = wxString(label)
+    _result = try
+        _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_AppendWithLabel(obj.ptr, bitmap_ptr, Cint(id), label_ws.ptr))
+    finally
+        Base.delete!(label_ws)
+    end
+    return _result
+end
+
+function get_item_label(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_label called on a released object")
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    return _wx_take_wxstring(KwxFFI.wxRibbonGallery_GetItemLabel(obj.ptr, item_ptr))
+end
+
+function set_item_label!(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing}, label::AbstractString)
+    obj.ptr == C_NULL && error("set_item_label! called on a released object")
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    label_ws = wxString(label)
+    try
+        KwxFFI.wxRibbonGallery_SetItemLabel(obj.ptr, item_ptr, label_ws.ptr)
+    finally
+        Base.delete!(label_ws)
+    end
+    nothing
+end
+
 function get_item_client_object(obj::wxRibbonGallery, item::Ptr{Cvoid})
     obj.ptr == C_NULL && error("get_item_client_object called on a released object")
     return KwxFFI.wxRibbonGallery_GetItemClientObject(obj.ptr, item)

@@ -660,6 +660,9 @@ end
 if !@isdefined(wxTreeLayoutBase)
     abstract type wxTreeLayoutBase <: wxObject end
 end
+if !@isdefined(wxTreeListItemComparatorBase)
+    abstract type wxTreeListItemComparatorBase <: wxObject end
+end
 if !@isdefined(wxURIBase)
     abstract type wxURIBase <: wxObject end
 end

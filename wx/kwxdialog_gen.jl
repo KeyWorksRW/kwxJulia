@@ -26,3 +26,9 @@ function set_on_transfer_data_to_window!(obj::kwxDialog, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxDialog, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxDialog_SetHookResult(obj.ptr, result)
+    nothing
+end
+

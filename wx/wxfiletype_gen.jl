@@ -25,9 +25,17 @@ end
 
 end
 
-function expand_command(obj::wxFileType, command::Ptr{Cvoid}, params::Ptr{Cvoid})
+function expand_command(obj::wxFileType, command::Ptr{Cvoid}, filename::AbstractString, mime_type::AbstractString)
     obj.ptr == C_NULL && error("expand_command called on a released object")
-    return _wx_take_wxstring(KwxFFI.wxFileType_ExpandCommand(obj.ptr, command, params))
+    filename_ws = wxString(filename)
+    mime_type_ws = wxString(mime_type)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxFileType_ExpandCommand(obj.ptr, command, filename_ws.ptr, mime_type_ws.ptr))
+    finally
+        Base.delete!(filename_ws)
+        Base.delete!(mime_type_ws)
+    end
+    return _result
 end
 
 function get_description(obj::wxFileType)
@@ -58,14 +66,30 @@ function get_mime_types(obj::wxFileType, list::Union{wxList, Nothing})
     return Int(KwxFFI.wxFileType_GetMimeTypes(obj.ptr, list_ptr))
 end
 
-function get_open_command(obj::wxFileType, buffer::Ptr{Cvoid}, params::Ptr{Cvoid})
+function get_open_command(obj::wxFileType, filename::AbstractString, mime_type::AbstractString)
     obj.ptr == C_NULL && error("get_open_command called on a released object")
-    return Int(KwxFFI.wxFileType_GetOpenCommand(obj.ptr, buffer, params))
+    filename_ws = wxString(filename)
+    mime_type_ws = wxString(mime_type)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxFileType_GetOpenCommand(obj.ptr, filename_ws.ptr, mime_type_ws.ptr))
+    finally
+        Base.delete!(filename_ws)
+        Base.delete!(mime_type_ws)
+    end
+    return _result
 end
 
-function get_print_command(obj::wxFileType, buffer::Ptr{Cvoid}, params::Ptr{Cvoid})
+function get_print_command(obj::wxFileType, filename::AbstractString, mime_type::AbstractString)
     obj.ptr == C_NULL && error("get_print_command called on a released object")
-    return Int(KwxFFI.wxFileType_GetPrintCommand(obj.ptr, buffer, params))
+    filename_ws = wxString(filename)
+    mime_type_ws = wxString(mime_type)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxFileType_GetPrintCommand(obj.ptr, filename_ws.ptr, mime_type_ws.ptr))
+    finally
+        Base.delete!(filename_ws)
+        Base.delete!(mime_type_ws)
+    end
+    return _result
 end
 
 function set_command(obj::wxFileType, cmd::AbstractString, verb::AbstractString, overwriteprompt::Bool)

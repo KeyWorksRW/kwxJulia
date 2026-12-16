@@ -43,6 +43,12 @@ function set_on_get_class_info!(obj::kwxDocument, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxDocument, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxDocument_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_on_is_modified!(obj::kwxDocument, pFunction::Ptr{Cvoid})
     obj.ptr == C_NULL && error("set_on_is_modified! called on a released object")
     KwxFFI.kwxDocument_SetOnIsModified(obj.ptr, pFunction)

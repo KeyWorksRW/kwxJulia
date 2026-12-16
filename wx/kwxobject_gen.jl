@@ -23,3 +23,9 @@ function set_on_get_class_info!(obj::kwxObject, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxObject, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxObject_SetHookResult(obj.ptr, result)
+    nothing
+end
+

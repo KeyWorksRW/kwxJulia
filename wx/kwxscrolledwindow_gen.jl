@@ -46,6 +46,12 @@ function set_on_should_scroll_to_child_on_focus!(obj::kwxScrolledWindow, pFuncti
     nothing
 end
 
+function set_hook_result!(obj::kwxScrolledWindow, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxScrolledWindow_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_on_scroll_window!(obj::kwxScrolledWindow, pFunction::Ptr{Cvoid})
     obj.ptr == C_NULL && error("set_on_scroll_window! called on a released object")
     KwxFFI.kwxScrolledWindow_SetOnScrollWindow(obj.ptr, pFunction)

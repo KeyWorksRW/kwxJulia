@@ -86,6 +86,12 @@ function set_border_size!(obj::wxSplitterWindow, width::Integer)
     nothing
 end
 
+function set_sash_size!(obj::wxSplitterWindow, width::Integer)
+    obj.ptr == C_NULL && error("set_sash_size! called on a released object")
+    KwxFFI.wxSplitterWindow_SetSashSize(obj.ptr, Cint(width))
+    nothing
+end
+
 function set_minimum_pane_size!(obj::wxSplitterWindow, min::Integer)
     obj.ptr == C_NULL && error("set_minimum_pane_size! called on a released object")
     KwxFFI.wxSplitterWindow_SetMinimumPaneSize(obj.ptr, Cint(min))

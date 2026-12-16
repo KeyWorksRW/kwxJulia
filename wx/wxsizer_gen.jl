@@ -434,10 +434,9 @@ function show_sizer(obj::wxSizer, sizer::Union{wxSizer, Nothing}, show::Bool, re
 end
 
 if isdefined(Base, :show)
-function Base.show(obj::wxSizer, sizer::Union{wxSizer, Nothing}, index::Integer, show::Bool)
+function Base.show(obj::wxSizer, index::Integer, show::Bool)
     obj.ptr == C_NULL && error("Base.show called on a released object")
-    sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
-    return KwxFFI.wxSizer_Show(obj.ptr, sizer_ptr, Cint(index), Cint(show)) != 0
+    return KwxFFI.wxSizer_Show(obj.ptr, Cint(index), Cint(show)) != 0
 end
 
 end

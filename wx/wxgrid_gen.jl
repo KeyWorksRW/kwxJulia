@@ -625,11 +625,9 @@ function disable_drag_row_size!(obj::wxGrid)
     nothing
 end
 
-function draw_all_grid_lines!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, reg::Union{wxRegion, Nothing})
+function draw_all_grid_lines!(obj::wxGrid)
     obj.ptr == C_NULL && error("draw_all_grid_lines! called on a released object")
-    dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
-    reg_ptr = isnothing(reg) ? C_NULL : reg.ptr
-    KwxFFI.wxGrid_DrawAllGridLines(obj.ptr, dc_ptr, reg_ptr)
+    KwxFFI.wxGrid_DrawAllGridLines(obj.ptr)
     nothing
 end
 
@@ -669,10 +667,11 @@ function draw_col_labels!(obj::wxGrid, dc::Union{wxDCBase, Nothing})
     nothing
 end
 
-function draw_grid_space!(obj::wxGrid, dc::Union{wxDCBase, Nothing})
+function draw_grid_space!(obj::wxGrid, dc::Union{wxDCBase, Nothing}, gridWindow::Union{wxWindow, Nothing})
     obj.ptr == C_NULL && error("draw_grid_space! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
-    KwxFFI.wxGrid_DrawGridSpace(obj.ptr, dc_ptr)
+    gridWindow_ptr = isnothing(gridWindow) ? C_NULL : gridWindow.ptr
+    KwxFFI.wxGrid_DrawGridSpace(obj.ptr, dc_ptr, gridWindow_ptr)
     nothing
 end
 

@@ -143,3 +143,13 @@ function get_icon_index(obj::wxFileTypeInfo)
     return Int(KwxFFI.wxFileTypeInfo_GetIconIndex(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxFileTypeInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxFileTypeInfo_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+

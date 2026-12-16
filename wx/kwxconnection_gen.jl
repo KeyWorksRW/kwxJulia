@@ -7,6 +7,13 @@ function kwxConnection(pObject::Ptr{Cvoid}, buffer::Ptr{Cvoid}, size::Integer)
     return obj
 end
 
+function kwxConnection()
+    ptr = KwxFFI.kwxConnection_CreateDefault()
+    ptr == C_NULL && error("Failed to create kwxConnection")
+    obj = _wx_attach_finalizer(kwxConnection(ptr), true)
+    return obj
+end
+
 function advise(obj::kwxConnection, item::AbstractString, data::Ptr{Cvoid}, size::Integer, format::Integer)
     obj.ptr == C_NULL && error("advise called on a released object")
     item_ws = wxString(item)
@@ -22,11 +29,6 @@ function compress!(obj::kwxConnection, enable::Integer)
     obj.ptr == C_NULL && error("compress! called on a released object")
     KwxFFI.kwxConnection_Compress(obj.ptr, Cint(enable))
     nothing
-end
-
-function create_default(obj::kwxConnection)
-    obj.ptr == C_NULL && error("create_default called on a released object")
-    return _wx_wrap(kwxConnection, KwxFFI.kwxConnection_CreateDefault(obj.ptr))
 end
 
 if isdefined(Base, :delete!)
@@ -117,6 +119,12 @@ end
 function set_on_stop_advise!(obj::kwxConnection, pFunction::Ptr{Cvoid})
     obj.ptr == C_NULL && error("set_on_stop_advise! called on a released object")
     KwxFFI.kwxConnection_SetOnStopAdvise(obj.ptr, pFunction)
+    nothing
+end
+
+function set_hook_result!(obj::kwxConnection, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxConnection_SetHookResult(obj.ptr, result)
     nothing
 end
 

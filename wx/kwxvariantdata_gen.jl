@@ -29,3 +29,9 @@ function set_on_get_type!(obj::kwxVariantData, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxVariantData, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxVariantData_SetHookResult(obj.ptr, result)
+    nothing
+end
+

@@ -57,6 +57,12 @@ function set_on_measure_item_width!(obj::kwxOwnerDrawnComboBox, pFunction::Ptr{C
     nothing
 end
 
+function set_hook_result!(obj::kwxOwnerDrawnComboBox, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxOwnerDrawnComboBox_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_on_draw_item_with_data!(obj::kwxOwnerDrawnComboBox, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
     obj.ptr == C_NULL && error("set_on_draw_item_with_data! called on a released object")
     KwxFFI.kwxOwnerDrawnComboBox_SetOnDrawItemWithData(obj.ptr, pFunction, data)

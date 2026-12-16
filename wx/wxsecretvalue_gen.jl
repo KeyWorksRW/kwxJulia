@@ -12,6 +12,13 @@ function wxSecretValue(secret::AbstractString)
     return obj
 end
 
+function wxSecretValue(size::Integer, data::Ptr{Cvoid})
+    ptr = KwxFFI.wxSecretValue_CreateFromData(Csize_t(size), data)
+    ptr == C_NULL && error("Failed to create wxSecretValue")
+    obj = _wx_attach_finalizer(wxSecretValue(ptr), true)
+    return obj
+end
+
 function wxSecretValue()
     ptr = KwxFFI.wxSecretValue_CreateDefault()
     ptr == C_NULL && error("Failed to create wxSecretValue")
@@ -19,18 +26,19 @@ function wxSecretValue()
     return obj
 end
 
+function copy_data(obj::wxSecretValue, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("copy_data called on a released object")
+    return KwxFFI.wxSecretValue_CopyData(obj.ptr, data)
+end
+
 function get_size(obj::wxSecretValue)
     obj.ptr == C_NULL && error("get_size called on a released object")
     return KwxFFI.wxSecretValue_GetSize(obj.ptr)
 end
 
-function wxSecretValue_WipeString(str::AbstractString)
-    str_ws = wxString(str)
-    try
-        KwxFFI.wxSecretValue_WipeString(str_ws.ptr)
-    finally
-        Base.delete!(str_ws)
-    end
+function wxSecretValue_WipeString(str::Union{wxString, Nothing})
+    str_ptr = isnothing(str) ? C_NULL : str.ptr
+    KwxFFI.wxSecretValue_WipeString(str_ptr)
     nothing
 end
 
@@ -52,6 +60,12 @@ end
 function get_as_string(obj::wxSecretValue)
     obj.ptr == C_NULL && error("get_as_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSecretValue_GetAsString(obj.ptr))
+end
+
+function is_equal(obj::wxSecretValue, other::Union{wxSecretValue, Nothing})
+    obj.ptr == C_NULL && error("is_equal called on a released object")
+    other_ptr = isnothing(other) ? C_NULL : other.ptr
+    return KwxFFI.wxSecretValue_IsEqual(obj.ptr, other_ptr) != 0
 end
 
 function wxSecretValue_Wipe(size::Integer, data::Ptr{Cvoid})

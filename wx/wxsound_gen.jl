@@ -12,6 +12,13 @@ function wxSound(fileName::AbstractString, isResource::Bool)
     return obj
 end
 
+function wxSound(size::Integer, data::Ptr{Cvoid})
+    ptr = KwxFFI.wxSound_CreateFromData(Csize_t(size), data)
+    ptr == C_NULL && error("Failed to create wxSound")
+    obj = _wx_attach_finalizer(wxSound(ptr), true)
+    return obj
+end
+
 if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSound)
     obj.ptr == C_NULL && error("Base.delete! called on a released object")

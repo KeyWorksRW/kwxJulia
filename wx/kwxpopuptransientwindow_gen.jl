@@ -43,6 +43,12 @@ function set_on_on_dismiss!(obj::kwxPopupTransientWindow, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxPopupTransientWindow, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxPopupTransientWindow_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function call_base_popup!(obj::kwxPopupTransientWindow, focus::Union{wxWindow, Nothing})
     obj.ptr == C_NULL && error("call_base_popup! called on a released object")
     focus_ptr = isnothing(focus) ? C_NULL : focus.ptr

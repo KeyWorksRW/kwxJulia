@@ -84,3 +84,9 @@ function set_on_set_value_as_bool!(obj::kwxGridTableBase, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxGridTableBase, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxGridTableBase_SetHookResult(obj.ptr, result)
+    nothing
+end
+

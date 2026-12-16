@@ -377,13 +377,6 @@ function prepend_sub!(obj::wxMenu, id::Integer, text::AbstractString, submenu::U
     nothing
 end
 
-function remove_by_id!(obj::wxMenu, id::Integer, item::Union{wxMenuItem, Nothing})
-    obj.ptr == C_NULL && error("remove_by_id! called on a released object")
-    item_ptr = isnothing(item) ? C_NULL : item.ptr
-    KwxFFI.wxMenu_RemoveById(obj.ptr, Cint(id), item_ptr)
-    nothing
-end
-
 function remove_by_item!(obj::wxMenu, item::Ptr{Cvoid})
     obj.ptr == C_NULL && error("remove_by_item! called on a released object")
     KwxFFI.wxMenu_RemoveByItem(obj.ptr, item)

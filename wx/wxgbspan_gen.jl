@@ -40,3 +40,13 @@ function set_colspan!(obj::wxGBSpan, colspan::Integer)
     nothing
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxGBSpan)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxGBSpan_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+

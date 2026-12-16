@@ -1048,14 +1048,14 @@ end
 
 end
 
-function convert_dialog_to_pixels(obj::wxWindow)
+function convert_dialog_to_pixels(obj::wxWindow, x::Integer, y::Integer)
     obj.ptr == C_NULL && error("convert_dialog_to_pixels called on a released object")
-    return _wx_wrap(wxPoint, KwxFFI.wxWindow_ConvertDialogToPixels(obj.ptr); owned = true)
+    return _wx_wrap(wxPoint, KwxFFI.wxWindow_ConvertDialogToPixels(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
-function convert_pixels_to_dialog(obj::wxWindow)
+function convert_pixels_to_dialog(obj::wxWindow, x::Integer, y::Integer)
     obj.ptr == C_NULL && error("convert_pixels_to_dialog called on a released object")
-    return _wx_wrap(wxPoint, KwxFFI.wxWindow_ConvertPixelsToDialog(obj.ptr); owned = true)
+    return _wx_wrap(wxPoint, KwxFFI.wxWindow_ConvertPixelsToDialog(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function destroy(obj::wxWindow)

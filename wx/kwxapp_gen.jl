@@ -101,3 +101,9 @@ function set_on_rethrow_stored_exception!(obj::kwxApp, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxApp, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxApp_SetHookResult(obj.ptr, result)
+    nothing
+end
+

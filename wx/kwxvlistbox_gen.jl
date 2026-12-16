@@ -37,3 +37,9 @@ function set_on_on_measure_item!(obj::kwxVListBox, pFunction::Ptr{Cvoid})
     nothing
 end
 
+function set_hook_result!(obj::kwxVListBox, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxVListBox_SetHookResult(obj.ptr, result)
+    nothing
+end
+

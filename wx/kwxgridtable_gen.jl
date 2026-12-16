@@ -27,6 +27,12 @@ function send_table_message(obj::kwxGridTable, id::Integer, val1::Integer, val2:
     return KwxFFI.kwxGridTable_SendTableMessage(obj.ptr, Cint(id), Cint(val1), Cint(val2))
 end
 
+function set_hook_result!(obj::kwxGridTable, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxGridTable_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_on_get_type_name!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
     obj.ptr == C_NULL && error("set_on_get_type_name! called on a released object")
     KwxFFI.kwxGridTable_SetOnGetTypeName(obj.ptr, pFunction)

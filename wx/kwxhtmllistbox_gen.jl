@@ -31,3 +31,9 @@ function set_on_get_selected_text_colour!(obj::kwxHtmlListBox, pFunction::Ptr{Cv
     nothing
 end
 
+function set_hook_result!(obj::kwxHtmlListBox, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxHtmlListBox_SetHookResult(obj.ptr, result)
+    nothing
+end
+

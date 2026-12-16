@@ -135,3 +135,13 @@ function set_category!(obj::wxTaskBarJumpListItem, category::Union{wxTaskBarJump
     nothing
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxTaskBarJumpListItem)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxTaskBarJumpListItem_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+

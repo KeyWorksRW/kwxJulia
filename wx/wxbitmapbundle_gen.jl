@@ -132,7 +132,8 @@ function make_disabled(obj::wxBitmapBundle)
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxBitmapBundle_MakeDisabled(obj.ptr); owned = true)
 end
 
-function wxBitmapBundle_FromImplFactory(callbacks::Ptr{Cvoid}, userData::Ptr{Cvoid})
-    return _wx_wrap(wxBitmapBundle, KwxFFI.wxBitmapBundle_FromImplFactory(callbacks, userData))
+function wxBitmapBundle_FromImplFactory(callbacks::Union{wxBitmapBundleImplCallbacks, Nothing}, userData::Ptr{Cvoid})
+    callbacks_ptr = isnothing(callbacks) ? C_NULL : callbacks.ptr
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxBitmapBundle_FromImplFactory(callbacks_ptr, userData))
 end
 

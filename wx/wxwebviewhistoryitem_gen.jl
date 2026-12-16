@@ -24,3 +24,13 @@ function get_title(obj::wxWebViewHistoryItem)
     return _wx_take_wxstring(KwxFFI.wxWebViewHistoryItem_GetTitle(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxWebViewHistoryItem)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxWebViewHistoryItem_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+

@@ -15,3 +15,13 @@ function wxHtmlModalHelp(parent::Union{wxWindow, Nothing}, helpFile::AbstractStr
     return obj
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxHtmlModalHelp)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxHtmlModalHelp_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+

@@ -74,3 +74,9 @@ function set_notify_result!(obj::kwxNativeWindow, result::Ptr{Cvoid}, value::Int
     nothing
 end
 
+function set_hook_result!(obj::kwxNativeWindow, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxNativeWindow_SetHookResult(obj.ptr, result)
+    nothing
+end
+

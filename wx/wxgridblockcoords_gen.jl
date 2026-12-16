@@ -106,3 +106,13 @@ function sym_difference(obj::wxGridBlockCoords, other::Union{wxGridBlockCoords, 
     return KwxFFI.wxGridBlockCoords_SymDifference(obj.ptr, other_ptr)
 end
 
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxGridBlockCoords)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxGridBlockCoords_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+

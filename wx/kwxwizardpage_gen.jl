@@ -72,3 +72,9 @@ function set_on_transfer_data_to_window_out!(obj::kwxWizardPage, pFunction::Ptr{
     nothing
 end
 
+function set_hook_result!(obj::kwxWizardPage, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxWizardPage_SetHookResult(obj.ptr, result)
+    nothing
+end
+

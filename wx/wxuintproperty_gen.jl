@@ -4,7 +4,7 @@ function wxUIntProperty(label::AbstractString, name::AbstractString, value::Inte
     label_ws = wxString(label)
     name_ws = wxString(name)
     ptr = try
-        KwxFFI.wxUIntProperty_Create(label_ws.ptr, name_ws.ptr, Culong(value))
+        KwxFFI.wxUIntProperty_Create(label_ws.ptr, name_ws.ptr, Culonglong(value))
     finally
         Base.delete!(label_ws)
         Base.delete!(name_ws)
