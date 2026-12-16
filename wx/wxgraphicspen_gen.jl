@@ -3,13 +3,17 @@
 function wxGraphicsPen()
     ptr = KwxFFI.wxGraphicsPen_Create()
     ptr == C_NULL && error("Failed to create wxGraphicsPen")
-    obj = wxGraphicsPen(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsPen(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGraphicsPen)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGraphicsPen_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

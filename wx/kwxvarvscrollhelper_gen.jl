@@ -4,17 +4,22 @@ function kwxVarVScrollHelper(winToScroll::Union{wxWindow, Nothing}, pObject::Ptr
     winToScroll_ptr = isnothing(winToScroll) ? C_NULL : winToScroll.ptr
     ptr = KwxFFI.kwxVarVScrollHelper_Create(winToScroll_ptr, pObject)
     ptr == C_NULL && error("Failed to create kwxVarVScrollHelper")
-    obj = kwxVarVScrollHelper(ptr)
+    obj = _wx_attach_finalizer(kwxVarVScrollHelper(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxVarVScrollHelper)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxVarVScrollHelper_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_on_get_row_height!(obj::kwxVarVScrollHelper, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_get_row_height! called on a released object")
     KwxFFI.kwxVarVScrollHelper_SetOnOnGetRowHeight(obj.ptr, pFunction)
     nothing
 end

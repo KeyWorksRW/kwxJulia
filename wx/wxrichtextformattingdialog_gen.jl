@@ -9,95 +9,176 @@ function wxRichTextFormattingDialog(flags::Integer, parent::Union{wxWindow, Noth
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextFormattingDialog")
-    obj = wxRichTextFormattingDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRichTextFormattingDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextFormattingDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_style(obj::wxRichTextFormattingDialogBase, ctrl::Union{wxRichTextCtrlBase, Nothing}, start::Integer, end_::Integer)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     ctrl_ptr = isnothing(ctrl) ? C_NULL : ctrl.ptr
     return KwxFFI.wxRichTextFormattingDialog_GetStyle(obj.ptr, ctrl_ptr, Clong(start), Clong(end_)) != 0
 end
 
 function set_style(obj::wxRichTextFormattingDialogBase, style::Union{wxRichTextAttr, Nothing}, update::Bool)
+    obj.ptr == C_NULL && error("set_style called on a released object")
     style_ptr = isnothing(style) ? C_NULL : style.ptr
     return KwxFFI.wxRichTextFormattingDialog_SetStyle(obj.ptr, style_ptr, Cint(update)) != 0
 end
 
 function set_style_definition(obj::wxRichTextFormattingDialogBase, styleDef::Union{wxRichTextStyleDefinitionBase, Nothing}, sheet::Union{wxRichTextStyleSheet, Nothing}, update::Bool)
+    obj.ptr == C_NULL && error("set_style_definition called on a released object")
     styleDef_ptr = isnothing(styleDef) ? C_NULL : styleDef.ptr
     sheet_ptr = isnothing(sheet) ? C_NULL : sheet.ptr
     return KwxFFI.wxRichTextFormattingDialog_SetStyleDefinition(obj.ptr, styleDef_ptr, sheet_ptr, Cint(update)) != 0
 end
 
 function get_style_definition(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("get_style_definition called on a released object")
     return _wx_wrap(wxRichTextStyleDefinition, KwxFFI.wxRichTextFormattingDialog_GetStyleDefinition(obj.ptr))
 end
 
 function get_style_sheet(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("get_style_sheet called on a released object")
     return _wx_wrap(wxRichTextStyleSheet, KwxFFI.wxRichTextFormattingDialog_GetStyleSheet(obj.ptr))
 end
 
 function update_display(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("update_display called on a released object")
     return KwxFFI.wxRichTextFormattingDialog_UpdateDisplay(obj.ptr) != 0
 end
 
 function apply_style(obj::wxRichTextFormattingDialogBase, ctrl::Union{wxRichTextCtrlBase, Nothing}, start::Integer, end_::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("apply_style called on a released object")
     ctrl_ptr = isnothing(ctrl) ? C_NULL : ctrl.ptr
     return KwxFFI.wxRichTextFormattingDialog_ApplyStyle(obj.ptr, ctrl_ptr, Clong(start), Clong(end_), Cint(flags)) != 0
 end
 
 function apply_style_to_ctrl(obj::wxRichTextFormattingDialogBase, ctrl::Union{wxRichTextCtrlBase, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("apply_style_to_ctrl called on a released object")
     ctrl_ptr = isnothing(ctrl) ? C_NULL : ctrl.ptr
     return KwxFFI.wxRichTextFormattingDialog_ApplyStyleToCtrl(obj.ptr, ctrl_ptr, Cint(flags)) != 0
 end
 
 function get_attributes!(obj::wxRichTextFormattingDialogBase, attr::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("get_attributes! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxRichTextFormattingDialog_GetAttributes(obj.ptr, attr_ptr)
     nothing
 end
 
 function set_attributes!(obj::wxRichTextFormattingDialogBase, attr::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("set_attributes! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxRichTextFormattingDialog_SetAttributes(obj.ptr, attr_ptr)
     nothing
 end
 
 function set_options!(obj::wxRichTextFormattingDialogBase, options::Integer)
+    obj.ptr == C_NULL && error("set_options! called on a released object")
     KwxFFI.wxRichTextFormattingDialog_SetOptions(obj.ptr, Cint(options))
     nothing
 end
 
 function get_options(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("get_options called on a released object")
     return Int(KwxFFI.wxRichTextFormattingDialog_GetOptions(obj.ptr))
 end
 
 function has_option(obj::wxRichTextFormattingDialogBase, option::Integer)
+    obj.ptr == C_NULL && error("has_option called on a released object")
     return KwxFFI.wxRichTextFormattingDialog_HasOption(obj.ptr, Cint(option)) != 0
 end
 
 function get_object(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("get_object called on a released object")
     return _wx_wrap(wxRichTextObject, KwxFFI.wxRichTextFormattingDialog_GetObject(obj.ptr))
 end
 
 function set_object!(obj::wxRichTextFormattingDialogBase, arg::Union{wxRichTextObjectBase, Nothing})
+    obj.ptr == C_NULL && error("set_object! called on a released object")
     arg_ptr = isnothing(arg) ? C_NULL : arg.ptr
     KwxFFI.wxRichTextFormattingDialog_SetObject(obj.ptr, arg_ptr)
     nothing
 end
 
 function transfer_data_to_window(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("transfer_data_to_window called on a released object")
     return KwxFFI.wxRichTextFormattingDialog_TransferDataToWindow(obj.ptr) != 0
 end
 
 function transfer_data_from_window(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("transfer_data_from_window called on a released object")
     return KwxFFI.wxRichTextFormattingDialog_TransferDataFromWindow(obj.ptr) != 0
+end
+
+function add_page_id!(obj::wxRichTextFormattingDialogBase, id::Integer)
+    obj.ptr == C_NULL && error("add_page_id! called on a released object")
+    KwxFFI.wxRichTextFormattingDialog_AddPageId(obj.ptr, Cint(id))
+    nothing
+end
+
+function wxRichTextFormattingDialog_GetColourData(ref::Union{wxColourData, Nothing})
+    ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
+    KwxFFI.wxRichTextFormattingDialog_GetColourData(ref_ptr)
+    nothing
+end
+
+function get_image_count(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("get_image_count called on a released object")
+    return Int(KwxFFI.wxRichTextFormattingDialog_GetImageCount(obj.ptr))
+end
+
+function get_image_list(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("get_image_list called on a released object")
+    return _wx_wrap(wxImageList, KwxFFI.wxRichTextFormattingDialog_GetImageList(obj.ptr))
+end
+
+function wxRichTextFormattingDialog_GetLastPage()
+    return Int(KwxFFI.wxRichTextFormattingDialog_GetLastPage())
+end
+
+function wxRichTextFormattingDialog_GetRestoreLastPage()
+    return Int(KwxFFI.wxRichTextFormattingDialog_GetRestoreLastPage())
+end
+
+function has_images(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("has_images called on a released object")
+    return KwxFFI.wxRichTextFormattingDialog_HasImages(obj.ptr) != 0
+end
+
+function wxRichTextFormattingDialog_SetLastPage(lastPage::Integer)
+    KwxFFI.wxRichTextFormattingDialog_SetLastPage(Cint(lastPage))
+    nothing
+end
+
+function wxRichTextFormattingDialog_SetRestoreLastPage(restore::Bool)
+    KwxFFI.wxRichTextFormattingDialog_SetRestoreLastPage(Cint(restore))
+    nothing
+end
+
+function wxRichTextFormattingDialog_SetShowToolTips(show::Bool)
+    KwxFFI.wxRichTextFormattingDialog_SetShowToolTips(Cint(show))
+    nothing
+end
+
+function wxRichTextFormattingDialog_ShowToolTips()
+    return KwxFFI.wxRichTextFormattingDialog_ShowToolTips() != 0
+end
+
+function take_ownership!(obj::wxRichTextFormattingDialogBase)
+    obj.ptr == C_NULL && error("take_ownership! called on a released object")
+    KwxFFI.wxRichTextFormattingDialog_TakeOwnership(obj.ptr)
+    nothing
 end
 

@@ -3,33 +3,65 @@
 function kwxValidator_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxValidator_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxValidator")
-    obj = kwxValidator(ptr)
+    obj = _wx_attach_finalizer(kwxValidator(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxValidator)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxValidator_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_clone!(obj::kwxValidator, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_clone! called on a released object")
     KwxFFI.kwxValidator_SetOnClone(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_validate!(obj::kwxValidator, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_validate! called on a released object")
     KwxFFI.kwxValidator_SetOnValidate(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_from_window!(obj::kwxValidator, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_from_window! called on a released object")
     KwxFFI.kwxValidator_SetOnTransferFromWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_to_window!(obj::kwxValidator, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_to_window! called on a released object")
     KwxFFI.kwxValidator_SetOnTransferToWindow(obj.ptr, pFunction)
+    nothing
+end
+
+function set_clone_result!(obj::kwxValidator, object::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_clone_result! called on a released object")
+    KwxFFI.kwxValidator_SetCloneResult(obj.ptr, object)
+    nothing
+end
+
+function set_validate_result!(obj::kwxValidator, result::Bool)
+    obj.ptr == C_NULL && error("set_validate_result! called on a released object")
+    KwxFFI.kwxValidator_SetValidateResult(obj.ptr, Cint(result))
+    nothing
+end
+
+function set_transfer_from_window_result!(obj::kwxValidator, result::Bool)
+    obj.ptr == C_NULL && error("set_transfer_from_window_result! called on a released object")
+    KwxFFI.kwxValidator_SetTransferFromWindowResult(obj.ptr, Cint(result))
+    nothing
+end
+
+function set_transfer_to_window_result!(obj::kwxValidator, result::Bool)
+    obj.ptr == C_NULL && error("set_transfer_to_window_result! called on a released object")
+    KwxFFI.kwxValidator_SetTransferToWindowResult(obj.ptr, Cint(result))
     nothing
 end
 

@@ -4,33 +4,47 @@ function kwxPanel(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}, id::Int
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxPanel_Create(pObject, parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create kwxPanel")
-    obj = kwxPanel(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxPanel(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxPanel)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxPanel_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_transfer_data_from_window!(obj::kwxPanel, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_data_from_window! called on a released object")
     KwxFFI.kwxPanel_SetOnTransferDataFromWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_transfer_data_to_window!(obj::kwxPanel, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_transfer_data_to_window! called on a released object")
     KwxFFI.kwxPanel_SetOnTransferDataToWindow(obj.ptr, pFunction)
     nothing
 end
 
+function set_hook_result!(obj::kwxPanel, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxPanel_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_on_do_get_best_client_size!(obj::kwxPanel, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_get_best_client_size! called on a released object")
     KwxFFI.kwxPanel_SetOnDoGetBestClientSize(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_scroll_window!(obj::kwxPanel, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_scroll_window! called on a released object")
     KwxFFI.kwxPanel_SetOnScrollWindow(obj.ptr, pFunction)
     nothing
 end

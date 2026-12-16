@@ -3,13 +3,17 @@
 function wxLogInterposer()
     ptr = KwxFFI.wxLogInterposer_Create()
     ptr == C_NULL && error("Failed to create wxLogInterposer")
-    obj = wxLogInterposer(ptr)
+    obj = _wx_attach_finalizer(wxLogInterposer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxLogInterposerBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxLogInterposer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

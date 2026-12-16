@@ -4,40 +4,47 @@ function kwxPreviewFrame(pObject::Ptr{Cvoid}, init::Ptr{Cvoid}, createCanvas::Pt
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxPreviewFrame_Create(pObject, init, createCanvas, createToolbar, preview, parent_ptr, title, Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create kwxPreviewFrame")
-    obj = kwxPreviewFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxPreviewFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_control_bar(obj::kwxPreviewFrame)
-    return KwxFFI.kwxPreviewFrame_GetControlBar(obj.ptr)
+    obj.ptr == C_NULL && error("get_control_bar called on a released object")
+    return _wx_wrap(wxPreviewControlBar, KwxFFI.kwxPreviewFrame_GetControlBar(obj.ptr))
 end
 
 function get_preview_canvas(obj::kwxPreviewFrame)
+    obj.ptr == C_NULL && error("get_preview_canvas called on a released object")
     return _wx_wrap(wxPreviewCanvas, KwxFFI.kwxPreviewFrame_GetPreviewCanvas(obj.ptr))
 end
 
 function get_print_preview(obj::kwxPreviewFrame)
+    obj.ptr == C_NULL && error("get_print_preview called on a released object")
     return _wx_wrap(wxPrintPreview, KwxFFI.kwxPreviewFrame_GetPrintPreview(obj.ptr))
 end
 
 function initialize!(obj::kwxPreviewFrame)
+    obj.ptr == C_NULL && error("initialize! called on a released object")
     KwxFFI.kwxPreviewFrame_Initialize(obj.ptr)
     nothing
 end
 
 function set_control_bar!(obj::kwxPreviewFrame, arg::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_control_bar! called on a released object")
     KwxFFI.kwxPreviewFrame_SetControlBar(obj.ptr, arg)
     nothing
 end
 
 function set_preview_canvas!(obj::kwxPreviewFrame, arg::Union{wxPreviewCanvas, Nothing})
+    obj.ptr == C_NULL && error("set_preview_canvas! called on a released object")
     arg_ptr = isnothing(arg) ? C_NULL : arg.ptr
     KwxFFI.kwxPreviewFrame_SetPreviewCanvas(obj.ptr, arg_ptr)
     nothing
 end
 
 function set_print_preview!(obj::kwxPreviewFrame, arg::Union{wxPrintPreview, Nothing})
+    obj.ptr == C_NULL && error("set_print_preview! called on a released object")
     arg_ptr = isnothing(arg) ? C_NULL : arg.ptr
     KwxFFI.kwxPreviewFrame_SetPrintPreview(obj.ptr, arg_ptr)
     nothing

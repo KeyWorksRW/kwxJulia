@@ -4,29 +4,37 @@ function wxTextUrlEvent(winid::Integer, evtMouse::Union{wxMouseEvent, Nothing}, 
     evtMouse_ptr = isnothing(evtMouse) ? C_NULL : evtMouse.ptr
     ptr = KwxFFI.wxTextUrlEvent_Create(Cint(winid), evtMouse_ptr, Clong(start), Clong(end_))
     ptr == C_NULL && error("Failed to create wxTextUrlEvent")
-    obj = wxTextUrlEvent(ptr)
+    obj = _wx_attach_finalizer(wxTextUrlEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTextUrlEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTextUrlEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_mouse_event(obj::wxTextUrlEvent)
+    obj.ptr == C_NULL && error("get_mouse_event called on a released object")
     return _wx_wrap(wxMouseEvent, KwxFFI.wxTextUrlEvent_GetMouseEvent(obj.ptr))
 end
 
 function get_url_start(obj::wxTextUrlEvent)
+    obj.ptr == C_NULL && error("get_url_start called on a released object")
     return Int(KwxFFI.wxTextUrlEvent_GetURLStart(obj.ptr))
 end
 
 function get_url_end(obj::wxTextUrlEvent)
+    obj.ptr == C_NULL && error("get_url_end called on a released object")
     return Int(KwxFFI.wxTextUrlEvent_GetURLEnd(obj.ptr))
 end
 
 function get_string(obj::wxTextUrlEvent)
+    obj.ptr == C_NULL && error("get_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextUrlEvent_GetString(obj.ptr))
 end
 

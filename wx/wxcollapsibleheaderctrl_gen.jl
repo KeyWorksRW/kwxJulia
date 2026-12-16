@@ -9,16 +9,18 @@ function wxCollapsibleHeaderCtrl(parent::Union{wxWindow, Nothing}, id::Integer, 
         Base.delete!(label_ws)
     end
     ptr == C_NULL && error("Failed to create wxCollapsibleHeaderCtrl")
-    obj = wxCollapsibleHeaderCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxCollapsibleHeaderCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function is_collapsed(obj::wxCollapsibleHeaderCtrl)
+    obj.ptr == C_NULL && error("is_collapsed called on a released object")
     return KwxFFI.wxCollapsibleHeaderCtrl_IsCollapsed(obj.ptr) != 0
 end
 
 function set_collapsed!(obj::wxCollapsibleHeaderCtrl, collapsed::Bool)
+    obj.ptr == C_NULL && error("set_collapsed! called on a released object")
     KwxFFI.wxCollapsibleHeaderCtrl_SetCollapsed(obj.ptr, Cint(collapsed))
     nothing
 end

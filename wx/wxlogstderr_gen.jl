@@ -3,20 +3,24 @@
 function wxLogStderr()
     ptr = KwxFFI.wxLogStderr_Create()
     ptr == C_NULL && error("Failed to create wxLogStderr")
-    obj = wxLogStderr(ptr)
+    obj = _wx_attach_finalizer(wxLogStderr(ptr), true)
     return obj
 end
 
 function wxLogStderr_CreateStdOut()
     ptr = KwxFFI.wxLogStderr_CreateStdOut()
     ptr == C_NULL && error("Failed to create wxLogStderr")
-    obj = wxLogStderr(ptr)
+    obj = _wx_attach_finalizer(wxLogStderr(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxLogStderr)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxLogStderr_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

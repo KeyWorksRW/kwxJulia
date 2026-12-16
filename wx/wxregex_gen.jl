@@ -3,7 +3,7 @@
 function wxRegEx()
     ptr = KwxFFI.wxRegEx_Create()
     ptr == C_NULL && error("Failed to create wxRegEx")
-    obj = wxRegEx(ptr)
+    obj = _wx_attach_finalizer(wxRegEx(ptr), true)
     return obj
 end
 
@@ -15,17 +15,23 @@ function wxRegEx(pattern::AbstractString, flags::Integer)
         Base.delete!(pattern_ws)
     end
     ptr == C_NULL && error("Failed to create wxRegEx")
-    obj = wxRegEx(ptr)
+    obj = _wx_attach_finalizer(wxRegEx(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRegEx)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRegEx_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :compile)
 function Base.compile(obj::wxRegEx, pattern::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("Base.compile called on a released object")
     pattern_ws = wxString(pattern)
     _result = try
         KwxFFI.wxRegEx_Compile(obj.ptr, pattern_ws.ptr, Cint(flags)) != 0
@@ -35,11 +41,15 @@ function Base.compile(obj::wxRegEx, pattern::AbstractString, flags::Integer)
     return _result
 end
 
+end
+
 function is_valid(obj::wxRegEx)
+    obj.ptr == C_NULL && error("is_valid called on a released object")
     return KwxFFI.wxRegEx_IsValid(obj.ptr) != 0
 end
 
 function matches(obj::wxRegEx, text::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("matches called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxRegEx_Matches(obj.ptr, text_ws.ptr, Cint(flags)) != 0
@@ -50,6 +60,7 @@ function matches(obj::wxRegEx, text::AbstractString, flags::Integer)
 end
 
 function matches_from(obj::wxRegEx, text::AbstractString, start::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("matches_from called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxRegEx_MatchesFrom(obj.ptr, text_ws.ptr, Cint(start), Cint(flags)) != 0
@@ -60,10 +71,12 @@ function matches_from(obj::wxRegEx, text::AbstractString, start::Integer, flags:
 end
 
 function get_match_count(obj::wxRegEx)
+    obj.ptr == C_NULL && error("get_match_count called on a released object")
     return Int(KwxFFI.wxRegEx_GetMatchCount(obj.ptr))
 end
 
 function get_match(obj::wxRegEx, text::AbstractString, index::Integer)
+    obj.ptr == C_NULL && error("get_match called on a released object")
     text_ws = wxString(text)
     _result = try
         _wx_take_wxstring(KwxFFI.wxRegEx_GetMatch(obj.ptr, text_ws.ptr, Cint(index)))
@@ -74,14 +87,18 @@ function get_match(obj::wxRegEx, text::AbstractString, index::Integer)
 end
 
 function get_match_start(obj::wxRegEx, index::Integer)
+    obj.ptr == C_NULL && error("get_match_start called on a released object")
     return Int(KwxFFI.wxRegEx_GetMatchStart(obj.ptr, Cint(index)))
 end
 
 function get_match_end(obj::wxRegEx, index::Integer)
+    obj.ptr == C_NULL && error("get_match_end called on a released object")
     return Int(KwxFFI.wxRegEx_GetMatchEnd(obj.ptr, Cint(index)))
 end
 
+if isdefined(Base, :replace)
 function Base.replace(obj::wxRegEx, text::AbstractString, replacement::AbstractString)
+    obj.ptr == C_NULL && error("Base.replace called on a released object")
     text_ws = wxString(text)
     replacement_ws = wxString(replacement)
     _result = try
@@ -93,7 +110,10 @@ function Base.replace(obj::wxRegEx, text::AbstractString, replacement::AbstractS
     return _result
 end
 
+end
+
 function replace_all(obj::wxRegEx, text::AbstractString, replacement::AbstractString)
+    obj.ptr == C_NULL && error("replace_all called on a released object")
     text_ws = wxString(text)
     replacement_ws = wxString(replacement)
     _result = try
@@ -106,6 +126,7 @@ function replace_all(obj::wxRegEx, text::AbstractString, replacement::AbstractSt
 end
 
 function replace_first(obj::wxRegEx, text::AbstractString, replacement::AbstractString)
+    obj.ptr == C_NULL && error("replace_first called on a released object")
     text_ws = wxString(text)
     replacement_ws = wxString(replacement)
     _result = try
@@ -115,5 +136,29 @@ function replace_first(obj::wxRegEx, text::AbstractString, replacement::Abstract
         Base.delete!(replacement_ws)
     end
     return _result
+end
+
+function wxRegEx_QuoteMeta(str::AbstractString)
+    str_ws = wxString(str)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxRegEx_QuoteMeta(str_ws.ptr))
+    finally
+        Base.delete!(str_ws)
+    end
+    return _result
+end
+
+function wxRegEx_ConvertFromBasic(basic_expr::AbstractString)
+    basic_expr_ws = wxString(basic_expr)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxRegEx_ConvertFromBasic(basic_expr_ws.ptr))
+    finally
+        Base.delete!(basic_expr_ws)
+    end
+    return _result
+end
+
+function wxRegEx_GetLibraryVersionInfo()
+    return _wx_wrap(wxVersionInfo, KwxFFI.wxRegEx_GetLibraryVersionInfo(); owned = true)
 end
 

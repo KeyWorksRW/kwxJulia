@@ -9,25 +9,144 @@ function wxRadioBox(parent::Union{wxWindow, Nothing}, id::Integer, text::Abstrac
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxRadioBox")
-    obj = wxRadioBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRadioBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+function get_count(obj::wxRadioBox)
+    obj.ptr == C_NULL && error("get_count called on a released object")
+    return KwxFFI.wxItemContainerImmutable_GetCount(obj.ptr)
+end
+
+function is_empty(obj::wxRadioBox)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
+    return KwxFFI.wxItemContainerImmutable_IsEmpty(obj.ptr) != 0
+end
+
+function get_string(obj::wxRadioBox, n::Integer)
+    obj.ptr == C_NULL && error("get_string called on a released object")
+    return _wx_take_cstring(KwxFFI.wxItemContainerImmutable_GetString(obj.ptr, Cuint(n)))
+end
+
+function get_strings(obj::wxRadioBox)
+    obj.ptr == C_NULL && error("get_strings called on a released object")
+    return _wx_wrap(wxArrayString, KwxFFI.wxItemContainerImmutable_GetStrings(obj.ptr); owned = true)
+end
+
+function set_string!(obj::wxRadioBox, n::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("set_string! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxItemContainerImmutable_SetString(obj.ptr, Cuint(n), text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function find_string(obj::wxRadioBox, text::AbstractString, caseSensitive::Bool)
+    obj.ptr == C_NULL && error("find_string called on a released object")
+    text_ws = wxString(text)
+    _result = try
+        Int(KwxFFI.wxItemContainerImmutable_FindString(obj.ptr, text_ws.ptr, Cint(caseSensitive)))
+    finally
+        Base.delete!(text_ws)
+    end
+    return _result
+end
+
+function get_selection(obj::wxRadioBox)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
+    return Int(KwxFFI.wxItemContainerImmutable_GetSelection(obj.ptr))
+end
+
+function set_selection!(obj::wxRadioBox, n::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
+    KwxFFI.wxItemContainerImmutable_SetSelection(obj.ptr, Cint(n))
+    nothing
+end
+
+function set_string_selection(obj::wxRadioBox, text::AbstractString)
+    obj.ptr == C_NULL && error("set_string_selection called on a released object")
+    text_ws = wxString(text)
+    _result = try
+        KwxFFI.wxItemContainerImmutable_SetStringSelection(obj.ptr, text_ws.ptr) != 0
+    finally
+        Base.delete!(text_ws)
+    end
+    return _result
+end
+
+function get_string_selection(obj::wxRadioBox)
+    obj.ptr == C_NULL && error("get_string_selection called on a released object")
+    return _wx_take_cstring(KwxFFI.wxItemContainerImmutable_GetStringSelection(obj.ptr))
+end
+
+function select!(obj::wxRadioBox, n::Integer)
+    obj.ptr == C_NULL && error("select! called on a released object")
+    KwxFFI.wxItemContainerImmutable_Select(obj.ptr, Cint(n))
+    nothing
+end
+
+function get_item_help_text(obj::wxRadioBox, n::Integer)
+    obj.ptr == C_NULL && error("get_item_help_text called on a released object")
+    return _wx_take_cstring(KwxFFI.wxRadioBox_GetItemHelpText(obj.ptr, Cuint(n)))
+end
+
+function get_item_tool_tip(obj::wxRadioBox, item::Integer)
+    obj.ptr == C_NULL && error("get_item_tool_tip called on a released object")
+    return _wx_wrap(wxToolTip, KwxFFI.wxRadioBox_GetItemToolTip(obj.ptr, Cuint(item)))
+end
+
+function has_tool_tips(obj::wxRadioBox)
+    obj.ptr == C_NULL && error("has_tool_tips called on a released object")
+    return KwxFFI.wxRadioBox_HasToolTips(obj.ptr) != 0
+end
+
+function set_item_help_text!(obj::wxRadioBox, n::Integer, helpText::AbstractString)
+    obj.ptr == C_NULL && error("set_item_help_text! called on a released object")
+    helpText_ws = wxString(helpText)
+    try
+        KwxFFI.wxRadioBox_SetItemHelpText(obj.ptr, Cuint(n), helpText_ws.ptr)
+    finally
+        Base.delete!(helpText_ws)
+    end
+    nothing
+end
+
+function set_item_tool_tip!(obj::wxRadioBox, item::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("set_item_tool_tip! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxRadioBox_SetItemToolTip(obj.ptr, Cuint(item), text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
 function enable(obj::wxRadioBox, n::Integer, enable::Bool)
+    obj.ptr == C_NULL && error("enable called on a released object")
     return KwxFFI.wxRadioBox_Enable(obj.ptr, Cuint(n), Cint(enable)) != 0
 end
 
+if isdefined(Base, :show)
 function Base.show(obj::wxRadioBox, n::Integer, show::Bool)
+    obj.ptr == C_NULL && error("Base.show called on a released object")
     return KwxFFI.wxRadioBox_Show(obj.ptr, Cuint(n), Cint(show)) != 0
 end
 
+end
+
 function enable_item!(obj::wxRadioBox, item::Integer, enable::Bool)
+    obj.ptr == C_NULL && error("enable_item! called on a released object")
     KwxFFI.wxRadioBox_EnableItem(obj.ptr, Cint(item), Cint(enable))
     nothing
 end
 
 function find_string(obj::wxRadioBox, str::AbstractString)
+    obj.ptr == C_NULL && error("find_string called on a released object")
     str_ws = wxString(str)
     _result = try
         Int(KwxFFI.wxRadioBox_FindString(obj.ptr, str_ws.ptr))
@@ -38,26 +157,22 @@ function find_string(obj::wxRadioBox, str::AbstractString)
 end
 
 function get_item_label(obj::wxRadioBox, item::Integer)
+    obj.ptr == C_NULL && error("get_item_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRadioBox_GetItemLabel(obj.ptr, Cint(item)))
 end
 
 function get_number_of_rows_or_cols(obj::wxRadioBox)
+    obj.ptr == C_NULL && error("get_number_of_rows_or_cols called on a released object")
     return Int(KwxFFI.wxRadioBox_GetNumberOfRowsOrCols(obj.ptr))
 end
 
-function get_selection(obj::wxRadioBox)
-    return Int(KwxFFI.wxRadioBox_GetSelection(obj.ptr))
-end
-
-function get_string_selection(obj::wxRadioBox)
-    return _wx_take_wxstring(KwxFFI.wxRadioBox_GetStringSelection(obj.ptr))
-end
-
 function number(obj::wxRadioBox)
+    obj.ptr == C_NULL && error("number called on a released object")
     return Int(KwxFFI.wxRadioBox_Number(obj.ptr))
 end
 
 function set_item_label!(obj::wxRadioBox, item::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_item_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxRadioBox_SetItemLabel(obj.ptr, Cint(item), label_ws.ptr)
@@ -68,16 +183,13 @@ function set_item_label!(obj::wxRadioBox, item::Integer, label::AbstractString)
 end
 
 function set_number_of_rows_or_cols!(obj::wxRadioBox, count::Integer)
+    obj.ptr == C_NULL && error("set_number_of_rows_or_cols! called on a released object")
     KwxFFI.wxRadioBox_SetNumberOfRowsOrCols(obj.ptr, Cint(count))
     nothing
 end
 
-function set_selection!(obj::wxRadioBox, selection::Integer)
-    KwxFFI.wxRadioBox_SetSelection(obj.ptr, Cint(selection))
-    nothing
-end
-
 function set_string_selection!(obj::wxRadioBox, str::AbstractString)
+    obj.ptr == C_NULL && error("set_string_selection! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxRadioBox_SetStringSelection(obj.ptr, str_ws.ptr)
@@ -88,27 +200,28 @@ function set_string_selection!(obj::wxRadioBox, str::AbstractString)
 end
 
 function show_item!(obj::wxRadioBox, item::Integer, show::Bool)
+    obj.ptr == C_NULL && error("show_item! called on a released object")
     KwxFFI.wxRadioBox_ShowItem(obj.ptr, Cint(item), Cint(show))
     nothing
 end
 
 function get_column_count(obj::wxRadioBox)
+    obj.ptr == C_NULL && error("get_column_count called on a released object")
     return Int(KwxFFI.wxRadioBox_GetColumnCount(obj.ptr))
 end
 
 function get_row_count(obj::wxRadioBox)
+    obj.ptr == C_NULL && error("get_row_count called on a released object")
     return Int(KwxFFI.wxRadioBox_GetRowCount(obj.ptr))
 end
 
 function is_item_enabled(obj::wxRadioBox, item::Integer)
+    obj.ptr == C_NULL && error("is_item_enabled called on a released object")
     return KwxFFI.wxRadioBox_IsItemEnabled(obj.ptr, Cint(item)) != 0
 end
 
 function is_item_shown(obj::wxRadioBox, item::Integer)
+    obj.ptr == C_NULL && error("is_item_shown called on a released object")
     return KwxFFI.wxRadioBox_IsItemShown(obj.ptr, Cint(item)) != 0
-end
-
-function get_count(obj::wxRadioBox)
-    return Int(KwxFFI.wxRadioBox_GetCount(obj.ptr))
 end
 

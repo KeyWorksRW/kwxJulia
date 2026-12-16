@@ -9,7 +9,7 @@ function kwxHtmlWindow(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create kwxHtmlWindow")
-    obj = kwxHtmlWindow(ptr)
+    obj = _wx_attach_finalizer(kwxHtmlWindow(ptr), true)
     return obj
 end
 

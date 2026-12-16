@@ -3,101 +3,123 @@
 function kwxFileDropTarget(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
     ptr = KwxFFI.kwxFileDropTarget_Create(pObject, pFunction)
     ptr == C_NULL && error("Failed to create kwxFileDropTarget")
-    obj = kwxFileDropTarget(ptr)
+    obj = _wx_attach_finalizer(kwxFileDropTarget(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxFileDropTarget)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxFileDropTarget_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_data!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_data! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnData(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_drag_over!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_drag_over! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnDragOver(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_drop!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_drop! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnDrop(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_enter!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_enter! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnEnter(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_leave!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_leave! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnLeave(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_data_with_data!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_data_with_data! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnDataWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_drop_with_data!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_drop_with_data! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnDropWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_enter_with_data!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_enter_with_data! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnEnterWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_drag_over_with_data!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_drag_over_with_data! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnDragOverWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_leave_with_data!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_leave_with_data! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnLeaveWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_data_result!(obj::kwxFileDropTarget, result::Integer)
+    obj.ptr == C_NULL && error("set_data_result! called on a released object")
     KwxFFI.kwxFileDropTarget_SetDataResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_drop_result!(obj::kwxFileDropTarget, result::Integer)
+    obj.ptr == C_NULL && error("set_drop_result! called on a released object")
     KwxFFI.kwxFileDropTarget_SetDropResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_enter_result!(obj::kwxFileDropTarget, result::Integer)
+    obj.ptr == C_NULL && error("set_enter_result! called on a released object")
     KwxFFI.kwxFileDropTarget_SetEnterResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_drag_over_result!(obj::kwxFileDropTarget, result::Integer)
+    obj.ptr == C_NULL && error("set_drag_over_result! called on a released object")
     KwxFFI.kwxFileDropTarget_SetDragOverResult(obj.ptr, Cint(result))
     nothing
 end
 
 function get_drop_result(obj::kwxFileDropTarget)
+    obj.ptr == C_NULL && error("get_drop_result called on a released object")
     return Int(KwxFFI.kwxFileDropTarget_GetDropResult(obj.ptr))
 end
 
 function set_on_drop_files_with_data!(obj::kwxFileDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_drop_files_with_data! called on a released object")
     KwxFFI.kwxFileDropTarget_SetOnDropFilesWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_drop_files_result!(obj::kwxFileDropTarget, result::Integer)
+    obj.ptr == C_NULL && error("set_drop_files_result! called on a released object")
     KwxFFI.kwxFileDropTarget_SetDropFilesResult(obj.ptr, Cint(result))
     nothing
 end
 
 function get_drop_files(obj::kwxFileDropTarget)
+    obj.ptr == C_NULL && error("get_drop_files called on a released object")
     return _wx_wrap(wxArrayString, KwxFFI.kwxFileDropTarget_GetDropFiles(obj.ptr))
 end
 

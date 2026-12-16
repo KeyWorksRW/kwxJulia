@@ -286,7 +286,7 @@ function wxUnsetEnv(var::AbstractString)
     return _result
 end
 
-function wxGetEnvMap(env_map::Union{wxArrayString, Nothing})
+function wxGetEnvMap(env_map::Union{wxArrayStringBase, Nothing})
     env_map_ptr = isnothing(env_map) ? C_NULL : env_map.ptr
     return KwxFFI.wxGetEnvMap(env_map_ptr) != 0
 end
@@ -347,7 +347,7 @@ function wxExecute(command::AbstractString, flags::Integer, process::Union{wxPro
     return _result
 end
 
-function wxExecuteWithOutput(command::AbstractString, output::Union{wxArrayString, Nothing}, flags::Integer, execute_env::Union{wxExecuteEnv, Nothing})
+function wxExecuteWithOutput(command::AbstractString, output::Union{wxArrayStringBase, Nothing}, flags::Integer, execute_env::Union{wxExecuteEnv, Nothing})
     command_ws = wxString(command)
     output_ptr = isnothing(output) ? C_NULL : output.ptr
     execute_env_ptr = isnothing(execute_env) ? C_NULL : execute_env.ptr
@@ -359,7 +359,7 @@ function wxExecuteWithOutput(command::AbstractString, output::Union{wxArrayStrin
     return _result
 end
 
-function wxExecuteWithOutputAndError(command::AbstractString, output::Union{wxArrayString, Nothing}, errors::Union{wxArrayString, Nothing}, flags::Integer, execute_env::Union{wxExecuteEnv, Nothing})
+function wxExecuteWithOutputAndError(command::AbstractString, output::Union{wxArrayStringBase, Nothing}, errors::Union{wxArrayStringBase, Nothing}, flags::Integer, execute_env::Union{wxExecuteEnv, Nothing})
     command_ws = wxString(command)
     output_ptr = isnothing(output) ? C_NULL : output.ptr
     errors_ptr = isnothing(errors) ? C_NULL : errors.ptr
@@ -410,7 +410,7 @@ function wxShell(command::AbstractString)
     return _result
 end
 
-function wxShellWithOutput(command::AbstractString, output::Union{wxArrayString, Nothing})
+function wxShellWithOutput(command::AbstractString, output::Union{wxArrayStringBase, Nothing})
     command_ws = wxString(command)
     output_ptr = isnothing(output) ? C_NULL : output.ptr
     _result = try
@@ -630,7 +630,7 @@ function wxGetStockLabel(id::Integer, flags::Integer)
 end
 
 function wxGetStockAccelerator(id::Integer)
-    return _wx_wrap(wxAcceleratorEntry, KwxFFI.wxGetStockAccelerator(Cint(id)))
+    return _wx_wrap(wxAcceleratorEntry, KwxFFI.wxGetStockAccelerator(Cint(id)); owned = true)
 end
 
 function wxGetStockHelpString(id::Integer, client::Integer)
@@ -794,6 +794,11 @@ function wxCheckCast(arg::Union{wxObject, Nothing}, class_info::Union{wxClassInf
     return KwxFFI.wxCheckCast(arg_ptr, class_info_ptr)
 end
 
+function wxDynamicCast(arg::Union{wxObject, Nothing}, class_name::AbstractString)
+    arg_ptr = isnothing(arg) ? C_NULL : arg.ptr
+    return _wx_ref(wxObject, GC.@preserve class_name KwxFFI.wxDynamicCast(arg_ptr, Base.unsafe_convert(Cstring, class_name)))
+end
+
 function wxGetApp()
     return KwxFFI.wxGetApp()
 end
@@ -808,22 +813,20 @@ function wxUnusedVar(value::Ptr{Cvoid})
     nothing
 end
 
-function wxGetSingleChoiceIndex(message::AbstractString, caption::AbstractString, choices::AbstractString, count::Integer, parent::Union{wxWindow, Nothing})
+function wxGetSingleChoiceIndex(message::AbstractString, caption::AbstractString, count::Integer, choices::Ptr{Cvoid}, parent::Union{wxWindow, Nothing})
     message_ws = wxString(message)
     caption_ws = wxString(caption)
-    choices_ws = wxString(choices)
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     _result = try
-        Int(KwxFFI.wxGetSingleChoiceIndex(message_ws.ptr, caption_ws.ptr, choices_ws.ptr, Cint(count), parent_ptr))
+        Int(KwxFFI.wxGetSingleChoiceIndex(message_ws.ptr, caption_ws.ptr, Cint(count), choices, parent_ptr))
     finally
         Base.delete!(message_ws)
         Base.delete!(caption_ws)
-        Base.delete!(choices_ws)
     end
     return _result
 end
 
-function wxGetSingleChoiceIndexArray(message::AbstractString, caption::AbstractString, choices::Union{wxArrayString, Nothing}, parent::Union{wxWindow, Nothing})
+function wxGetSingleChoiceIndexArray(message::AbstractString, caption::AbstractString, choices::Union{wxArrayStringBase, Nothing}, parent::Union{wxWindow, Nothing})
     message_ws = wxString(message)
     caption_ws = wxString(caption)
     choices_ptr = isnothing(choices) ? C_NULL : choices.ptr
@@ -837,7 +840,7 @@ function wxGetSingleChoiceIndexArray(message::AbstractString, caption::AbstractS
     return _result
 end
 
-function wxGetSingleChoiceIndexEx(message::AbstractString, caption::AbstractString, n::Integer, choices::Union{wxArrayString, Nothing}, parent::Union{wxWindow, Nothing}, x::Integer, y::Integer, centre::Bool, width::Integer, height::Integer, initialSelection::Integer)
+function wxGetSingleChoiceIndexEx(message::AbstractString, caption::AbstractString, n::Integer, choices::Union{wxArrayStringBase, Nothing}, parent::Union{wxWindow, Nothing}, x::Integer, y::Integer, centre::Bool, width::Integer, height::Integer, initialSelection::Integer)
     message_ws = wxString(message)
     caption_ws = wxString(caption)
     choices_ptr = isnothing(choices) ? C_NULL : choices.ptr
@@ -861,7 +864,7 @@ function wxEndBusyCursor()
     nothing
 end
 
-function wxJoin(array::Union{wxArrayString, Nothing}, separator::Integer)
+function wxJoin(array::Union{wxArrayStringBase, Nothing}, separator::Integer)
     array_ptr = isnothing(array) ? C_NULL : array.ptr
     return _wx_take_wxstring(KwxFFI.wxJoin(array_ptr, Cint(separator)))
 end
@@ -949,7 +952,7 @@ end
 function wxSplit(str::AbstractString, separator::Integer)
     str_ws = wxString(str)
     _result = try
-        _wx_wrap(wxArrayString, KwxFFI.wxSplit(str_ws.ptr, Cint(separator)))
+        _wx_wrap(wxArrayString, KwxFFI.wxSplit(str_ws.ptr, Cint(separator)); owned = true)
     finally
         Base.delete!(str_ws)
     end
@@ -1044,7 +1047,7 @@ function wxGetSelectedChoices(selections::Ptr{Cvoid}, count::Integer, choices::P
     return _result
 end
 
-function wxGetSelectedChoicesEx(selections::Ptr{Cvoid}, message::AbstractString, caption::AbstractString, n::Integer, choices::Union{wxArrayString, Nothing}, parent::Union{wxWindow, Nothing}, x::Integer, y::Integer, centre::Bool, width::Integer, height::Integer)
+function wxGetSelectedChoicesEx(selections::Ptr{Cvoid}, message::AbstractString, caption::AbstractString, n::Integer, choices::Union{wxArrayStringBase, Nothing}, parent::Union{wxWindow, Nothing}, x::Integer, y::Integer, centre::Bool, width::Integer, height::Integer)
     message_ws = wxString(message)
     caption_ws = wxString(caption)
     choices_ptr = isnothing(choices) ? C_NULL : choices.ptr
@@ -1084,7 +1087,7 @@ function wxGetSingleChoiceData(message::AbstractString, caption::AbstractString,
     return _result
 end
 
-function wxGetSingleChoiceDataEx(message::AbstractString, caption::AbstractString, n::Integer, choices::Union{wxArrayString, Nothing}, client_data::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}, x::Integer, y::Integer, centre::Bool, width::Integer, height::Integer, initialSelection::Integer)
+function wxGetSingleChoiceDataEx(message::AbstractString, caption::AbstractString, n::Integer, choices::Union{wxArrayStringBase, Nothing}, client_data::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}, x::Integer, y::Integer, centre::Bool, width::Integer, height::Integer, initialSelection::Integer)
     message_ws = wxString(message)
     caption_ws = wxString(caption)
     choices_ptr = isnothing(choices) ? C_NULL : choices.ptr
@@ -1106,6 +1109,40 @@ function wxGetTranslation(str::AbstractString)
         Base.delete!(str_ws)
     end
     return _result
+end
+
+function wxGetTranslationInContext(str::AbstractString, domain::AbstractString, context::AbstractString)
+    str_ws = wxString(str)
+    domain_ws = wxString(domain)
+    context_ws = wxString(context)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxGetTranslationInContext(str_ws.ptr, domain_ws.ptr, context_ws.ptr))
+    finally
+        Base.delete!(str_ws)
+        Base.delete!(domain_ws)
+        Base.delete!(context_ws)
+    end
+    return _result
+end
+
+function wxGetTranslationPlural(str1::AbstractString, str2::AbstractString, n::Integer, domain::AbstractString, context::AbstractString)
+    str1_ws = wxString(str1)
+    str2_ws = wxString(str2)
+    domain_ws = wxString(domain)
+    context_ws = wxString(context)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxGetTranslationPlural(str1_ws.ptr, str2_ws.ptr, Cint(n), domain_ws.ptr, context_ws.ptr))
+    finally
+        Base.delete!(str1_ws)
+        Base.delete!(str2_ws)
+        Base.delete!(domain_ws)
+        Base.delete!(context_ws)
+    end
+    return _result
+end
+
+function kwxGetCLocaleName()
+    return _wx_take_cstring(KwxFFI.kwxGetCLocaleName())
 end
 
 function wxGetZlibVersionInfo()
@@ -1137,11 +1174,11 @@ function wxIslower(character::Integer)
 end
 
 function wxMakeFloatingPointValidator(value::Ref{Cdouble}, style::Integer)
-    return GC.@preserve value KwxFFI.wxMakeFloatingPointValidator(Base.unsafe_convert(Ptr{Cdouble}, value), Cint(style))
+    return _wx_wrap(wxValidator, GC.@preserve value KwxFFI.wxMakeFloatingPointValidator(Base.unsafe_convert(Ptr{Cdouble}, value), Cint(style)); owned = true)
 end
 
 function wxMakeFloatingPointValidatorWithPrecision(precision::Integer, value::Ref{Cdouble}, style::Integer)
-    return GC.@preserve value KwxFFI.wxMakeFloatingPointValidatorWithPrecision(Cint(precision), Base.unsafe_convert(Ptr{Cdouble}, value), Cint(style))
+    return _wx_wrap(wxValidator, GC.@preserve value KwxFFI.wxMakeFloatingPointValidatorWithPrecision(Cint(precision), Base.unsafe_convert(Ptr{Cdouble}, value), Cint(style)); owned = true)
 end
 
 function wxFloatingPointValidator_SetPrecision(validator::Ptr{Cvoid}, precision::Integer)
@@ -1179,6 +1216,20 @@ end
 
 function wxFloatingPointValidator_SetRange(validator::Ptr{Cvoid}, min::Float64, max::Float64)
     KwxFFI.wxFloatingPointValidator_SetRange(validator, Cdouble(min), Cdouble(max))
+    nothing
+end
+
+function wxFloatingPointValidatorFloat_Create(value::Ptr{Cvoid}, style::Integer)
+    return _wx_wrap(wxValidator, KwxFFI.wxFloatingPointValidatorFloat_Create(value, Cint(style)); owned = true)
+end
+
+function wxFloatingPointValidatorFloat_SetPrecision(validator::Ptr{Cvoid}, precision::Integer)
+    KwxFFI.wxFloatingPointValidatorFloat_SetPrecision(validator, Cint(precision))
+    nothing
+end
+
+function wxFloatingPointValidatorFloat_SetFactor(validator::Ptr{Cvoid}, factor::Float64)
+    KwxFFI.wxFloatingPointValidatorFloat_SetFactor(validator, Cdouble(factor))
     nothing
 end
 
@@ -1367,7 +1418,7 @@ function kwxSvgStringFromBase64(base64::Ptr{Cvoid}, len::Integer)
 end
 
 function kwxSystemSettingsGetColour(systemColour::Integer)
-    return _wx_wrap(wxColour, KwxFFI.kwxSystemSettingsGetColour(Cint(systemColour)))
+    return _wx_wrap(wxColour, KwxFFI.kwxSystemSettingsGetColour(Cint(systemColour)); owned = true)
 end
 
 function kwxWakeUpIdle()
@@ -1384,24 +1435,24 @@ end
 
 function wxDragIcon(icon::Union{wxIcon, Nothing}, x::Integer, y::Integer)
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
-    return _wx_wrap(wxDragImage, KwxFFI.wxDragIcon(icon_ptr, Cint(x), Cint(y)))
+    return _wx_wrap(wxDragImage, KwxFFI.wxDragIcon(icon_ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function wxDragIconWithCursor(icon::Union{wxIcon, Nothing}, cursor::Union{wxCursor, Nothing})
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     cursor_ptr = isnothing(cursor) ? C_NULL : cursor.ptr
-    return _wx_wrap(wxDragImage, KwxFFI.wxDragIconWithCursor(icon_ptr, cursor_ptr))
+    return _wx_wrap(wxDragImage, KwxFFI.wxDragIconWithCursor(icon_ptr, cursor_ptr); owned = true)
 end
 
 function wxDragListItem(listCtrl::Union{wxListCtrlBase, Nothing}, id::Integer)
     listCtrl_ptr = isnothing(listCtrl) ? C_NULL : listCtrl.ptr
-    return _wx_wrap(wxDragImage, KwxFFI.wxDragListItem(listCtrl_ptr, Clong(id)))
+    return _wx_wrap(wxDragImage, KwxFFI.wxDragListItem(listCtrl_ptr, Clong(id)); owned = true)
 end
 
 function wxDragString(text::AbstractString, x::Integer, y::Integer)
     text_ws = wxString(text)
     _result = try
-        _wx_wrap(wxDragImage, KwxFFI.wxDragString(text_ws.ptr, Cint(x), Cint(y)))
+        _wx_wrap(wxDragImage, KwxFFI.wxDragString(text_ws.ptr, Cint(x), Cint(y)); owned = true)
     finally
         Base.delete!(text_ws)
     end
@@ -1412,7 +1463,7 @@ function wxDragStringWithCursor(text::AbstractString, cursor::Union{wxCursor, No
     text_ws = wxString(text)
     cursor_ptr = isnothing(cursor) ? C_NULL : cursor.ptr
     _result = try
-        _wx_wrap(wxDragImage, KwxFFI.wxDragStringWithCursor(text_ws.ptr, cursor_ptr))
+        _wx_wrap(wxDragImage, KwxFFI.wxDragStringWithCursor(text_ws.ptr, cursor_ptr); owned = true)
     finally
         Base.delete!(text_ws)
     end
@@ -1422,7 +1473,7 @@ end
 function wxDragTreeItem(treeCtrl::Union{wxTreeCtrl, Nothing}, id::Union{wxTreeItemId, Nothing})
     treeCtrl_ptr = isnothing(treeCtrl) ? C_NULL : treeCtrl.ptr
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxDragImage, KwxFFI.wxDragTreeItem(treeCtrl_ptr, id_ptr))
+    return _wx_wrap(wxDragImage, KwxFFI.wxDragTreeItem(treeCtrl_ptr, id_ptr); owned = true)
 end
 
 function wxGenericDragIcon(icon::Union{wxIcon, Nothing})
@@ -1618,6 +1669,28 @@ function kwxConsoleCheckBuildOptions(componentName::AbstractString)
     return GC.@preserve componentName KwxFFI.kwxConsoleCheckBuildOptions(Base.unsafe_convert(Cstring, componentName)) != 0
 end
 
+function kwxPanelScrollWindowBase(pObject::Union{kwxPanel, Nothing})
+    pObject_ptr = isnothing(pObject) ? C_NULL : pObject.ptr
+    KwxFFI.kwxPanelScrollWindowBase(pObject_ptr)
+    nothing
+end
+
+function kwxScrolledWindowScrollWindowBase(pObject::Union{kwxScrolledWindow, Nothing})
+    pObject_ptr = isnothing(pObject) ? C_NULL : pObject.ptr
+    KwxFFI.kwxScrolledWindowScrollWindowBase(pObject_ptr)
+    nothing
+end
+
+function kwxDialogOnTransferDataFromWindowBase(pObject::Union{kwxDialog, Nothing})
+    pObject_ptr = isnothing(pObject) ? C_NULL : pObject.ptr
+    return KwxFFI.kwxDialogOnTransferDataFromWindowBase(pObject_ptr) != 0
+end
+
+function kwxDialogOnTransferDataToWindowBase(pObject::Union{kwxDialog, Nothing})
+    pObject_ptr = isnothing(pObject) ? C_NULL : pObject.ptr
+    return KwxFFI.kwxDialogOnTransferDataToWindowBase(pObject_ptr) != 0
+end
+
 function wxPrintf(text::AbstractString)
     text_ws = wxString(text)
     _result = try
@@ -1649,6 +1722,131 @@ end
 
 function kwxLogUseStderr()
     KwxFFI.kwxLogUseStderr()
+    nothing
+end
+
+function expSetAssertMode(mode::Integer)
+    KwxFFI.expSetAssertMode(Cint(mode))
+    nothing
+end
+
+function expTakeAssertReport()
+    return _wx_take_cstring(KwxFFI.expTakeAssertReport())
+end
+
+function expTriggerAssertForTest()
+    KwxFFI.expTriggerAssertForTest()
+    nothing
+end
+
+function kwxLogRedirectToTextCtrl(text::Union{wxTextCtrl, Nothing})
+    text_ptr = isnothing(text) ? C_NULL : text.ptr
+    return KwxFFI.kwxLogRedirectToTextCtrl(text_ptr)
+end
+
+function kwxLogRestoreActiveTarget(previous::Ptr{Cvoid})
+    KwxFFI.kwxLogRestoreActiveTarget(previous)
+    nothing
+end
+
+function wxLogError(msg::AbstractString)
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLogError(msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLogWarning(msg::AbstractString)
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLogWarning(msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLogMessage(msg::AbstractString)
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLogMessage(msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLogInfo(msg::AbstractString)
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLogInfo(msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLogVerbose(msg::AbstractString)
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLogVerbose(msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLogSysError(msg::AbstractString)
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLogSysError(msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLogSysErrorCode(error_code::Integer, msg::AbstractString)
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLogSysErrorCode(Culong(error_code), msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLogStatus(msg::AbstractString)
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLogStatus(msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLogStatusFrame(frame::Union{wxFrameBase, Nothing}, msg::AbstractString)
+    frame_ptr = isnothing(frame) ? C_NULL : frame.ptr
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLogStatusFrame(frame_ptr, msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLogFatalError(msg::AbstractString)
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLogFatalError(msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
     nothing
 end
 

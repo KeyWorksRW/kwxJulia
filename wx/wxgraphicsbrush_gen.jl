@@ -3,13 +3,17 @@
 function wxGraphicsBrush()
     ptr = KwxFFI.wxGraphicsBrush_Create()
     ptr == C_NULL && error("Failed to create wxGraphicsBrush")
-    obj = wxGraphicsBrush(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsBrush(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGraphicsBrush)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGraphicsBrush_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

@@ -9,57 +9,71 @@ function wxDialog(parent::Union{wxWindow, Nothing}, id::Integer, text::AbstractS
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxDialog")
-    obj = wxDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function show_window_modal!(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("show_window_modal! called on a released object")
     KwxFFI.wxDialog_ShowWindowModal(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :show)
 function Base.show(obj::wxDialogBase, show::Bool)
+    obj.ptr == C_NULL && error("Base.show called on a released object")
     return KwxFFI.wxDialog_Show(obj.ptr, Cint(show)) != 0
 end
 
+end
+
 function get_modality(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("get_modality called on a released object")
     return Int(KwxFFI.wxDialog_GetModality(obj.ptr))
 end
 
 function add_main_button_id!(obj::wxDialogBase, id::Integer)
+    obj.ptr == C_NULL && error("add_main_button_id! called on a released object")
     KwxFFI.wxDialog_AddMainButtonId(obj.ptr, Cint(id))
     nothing
 end
 
 function is_main_button_id(obj::wxDialogBase, id::Integer)
+    obj.ptr == C_NULL && error("is_main_button_id called on a released object")
     return KwxFFI.wxDialog_IsMainButtonId(obj.ptr, Cint(id)) != 0
 end
 
 function set_layout_adaptation_level!(obj::wxDialogBase, level::Integer)
+    obj.ptr == C_NULL && error("set_layout_adaptation_level! called on a released object")
     KwxFFI.wxDialog_SetLayoutAdaptationLevel(obj.ptr, Cint(level))
     nothing
 end
 
 function get_layout_adaptation_level(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("get_layout_adaptation_level called on a released object")
     return Int(KwxFFI.wxDialog_GetLayoutAdaptationLevel(obj.ptr))
 end
 
 function set_layout_adaptation_mode!(obj::wxDialogBase, mode::Integer)
+    obj.ptr == C_NULL && error("set_layout_adaptation_mode! called on a released object")
     KwxFFI.wxDialog_SetLayoutAdaptationMode(obj.ptr, Cint(mode))
     nothing
 end
 
 function get_layout_adaptation_mode(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("get_layout_adaptation_mode called on a released object")
     return Int(KwxFFI.wxDialog_GetLayoutAdaptationMode(obj.ptr))
 end
 
 function set_layout_adaptation_done!(obj::wxDialogBase, adaptationDone::Bool)
+    obj.ptr == C_NULL && error("set_layout_adaptation_done! called on a released object")
     KwxFFI.wxDialog_SetLayoutAdaptationDone(obj.ptr, Cint(adaptationDone))
     nothing
 end
 
 function get_layout_adaptation_done(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("get_layout_adaptation_done called on a released object")
     return KwxFFI.wxDialog_GetLayoutAdaptationDone(obj.ptr) != 0
 end
 
@@ -73,66 +87,97 @@ function wxDialog_EnableLayoutAdaptation(enable::Bool)
 end
 
 function can_do_layout_adaptation(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("can_do_layout_adaptation called on a released object")
     return KwxFFI.wxDialog_CanDoLayoutAdaptation(obj.ptr) != 0
 end
 
 function do_layout_adaptation(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("do_layout_adaptation called on a released object")
     return KwxFFI.wxDialog_DoLayoutAdaptation(obj.ptr) != 0
 end
 
 function get_content_window(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("get_content_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxDialog_GetContentWindow(obj.ptr))
 end
 
+function get_parent_for_modal_dialog(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("get_parent_for_modal_dialog called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxDialog_GetParentForModalDialog(obj.ptr))
+end
+
+function set_focus_ignoring_children!(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
+    KwxFFI.wxDialog_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
+function get_main_button_ids(obj::wxDialogBase, ids::Ptr{Cvoid}, count::Integer)
+    obj.ptr == C_NULL && error("get_main_button_ids called on a released object")
+    return Int(KwxFFI.wxDialog_GetMainButtonIds(obj.ptr, ids, Cint(count)))
+end
+
 function end_modal!(obj::wxDialogBase, retCode::Integer)
+    obj.ptr == C_NULL && error("end_modal! called on a released object")
     KwxFFI.wxDialog_EndModal(obj.ptr, Cint(retCode))
     nothing
 end
 
 function get_return_code(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("get_return_code called on a released object")
     return Int(KwxFFI.wxDialog_GetReturnCode(obj.ptr))
 end
 
 function is_modal(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("is_modal called on a released object")
     return KwxFFI.wxDialog_IsModal(obj.ptr) != 0
 end
 
 function set_return_code!(obj::wxDialogBase, returnCode::Integer)
+    obj.ptr == C_NULL && error("set_return_code! called on a released object")
     KwxFFI.wxDialog_SetReturnCode(obj.ptr, Cint(returnCode))
     nothing
 end
 
 function show_modal(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("show_modal called on a released object")
     return Int(KwxFFI.wxDialog_ShowModal(obj.ptr))
 end
 
 function set_affirmative_id!(obj::wxDialogBase, id::Integer)
+    obj.ptr == C_NULL && error("set_affirmative_id! called on a released object")
     KwxFFI.wxDialog_SetAffirmativeId(obj.ptr, Cint(id))
     nothing
 end
 
 function get_affirmative_id(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("get_affirmative_id called on a released object")
     return Int(KwxFFI.wxDialog_GetAffirmativeId(obj.ptr))
 end
 
 function set_escape_id!(obj::wxDialogBase, id::Integer)
+    obj.ptr == C_NULL && error("set_escape_id! called on a released object")
     KwxFFI.wxDialog_SetEscapeId(obj.ptr, Cint(id))
     nothing
 end
 
 function get_escape_id(obj::wxDialogBase)
+    obj.ptr == C_NULL && error("get_escape_id called on a released object")
     return Int(KwxFFI.wxDialog_GetEscapeId(obj.ptr))
 end
 
 function create_button_sizer(obj::wxDialogBase, flags::Integer)
+    obj.ptr == C_NULL && error("create_button_sizer called on a released object")
     return _wx_ref(wxSizer, KwxFFI.wxDialog_CreateButtonSizer(obj.ptr, Clong(flags)))
 end
 
 function create_separated_button_sizer(obj::wxDialogBase, flags::Integer)
+    obj.ptr == C_NULL && error("create_separated_button_sizer called on a released object")
     return _wx_ref(wxSizer, KwxFFI.wxDialog_CreateSeparatedButtonSizer(obj.ptr, Clong(flags)))
 end
 
 function create_std_dialog_button_sizer(obj::wxDialogBase, flags::Integer)
+    obj.ptr == C_NULL && error("create_std_dialog_button_sizer called on a released object")
     return _wx_wrap(wxStdDialogButtonSizer, KwxFFI.wxDialog_CreateStdDialogButtonSizer(obj.ptr, Clong(flags)))
 end
 

@@ -3,27 +3,34 @@
 function wxAuiPaneLayoutInfoArray()
     ptr = KwxFFI.wxAuiPaneLayoutInfoArray_Create()
     ptr == C_NULL && error("Failed to create wxAuiPaneLayoutInfoArray")
-    obj = wxAuiPaneLayoutInfoArray(ptr)
+    obj = _wx_attach_finalizer(wxAuiPaneLayoutInfoArray(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiPaneLayoutInfoArray)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfoArray_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxAuiPaneLayoutInfoArray)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxAuiPaneLayoutInfoArray_GetCount(obj.ptr))
 end
 
 function add!(obj::wxAuiPaneLayoutInfoArray, item::Union{wxAuiPaneLayoutInfo, Nothing})
+    obj.ptr == C_NULL && error("add! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxAuiPaneLayoutInfoArray_Add(obj.ptr, item_ptr)
     nothing
 end
 
 function item(obj::wxAuiPaneLayoutInfoArray, index::Integer)
+    obj.ptr == C_NULL && error("item called on a released object")
     return _wx_wrap(wxAuiPaneLayoutInfo, KwxFFI.wxAuiPaneLayoutInfoArray_Item(obj.ptr, Cint(index)); owned = true)
 end
 

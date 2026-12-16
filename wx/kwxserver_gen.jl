@@ -3,17 +3,22 @@
 function kwxServer(kwxObject::Ptr{Cvoid}, connectFunc::Ptr{Cvoid})
     ptr = KwxFFI.kwxServer_Create(kwxObject, connectFunc)
     ptr == C_NULL && error("Failed to create kwxServer")
-    obj = kwxServer(ptr)
+    obj = _wx_attach_finalizer(kwxServer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxServer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxServer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function initialize(obj::kwxServer, name::AbstractString)
+    obj.ptr == C_NULL && error("initialize called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.kwxServer_Initialize(obj.ptr, name_ws.ptr))

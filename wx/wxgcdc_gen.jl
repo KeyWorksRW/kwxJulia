@@ -4,42 +4,48 @@ function wxGCDC(dc::Union{wxWindowDCBase, Nothing})
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxGCDC_Create(dc_ptr)
     ptr == C_NULL && error("Failed to create wxGCDC")
-    obj = wxGCDC(ptr)
+    obj = _wx_attach_finalizer(wxGCDC(ptr), true)
     return obj
 end
 
 function wxGCDC_CreateFromMemory(dc::Ptr{Cvoid})
     ptr = KwxFFI.wxGCDC_CreateFromMemory(dc)
     ptr == C_NULL && error("Failed to create wxGCDC")
-    obj = wxGCDC(ptr)
+    obj = _wx_attach_finalizer(wxGCDC(ptr), true)
     return obj
 end
 
 function wxGCDC_CreateFromPrinter(dc::Ptr{Cvoid})
     ptr = KwxFFI.wxGCDC_CreateFromPrinter(dc)
     ptr == C_NULL && error("Failed to create wxGCDC")
-    obj = wxGCDC(ptr)
+    obj = _wx_attach_finalizer(wxGCDC(ptr), true)
     return obj
 end
 
 function wxGCDC()
     ptr = KwxFFI.wxGCDC_CreateDefault()
     ptr == C_NULL && error("Failed to create wxGCDC")
-    obj = wxGCDC(ptr)
+    obj = _wx_attach_finalizer(wxGCDC(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGCDC)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGCDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_graphics_context(obj::wxGCDC)
+    obj.ptr == C_NULL && error("get_graphics_context called on a released object")
     return _wx_wrap(wxGraphicsContext, KwxFFI.wxGCDC_GetGraphicsContext(obj.ptr))
 end
 
 function set_graphics_context!(obj::wxGCDC, gc::Union{wxGraphicsContextBase, Nothing})
+    obj.ptr == C_NULL && error("set_graphics_context! called on a released object")
     gc_ptr = isnothing(gc) ? C_NULL : gc.ptr
     KwxFFI.wxGCDC_SetGraphicsContext(obj.ptr, gc_ptr)
     nothing

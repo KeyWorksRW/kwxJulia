@@ -4,72 +4,259 @@ function wxDataViewCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::Intege
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxDataViewCtrl_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxDataViewCtrl")
-    obj = wxDataViewCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDataViewCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_header_attr(obj::wxDataViewCtrlBase, attr::Union{wxItemAttr, Nothing})
+    obj.ptr == C_NULL && error("set_header_attr called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     return KwxFFI.wxDataViewCtrl_SetHeaderAttr(obj.ptr, attr_ptr) != 0
 end
 
 function enable(obj::wxDataViewCtrlBase, enable::Bool)
+    obj.ptr == C_NULL && error("enable called on a released object")
     return KwxFFI.wxDataViewCtrl_Enable(obj.ptr, Cint(enable)) != 0
 end
 
 function enable_drag_source(obj::wxDataViewCtrlBase, format::Union{wxDataFormat, Nothing})
+    obj.ptr == C_NULL && error("enable_drag_source called on a released object")
     format_ptr = isnothing(format) ? C_NULL : format.ptr
     return KwxFFI.wxDataViewCtrl_EnableDragSource(obj.ptr, format_ptr) != 0
 end
 
 function enable_drop_target(obj::wxDataViewCtrlBase, format::Union{wxDataFormat, Nothing})
+    obj.ptr == C_NULL && error("enable_drop_target called on a released object")
     format_ptr = isnothing(format) ? C_NULL : format.ptr
     return KwxFFI.wxDataViewCtrl_EnableDropTarget(obj.ptr, format_ptr) != 0
 end
 
 function set_background_colour(obj::wxDataViewCtrlBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     return KwxFFI.wxDataViewCtrl_SetBackgroundColour(obj.ptr, colour_ptr) != 0
 end
 
 function set_focus!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("set_focus! called on a released object")
     KwxFFI.wxDataViewCtrl_SetFocus(obj.ptr)
     nothing
 end
 
 function set_foreground_colour(obj::wxDataViewCtrlBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_foreground_colour called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     return Int(KwxFFI.wxDataViewCtrl_SetForegroundColour(obj.ptr, colour_ptr))
 end
 
 function get_sorting_column_count(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_sorting_column_count called on a released object")
     return Int(KwxFFI.wxDataViewCtrl_GetSortingColumnCount(obj.ptr))
 end
 
 function get_sorting_column_at(obj::wxDataViewCtrlBase, pos::Integer)
+    obj.ptr == C_NULL && error("get_sorting_column_at called on a released object")
     return _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_GetSortingColumnAt(obj.ptr, Cint(pos)))
 end
 
 function generic_get_header(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("generic_get_header called on a released object")
     return _wx_wrap(wxHeaderCtrl, KwxFFI.wxDataViewCtrl_GenericGetHeader(obj.ptr))
 end
 
 function hit_test_column_position(obj::wxDataViewCtrlBase, x::Integer, y::Integer, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("hit_test_column_position called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return Int(KwxFFI.wxDataViewCtrl_HitTestColumnPosition(obj.ptr, Cint(x), Cint(y), item_ptr))
 end
 
+function get_alternate_row_colour(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_alternate_row_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxDataViewCtrl_GetAlternateRowColour(obj.ptr); owned = true)
+end
+
+function get_best_column_width(obj::wxDataViewCtrlBase, idx::Integer)
+    obj.ptr == C_NULL && error("get_best_column_width called on a released object")
+    return KwxFFI.wxDataViewCtrl_GetBestColumnWidth(obj.ptr, Cint(idx))
+end
+
+function get_column_at(obj::wxDataViewCtrlBase, pos::Integer)
+    obj.ptr == C_NULL && error("get_column_at called on a released object")
+    return _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_GetColumnAt(obj.ptr, Cuint(pos)))
+end
+
+function get_model_column_index(obj::wxDataViewCtrlBase, model_column::Integer)
+    obj.ptr == C_NULL && error("get_model_column_index called on a released object")
+    return Int(KwxFFI.wxDataViewCtrl_GetModelColumnIndex(obj.ptr, Cuint(model_column)))
+end
+
+function on_column_change!(obj::wxDataViewCtrlBase, idx::Integer)
+    obj.ptr == C_NULL && error("on_column_change! called on a released object")
+    KwxFFI.wxDataViewCtrl_OnColumnChange(obj.ptr, Cuint(idx))
+    nothing
+end
+
+function on_column_resized!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("on_column_resized! called on a released object")
+    KwxFFI.wxDataViewCtrl_OnColumnResized(obj.ptr)
+    nothing
+end
+
+function on_column_width_change!(obj::wxDataViewCtrlBase, idx::Integer)
+    obj.ptr == C_NULL && error("on_column_width_change! called on a released object")
+    KwxFFI.wxDataViewCtrl_OnColumnWidthChange(obj.ptr, Cuint(idx))
+    nothing
+end
+
+function on_columns_count_changed!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("on_columns_count_changed! called on a released object")
+    KwxFFI.wxDataViewCtrl_OnColumnsCountChanged(obj.ptr)
+    nothing
+end
+
+function get_default_border(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_default_border called on a released object")
+    return Int(KwxFFI.wxDataViewCtrl_GetDefaultBorder(obj.ptr))
+end
+
+function calc_scrolled_position!(obj::wxDataViewCtrlBase, x::Integer, y::Integer, xx::Ref{Int32}, yy::Ref{Int32})
+    obj.ptr == C_NULL && error("calc_scrolled_position! called on a released object")
+    GC.@preserve xx yy KwxFFI.wxDataViewCtrl_CalcScrolledPosition(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Cint}, xx), Base.unsafe_convert(Ptr{Cint}, yy))
+    nothing
+end
+
+function calc_unscrolled_position!(obj::wxDataViewCtrlBase, x::Integer, y::Integer, xx::Ref{Int32}, yy::Ref{Int32})
+    obj.ptr == C_NULL && error("calc_unscrolled_position! called on a released object")
+    GC.@preserve xx yy KwxFFI.wxDataViewCtrl_CalcUnscrolledPosition(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Cint}, xx), Base.unsafe_convert(Ptr{Cint}, yy))
+    nothing
+end
+
+function disable_auto_scroll_outside!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("disable_auto_scroll_outside! called on a released object")
+    KwxFFI.wxDataViewCtrl_DisableAutoScrollOutside(obj.ptr)
+    nothing
+end
+
+function disable_autoscroll_without_capture!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("disable_autoscroll_without_capture! called on a released object")
+    KwxFFI.wxDataViewCtrl_DisableAutoscrollWithoutCapture(obj.ptr)
+    nothing
+end
+
+function disable_keyboard_scrolling!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("disable_keyboard_scrolling! called on a released object")
+    KwxFFI.wxDataViewCtrl_DisableKeyboardScrolling(obj.ptr)
+    nothing
+end
+
+function enable_autoscroll_without_capture!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("enable_autoscroll_without_capture! called on a released object")
+    KwxFFI.wxDataViewCtrl_EnableAutoscrollWithoutCapture(obj.ptr)
+    nothing
+end
+
+function enable_scrolling!(obj::wxDataViewCtrlBase, x_scrolling::Bool, y_scrolling::Bool)
+    obj.ptr == C_NULL && error("enable_scrolling! called on a released object")
+    KwxFFI.wxDataViewCtrl_EnableScrolling(obj.ptr, Cint(x_scrolling), Cint(y_scrolling))
+    nothing
+end
+
+function get_scroll_pixels_per_unit!(obj::wxDataViewCtrlBase, pixelsPerUnitX::Ref{Int32}, pixelsPerUnitY::Ref{Int32})
+    obj.ptr == C_NULL && error("get_scroll_pixels_per_unit! called on a released object")
+    GC.@preserve pixelsPerUnitX pixelsPerUnitY KwxFFI.wxDataViewCtrl_GetScrollPixelsPerUnit(obj.ptr, Base.unsafe_convert(Ptr{Cint}, pixelsPerUnitX), Base.unsafe_convert(Ptr{Cint}, pixelsPerUnitY))
+    nothing
+end
+
+function get_target_rect(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_target_rect called on a released object")
+    return _wx_wrap(wxRect, KwxFFI.wxDataViewCtrl_GetTargetRect(obj.ptr); owned = true)
+end
+
+function get_target_window(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_target_window called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxDataViewCtrl_GetTargetWindow(obj.ptr))
+end
+
+function is_auto_scrolling(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("is_auto_scrolling called on a released object")
+    return KwxFFI.wxDataViewCtrl_IsAutoScrolling(obj.ptr) != 0
+end
+
+function is_scrollbar_shown(obj::wxDataViewCtrlBase, orient::Integer)
+    obj.ptr == C_NULL && error("is_scrollbar_shown called on a released object")
+    return KwxFFI.wxDataViewCtrl_IsScrollbarShown(obj.ptr, Cint(orient)) != 0
+end
+
+function set_scale!(obj::wxDataViewCtrlBase, xs::Float64, ys::Float64)
+    obj.ptr == C_NULL && error("set_scale! called on a released object")
+    KwxFFI.wxDataViewCtrl_SetScale(obj.ptr, Cdouble(xs), Cdouble(ys))
+    nothing
+end
+
+function set_scroll_page_size!(obj::wxDataViewCtrlBase, orient::Integer, pageSize::Integer)
+    obj.ptr == C_NULL && error("set_scroll_page_size! called on a released object")
+    KwxFFI.wxDataViewCtrl_SetScrollPageSize(obj.ptr, Cint(orient), Cint(pageSize))
+    nothing
+end
+
+function set_scroll_rate!(obj::wxDataViewCtrlBase, xstep::Integer, ystep::Integer)
+    obj.ptr == C_NULL && error("set_scroll_rate! called on a released object")
+    KwxFFI.wxDataViewCtrl_SetScrollRate(obj.ptr, Cint(xstep), Cint(ystep))
+    nothing
+end
+
+function set_scrollbars!(obj::wxDataViewCtrlBase, pixelsPerUnitX::Integer, pixelsPerUnitY::Integer, noUnitsX::Integer, noUnitsY::Integer, xPos::Integer, yPos::Integer, noRefresh::Bool)
+    obj.ptr == C_NULL && error("set_scrollbars! called on a released object")
+    KwxFFI.wxDataViewCtrl_SetScrollbars(obj.ptr, Cint(pixelsPerUnitX), Cint(pixelsPerUnitY), Cint(noUnitsX), Cint(noUnitsY), Cint(xPos), Cint(yPos), Cint(noRefresh))
+    nothing
+end
+
+function stop_auto_scrolling!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("stop_auto_scrolling! called on a released object")
+    KwxFFI.wxDataViewCtrl_StopAutoScrolling(obj.ptr)
+    nothing
+end
+
+function adjust_scrollbars!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("adjust_scrollbars! called on a released object")
+    KwxFFI.wxDataViewCtrl_AdjustScrollbars(obj.ptr)
+    nothing
+end
+
+function get_scale_x(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_scale_x called on a released object")
+    return Float64(KwxFFI.wxDataViewCtrl_GetScaleX(obj.ptr))
+end
+
+function get_scale_y(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_scale_y called on a released object")
+    return Float64(KwxFFI.wxDataViewCtrl_GetScaleY(obj.ptr))
+end
+
+function get_scroll_lines(obj::wxDataViewCtrlBase, orient::Integer)
+    obj.ptr == C_NULL && error("get_scroll_lines called on a released object")
+    return Int(KwxFFI.wxDataViewCtrl_GetScrollLines(obj.ptr, Cint(orient)))
+end
+
+function get_scroll_page_size(obj::wxDataViewCtrlBase, orient::Integer)
+    obj.ptr == C_NULL && error("get_scroll_page_size called on a released object")
+    return Int(KwxFFI.wxDataViewCtrl_GetScrollPageSize(obj.ptr, Cint(orient)))
+end
+
 function associate_model(obj::wxDataViewCtrlBase, model::Union{wxDataViewModelBase, Nothing})
+    obj.ptr == C_NULL && error("associate_model called on a released object")
     model_ptr = isnothing(model) ? C_NULL : model.ptr
     return KwxFFI.wxDataViewCtrl_AssociateModel(obj.ptr, model_ptr) != 0
 end
 
 function get_model(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_model called on a released object")
     return _wx_wrap(wxDataViewModel, KwxFFI.wxDataViewCtrl_GetModel(obj.ptr))
 end
 
 function append_text_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_text_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_AppendTextColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -80,6 +267,7 @@ function append_text_column(obj::wxDataViewCtrlBase, label::AbstractString, mode
 end
 
 function append_toggle_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_toggle_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_AppendToggleColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -90,6 +278,7 @@ function append_toggle_column(obj::wxDataViewCtrlBase, label::AbstractString, mo
 end
 
 function append_progress_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_progress_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_AppendProgressColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -100,6 +289,7 @@ function append_progress_column(obj::wxDataViewCtrlBase, label::AbstractString, 
 end
 
 function append_bitmap_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_bitmap_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_AppendBitmapColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -110,151 +300,181 @@ function append_bitmap_column(obj::wxDataViewCtrlBase, label::AbstractString, mo
 end
 
 function append_column(obj::wxDataViewCtrlBase, col::Union{wxDataViewColumn, Nothing})
+    obj.ptr == C_NULL && error("append_column called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     return KwxFFI.wxDataViewCtrl_AppendColumn(obj.ptr, col_ptr) != 0
 end
 
 function prepend_column(obj::wxDataViewCtrlBase, col::Union{wxDataViewColumn, Nothing})
+    obj.ptr == C_NULL && error("prepend_column called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     return KwxFFI.wxDataViewCtrl_PrependColumn(obj.ptr, col_ptr) != 0
 end
 
 function insert_column(obj::wxDataViewCtrlBase, pos::Integer, col::Union{wxDataViewColumn, Nothing})
+    obj.ptr == C_NULL && error("insert_column called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     return KwxFFI.wxDataViewCtrl_InsertColumn(obj.ptr, Cuint(pos), col_ptr) != 0
 end
 
 function get_column_count(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_column_count called on a released object")
     return KwxFFI.wxDataViewCtrl_GetColumnCount(obj.ptr)
 end
 
 function get_column(obj::wxDataViewCtrlBase, pos::Integer)
+    obj.ptr == C_NULL && error("get_column called on a released object")
     return _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_GetColumn(obj.ptr, Cuint(pos)))
 end
 
 function get_column_position(obj::wxDataViewCtrlBase, column::Union{wxDataViewColumn, Nothing})
+    obj.ptr == C_NULL && error("get_column_position called on a released object")
     column_ptr = isnothing(column) ? C_NULL : column.ptr
     return Int(KwxFFI.wxDataViewCtrl_GetColumnPosition(obj.ptr, column_ptr))
 end
 
 function delete_column(obj::wxDataViewCtrlBase, column::Union{wxDataViewColumn, Nothing})
+    obj.ptr == C_NULL && error("delete_column called on a released object")
     column_ptr = isnothing(column) ? C_NULL : column.ptr
     return KwxFFI.wxDataViewCtrl_DeleteColumn(obj.ptr, column_ptr) != 0
 end
 
 function clear_columns(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("clear_columns called on a released object")
     return KwxFFI.wxDataViewCtrl_ClearColumns(obj.ptr) != 0
 end
 
 function set_expander_column!(obj::wxDataViewCtrlBase, col::Union{wxDataViewColumn, Nothing})
+    obj.ptr == C_NULL && error("set_expander_column! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxDataViewCtrl_SetExpanderColumn(obj.ptr, col_ptr)
     nothing
 end
 
 function get_expander_column(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_expander_column called on a released object")
     return _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_GetExpanderColumn(obj.ptr))
 end
 
 function get_sorting_column(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_sorting_column called on a released object")
     return _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_GetSortingColumn(obj.ptr))
 end
 
 function set_indent!(obj::wxDataViewCtrlBase, indent::Integer)
+    obj.ptr == C_NULL && error("set_indent! called on a released object")
     KwxFFI.wxDataViewCtrl_SetIndent(obj.ptr, Cint(indent))
     nothing
 end
 
 function get_indent(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_indent called on a released object")
     return Int(KwxFFI.wxDataViewCtrl_GetIndent(obj.ptr))
 end
 
 function get_current_item!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_current_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewCtrl_GetCurrentItem(obj.ptr, item_ptr)
     nothing
 end
 
 function set_current_item!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("set_current_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewCtrl_SetCurrentItem(obj.ptr, item_ptr)
     nothing
 end
 
 function get_current_column(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_current_column called on a released object")
     return _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_GetCurrentColumn(obj.ptr))
 end
 
 function get_selected_items_count(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_selected_items_count called on a released object")
     return Int(KwxFFI.wxDataViewCtrl_GetSelectedItemsCount(obj.ptr))
 end
 
 function has_selection(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("has_selection called on a released object")
     return KwxFFI.wxDataViewCtrl_HasSelection(obj.ptr) != 0
 end
 
 function get_selection!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_selection! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewCtrl_GetSelection(obj.ptr, item_ptr)
     nothing
 end
 
 function get_selections(obj::wxDataViewCtrlBase, sel::Union{wxDataViewItemArray, Nothing})
+    obj.ptr == C_NULL && error("get_selections called on a released object")
     sel_ptr = isnothing(sel) ? C_NULL : sel.ptr
     return Int(KwxFFI.wxDataViewCtrl_GetSelections(obj.ptr, sel_ptr))
 end
 
 function set_selections!(obj::wxDataViewCtrlBase, sel::Union{wxDataViewItemArray, Nothing})
+    obj.ptr == C_NULL && error("set_selections! called on a released object")
     sel_ptr = isnothing(sel) ? C_NULL : sel.ptr
     KwxFFI.wxDataViewCtrl_SetSelections(obj.ptr, sel_ptr)
     nothing
 end
 
 function select!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("select! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewCtrl_Select(obj.ptr, item_ptr)
     nothing
 end
 
 function unselect!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("unselect! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewCtrl_Unselect(obj.ptr, item_ptr)
     nothing
 end
 
 function is_selected(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("is_selected called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewCtrl_IsSelected(obj.ptr, item_ptr) != 0
 end
 
 function select_all!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("select_all! called on a released object")
     KwxFFI.wxDataViewCtrl_SelectAll(obj.ptr)
     nothing
 end
 
 function unselect_all!(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("unselect_all! called on a released object")
     KwxFFI.wxDataViewCtrl_UnselectAll(obj.ptr)
     nothing
 end
 
 function expand!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("expand! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewCtrl_Expand(obj.ptr, item_ptr)
     nothing
 end
 
 function collapse!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("collapse! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewCtrl_Collapse(obj.ptr, item_ptr)
     nothing
 end
 
 function is_expanded(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("is_expanded called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxDataViewCtrl_IsExpanded(obj.ptr, item_ptr) != 0
 end
 
 function ensure_visible!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing}, column::Union{wxDataViewColumn, Nothing})
+    obj.ptr == C_NULL && error("ensure_visible! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     column_ptr = isnothing(column) ? C_NULL : column.ptr
     KwxFFI.wxDataViewCtrl_EnsureVisible(obj.ptr, item_ptr, column_ptr)
@@ -262,6 +482,7 @@ function ensure_visible!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, No
 end
 
 function hit_test!(obj::wxDataViewCtrlBase, x::Integer, y::Integer, item::Union{wxDataViewItem, Nothing}, col::Union{wxDataViewColumn, Nothing})
+    obj.ptr == C_NULL && error("hit_test! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxDataViewCtrl_HitTest(obj.ptr, Cint(x), Cint(y), item_ptr, col_ptr)
@@ -269,6 +490,7 @@ function hit_test!(obj::wxDataViewCtrlBase, x::Integer, y::Integer, item::Union{
 end
 
 function get_item_rect!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing}, column::Union{wxDataViewColumn, Nothing}, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_item_rect! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     column_ptr = isnothing(column) ? C_NULL : column.ptr
     GC.@preserve x y width height KwxFFI.wxDataViewCtrl_GetItemRect(obj.ptr, item_ptr, column_ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
@@ -276,6 +498,7 @@ function get_item_rect!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Not
 end
 
 function edit_item!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing}, column::Union{wxDataViewColumn, Nothing})
+    obj.ptr == C_NULL && error("edit_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     column_ptr = isnothing(column) ? C_NULL : column.ptr
     KwxFFI.wxDataViewCtrl_EditItem(obj.ptr, item_ptr, column_ptr)
@@ -283,50 +506,60 @@ function edit_item!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing
 end
 
 function get_count_per_page(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("get_count_per_page called on a released object")
     return Int(KwxFFI.wxDataViewCtrl_GetCountPerPage(obj.ptr))
 end
 
 function get_top_item!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_top_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewCtrl_GetTopItem(obj.ptr, item_ptr)
     nothing
 end
 
 function expand_children!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("expand_children! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewCtrl_ExpandChildren(obj.ptr, item_ptr)
     nothing
 end
 
 function expand_ancestors!(obj::wxDataViewCtrlBase, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("expand_ancestors! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewCtrl_ExpandAncestors(obj.ptr, item_ptr)
     nothing
 end
 
 function allow_multi_column_sort(obj::wxDataViewCtrlBase, allow::Bool)
+    obj.ptr == C_NULL && error("allow_multi_column_sort called on a released object")
     return KwxFFI.wxDataViewCtrl_AllowMultiColumnSort(obj.ptr, Cint(allow)) != 0
 end
 
 function is_multi_column_sort_allowed(obj::wxDataViewCtrlBase)
+    obj.ptr == C_NULL && error("is_multi_column_sort_allowed called on a released object")
     return KwxFFI.wxDataViewCtrl_IsMultiColumnSortAllowed(obj.ptr) != 0
 end
 
 function toggle_sort_by_column!(obj::wxDataViewCtrlBase, column::Integer)
+    obj.ptr == C_NULL && error("toggle_sort_by_column! called on a released object")
     KwxFFI.wxDataViewCtrl_ToggleSortByColumn(obj.ptr, Cint(column))
     nothing
 end
 
 function set_row_height(obj::wxDataViewCtrlBase, rowHeight::Integer)
+    obj.ptr == C_NULL && error("set_row_height called on a released object")
     return KwxFFI.wxDataViewCtrl_SetRowHeight(obj.ptr, Cint(rowHeight)) != 0
 end
 
 function set_alternate_row_colour(obj::wxDataViewCtrlBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_alternate_row_colour called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     return KwxFFI.wxDataViewCtrl_SetAlternateRowColour(obj.ptr, colour_ptr) != 0
 end
 
 function append_icon_text_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_icon_text_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_AppendIconTextColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -337,6 +570,7 @@ function append_icon_text_column(obj::wxDataViewCtrlBase, label::AbstractString,
 end
 
 function append_date_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_date_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_AppendDateColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -347,6 +581,7 @@ function append_date_column(obj::wxDataViewCtrlBase, label::AbstractString, mode
 end
 
 function prepend_text_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("prepend_text_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_PrependTextColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -357,6 +592,7 @@ function prepend_text_column(obj::wxDataViewCtrlBase, label::AbstractString, mod
 end
 
 function prepend_icon_text_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("prepend_icon_text_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_PrependIconTextColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -367,6 +603,7 @@ function prepend_icon_text_column(obj::wxDataViewCtrlBase, label::AbstractString
 end
 
 function prepend_toggle_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("prepend_toggle_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_PrependToggleColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -377,6 +614,7 @@ function prepend_toggle_column(obj::wxDataViewCtrlBase, label::AbstractString, m
 end
 
 function prepend_progress_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("prepend_progress_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_PrependProgressColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -387,6 +625,7 @@ function prepend_progress_column(obj::wxDataViewCtrlBase, label::AbstractString,
 end
 
 function prepend_date_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("prepend_date_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_PrependDateColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -397,6 +636,7 @@ function prepend_date_column(obj::wxDataViewCtrlBase, label::AbstractString, mod
 end
 
 function prepend_bitmap_column(obj::wxDataViewCtrlBase, label::AbstractString, model_column::Integer, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("prepend_bitmap_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewCtrl_PrependBitmapColumn(obj.ptr, label_ws.ptr, Cuint(model_column), Cint(mode), Cint(width), Cint(align), Cint(flags)))

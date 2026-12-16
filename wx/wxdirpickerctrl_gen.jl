@@ -11,16 +11,39 @@ function wxDirPickerCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
         Base.delete!(message_ws)
     end
     ptr == C_NULL && error("Failed to create wxDirPickerCtrl")
-    obj = wxDirPickerCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDirPickerCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+function set_focus_ignoring_children!(obj::wxDirPickerCtrl)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
+    KwxFFI.wxDirPickerCtrl_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
+function get_event_type(obj::wxDirPickerCtrl)
+    obj.ptr == C_NULL && error("get_event_type called on a released object")
+    return Int(KwxFFI.wxDirPickerCtrl_GetEventType(obj.ptr))
+end
+
+function get_text_ctrl_value(obj::wxDirPickerCtrl)
+    obj.ptr == C_NULL && error("get_text_ctrl_value called on a released object")
+    return _wx_take_cstring(KwxFFI.wxDirPickerCtrl_GetTextCtrlValue(obj.ptr))
+end
+
+function is_cwd_to_update(obj::wxDirPickerCtrl)
+    obj.ptr == C_NULL && error("is_cwd_to_update called on a released object")
+    return KwxFFI.wxDirPickerCtrl_IsCwdToUpdate(obj.ptr) != 0
+end
+
 function get_path(obj::wxDirPickerCtrl)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDirPickerCtrl_GetPath(obj.ptr))
 end
 
 function set_path!(obj::wxDirPickerCtrl, path::AbstractString)
+    obj.ptr == C_NULL && error("set_path! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxDirPickerCtrl_SetPath(obj.ptr, path_ws.ptr)
@@ -31,6 +54,7 @@ function set_path!(obj::wxDirPickerCtrl, path::AbstractString)
 end
 
 function set_initial_directory!(obj::wxDirPickerCtrl, dir::AbstractString)
+    obj.ptr == C_NULL && error("set_initial_directory! called on a released object")
     dir_ws = wxString(dir)
     try
         KwxFFI.wxDirPickerCtrl_SetInitialDirectory(obj.ptr, dir_ws.ptr)
@@ -41,6 +65,7 @@ function set_initial_directory!(obj::wxDirPickerCtrl, dir::AbstractString)
 end
 
 function set_dir_name!(obj::wxDirPickerCtrl, dirname::AbstractString)
+    obj.ptr == C_NULL && error("set_dir_name! called on a released object")
     dirname_ws = wxString(dirname)
     try
         KwxFFI.wxDirPickerCtrl_SetDirName(obj.ptr, dirname_ws.ptr)
@@ -51,6 +76,7 @@ function set_dir_name!(obj::wxDirPickerCtrl, dirname::AbstractString)
 end
 
 function get_dir_name(obj::wxDirPickerCtrl)
+    obj.ptr == C_NULL && error("get_dir_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDirPickerCtrl_GetDirName(obj.ptr))
 end
 

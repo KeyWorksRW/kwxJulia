@@ -10,20 +10,26 @@ function wxFindReplaceDialog(parent::Union{wxWindow, Nothing}, data::Union{wxFin
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxFindReplaceDialog")
-    obj = wxFindReplaceDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxFindReplaceDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :show)
 function Base.show(obj::wxFindReplaceDialog, show::Bool)
+    obj.ptr == C_NULL && error("Base.show called on a released object")
     return KwxFFI.wxFindReplaceDialog_Show(obj.ptr, Cint(show)) != 0
 end
 
+end
+
 function get_data(obj::wxFindReplaceDialog)
+    obj.ptr == C_NULL && error("get_data called on a released object")
     return _wx_wrap(wxFindReplaceData, KwxFFI.wxFindReplaceDialog_GetData(obj.ptr))
 end
 
 function set_data!(obj::wxFindReplaceDialog, data::Union{wxFindReplaceData, Nothing})
+    obj.ptr == C_NULL && error("set_data! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxFindReplaceDialog_SetData(obj.ptr, data_ptr)
     nothing

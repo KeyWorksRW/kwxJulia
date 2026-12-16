@@ -12,13 +12,17 @@ function wxImageFileProperty(label::AbstractString, name::AbstractString, value:
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxImageFileProperty")
-    obj = wxImageFileProperty(ptr)
+    obj = _wx_attach_finalizer(wxImageFileProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxImageFileProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxImageFileProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

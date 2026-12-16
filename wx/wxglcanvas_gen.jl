@@ -10,7 +10,7 @@ function wxGLCanvas(parent::Union{wxWindow, Nothing}, windowID::Integer, attribu
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxGLCanvas")
-    obj = wxGLCanvas(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGLCanvas(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -30,16 +30,43 @@ function wxGLCanvas_IsExtensionSupported(extension::AbstractString)
 end
 
 function set_colour(obj::wxGLCanvas, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     return KwxFFI.wxGLCanvas_SetColour(obj.ptr, colour_ptr) != 0
 end
 
 function set_current(obj::wxGLCanvas, ctxt::Union{wxGLContext, Nothing})
+    obj.ptr == C_NULL && error("set_current called on a released object")
     ctxt_ptr = isnothing(ctxt) ? C_NULL : ctxt.ptr
     return KwxFFI.wxGLCanvas_SetCurrent(obj.ptr, ctxt_ptr) != 0
 end
 
 function swap_buffers(obj::wxGLCanvas)
+    obj.ptr == C_NULL && error("swap_buffers called on a released object")
     return KwxFFI.wxGLCanvas_SwapBuffers(obj.ptr) != 0
+end
+
+function get_swap_interval(obj::wxGLCanvas)
+    obj.ptr == C_NULL && error("get_swap_interval called on a released object")
+    return Int(KwxFFI.wxGLCanvas_GetSwapInterval(obj.ptr))
+end
+
+function set_swap_interval(obj::wxGLCanvas, interval::Integer)
+    obj.ptr == C_NULL && error("set_swap_interval called on a released object")
+    return Int(KwxFFI.wxGLCanvas_SetSwapInterval(obj.ptr, Cint(interval)))
+end
+
+function get_glctx_attrs(obj::wxGLCanvas)
+    obj.ptr == C_NULL && error("get_glctx_attrs called on a released object")
+    return _wx_wrap(wxGLContextAttrs, KwxFFI.wxGLCanvas_GetGLCTXAttrs(obj.ptr))
+end
+
+function get_hdc(obj::wxGLCanvas)
+    obj.ptr == C_NULL && error("get_hdc called on a released object")
+    return KwxFFI.wxGLCanvas_GetHDC(obj.ptr)
+end
+
+function wxGLCanvas_IsExtensionInList(list::AbstractString, extension::AbstractString)
+    return GC.@preserve list extension KwxFFI.wxGLCanvas_IsExtensionInList(Base.unsafe_convert(Cstring, list), Base.unsafe_convert(Cstring, extension)) != 0
 end
 

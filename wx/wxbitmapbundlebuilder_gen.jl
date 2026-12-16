@@ -3,21 +3,24 @@
 function wxBitmapBundleBuilder()
     ptr = KwxFFI.wxBitmapBundleBuilder_Create()
     ptr == C_NULL && error("Failed to create wxBitmapBundleBuilder")
-    obj = wxBitmapBundleBuilder(ptr)
+    obj = _wx_attach_finalizer(wxBitmapBundleBuilder(ptr), true)
     return obj
 end
 
 function add_data!(obj::wxBitmapBundleBuilder, data::Ptr{Cvoid}, size::Integer, bitmap_type::Integer)
+    obj.ptr == C_NULL && error("add_data! called on a released object")
     KwxFFI.wxBitmapBundleBuilder_AddData(obj.ptr, data, Csize_t(size), Cint(bitmap_type))
     nothing
 end
 
 function add_base64!(obj::wxBitmapBundleBuilder, base64::Ptr{Cvoid}, len::Integer, bitmap_type::Integer)
+    obj.ptr == C_NULL && error("add_base64! called on a released object")
     KwxFFI.wxBitmapBundleBuilder_AddBase64(obj.ptr, base64, Csize_t(len), Cint(bitmap_type))
     nothing
 end
 
 function build(obj::wxBitmapBundleBuilder)
+    obj.ptr == C_NULL && error("build called on a released object")
     return _wx_wrap(wxBitmapBundle, KwxFFI.wxBitmapBundleBuilder_Build(obj.ptr); owned = true)
 end
 

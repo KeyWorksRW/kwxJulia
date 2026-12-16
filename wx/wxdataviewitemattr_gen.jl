@@ -3,86 +3,109 @@
 function wxDataViewItemAttr()
     ptr = KwxFFI.wxDataViewItemAttr_Create()
     ptr == C_NULL && error("Failed to create wxDataViewItemAttr")
-    obj = wxDataViewItemAttr(ptr)
+    obj = _wx_attach_finalizer(wxDataViewItemAttr(ptr), true)
     return obj
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxDataViewItemAttr, other::Union{wxDataViewItemAttr, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     KwxFFI.wxDataViewItemAttr_Copy(obj.ptr, other_ptr)
     nothing
 end
 
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDataViewItemAttr)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDataViewItemAttr_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_colour!(obj::wxDataViewItemAttr, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxDataViewItemAttr_SetColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_background_colour!(obj::wxDataViewItemAttr, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxDataViewItemAttr_SetBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_bold!(obj::wxDataViewItemAttr, set::Bool)
+    obj.ptr == C_NULL && error("set_bold! called on a released object")
     KwxFFI.wxDataViewItemAttr_SetBold(obj.ptr, Cint(set))
     nothing
 end
 
 function set_italic!(obj::wxDataViewItemAttr, set::Bool)
+    obj.ptr == C_NULL && error("set_italic! called on a released object")
     KwxFFI.wxDataViewItemAttr_SetItalic(obj.ptr, Cint(set))
     nothing
 end
 
 function set_strikethrough!(obj::wxDataViewItemAttr, set::Bool)
+    obj.ptr == C_NULL && error("set_strikethrough! called on a released object")
     KwxFFI.wxDataViewItemAttr_SetStrikethrough(obj.ptr, Cint(set))
     nothing
 end
 
 function has_colour(obj::wxDataViewItemAttr)
+    obj.ptr == C_NULL && error("has_colour called on a released object")
     return KwxFFI.wxDataViewItemAttr_HasColour(obj.ptr) != 0
 end
 
 function has_font(obj::wxDataViewItemAttr)
+    obj.ptr == C_NULL && error("has_font called on a released object")
     return KwxFFI.wxDataViewItemAttr_HasFont(obj.ptr) != 0
 end
 
 function has_background_colour(obj::wxDataViewItemAttr)
+    obj.ptr == C_NULL && error("has_background_colour called on a released object")
     return KwxFFI.wxDataViewItemAttr_HasBackgroundColour(obj.ptr) != 0
 end
 
 function get_bold(obj::wxDataViewItemAttr)
+    obj.ptr == C_NULL && error("get_bold called on a released object")
     return KwxFFI.wxDataViewItemAttr_GetBold(obj.ptr) != 0
 end
 
 function get_italic(obj::wxDataViewItemAttr)
+    obj.ptr == C_NULL && error("get_italic called on a released object")
     return KwxFFI.wxDataViewItemAttr_GetItalic(obj.ptr) != 0
 end
 
 function get_strikethrough(obj::wxDataViewItemAttr)
+    obj.ptr == C_NULL && error("get_strikethrough called on a released object")
     return KwxFFI.wxDataViewItemAttr_GetStrikethrough(obj.ptr) != 0
 end
 
 function is_default(obj::wxDataViewItemAttr)
+    obj.ptr == C_NULL && error("is_default called on a released object")
     return KwxFFI.wxDataViewItemAttr_IsDefault(obj.ptr) != 0
 end
 
 function get_colour(obj::wxDataViewItemAttr)
+    obj.ptr == C_NULL && error("get_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxDataViewItemAttr_GetColour(obj.ptr))
 end
 
 function get_background_colour(obj::wxDataViewItemAttr)
+    obj.ptr == C_NULL && error("get_background_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxDataViewItemAttr_GetBackgroundColour(obj.ptr))
 end
 
 function get_effective_font(obj::wxDataViewItemAttr, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_effective_font called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     return _wx_wrap(wxFont, KwxFFI.wxDataViewItemAttr_GetEffectiveFont(obj.ptr, font_ptr); owned = true)
 end

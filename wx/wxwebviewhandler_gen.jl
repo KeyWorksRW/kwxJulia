@@ -8,17 +8,22 @@ function wxWebViewHandler(scheme::AbstractString)
         Base.delete!(scheme_ws)
     end
     ptr == C_NULL && error("Failed to create wxWebViewHandler")
-    obj = wxWebViewHandler(ptr)
+    obj = _wx_attach_finalizer(wxWebViewHandler(ptr), true)
     return obj
 end
 
-function Base.delete!(obj::wxWebViewHandler)
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxWebViewHandlerBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxWebViewHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function get_file(obj::wxWebViewHandler, uri::AbstractString)
+end
+
+function get_file(obj::wxWebViewHandlerBase, uri::AbstractString)
+    obj.ptr == C_NULL && error("get_file called on a released object")
     uri_ws = wxString(uri)
     _result = try
         _wx_wrap(wxFSFile, KwxFFI.wxWebViewHandler_GetFile(obj.ptr, uri_ws.ptr))
@@ -28,7 +33,40 @@ function get_file(obj::wxWebViewHandler, uri::AbstractString)
     return _result
 end
 
-function get_name(obj::wxWebViewHandler)
+function get_name(obj::wxWebViewHandlerBase)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxWebViewHandler_GetName(obj.ptr))
+end
+
+function get_security_url(obj::wxWebViewHandlerBase)
+    obj.ptr == C_NULL && error("get_security_url called on a released object")
+    return _wx_take_cstring(KwxFFI.wxWebViewHandler_GetSecurityURL(obj.ptr))
+end
+
+function get_virtual_host(obj::wxWebViewHandlerBase)
+    obj.ptr == C_NULL && error("get_virtual_host called on a released object")
+    return _wx_take_cstring(KwxFFI.wxWebViewHandler_GetVirtualHost(obj.ptr))
+end
+
+function set_security_url!(obj::wxWebViewHandlerBase, url::AbstractString)
+    obj.ptr == C_NULL && error("set_security_url! called on a released object")
+    url_ws = wxString(url)
+    try
+        KwxFFI.wxWebViewHandler_SetSecurityURL(obj.ptr, url_ws.ptr)
+    finally
+        Base.delete!(url_ws)
+    end
+    nothing
+end
+
+function set_virtual_host!(obj::wxWebViewHandlerBase, host::AbstractString)
+    obj.ptr == C_NULL && error("set_virtual_host! called on a released object")
+    host_ws = wxString(host)
+    try
+        KwxFFI.wxWebViewHandler_SetVirtualHost(obj.ptr, host_ws.ptr)
+    finally
+        Base.delete!(host_ws)
+    end
+    nothing
 end
 

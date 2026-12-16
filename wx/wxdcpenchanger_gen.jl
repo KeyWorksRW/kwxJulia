@@ -5,19 +5,24 @@ function wxDCPenChanger(dc::Union{wxDCBase, Nothing}, pen::Union{wxPen, Nothing}
     pen_ptr = isnothing(pen) ? C_NULL : pen.ptr
     ptr = KwxFFI.wxDCPenChanger_Create(dc_ptr, pen_ptr)
     ptr == C_NULL && error("Failed to create wxDCPenChanger")
-    obj = wxDCPenChanger(ptr)
+    obj = _wx_attach_finalizer(wxDCPenChanger(ptr), true)
     return obj
 end
 
 function set!(obj::wxDCPenChanger, pen::Union{wxPen, Nothing})
+    obj.ptr == C_NULL && error("set! called on a released object")
     pen_ptr = isnothing(pen) ? C_NULL : pen.ptr
     KwxFFI.wxDCPenChanger_Set(obj.ptr, pen_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDCPenChanger)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDCPenChanger_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

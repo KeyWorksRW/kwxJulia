@@ -9,16 +9,18 @@ function wxRadioButton(parent::Union{wxWindow, Nothing}, id::Integer, text::Abst
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxRadioButton")
-    obj = wxRadioButton(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRadioButton(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_value(obj::wxRadioButton)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return KwxFFI.wxRadioButton_GetValue(obj.ptr) != 0
 end
 
 function set_value!(obj::wxRadioButton, value::Bool)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxRadioButton_SetValue(obj.ptr, Cint(value))
     nothing
 end

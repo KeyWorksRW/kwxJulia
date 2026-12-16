@@ -3,55 +3,65 @@
 function wxDataViewListStore_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.wxDataViewListStore_Create(pObject)
     ptr == C_NULL && error("Failed to create wxDataViewListStore")
-    obj = wxDataViewListStore(ptr)
+    obj = _wx_attach_finalizer(wxDataViewListStore(ptr), true)
     return obj
 end
 
 function set_on_has_value_with_data!(obj::wxDataViewListStore, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_has_value_with_data! called on a released object")
     KwxFFI.wxDataViewListStore_SetOnHasValueWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_is_enabled_by_row_with_data!(obj::wxDataViewListStore, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_enabled_by_row_with_data! called on a released object")
     KwxFFI.wxDataViewListStore_SetOnIsEnabledByRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_attr_by_row_with_data!(obj::wxDataViewListStore, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_attr_by_row_with_data! called on a released object")
     KwxFFI.wxDataViewListStore_SetOnGetAttrByRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_has_value_result!(obj::wxDataViewListStore, result::Bool)
+    obj.ptr == C_NULL && error("set_has_value_result! called on a released object")
     KwxFFI.wxDataViewListStore_SetHasValueResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_is_enabled_by_row_result!(obj::wxDataViewListStore, result::Bool)
+    obj.ptr == C_NULL && error("set_is_enabled_by_row_result! called on a released object")
     KwxFFI.wxDataViewListStore_SetIsEnabledByRowResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_attr_by_row_result!(obj::wxDataViewListStore, result::Bool)
+    obj.ptr == C_NULL && error("set_get_attr_by_row_result! called on a released object")
     KwxFFI.wxDataViewListStore_SetGetAttrByRowResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_attr_by_row_attr!(obj::wxDataViewListStore, attr::Union{wxDataViewItemAttr, Nothing})
+    obj.ptr == C_NULL && error("set_get_attr_by_row_attr! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxDataViewListStore_SetGetAttrByRowAttr(obj.ptr, attr_ptr)
     nothing
 end
 
 function get_pending_row(obj::wxDataViewListStore)
+    obj.ptr == C_NULL && error("get_pending_row called on a released object")
     return KwxFFI.wxDataViewListStore_GetPendingRow(obj.ptr)
 end
 
 function get_pending_column(obj::wxDataViewListStore)
+    obj.ptr == C_NULL && error("get_pending_column called on a released object")
     return KwxFFI.wxDataViewListStore_GetPendingColumn(obj.ptr)
 end
 
 function prepend_column!(obj::wxDataViewListStore, variant_type::AbstractString)
+    obj.ptr == C_NULL && error("prepend_column! called on a released object")
     variant_type_ws = wxString(variant_type)
     try
         KwxFFI.wxDataViewListStore_PrependColumn(obj.ptr, variant_type_ws.ptr)
@@ -62,6 +72,7 @@ function prepend_column!(obj::wxDataViewListStore, variant_type::AbstractString)
 end
 
 function append_column!(obj::wxDataViewListStore, variant_type::AbstractString)
+    obj.ptr == C_NULL && error("append_column! called on a released object")
     variant_type_ws = wxString(variant_type)
     try
         KwxFFI.wxDataViewListStore_AppendColumn(obj.ptr, variant_type_ws.ptr)
@@ -72,6 +83,7 @@ function append_column!(obj::wxDataViewListStore, variant_type::AbstractString)
 end
 
 function insert_column!(obj::wxDataViewListStore, pos::Integer, variant_type::AbstractString)
+    obj.ptr == C_NULL && error("insert_column! called on a released object")
     variant_type_ws = wxString(variant_type)
     try
         KwxFFI.wxDataViewListStore_InsertColumn(obj.ptr, Cuint(pos), variant_type_ws.ptr)
@@ -82,67 +94,132 @@ function insert_column!(obj::wxDataViewListStore, pos::Integer, variant_type::Ab
 end
 
 function append_item!(obj::wxDataViewListStore, values::Ptr{Cvoid}, data::Integer)
+    obj.ptr == C_NULL && error("append_item! called on a released object")
     KwxFFI.wxDataViewListStore_AppendItem(obj.ptr, values, Csize_t(data))
     nothing
 end
 
 function prepend_item!(obj::wxDataViewListStore, values::Ptr{Cvoid}, data::Integer)
+    obj.ptr == C_NULL && error("prepend_item! called on a released object")
     KwxFFI.wxDataViewListStore_PrependItem(obj.ptr, values, Csize_t(data))
     nothing
 end
 
 function insert_item!(obj::wxDataViewListStore, row::Integer, values::Ptr{Cvoid}, data::Integer)
+    obj.ptr == C_NULL && error("insert_item! called on a released object")
     KwxFFI.wxDataViewListStore_InsertItem(obj.ptr, Cuint(row), values, Csize_t(data))
     nothing
 end
 
 function delete_item!(obj::wxDataViewListStore, pos::Integer)
+    obj.ptr == C_NULL && error("delete_item! called on a released object")
     KwxFFI.wxDataViewListStore_DeleteItem(obj.ptr, Cuint(pos))
     nothing
 end
 
 function delete_all_items!(obj::wxDataViewListStore)
+    obj.ptr == C_NULL && error("delete_all_items! called on a released object")
     KwxFFI.wxDataViewListStore_DeleteAllItems(obj.ptr)
     nothing
 end
 
 function clear_columns!(obj::wxDataViewListStore)
+    obj.ptr == C_NULL && error("clear_columns! called on a released object")
     KwxFFI.wxDataViewListStore_ClearColumns(obj.ptr)
     nothing
 end
 
 function get_item_count(obj::wxDataViewListStore)
+    obj.ptr == C_NULL && error("get_item_count called on a released object")
     return KwxFFI.wxDataViewListStore_GetItemCount(obj.ptr)
 end
 
 function set_item_data!(obj::wxDataViewListStore, item::Union{wxDataViewItem, Nothing}, data::Integer)
+    obj.ptr == C_NULL && error("set_item_data! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewListStore_SetItemData(obj.ptr, item_ptr, Csize_t(data))
     nothing
 end
 
 function get_item_data(obj::wxDataViewListStore, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_data called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return UInt(KwxFFI.wxDataViewListStore_GetItemData(obj.ptr, item_ptr))
 end
 
 function get_value_by_row!(obj::wxDataViewListStore, value::Union{wxVariant, Nothing}, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_value_by_row! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxDataViewListStore_GetValueByRow(obj.ptr, value_ptr, Cuint(row), Cuint(col))
     nothing
 end
 
 function set_value_by_row(obj::wxDataViewListStore, value::Union{wxVariant, Nothing}, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("set_value_by_row called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     return KwxFFI.wxDataViewListStore_SetValueByRow(obj.ptr, value_ptr, Cuint(row), Cuint(col)) != 0
 end
 
 function is_enabled_by_row(obj::wxDataViewListStore, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("is_enabled_by_row called on a released object")
     return KwxFFI.wxDataViewListStore_IsEnabledByRow(obj.ptr, Cuint(row), Cuint(col)) != 0
 end
 
 function get_attr_by_row(obj::wxDataViewListStore, row::Integer, col::Integer, attr::Union{wxDataViewItemAttr, Nothing})
+    obj.ptr == C_NULL && error("get_attr_by_row called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     return KwxFFI.wxDataViewListStore_GetAttrByRow(obj.ptr, Cuint(row), Cuint(col), attr_ptr) != 0
+end
+
+function get_count(obj::wxDataViewListStore)
+    obj.ptr == C_NULL && error("get_count called on a released object")
+    return KwxFFI.wxDataViewListStore_GetCount(obj.ptr)
+end
+
+function get_item(obj::wxDataViewListStore, row::Integer)
+    obj.ptr == C_NULL && error("get_item called on a released object")
+    return _wx_wrap(wxDataViewItem, KwxFFI.wxDataViewListStore_GetItem(obj.ptr, Cuint(row)); owned = true)
+end
+
+function reset!(obj::wxDataViewListStore, new_size::Integer)
+    obj.ptr == C_NULL && error("reset! called on a released object")
+    KwxFFI.wxDataViewListStore_Reset(obj.ptr, Cuint(new_size))
+    nothing
+end
+
+function row_appended!(obj::wxDataViewListStore)
+    obj.ptr == C_NULL && error("row_appended! called on a released object")
+    KwxFFI.wxDataViewListStore_RowAppended(obj.ptr)
+    nothing
+end
+
+function row_changed!(obj::wxDataViewListStore, row::Integer)
+    obj.ptr == C_NULL && error("row_changed! called on a released object")
+    KwxFFI.wxDataViewListStore_RowChanged(obj.ptr, Cuint(row))
+    nothing
+end
+
+function row_deleted!(obj::wxDataViewListStore, row::Integer)
+    obj.ptr == C_NULL && error("row_deleted! called on a released object")
+    KwxFFI.wxDataViewListStore_RowDeleted(obj.ptr, Cuint(row))
+    nothing
+end
+
+function row_inserted!(obj::wxDataViewListStore, before::Integer)
+    obj.ptr == C_NULL && error("row_inserted! called on a released object")
+    KwxFFI.wxDataViewListStore_RowInserted(obj.ptr, Cuint(before))
+    nothing
+end
+
+function row_prepended!(obj::wxDataViewListStore)
+    obj.ptr == C_NULL && error("row_prepended! called on a released object")
+    KwxFFI.wxDataViewListStore_RowPrepended(obj.ptr)
+    nothing
+end
+
+function row_value_changed!(obj::wxDataViewListStore, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("row_value_changed! called on a released object")
+    KwxFFI.wxDataViewListStore_RowValueChanged(obj.ptr, Cuint(row), Cuint(col))
+    nothing
 end
 

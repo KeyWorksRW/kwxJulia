@@ -3,29 +3,152 @@
 function wxFontInfo(pointSize::Float64)
     ptr = KwxFFI.wxFontInfo_Create(Cdouble(pointSize))
     ptr == C_NULL && error("Failed to create wxFontInfo")
-    obj = wxFontInfo(ptr)
+    obj = _wx_attach_finalizer(wxFontInfo(ptr), true)
     return obj
 end
 
 function wxFontInfo()
     ptr = KwxFFI.wxFontInfo_CreateDefault()
     ptr == C_NULL && error("Failed to create wxFontInfo")
-    obj = wxFontInfo(ptr)
+    obj = _wx_attach_finalizer(wxFontInfo(ptr), true)
     return obj
 end
 
+function all_flags!(obj::wxFontInfo, flags::Integer)
+    obj.ptr == C_NULL && error("all_flags! called on a released object")
+    KwxFFI.wxFontInfo_AllFlags(obj.ptr, Cint(flags))
+    nothing
+end
+
+function anti_aliased!(obj::wxFontInfo, antiAliased::Bool)
+    obj.ptr == C_NULL && error("anti_aliased! called on a released object")
+    KwxFFI.wxFontInfo_AntiAliased(obj.ptr, Cint(antiAliased))
+    nothing
+end
+
+function bold!(obj::wxFontInfo, bold::Bool)
+    obj.ptr == C_NULL && error("bold! called on a released object")
+    KwxFFI.wxFontInfo_Bold(obj.ptr, Cint(bold))
+    nothing
+end
+
+function encoding!(obj::wxFontInfo, encoding::Integer)
+    obj.ptr == C_NULL && error("encoding! called on a released object")
+    KwxFFI.wxFontInfo_Encoding(obj.ptr, Cint(encoding))
+    nothing
+end
+
+function face_name!(obj::wxFontInfo, faceName::AbstractString)
+    obj.ptr == C_NULL && error("face_name! called on a released object")
+    faceName_ws = wxString(faceName)
+    try
+        KwxFFI.wxFontInfo_FaceName(obj.ptr, faceName_ws.ptr)
+    finally
+        Base.delete!(faceName_ws)
+    end
+    nothing
+end
+
+function family!(obj::wxFontInfo, family::Integer)
+    obj.ptr == C_NULL && error("family! called on a released object")
+    KwxFFI.wxFontInfo_Family(obj.ptr, Cint(family))
+    nothing
+end
+
+function italic!(obj::wxFontInfo, italic::Bool)
+    obj.ptr == C_NULL && error("italic! called on a released object")
+    KwxFFI.wxFontInfo_Italic(obj.ptr, Cint(italic))
+    nothing
+end
+
+function light!(obj::wxFontInfo, light::Bool)
+    obj.ptr == C_NULL && error("light! called on a released object")
+    KwxFFI.wxFontInfo_Light(obj.ptr, Cint(light))
+    nothing
+end
+
+function slant!(obj::wxFontInfo, slant::Bool)
+    obj.ptr == C_NULL && error("slant! called on a released object")
+    KwxFFI.wxFontInfo_Slant(obj.ptr, Cint(slant))
+    nothing
+end
+
+function style!(obj::wxFontInfo, style::Integer)
+    obj.ptr == C_NULL && error("style! called on a released object")
+    KwxFFI.wxFontInfo_Style(obj.ptr, Cint(style))
+    nothing
+end
+
+function strikethrough!(obj::wxFontInfo, strikethrough::Bool)
+    obj.ptr == C_NULL && error("strikethrough! called on a released object")
+    KwxFFI.wxFontInfo_Strikethrough(obj.ptr, Cint(strikethrough))
+    nothing
+end
+
+function underlined!(obj::wxFontInfo, underlined::Bool)
+    obj.ptr == C_NULL && error("underlined! called on a released object")
+    KwxFFI.wxFontInfo_Underlined(obj.ptr, Cint(underlined))
+    nothing
+end
+
+function weight!(obj::wxFontInfo, weight::Integer)
+    obj.ptr == C_NULL && error("weight! called on a released object")
+    KwxFFI.wxFontInfo_Weight(obj.ptr, Cint(weight))
+    nothing
+end
+
+function get_pixel_size(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("get_pixel_size called on a released object")
+    return _wx_wrap(wxSize, KwxFFI.wxFontInfo_GetPixelSize(obj.ptr); owned = true)
+end
+
+function get_point_size(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("get_point_size called on a released object")
+    return Int(KwxFFI.wxFontInfo_GetPointSize(obj.ptr))
+end
+
+function get_weight(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("get_weight called on a released object")
+    return Int(KwxFFI.wxFontInfo_GetWeight(obj.ptr))
+end
+
+function wxFontInfo_GetWeightClosestToNumericValue(numWeight::Integer)
+    return Int(KwxFFI.wxFontInfo_GetWeightClosestToNumericValue(Cint(numWeight)))
+end
+
+function has_face_name(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("has_face_name called on a released object")
+    return KwxFFI.wxFontInfo_HasFaceName(obj.ptr) != 0
+end
+
+function is_anti_aliased(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("is_anti_aliased called on a released object")
+    return KwxFFI.wxFontInfo_IsAntiAliased(obj.ptr) != 0
+end
+
+function is_using_size_in_pixels(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("is_using_size_in_pixels called on a released object")
+    return KwxFFI.wxFontInfo_IsUsingSizeInPixels(obj.ptr) != 0
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFontInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_family!(obj::wxFontInfo, family::Integer)
+    obj.ptr == C_NULL && error("set_family! called on a released object")
     KwxFFI.wxFontInfo_SetFamily(obj.ptr, Cint(family))
     nothing
 end
 
 function set_face_name!(obj::wxFontInfo, faceName::AbstractString)
+    obj.ptr == C_NULL && error("set_face_name! called on a released object")
     faceName_ws = wxString(faceName)
     try
         KwxFFI.wxFontInfo_SetFaceName(obj.ptr, faceName_ws.ptr)
@@ -36,79 +159,96 @@ function set_face_name!(obj::wxFontInfo, faceName::AbstractString)
 end
 
 function set_weight!(obj::wxFontInfo, weight::Integer)
+    obj.ptr == C_NULL && error("set_weight! called on a released object")
     KwxFFI.wxFontInfo_SetWeight(obj.ptr, Cint(weight))
     nothing
 end
 
 function set_style!(obj::wxFontInfo, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxFontInfo_SetStyle(obj.ptr, Cint(style))
     nothing
 end
 
 function set_bold!(obj::wxFontInfo, bold::Bool)
+    obj.ptr == C_NULL && error("set_bold! called on a released object")
     KwxFFI.wxFontInfo_SetBold(obj.ptr, Cint(bold))
     nothing
 end
 
 function set_light!(obj::wxFontInfo, light::Bool)
+    obj.ptr == C_NULL && error("set_light! called on a released object")
     KwxFFI.wxFontInfo_SetLight(obj.ptr, Cint(light))
     nothing
 end
 
 function set_italic!(obj::wxFontInfo, italic::Bool)
+    obj.ptr == C_NULL && error("set_italic! called on a released object")
     KwxFFI.wxFontInfo_SetItalic(obj.ptr, Cint(italic))
     nothing
 end
 
 function set_slant!(obj::wxFontInfo, slant::Bool)
+    obj.ptr == C_NULL && error("set_slant! called on a released object")
     KwxFFI.wxFontInfo_SetSlant(obj.ptr, Cint(slant))
     nothing
 end
 
 function set_underlined!(obj::wxFontInfo, underlined::Bool)
+    obj.ptr == C_NULL && error("set_underlined! called on a released object")
     KwxFFI.wxFontInfo_SetUnderlined(obj.ptr, Cint(underlined))
     nothing
 end
 
 function set_strikethrough!(obj::wxFontInfo, strikethrough::Bool)
+    obj.ptr == C_NULL && error("set_strikethrough! called on a released object")
     KwxFFI.wxFontInfo_SetStrikethrough(obj.ptr, Cint(strikethrough))
     nothing
 end
 
 function set_encoding!(obj::wxFontInfo, encoding::Integer)
+    obj.ptr == C_NULL && error("set_encoding! called on a released object")
     KwxFFI.wxFontInfo_SetEncoding(obj.ptr, Cint(encoding))
     nothing
 end
 
 function get_fractional_point_size(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("get_fractional_point_size called on a released object")
     return Float64(KwxFFI.wxFontInfo_GetFractionalPointSize(obj.ptr))
 end
 
 function get_family(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("get_family called on a released object")
     return Int(KwxFFI.wxFontInfo_GetFamily(obj.ptr))
 end
 
 function get_style(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxFontInfo_GetStyle(obj.ptr))
 end
 
 function get_numeric_weight(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("get_numeric_weight called on a released object")
     return Int(KwxFFI.wxFontInfo_GetNumericWeight(obj.ptr))
 end
 
 function get_encoding(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("get_encoding called on a released object")
     return Int(KwxFFI.wxFontInfo_GetEncoding(obj.ptr))
 end
 
 function get_face_name(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("get_face_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFontInfo_GetFaceName(obj.ptr))
 end
 
 function is_underlined(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("is_underlined called on a released object")
     return KwxFFI.wxFontInfo_IsUnderlined(obj.ptr) != 0
 end
 
 function is_strikethrough(obj::wxFontInfo)
+    obj.ptr == C_NULL && error("is_strikethrough called on a released object")
     return KwxFFI.wxFontInfo_IsStrikethrough(obj.ptr) != 0
 end
 

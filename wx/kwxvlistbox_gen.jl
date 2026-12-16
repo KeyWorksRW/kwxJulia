@@ -4,29 +4,42 @@ function kwxVListBox(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}, id::
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxVListBox_Create(pObject, parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create kwxVListBox")
-    obj = kwxVListBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxVListBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxVListBox)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxVListBox_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_on_draw_item!(obj::kwxVListBox, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_draw_item! called on a released object")
     KwxFFI.kwxVListBox_SetOnOnDrawItem(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_draw_separator!(obj::kwxVListBox, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_draw_separator! called on a released object")
     KwxFFI.kwxVListBox_SetOnOnDrawSeparator(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_measure_item!(obj::kwxVListBox, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_measure_item! called on a released object")
     KwxFFI.kwxVListBox_SetOnOnMeasureItem(obj.ptr, pFunction)
+    nothing
+end
+
+function set_hook_result!(obj::kwxVListBox, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxVListBox_SetHookResult(obj.ptr, result)
     nothing
 end
 

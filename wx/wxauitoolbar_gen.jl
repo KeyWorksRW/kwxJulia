@@ -3,7 +3,7 @@
 function wxAuiToolBar()
     ptr = KwxFFI.wxAuiToolBar_CreateDefault()
     ptr == C_NULL && error("Failed to create wxAuiToolBar")
-    obj = wxAuiToolBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxAuiToolBar(ptr, Any[], Any[]), false)
     return obj
 end
 
@@ -11,47 +11,58 @@ function wxAuiToolBar(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer,
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxAuiToolBar_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxAuiToolBar")
-    obj = wxAuiToolBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxAuiToolBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function create_from_default(obj::wxAuiToolBar, parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer)
+    obj.ptr == C_NULL && error("create_from_default called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return KwxFFI.wxAuiToolBar_CreateFromDefault(obj.ptr, parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style)) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiToolBar_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_window_style_flag!(obj::wxAuiToolBar, style::Integer)
+    obj.ptr == C_NULL && error("set_window_style_flag! called on a released object")
     KwxFFI.wxAuiToolBar_SetWindowStyleFlag(obj.ptr, Clong(style))
     nothing
 end
 
 function get_window_style_flag(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_window_style_flag called on a released object")
     return Int(KwxFFI.wxAuiToolBar_GetWindowStyleFlag(obj.ptr))
 end
 
 function set_art_provider!(obj::wxAuiToolBar, artId::Union{wxAuiToolBarArtBase, Nothing})
+    obj.ptr == C_NULL && error("set_art_provider! called on a released object")
     artId_ptr = isnothing(artId) ? C_NULL : artId.ptr
     KwxFFI.wxAuiToolBar_SetArtProvider(obj.ptr, artId_ptr)
     nothing
 end
 
 function get_art_provider(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
     return _wx_wrap(wxAuiToolBarArt, KwxFFI.wxAuiToolBar_GetArtProvider(obj.ptr))
 end
 
 function set_font(obj::wxAuiToolBar, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     return KwxFFI.wxAuiToolBar_SetFont(obj.ptr, font_ptr) != 0
 end
 
 function add_tool_by_label(obj::wxAuiToolBar, tool_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, shortHelpString::AbstractString, kind::Integer)
+    obj.ptr == C_NULL && error("add_tool_by_label called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     shortHelpString_ws = wxString(shortHelpString)
@@ -65,6 +76,7 @@ function add_tool_by_label(obj::wxAuiToolBar, tool_id::Integer, label::AbstractS
 end
 
 function add_tool(obj::wxAuiToolBar, tool_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, disabledBitmap::Union{wxBitmapBase, Nothing}, kind::Integer, shortHelpString::AbstractString, longHelpString::AbstractString, clientData::Union{wxObject, Nothing})
+    obj.ptr == C_NULL && error("add_tool called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     disabledBitmap_ptr = isnothing(disabledBitmap) ? C_NULL : disabledBitmap.ptr
@@ -82,6 +94,7 @@ function add_tool(obj::wxAuiToolBar, tool_id::Integer, label::AbstractString, bi
 end
 
 function add_tool_by_bitmap(obj::wxAuiToolBar, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, disabledBitmap::Union{wxBitmapBase, Nothing}, toggle::Bool, clientData::Union{wxObject, Nothing}, shortHelpString::AbstractString, longHelpString::AbstractString)
+    obj.ptr == C_NULL && error("add_tool_by_bitmap called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     disabledBitmap_ptr = isnothing(disabledBitmap) ? C_NULL : disabledBitmap.ptr
     clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
@@ -97,6 +110,7 @@ function add_tool_by_bitmap(obj::wxAuiToolBar, tool_id::Integer, bitmap::Union{w
 end
 
 function add_label(obj::wxAuiToolBar, tool_id::Integer, label::AbstractString, width::Integer)
+    obj.ptr == C_NULL && error("add_label called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxAuiToolBarItem, KwxFFI.wxAuiToolBar_AddLabel(obj.ptr, Cint(tool_id), label_ws.ptr, Cint(width)))
@@ -107,6 +121,7 @@ function add_label(obj::wxAuiToolBar, tool_id::Integer, label::AbstractString, w
 end
 
 function add_control(obj::wxAuiToolBar, control::Union{wxControl, Nothing}, label::AbstractString)
+    obj.ptr == C_NULL && error("add_control called on a released object")
     control_ptr = isnothing(control) ? C_NULL : control.ptr
     label_ws = wxString(label)
     _result = try
@@ -118,229 +133,281 @@ function add_control(obj::wxAuiToolBar, control::Union{wxControl, Nothing}, labe
 end
 
 function add_separator(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("add_separator called on a released object")
     return _wx_wrap(wxAuiToolBarItem, KwxFFI.wxAuiToolBar_AddSeparator(obj.ptr))
 end
 
 function add_spacer(obj::wxAuiToolBar, pixels::Integer)
+    obj.ptr == C_NULL && error("add_spacer called on a released object")
     return _wx_wrap(wxAuiToolBarItem, KwxFFI.wxAuiToolBar_AddSpacer(obj.ptr, Cint(pixels)))
 end
 
 function add_stretch_spacer(obj::wxAuiToolBar, proportion::Integer)
+    obj.ptr == C_NULL && error("add_stretch_spacer called on a released object")
     return _wx_wrap(wxAuiToolBarItem, KwxFFI.wxAuiToolBar_AddStretchSpacer(obj.ptr, Cint(proportion)))
 end
 
 function realize(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("realize called on a released object")
     return KwxFFI.wxAuiToolBar_Realize(obj.ptr) != 0
 end
 
 function find_control(obj::wxAuiToolBar, window_id::Integer)
+    obj.ptr == C_NULL && error("find_control called on a released object")
     return _wx_ref(wxControl, KwxFFI.wxAuiToolBar_FindControl(obj.ptr, Cint(window_id)))
 end
 
 function find_tool_by_position(obj::wxAuiToolBar, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("find_tool_by_position called on a released object")
     return _wx_wrap(wxAuiToolBarItem, KwxFFI.wxAuiToolBar_FindToolByPosition(obj.ptr, Cint(x), Cint(y)))
 end
 
 function find_tool_by_index(obj::wxAuiToolBar, idx::Integer)
+    obj.ptr == C_NULL && error("find_tool_by_index called on a released object")
     return _wx_wrap(wxAuiToolBarItem, KwxFFI.wxAuiToolBar_FindToolByIndex(obj.ptr, Cint(idx)))
 end
 
 function find_tool(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("find_tool called on a released object")
     return _wx_wrap(wxAuiToolBarItem, KwxFFI.wxAuiToolBar_FindTool(obj.ptr, Cint(tool_id)))
 end
 
 function clear_tools!(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("clear_tools! called on a released object")
     KwxFFI.wxAuiToolBar_ClearTools(obj.ptr)
     nothing
 end
 
 function clear!(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxAuiToolBar_Clear(obj.ptr)
     nothing
 end
 
 function delete_tool(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("delete_tool called on a released object")
     return KwxFFI.wxAuiToolBar_DeleteTool(obj.ptr, Cint(tool_id)) != 0
 end
 
 function delete_by_index(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("delete_by_index called on a released object")
     return KwxFFI.wxAuiToolBar_DeleteByIndex(obj.ptr, Cint(tool_id)) != 0
 end
 
 function destroy_tool(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("destroy_tool called on a released object")
     return KwxFFI.wxAuiToolBar_DestroyTool(obj.ptr, Cint(tool_id)) != 0
 end
 
 function destroy_tool_by_index(obj::wxAuiToolBar, idx::Integer)
+    obj.ptr == C_NULL && error("destroy_tool_by_index called on a released object")
     return KwxFFI.wxAuiToolBar_DestroyToolByIndex(obj.ptr, Cint(idx)) != 0
 end
 
 function get_tool_client_data(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_client_data called on a released object")
     return _wx_ref(wxObject, KwxFFI.wxAuiToolBar_GetToolClientData(obj.ptr, Cint(tool_id)))
 end
 
 function set_tool_client_data!(obj::wxAuiToolBar, tool_id::Integer, clientData::Union{wxObject, Nothing})
+    obj.ptr == C_NULL && error("set_tool_client_data! called on a released object")
     clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
     KwxFFI.wxAuiToolBar_SetToolClientData(obj.ptr, Cint(tool_id), clientData_ptr)
     nothing
 end
 
 function get_tool_count(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_tool_count called on a released object")
     return KwxFFI.wxAuiToolBar_GetToolCount(obj.ptr)
 end
 
 function get_tool_pos(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_pos called on a released object")
     return Int(KwxFFI.wxAuiToolBar_GetToolPos(obj.ptr, Cint(tool_id)))
 end
 
 function get_tool_index(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_index called on a released object")
     return Int(KwxFFI.wxAuiToolBar_GetToolIndex(obj.ptr, Cint(tool_id)))
 end
 
 function get_tool_fits(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_fits called on a released object")
     return KwxFFI.wxAuiToolBar_GetToolFits(obj.ptr, Cint(tool_id)) != 0
 end
 
 function get_tool_rect(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxAuiToolBar_GetToolRect(obj.ptr, Cint(tool_id)); owned = true)
 end
 
 function get_tool_fits_by_index(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_fits_by_index called on a released object")
     return KwxFFI.wxAuiToolBar_GetToolFitsByIndex(obj.ptr, Cint(tool_id)) != 0
 end
 
 function get_tool_bar_fits(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_tool_bar_fits called on a released object")
     return KwxFFI.wxAuiToolBar_GetToolBarFits(obj.ptr) != 0
 end
 
 function set_margins!(obj::wxAuiToolBar, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_margins! called on a released object")
     KwxFFI.wxAuiToolBar_SetMargins(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_margins_xy!(obj::wxAuiToolBar, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_margins_xy! called on a released object")
     KwxFFI.wxAuiToolBar_SetMarginsXY(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function set_margins_detailed!(obj::wxAuiToolBar, left::Integer, right::Integer, top::Integer, bottom::Integer)
+    obj.ptr == C_NULL && error("set_margins_detailed! called on a released object")
     KwxFFI.wxAuiToolBar_SetMarginsDetailed(obj.ptr, Cint(left), Cint(right), Cint(top), Cint(bottom))
     nothing
 end
 
 function set_tool_bitmap_size!(obj::wxAuiToolBar, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_tool_bitmap_size! called on a released object")
     KwxFFI.wxAuiToolBar_SetToolBitmapSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function get_tool_bitmap_size(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_tool_bitmap_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxAuiToolBar_GetToolBitmapSize(obj.ptr); owned = true)
 end
 
 function get_overflow_visible(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_overflow_visible called on a released object")
     return KwxFFI.wxAuiToolBar_GetOverflowVisible(obj.ptr) != 0
 end
 
 function set_overflow_visible!(obj::wxAuiToolBar, visible::Bool)
+    obj.ptr == C_NULL && error("set_overflow_visible! called on a released object")
     KwxFFI.wxAuiToolBar_SetOverflowVisible(obj.ptr, Cint(visible))
     nothing
 end
 
 function get_gripper_visible(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_gripper_visible called on a released object")
     return KwxFFI.wxAuiToolBar_GetGripperVisible(obj.ptr) != 0
 end
 
 function set_gripper_visible!(obj::wxAuiToolBar, visible::Bool)
+    obj.ptr == C_NULL && error("set_gripper_visible! called on a released object")
     KwxFFI.wxAuiToolBar_SetGripperVisible(obj.ptr, Cint(visible))
     nothing
 end
 
 function toggle_tool!(obj::wxAuiToolBar, tool_id::Integer, state::Bool)
+    obj.ptr == C_NULL && error("toggle_tool! called on a released object")
     KwxFFI.wxAuiToolBar_ToggleTool(obj.ptr, Cint(tool_id), Cint(state))
     nothing
 end
 
 function get_tool_toggled(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_toggled called on a released object")
     return KwxFFI.wxAuiToolBar_GetToolToggled(obj.ptr, Cint(tool_id)) != 0
 end
 
 function enable_tool!(obj::wxAuiToolBar, tool_id::Integer, state::Bool)
+    obj.ptr == C_NULL && error("enable_tool! called on a released object")
     KwxFFI.wxAuiToolBar_EnableTool(obj.ptr, Cint(tool_id), Cint(state))
     nothing
 end
 
 function get_tool_enabled(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_enabled called on a released object")
     return KwxFFI.wxAuiToolBar_GetToolEnabled(obj.ptr, Cint(tool_id)) != 0
 end
 
 function set_tool_drop_down!(obj::wxAuiToolBar, tool_id::Integer, dropdown::Bool)
+    obj.ptr == C_NULL && error("set_tool_drop_down! called on a released object")
     KwxFFI.wxAuiToolBar_SetToolDropDown(obj.ptr, Cint(tool_id), Cint(dropdown))
     nothing
 end
 
 function get_tool_drop_down(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_drop_down called on a released object")
     return KwxFFI.wxAuiToolBar_GetToolDropDown(obj.ptr, Cint(tool_id)) != 0
 end
 
 function set_tool_border_padding!(obj::wxAuiToolBar, padding::Integer)
+    obj.ptr == C_NULL && error("set_tool_border_padding! called on a released object")
     KwxFFI.wxAuiToolBar_SetToolBorderPadding(obj.ptr, Cint(padding))
     nothing
 end
 
 function get_tool_border_padding(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_tool_border_padding called on a released object")
     return Int(KwxFFI.wxAuiToolBar_GetToolBorderPadding(obj.ptr))
 end
 
 function set_tool_text_orientation!(obj::wxAuiToolBar, orientation::Integer)
+    obj.ptr == C_NULL && error("set_tool_text_orientation! called on a released object")
     KwxFFI.wxAuiToolBar_SetToolTextOrientation(obj.ptr, Cint(orientation))
     nothing
 end
 
 function get_tool_text_orientation(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_tool_text_orientation called on a released object")
     return Int(KwxFFI.wxAuiToolBar_GetToolTextOrientation(obj.ptr))
 end
 
 function set_tool_packing!(obj::wxAuiToolBar, packing::Integer)
+    obj.ptr == C_NULL && error("set_tool_packing! called on a released object")
     KwxFFI.wxAuiToolBar_SetToolPacking(obj.ptr, Cint(packing))
     nothing
 end
 
 function get_tool_packing(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_tool_packing called on a released object")
     return Int(KwxFFI.wxAuiToolBar_GetToolPacking(obj.ptr))
 end
 
 function set_tool_proportion!(obj::wxAuiToolBar, tool_id::Integer, proportion::Integer)
+    obj.ptr == C_NULL && error("set_tool_proportion! called on a released object")
     KwxFFI.wxAuiToolBar_SetToolProportion(obj.ptr, Cint(tool_id), Cint(proportion))
     nothing
 end
 
 function get_tool_proportion(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_proportion called on a released object")
     return Int(KwxFFI.wxAuiToolBar_GetToolProportion(obj.ptr, Cint(tool_id)))
 end
 
 function set_tool_separation!(obj::wxAuiToolBar, separation::Integer)
+    obj.ptr == C_NULL && error("set_tool_separation! called on a released object")
     KwxFFI.wxAuiToolBar_SetToolSeparation(obj.ptr, Cint(separation))
     nothing
 end
 
 function get_tool_separation(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_tool_separation called on a released object")
     return Int(KwxFFI.wxAuiToolBar_GetToolSeparation(obj.ptr))
 end
 
 function set_tool_sticky!(obj::wxAuiToolBar, tool_id::Integer, sticky::Bool)
+    obj.ptr == C_NULL && error("set_tool_sticky! called on a released object")
     KwxFFI.wxAuiToolBar_SetToolSticky(obj.ptr, Cint(tool_id), Cint(sticky))
     nothing
 end
 
 function get_tool_sticky(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_sticky called on a released object")
     return KwxFFI.wxAuiToolBar_GetToolSticky(obj.ptr, Cint(tool_id)) != 0
 end
 
 function get_tool_label(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiToolBar_GetToolLabel(obj.ptr, Cint(tool_id)))
 end
 
 function set_tool_label!(obj::wxAuiToolBar, tool_id::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_tool_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxAuiToolBar_SetToolLabel(obj.ptr, Cint(tool_id), label_ws.ptr)
@@ -351,22 +418,26 @@ function set_tool_label!(obj::wxAuiToolBar, tool_id::Integer, label::AbstractStr
 end
 
 function get_tool_bitmap!(obj::wxAuiToolBar, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_tool_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxAuiToolBar_GetToolBitmap(obj.ptr, Cint(tool_id), bitmap_ptr)
     nothing
 end
 
 function set_tool_bitmap!(obj::wxAuiToolBar, tool_id::Integer, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_tool_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxAuiToolBar_SetToolBitmap(obj.ptr, Cint(tool_id), bitmap_ptr)
     nothing
 end
 
 function get_tool_short_help(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_short_help called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiToolBar_GetToolShortHelp(obj.ptr, Cint(tool_id)))
 end
 
 function set_tool_short_help!(obj::wxAuiToolBar, tool_id::Integer, helpString::AbstractString)
+    obj.ptr == C_NULL && error("set_tool_short_help! called on a released object")
     helpString_ws = wxString(helpString)
     try
         KwxFFI.wxAuiToolBar_SetToolShortHelp(obj.ptr, Cint(tool_id), helpString_ws.ptr)
@@ -377,10 +448,12 @@ function set_tool_short_help!(obj::wxAuiToolBar, tool_id::Integer, helpString::A
 end
 
 function get_tool_long_help(obj::wxAuiToolBar, tool_id::Integer)
+    obj.ptr == C_NULL && error("get_tool_long_help called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiToolBar_GetToolLongHelp(obj.ptr, Cint(tool_id)))
 end
 
 function set_tool_long_help!(obj::wxAuiToolBar, tool_id::Integer, helpString::AbstractString)
+    obj.ptr == C_NULL && error("set_tool_long_help! called on a released object")
     helpString_ws = wxString(helpString)
     try
         KwxFFI.wxAuiToolBar_SetToolLongHelp(obj.ptr, Cint(tool_id), helpString_ws.ptr)
@@ -391,6 +464,7 @@ function set_tool_long_help!(obj::wxAuiToolBar, tool_id::Integer, helpString::Ab
 end
 
 function set_custom_overflow_items!(obj::wxAuiToolBar, prepend::Union{wxAuiToolBarItemArray, Nothing}, append::Union{wxAuiToolBarItemArray, Nothing})
+    obj.ptr == C_NULL && error("set_custom_overflow_items! called on a released object")
     prepend_ptr = isnothing(prepend) ? C_NULL : prepend.ptr
     append_ptr = isnothing(append) ? C_NULL : append.ptr
     KwxFFI.wxAuiToolBar_SetCustomOverflowItems(obj.ptr, prepend_ptr, append_ptr)
@@ -398,15 +472,18 @@ function set_custom_overflow_items!(obj::wxAuiToolBar, prepend::Union{wxAuiToolB
 end
 
 function get_hint_size(obj::wxAuiToolBar, dock_direction::Integer)
+    obj.ptr == C_NULL && error("get_hint_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxAuiToolBar_GetHintSize(obj.ptr, Cint(dock_direction)); owned = true)
 end
 
 function is_pane_valid(obj::wxAuiToolBar, pane::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("is_pane_valid called on a released object")
     pane_ptr = isnothing(pane) ? C_NULL : pane.ptr
     return KwxFFI.wxAuiToolBar_IsPaneValid(obj.ptr, pane_ptr) != 0
 end
 
 function add_tool_by_label_bundle(obj::wxAuiToolBar, tool_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBundle, Nothing}, shortHelpString::AbstractString, kind::Integer)
+    obj.ptr == C_NULL && error("add_tool_by_label_bundle called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     shortHelpString_ws = wxString(shortHelpString)
@@ -420,6 +497,7 @@ function add_tool_by_label_bundle(obj::wxAuiToolBar, tool_id::Integer, label::Ab
 end
 
 function add_tool_bundle(obj::wxAuiToolBar, tool_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBundle, Nothing}, disabledBitmap::Union{wxBitmapBundle, Nothing}, kind::Integer, shortHelpString::AbstractString, longHelpString::AbstractString, clientData::Union{wxObject, Nothing})
+    obj.ptr == C_NULL && error("add_tool_bundle called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     disabledBitmap_ptr = isnothing(disabledBitmap) ? C_NULL : disabledBitmap.ptr
@@ -437,6 +515,7 @@ function add_tool_bundle(obj::wxAuiToolBar, tool_id::Integer, label::AbstractStr
 end
 
 function add_tool_by_bitmap_bundle(obj::wxAuiToolBar, tool_id::Integer, bitmap::Union{wxBitmapBundle, Nothing}, disabledBitmap::Union{wxBitmapBundle, Nothing}, toggle::Bool, clientData::Union{wxObject, Nothing}, shortHelpString::AbstractString, longHelpString::AbstractString)
+    obj.ptr == C_NULL && error("add_tool_by_bitmap_bundle called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     disabledBitmap_ptr = isnothing(disabledBitmap) ? C_NULL : disabledBitmap.ptr
     clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
@@ -452,8 +531,24 @@ function add_tool_by_bitmap_bundle(obj::wxAuiToolBar, tool_id::Integer, bitmap::
 end
 
 function set_tool_bitmap_bundle!(obj::wxAuiToolBar, tool_id::Integer, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_tool_bitmap_bundle! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxAuiToolBar_SetToolBitmapBundle(obj.ptr, Cint(tool_id), bitmap_ptr)
     nothing
+end
+
+function can_stretch(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("can_stretch called on a released object")
+    return KwxFFI.wxAuiToolBar_CanStretch(obj.ptr) != 0
+end
+
+function get_tool_text_direction(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("get_tool_text_direction called on a released object")
+    return Int(KwxFFI.wxAuiToolBar_GetToolTextDirection(obj.ptr))
+end
+
+function is_tool_text_vertical(obj::wxAuiToolBar)
+    obj.ptr == C_NULL && error("is_tool_text_vertical called on a released object")
+    return KwxFFI.wxAuiToolBar_IsToolTextVertical(obj.ptr) != 0
 end
 

@@ -14,13 +14,13 @@ The Julia package name is `WxWidgets` — use `using WxWidgets` to load it.
 
 ## Overview
 
-kwxJulia is generated code plus a small application layer.  `kwxgen` emits the
-entire wxWidgets surface into `wx/`; there is no hand-written widget wrapper
-layer.
+kwxJulia is generated code.  `kwxgen` emits the entire wxWidgets surface into
+`wx/`, and `kwxgen generate-app` emits the application layer there as well;
+there is no hand-written Julia.
 
 1. **Raw FFI** (`wx/KwxFFI_gen.jl`) — auto-generated `ccall` declarations mapping directly to the kwxFFI C DLL exports. All pointers are `Ptr{Cvoid}`.
 2. **Generated runtime** (`wx/types_gen.jl`, `wx/wxstring_gen.jl`, `wx/wx_structs_gen.jl`, `wx/wx_idiomatic_gen.jl`) — the abstract type hierarchy, `wxString` lifecycle, `_wx_wrap`, and the per-class structs with their full constructor and method set. `wx/wx_exports_gen.jl` exports the whole public surface.
-3. **Application layer** (`src/core/kwxapp.jl`) — the only hand-written Julia: the GUI lifecycle (`run_app`, `exit_app`, `set_top_window`), backed by `src/cpp/kwxApp.cpp`, and the event bridge that turns a Julia handler into a generated `wxClosure`.
+3. **Application layer** (`wx/wx_app_gen.jl`, `wx/wx_events_gen.jl`) — emitted by `generate-app`: the GUI lifecycle (`run_app`, `exit_app`, `set_top_window`), backed by the kwxFFI bridge (`include/kwxapp_host.h`), and the event bridge that turns a Julia handler into a generated `wxClosure`.
 
 Users work with the generated class API.  The FFI layer (`KwxFFI` submodule) is exported for direct access to constants and event types.
 

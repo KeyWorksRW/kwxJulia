@@ -7,16 +7,19 @@ function wxEvtHandler()
 end
 
 function get_client_closure(obj::wxEvtHandler)
+    obj.ptr == C_NULL && error("get_client_closure called on a released object")
     return _wx_wrap(wxClosure, KwxFFI.wxEvtHandler_GetClientClosure(obj.ptr))
 end
 
 function set_client_closure!(obj::wxEvtHandler, closure::Union{wxClosure, Nothing})
+    obj.ptr == C_NULL && error("set_client_closure! called on a released object")
     closure_ptr = isnothing(closure) ? C_NULL : closure.ptr
     KwxFFI.wxEvtHandler_SetClientClosure(obj.ptr, closure_ptr)
     nothing
 end
 
 function set_on_process_event!(obj::wxEvtHandler, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_process_event! called on a released object")
     KwxFFI.wxEvtHandler_SetOnProcessEvent(obj.ptr, pFunction)
     nothing
 end
@@ -34,83 +37,106 @@ function wxEvtHandler_RemoveFilter(filter::Union{wxEventFilter, Nothing})
 end
 
 function add_pending_event!(obj::wxEvtHandler, event::Union{wxEvent, Nothing})
+    obj.ptr == C_NULL && error("add_pending_event! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxEvtHandler_AddPendingEvent(obj.ptr, event_ptr)
     nothing
 end
 
 function call_after!(obj::wxEvtHandler, closure::Union{wxClosure, Nothing})
+    obj.ptr == C_NULL && error("call_after! called on a released object")
     closure_ptr = isnothing(closure) ? C_NULL : closure.ptr
     KwxFFI.wxEvtHandler_CallAfter(obj.ptr, closure_ptr)
     nothing
 end
 
 function get_client_data(obj::wxEvtHandler)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return _wx_wrap(wxClientData, KwxFFI.wxEvtHandler_GetClientData(obj.ptr))
 end
 
+if isdefined(Base, :bind)
 function Base.bind(obj::wxEvtHandler, first::Integer, last::Integer, type_::Integer, closure::Union{wxClosure, Nothing})
+    obj.ptr == C_NULL && error("Base.bind called on a released object")
     closure_ptr = isnothing(closure) ? C_NULL : closure.ptr
     return Int(KwxFFI.wxEvtHandler_Bind(obj.ptr, Cint(first), Cint(last), Cint(type_), closure_ptr))
 end
 
+end
+
 function connect(obj::wxEvtHandler, first::Integer, last::Integer, type_::Integer, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("connect called on a released object")
     return Int(KwxFFI.wxEvtHandler_Connect(obj.ptr, Cint(first), Cint(last), Cint(type_), data))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxEvtHandler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxEvtHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function disconnect(obj::wxEvtHandler, first::Integer, last::Integer, type_::Integer, id::Integer)
+    obj.ptr == C_NULL && error("disconnect called on a released object")
     return Int(KwxFFI.wxEvtHandler_Disconnect(obj.ptr, Cint(first), Cint(last), Cint(type_), Cint(id)))
 end
 
 function unbind(obj::wxEvtHandler, first::Integer, last::Integer, type_::Integer)
+    obj.ptr == C_NULL && error("unbind called on a released object")
     return Int(KwxFFI.wxEvtHandler_Unbind(obj.ptr, Cint(first), Cint(last), Cint(type_)))
 end
 
 function unbind_closure(obj::wxEvtHandler, first::Integer, last::Integer, type_::Integer, closure::Union{wxClosure, Nothing})
+    obj.ptr == C_NULL && error("unbind_closure called on a released object")
     closure_ptr = isnothing(closure) ? C_NULL : closure.ptr
     return KwxFFI.wxEvtHandler_UnbindClosure(obj.ptr, Cint(first), Cint(last), Cint(type_), closure_ptr) != 0
 end
 
 function get_evt_handler_enabled(obj::wxEvtHandler)
+    obj.ptr == C_NULL && error("get_evt_handler_enabled called on a released object")
     return KwxFFI.wxEvtHandler_GetEvtHandlerEnabled(obj.ptr) != 0
 end
 
 function get_next_handler(obj::wxEvtHandler)
+    obj.ptr == C_NULL && error("get_next_handler called on a released object")
     return _wx_ref(wxEvtHandler, KwxFFI.wxEvtHandler_GetNextHandler(obj.ptr))
 end
 
 function get_previous_handler(obj::wxEvtHandler)
+    obj.ptr == C_NULL && error("get_previous_handler called on a released object")
     return _wx_ref(wxEvtHandler, KwxFFI.wxEvtHandler_GetPreviousHandler(obj.ptr))
 end
 
 function process_event(obj::wxEvtHandler, event::Union{wxEvent, Nothing})
+    obj.ptr == C_NULL && error("process_event called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return KwxFFI.wxEvtHandler_ProcessEvent(obj.ptr, event_ptr) != 0
 end
 
 function process_pending_events!(obj::wxEvtHandler)
+    obj.ptr == C_NULL && error("process_pending_events! called on a released object")
     KwxFFI.wxEvtHandler_ProcessPendingEvents(obj.ptr)
     nothing
 end
 
 function set_evt_handler_enabled!(obj::wxEvtHandler, enabled::Bool)
+    obj.ptr == C_NULL && error("set_evt_handler_enabled! called on a released object")
     KwxFFI.wxEvtHandler_SetEvtHandlerEnabled(obj.ptr, Cint(enabled))
     nothing
 end
 
 function set_next_handler!(obj::wxEvtHandler, handler::Union{wxEvtHandler, Nothing})
+    obj.ptr == C_NULL && error("set_next_handler! called on a released object")
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     KwxFFI.wxEvtHandler_SetNextHandler(obj.ptr, handler_ptr)
     nothing
 end
 
 function set_previous_handler!(obj::wxEvtHandler, handler::Union{wxEvtHandler, Nothing})
+    obj.ptr == C_NULL && error("set_previous_handler! called on a released object")
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     KwxFFI.wxEvtHandler_SetPreviousHandler(obj.ptr, handler_ptr)
     nothing

@@ -3,26 +3,33 @@
 function wxGridBlockCoordsArray()
     ptr = KwxFFI.wxGridBlockCoordsArray_Create()
     ptr == C_NULL && error("Failed to create wxGridBlockCoordsArray")
-    obj = wxGridBlockCoordsArray(ptr)
+    obj = _wx_attach_finalizer(wxGridBlockCoordsArray(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridBlockCoordsArray)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridBlockCoordsArray_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxGridBlockCoordsArray)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxGridBlockCoordsArray_GetCount(obj.ptr))
 end
 
 function item_top_left!(obj::wxGridBlockCoordsArray, index::Integer, row::Ref{Int32}, col::Ref{Int32})
+    obj.ptr == C_NULL && error("item_top_left! called on a released object")
     GC.@preserve row col KwxFFI.wxGridBlockCoordsArray_ItemTopLeft(obj.ptr, Cint(index), Base.unsafe_convert(Ptr{Int32}, row), Base.unsafe_convert(Ptr{Int32}, col))
     nothing
 end
 
 function item_bottom_right!(obj::wxGridBlockCoordsArray, index::Integer, row::Ref{Int32}, col::Ref{Int32})
+    obj.ptr == C_NULL && error("item_bottom_right! called on a released object")
     GC.@preserve row col KwxFFI.wxGridBlockCoordsArray_ItemBottomRight(obj.ptr, Cint(index), Base.unsafe_convert(Ptr{Int32}, row), Base.unsafe_convert(Ptr{Int32}, col))
     nothing
 end

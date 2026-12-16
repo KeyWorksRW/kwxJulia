@@ -8,13 +8,17 @@ function wxStringInputStream(str::AbstractString)
         Base.delete!(str_ws)
     end
     ptr == C_NULL && error("Failed to create wxStringInputStream")
-    obj = wxStringInputStream(ptr)
+    obj = _wx_attach_finalizer(wxStringInputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxStringInputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxStringInputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

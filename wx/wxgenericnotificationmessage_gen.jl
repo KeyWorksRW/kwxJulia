@@ -11,7 +11,12 @@ function wxGenericNotificationMessage(title::AbstractString, message::AbstractSt
         Base.delete!(message_ws)
     end
     ptr == C_NULL && error("Failed to create wxGenericNotificationMessage")
-    obj = wxGenericNotificationMessage(ptr)
+    obj = _wx_attach_finalizer(wxGenericNotificationMessage(ptr), true)
     return obj
+end
+
+function wxGenericNotificationMessage_SetDefaultTimeout(timeout::Integer)
+    KwxFFI.wxGenericNotificationMessage_SetDefaultTimeout(Cint(timeout))
+    nothing
 end
 

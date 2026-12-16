@@ -4,7 +4,7 @@ function wxInfoBar(parent::Union{wxWindow, Nothing}, id::Integer)
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxInfoBar_Create(parent_ptr, Cint(id))
     ptr == C_NULL && error("Failed to create wxInfoBar")
-    obj = wxInfoBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxInfoBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -13,12 +13,13 @@ function wxInfoBar(parent::Union{wxWindow, Nothing}, id::Integer, style::Integer
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxInfoBar_CreateEx(parent_ptr, Cint(id), Cint(style))
     ptr == C_NULL && error("Failed to create wxInfoBar")
-    obj = wxInfoBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxInfoBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function add_button!(obj::wxInfoBar, btnid::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("add_button! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxInfoBar_AddButton(obj.ptr, Cint(btnid), label_ws.ptr)
@@ -29,50 +30,61 @@ function add_button!(obj::wxInfoBar, btnid::Integer, label::AbstractString)
 end
 
 function dismiss!(obj::wxInfoBar)
+    obj.ptr == C_NULL && error("dismiss! called on a released object")
     KwxFFI.wxInfoBar_Dismiss(obj.ptr)
     nothing
 end
 
 function get_button_count(obj::wxInfoBar)
+    obj.ptr == C_NULL && error("get_button_count called on a released object")
     return KwxFFI.wxInfoBar_GetButtonCount(obj.ptr)
 end
 
 function get_button_id(obj::wxInfoBar, idx::Integer)
+    obj.ptr == C_NULL && error("get_button_id called on a released object")
     return Int(KwxFFI.wxInfoBar_GetButtonId(obj.ptr, Cint(idx)))
 end
 
 function get_effect_duration(obj::wxInfoBar)
+    obj.ptr == C_NULL && error("get_effect_duration called on a released object")
     return Int(KwxFFI.wxInfoBar_GetEffectDuration(obj.ptr))
 end
 
 function get_show_effect(obj::wxInfoBar)
+    obj.ptr == C_NULL && error("get_show_effect called on a released object")
     return Int(KwxFFI.wxInfoBar_GetShowEffect(obj.ptr))
 end
 
 function get_hide_effect(obj::wxInfoBar)
+    obj.ptr == C_NULL && error("get_hide_effect called on a released object")
     return Int(KwxFFI.wxInfoBar_GetHideEffect(obj.ptr))
 end
 
 function has_flag(obj::wxInfoBar, flag::Integer)
+    obj.ptr == C_NULL && error("has_flag called on a released object")
     return KwxFFI.wxInfoBar_HasFlag(obj.ptr, Cint(flag)) != 0
 end
 
 function remove_button!(obj::wxInfoBar, btnid::Integer)
+    obj.ptr == C_NULL && error("remove_button! called on a released object")
     KwxFFI.wxInfoBar_RemoveButton(obj.ptr, Cint(btnid))
     nothing
 end
 
 function set_effect_duration!(obj::wxInfoBar, duration::Integer)
+    obj.ptr == C_NULL && error("set_effect_duration! called on a released object")
     KwxFFI.wxInfoBar_SetEffectDuration(obj.ptr, Cint(duration))
     nothing
 end
 
 function set_show_hide_effects!(obj::wxInfoBar, showEffect::Integer, hideEffect::Integer)
+    obj.ptr == C_NULL && error("set_show_hide_effects! called on a released object")
     KwxFFI.wxInfoBar_SetShowHideEffects(obj.ptr, Cint(showEffect), Cint(hideEffect))
     nothing
 end
 
 function show_message!(obj::wxInfoBar, msg::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("show_message! called on a released object")
     msg_ws = wxString(msg)
     try
         KwxFFI.wxInfoBar_ShowMessage(obj.ptr, msg_ws.ptr, Cint(flags))
@@ -83,6 +95,7 @@ function show_message!(obj::wxInfoBar, msg::AbstractString, flags::Integer)
 end
 
 function show_check_box!(obj::wxInfoBar, checkBoxText::AbstractString, checked::Bool)
+    obj.ptr == C_NULL && error("show_check_box! called on a released object")
     checkBoxText_ws = wxString(checkBoxText)
     try
         KwxFFI.wxInfoBar_ShowCheckBox(obj.ptr, checkBoxText_ws.ptr, Cint(checked))
@@ -93,10 +106,12 @@ function show_check_box!(obj::wxInfoBar, checkBoxText::AbstractString, checked::
 end
 
 function is_check_box_checked(obj::wxInfoBar)
+    obj.ptr == C_NULL && error("is_check_box_checked called on a released object")
     return KwxFFI.wxInfoBar_IsCheckBoxChecked(obj.ptr) != 0
 end
 
 function show_message_for!(obj::wxInfoBar, msg::AbstractString, timeoutInSeconds::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("show_message_for! called on a released object")
     msg_ws = wxString(msg)
     try
         KwxFFI.wxInfoBar_ShowMessageFor(obj.ptr, msg_ws.ptr, Cint(timeoutInSeconds), Cint(flags))
@@ -107,11 +122,13 @@ function show_message_for!(obj::wxInfoBar, msg::AbstractString, timeoutInSeconds
 end
 
 function remove_all_buttons!(obj::wxInfoBar)
+    obj.ptr == C_NULL && error("remove_all_buttons! called on a released object")
     KwxFFI.wxInfoBar_RemoveAllButtons(obj.ptr)
     nothing
 end
 
 function show_close_button!(obj::wxInfoBar, show::Integer)
+    obj.ptr == C_NULL && error("show_close_button! called on a released object")
     KwxFFI.wxInfoBar_ShowCloseButton(obj.ptr, Cint(show))
     nothing
 end

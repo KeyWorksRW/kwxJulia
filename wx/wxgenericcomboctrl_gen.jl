@@ -9,8 +9,14 @@ function wxGenericComboCtrl(parent::Union{wxWindow, Nothing}, id::Integer, value
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxGenericComboCtrl")
-    obj = wxGenericComboCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericComboCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
+end
+
+function set_focus_ignoring_children!(obj::wxGenericComboCtrl)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
+    KwxFFI.wxGenericComboCtrl_SetFocusIgnoringChildren(obj.ptr)
+    nothing
 end
 

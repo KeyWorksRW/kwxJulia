@@ -3,13 +3,17 @@
 function wxSysColourChangedEvent()
     ptr = KwxFFI.wxSysColourChangedEvent_Create()
     ptr == C_NULL && error("Failed to create wxSysColourChangedEvent")
-    obj = wxSysColourChangedEvent(ptr)
+    obj = _wx_attach_finalizer(wxSysColourChangedEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSysColourChangedEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSysColourChangedEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

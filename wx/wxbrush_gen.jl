@@ -3,7 +3,7 @@
 function wxBrush()
     ptr = KwxFFI.wxBrush_CreateDefault()
     ptr == C_NULL && error("Failed to create wxBrush")
-    obj = wxBrush(ptr)
+    obj = _wx_attach_finalizer(wxBrush(ptr), true)
     return obj
 end
 
@@ -11,7 +11,7 @@ function wxBrush(bitmap::Union{wxBitmapBase, Nothing})
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxBrush_CreateFromBitmap(bitmap_ptr)
     ptr == C_NULL && error("Failed to create wxBrush")
-    obj = wxBrush(ptr)
+    obj = _wx_attach_finalizer(wxBrush(ptr), true)
     return obj
 end
 
@@ -19,73 +19,102 @@ function wxBrush(col::Union{wxColour, Nothing}, style::Integer)
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     ptr = KwxFFI.wxBrush_CreateFromColour(col_ptr, Cint(style))
     ptr == C_NULL && error("Failed to create wxBrush")
-    obj = wxBrush(ptr)
+    obj = _wx_attach_finalizer(wxBrush(ptr), true)
     return obj
 end
 
 function wxBrush(id::Integer)
     ptr = KwxFFI.wxBrush_CreateFromStock(Cint(id))
     ptr == C_NULL && error("Failed to create wxBrush")
-    obj = wxBrush(ptr)
+    obj = _wx_attach_finalizer(wxBrush(ptr), true)
     return obj
 end
 
 function assign!(obj::wxBrush, brush::Union{wxBrush, Nothing})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     brush_ptr = isnothing(brush) ? C_NULL : brush.ptr
     KwxFFI.wxBrush_Assign(obj.ptr, brush_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBrush)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxBrush_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_colour!(obj::wxBrush, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxBrush_GetColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_stipple!(obj::wxBrush, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_stipple! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxBrush_GetStipple(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_style(obj::wxBrush)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxBrush_GetStyle(obj.ptr))
 end
 
 function is_equal(obj::wxBrush, brush::Union{wxBrush, Nothing})
+    obj.ptr == C_NULL && error("is_equal called on a released object")
     brush_ptr = isnothing(brush) ? C_NULL : brush.ptr
     return KwxFFI.wxBrush_IsEqual(obj.ptr, brush_ptr) != 0
 end
 
 function is_ok(obj::wxBrush)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxBrush_IsOk(obj.ptr) != 0
 end
 
 function set_colour!(obj::wxBrush, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxBrush_SetColour(obj.ptr, col_ptr)
     nothing
 end
 
 function set_colour_single!(obj::wxBrush, red::Integer, green::Integer, blue::Integer)
+    obj.ptr == C_NULL && error("set_colour_single! called on a released object")
     KwxFFI.wxBrush_SetColourSingle(obj.ptr, Cchar(red), Cchar(green), Cchar(blue))
     nothing
 end
 
 function set_stipple!(obj::wxBrush, stipple::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_stipple! called on a released object")
     stipple_ptr = isnothing(stipple) ? C_NULL : stipple.ptr
     KwxFFI.wxBrush_SetStipple(obj.ptr, stipple_ptr)
     nothing
 end
 
 function set_style!(obj::wxBrush, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxBrush_SetStyle(obj.ptr, Cint(style))
     nothing
+end
+
+function is_hatch(obj::wxBrush)
+    obj.ptr == C_NULL && error("is_hatch called on a released object")
+    return KwxFFI.wxBrush_IsHatch(obj.ptr) != 0
+end
+
+function is_transparent(obj::wxBrush)
+    obj.ptr == C_NULL && error("is_transparent called on a released object")
+    return KwxFFI.wxBrush_IsTransparent(obj.ptr) != 0
+end
+
+function is_non_transparent(obj::wxBrush)
+    obj.ptr == C_NULL && error("is_non_transparent called on a released object")
+    return KwxFFI.wxBrush_IsNonTransparent(obj.ptr) != 0
 end
 

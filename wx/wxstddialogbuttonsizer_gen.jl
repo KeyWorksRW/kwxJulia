@@ -3,56 +3,66 @@
 function wxStdDialogButtonSizer()
     ptr = KwxFFI.wxStdDialogButtonSizer_Create()
     ptr == C_NULL && error("Failed to create wxStdDialogButtonSizer")
-    obj = wxStdDialogButtonSizer(ptr)
+    obj = _wx_attach_finalizer(wxStdDialogButtonSizer(ptr), false)
     return obj
 end
 
 function add_button!(obj::wxStdDialogButtonSizer, button::Union{wxButtonBase, Nothing})
+    obj.ptr == C_NULL && error("add_button! called on a released object")
     button_ptr = isnothing(button) ? C_NULL : button.ptr
     KwxFFI.wxStdDialogButtonSizer_AddButton(obj.ptr, button_ptr)
     nothing
 end
 
 function set_affirmative_button!(obj::wxStdDialogButtonSizer, button::Union{wxButtonBase, Nothing})
+    obj.ptr == C_NULL && error("set_affirmative_button! called on a released object")
     button_ptr = isnothing(button) ? C_NULL : button.ptr
     KwxFFI.wxStdDialogButtonSizer_SetAffirmativeButton(obj.ptr, button_ptr)
     nothing
 end
 
 function set_negative_button!(obj::wxStdDialogButtonSizer, button::Union{wxButtonBase, Nothing})
+    obj.ptr == C_NULL && error("set_negative_button! called on a released object")
     button_ptr = isnothing(button) ? C_NULL : button.ptr
     KwxFFI.wxStdDialogButtonSizer_SetNegativeButton(obj.ptr, button_ptr)
     nothing
 end
 
 function set_cancel_button!(obj::wxStdDialogButtonSizer, button::Union{wxButtonBase, Nothing})
+    obj.ptr == C_NULL && error("set_cancel_button! called on a released object")
     button_ptr = isnothing(button) ? C_NULL : button.ptr
     KwxFFI.wxStdDialogButtonSizer_SetCancelButton(obj.ptr, button_ptr)
     nothing
 end
 
 function realize!(obj::wxStdDialogButtonSizer)
+    obj.ptr == C_NULL && error("realize! called on a released object")
     KwxFFI.wxStdDialogButtonSizer_Realize(obj.ptr)
     nothing
 end
 
 function get_affirmative_button(obj::wxStdDialogButtonSizer)
+    obj.ptr == C_NULL && error("get_affirmative_button called on a released object")
     return _wx_wrap(wxButton, KwxFFI.wxStdDialogButtonSizer_GetAffirmativeButton(obj.ptr))
 end
 
 function get_apply_button(obj::wxStdDialogButtonSizer)
+    obj.ptr == C_NULL && error("get_apply_button called on a released object")
     return _wx_wrap(wxButton, KwxFFI.wxStdDialogButtonSizer_GetApplyButton(obj.ptr))
 end
 
 function get_negative_button(obj::wxStdDialogButtonSizer)
+    obj.ptr == C_NULL && error("get_negative_button called on a released object")
     return _wx_wrap(wxButton, KwxFFI.wxStdDialogButtonSizer_GetNegativeButton(obj.ptr))
 end
 
 function get_cancel_button(obj::wxStdDialogButtonSizer)
+    obj.ptr == C_NULL && error("get_cancel_button called on a released object")
     return _wx_wrap(wxButton, KwxFFI.wxStdDialogButtonSizer_GetCancelButton(obj.ptr))
 end
 
 function get_help_button(obj::wxStdDialogButtonSizer)
+    obj.ptr == C_NULL && error("get_help_button called on a released object")
     return _wx_wrap(wxButton, KwxFFI.wxStdDialogButtonSizer_GetHelpButton(obj.ptr))
 end
 

@@ -3,44 +3,55 @@
 function wxGridCellFloatRenderer(width::Integer, precision::Integer, format::Integer)
     ptr = KwxFFI.wxGridCellFloatRenderer_Create(Cint(width), Cint(precision), Cint(format))
     ptr == C_NULL && error("Failed to create wxGridCellFloatRenderer")
-    obj = wxGridCellFloatRenderer(ptr)
+    obj = _wx_attach_finalizer(wxGridCellFloatRenderer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridCellFloatRenderer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridCellFloatRenderer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_width(obj::wxGridCellFloatRenderer)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxGridCellFloatRenderer_GetWidth(obj.ptr))
 end
 
 function set_width!(obj::wxGridCellFloatRenderer, width::Integer)
+    obj.ptr == C_NULL && error("set_width! called on a released object")
     KwxFFI.wxGridCellFloatRenderer_SetWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function get_precision(obj::wxGridCellFloatRenderer)
+    obj.ptr == C_NULL && error("get_precision called on a released object")
     return Int(KwxFFI.wxGridCellFloatRenderer_GetPrecision(obj.ptr))
 end
 
 function set_precision!(obj::wxGridCellFloatRenderer, precision::Integer)
+    obj.ptr == C_NULL && error("set_precision! called on a released object")
     KwxFFI.wxGridCellFloatRenderer_SetPrecision(obj.ptr, Cint(precision))
     nothing
 end
 
 function get_format(obj::wxGridCellFloatRenderer)
+    obj.ptr == C_NULL && error("get_format called on a released object")
     return Int(KwxFFI.wxGridCellFloatRenderer_GetFormat(obj.ptr))
 end
 
 function set_format!(obj::wxGridCellFloatRenderer, format::Integer)
+    obj.ptr == C_NULL && error("set_format! called on a released object")
     KwxFFI.wxGridCellFloatRenderer_SetFormat(obj.ptr, Cint(format))
     nothing
 end
 
 function set_parameters!(obj::wxGridCellFloatRenderer, params::AbstractString)
+    obj.ptr == C_NULL && error("set_parameters! called on a released object")
     params_ws = wxString(params)
     try
         KwxFFI.wxGridCellFloatRenderer_SetParameters(obj.ptr, params_ws.ptr)

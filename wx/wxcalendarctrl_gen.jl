@@ -5,115 +5,136 @@ function wxCalendarCtrl(parent::Union{wxWindow, Nothing}, id::Integer, date::Uni
     date_ptr = isnothing(date) ? C_NULL : date.ptr
     ptr = KwxFFI.wxCalendarCtrl_Create(parent_ptr, Cint(id), date_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxCalendarCtrl")
-    obj = wxCalendarCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxCalendarCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function enable_holiday_display!(obj::wxCalendarCtrl, display::Integer)
+    obj.ptr == C_NULL && error("enable_holiday_display! called on a released object")
     KwxFFI.wxCalendarCtrl_EnableHolidayDisplay(obj.ptr, Cint(display))
     nothing
 end
 
 function enable_month_change!(obj::wxCalendarCtrl, enable::Bool)
+    obj.ptr == C_NULL && error("enable_month_change! called on a released object")
     KwxFFI.wxCalendarCtrl_EnableMonthChange(obj.ptr, Cint(enable))
     nothing
 end
 
 function get_attr(obj::wxCalendarCtrl, day::Integer)
+    obj.ptr == C_NULL && error("get_attr called on a released object")
     return KwxFFI.wxCalendarCtrl_GetAttr(obj.ptr, Cint(day))
 end
 
 function get_date!(obj::wxCalendarCtrl, date::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_date! called on a released object")
     KwxFFI.wxCalendarCtrl_GetDate(obj.ptr, date)
     nothing
 end
 
 function get_date_range(obj::wxCalendarCtrl, lowerdate::Ptr{Cvoid}, upperdate::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_date_range called on a released object")
     return KwxFFI.wxCalendarCtrl_GetDateRange(obj.ptr, lowerdate, upperdate) != 0
 end
 
 function get_header_colour_bg!(obj::wxCalendarCtrl, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_header_colour_bg! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxCalendarCtrl_GetHeaderColourBg(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_header_colour_fg!(obj::wxCalendarCtrl, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_header_colour_fg! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxCalendarCtrl_GetHeaderColourFg(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_highlight_colour_bg!(obj::wxCalendarCtrl, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_highlight_colour_bg! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxCalendarCtrl_GetHighlightColourBg(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_highlight_colour_fg!(obj::wxCalendarCtrl, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_highlight_colour_fg! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxCalendarCtrl_GetHighlightColourFg(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_holiday_colour_bg!(obj::wxCalendarCtrl, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_holiday_colour_bg! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxCalendarCtrl_GetHolidayColourBg(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_holiday_colour_fg!(obj::wxCalendarCtrl, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_holiday_colour_fg! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxCalendarCtrl_GetHolidayColourFg(obj.ptr, ref_ptr)
     nothing
 end
 
 function hit_test(obj::wxCalendarCtrl, x::Integer, y::Integer, date::Union{wxDateTime, Nothing}, weekday::Ref{Int32})
+    obj.ptr == C_NULL && error("hit_test called on a released object")
     date_ptr = isnothing(date) ? C_NULL : date.ptr
     return Int(GC.@preserve weekday KwxFFI.wxCalendarCtrl_HitTest(obj.ptr, Cint(x), Cint(y), date_ptr, Base.unsafe_convert(Ptr{Cint}, weekday)))
 end
 
 function mark!(obj::wxCalendarCtrl, day::Integer, mark::Bool)
+    obj.ptr == C_NULL && error("mark! called on a released object")
     KwxFFI.wxCalendarCtrl_Mark(obj.ptr, Cint(day), Cint(mark))
     nothing
 end
 
 function reset_attr!(obj::wxCalendarCtrl, day::Integer)
+    obj.ptr == C_NULL && error("reset_attr! called on a released object")
     KwxFFI.wxCalendarCtrl_ResetAttr(obj.ptr, Cint(day))
     nothing
 end
 
 function set_attr!(obj::wxCalendarCtrl, day::Integer, attr::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_attr! called on a released object")
     KwxFFI.wxCalendarCtrl_SetAttr(obj.ptr, Cint(day), attr)
     nothing
 end
 
 function set_date!(obj::wxCalendarCtrl, date::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_date! called on a released object")
     KwxFFI.wxCalendarCtrl_SetDate(obj.ptr, date)
     nothing
 end
 
 function set_date_range(obj::wxCalendarCtrl, lowerdate::Ptr{Cvoid}, upperdate::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_date_range called on a released object")
     return KwxFFI.wxCalendarCtrl_SetDateRange(obj.ptr, lowerdate, upperdate) != 0
 end
 
 function set_header_colours!(obj::wxCalendarCtrl, colFg::Ptr{Cvoid}, colBg::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_header_colours! called on a released object")
     KwxFFI.wxCalendarCtrl_SetHeaderColours(obj.ptr, colFg, colBg)
     nothing
 end
 
 function set_highlight_colours!(obj::wxCalendarCtrl, colFg::Ptr{Cvoid}, colBg::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_highlight_colours! called on a released object")
     KwxFFI.wxCalendarCtrl_SetHighlightColours(obj.ptr, colFg, colBg)
     nothing
 end
 
 function set_holiday!(obj::wxCalendarCtrl, day::Integer)
+    obj.ptr == C_NULL && error("set_holiday! called on a released object")
     KwxFFI.wxCalendarCtrl_SetHoliday(obj.ptr, Cint(day))
     nothing
 end
 
 function set_holiday_colours!(obj::wxCalendarCtrl, colFg::Ptr{Cvoid}, colBg::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_holiday_colours! called on a released object")
     KwxFFI.wxCalendarCtrl_SetHolidayColours(obj.ptr, colFg, colBg)
     nothing
 end

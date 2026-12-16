@@ -3,7 +3,7 @@
 function wxDisplay(index::Integer)
     ptr = KwxFFI.wxDisplay_Create(Cuint(index))
     ptr == C_NULL && error("Failed to create wxDisplay")
-    obj = wxDisplay(ptr)
+    obj = _wx_attach_finalizer(wxDisplay(ptr), true)
     return obj
 end
 
@@ -11,39 +11,49 @@ function wxDisplay(win::Union{wxWindow, Nothing})
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.wxDisplay_CreateFromWindow(win_ptr)
     ptr == C_NULL && error("Failed to create wxDisplay")
-    obj = wxDisplay(ptr)
+    obj = _wx_attach_finalizer(wxDisplay(ptr), true)
     return obj
 end
 
 function change_mode(obj::wxDisplay, mode::Union{wxVideoMode, Nothing})
+    obj.ptr == C_NULL && error("change_mode called on a released object")
     mode_ptr = isnothing(mode) ? C_NULL : mode.ptr
     return KwxFFI.wxDisplay_ChangeMode(obj.ptr, mode_ptr) != 0
 end
 
 function get_modes(obj::wxDisplay)
+    obj.ptr == C_NULL && error("get_modes called on a released object")
     return _wx_wrap(wxArrayVideoModes, KwxFFI.wxDisplay_GetModes(obj.ptr); owned = true)
 end
 
 function get_depth(obj::wxDisplay)
+    obj.ptr == C_NULL && error("get_depth called on a released object")
     return Int(KwxFFI.wxDisplay_GetDepth(obj.ptr))
 end
 
 function get_raw_ppi(obj::wxDisplay)
+    obj.ptr == C_NULL && error("get_raw_ppi called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxDisplay_GetRawPPI(obj.ptr); owned = true)
 end
 
 function reset_mode!(obj::wxDisplay)
+    obj.ptr == C_NULL && error("reset_mode! called on a released object")
     KwxFFI.wxDisplay_ResetMode(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDisplay)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDisplay_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_client_area!(obj::wxDisplay, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_client_area! called on a released object")
     GC.@preserve x y width height KwxFFI.wxDisplay_GetClientArea(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
@@ -53,6 +63,7 @@ function wxDisplay_GetCount()
 end
 
 function get_current_mode(obj::wxDisplay)
+    obj.ptr == C_NULL && error("get_current_mode called on a released object")
     return _wx_wrap(wxVideoMode, KwxFFI.wxDisplay_GetCurrentMode(obj.ptr); owned = true)
 end
 
@@ -66,28 +77,52 @@ function wxDisplay_GetFromWindow(win::Union{wxWindow, Nothing})
 end
 
 function get_geometry!(obj::wxDisplay, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_geometry! called on a released object")
     GC.@preserve x y width height KwxFFI.wxDisplay_GetGeometry(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function get_name(obj::wxDisplay)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDisplay_GetName(obj.ptr))
 end
 
 function get_ppi!(obj::wxDisplay, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_ppi! called on a released object")
     GC.@preserve width height KwxFFI.wxDisplay_GetPPI(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function get_scale_factor(obj::wxDisplay)
+    obj.ptr == C_NULL && error("get_scale_factor called on a released object")
     return Float64(KwxFFI.wxDisplay_GetScaleFactor(obj.ptr))
 end
 
 function is_ok(obj::wxDisplay)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxDisplay_IsOk(obj.ptr) != 0
 end
 
 function is_primary(obj::wxDisplay)
+    obj.ptr == C_NULL && error("is_primary called on a released object")
     return KwxFFI.wxDisplay_IsPrimary(obj.ptr) != 0
+end
+
+function is_connected(obj::wxDisplay)
+    obj.ptr == C_NULL && error("is_connected called on a released object")
+    return KwxFFI.wxDisplay_IsConnected(obj.ptr) != 0
+end
+
+function wxDisplay_GetStdPPI()
+    return _wx_wrap(wxSize, KwxFFI.wxDisplay_GetStdPPI(); owned = true)
+end
+
+function wxDisplay_GetStdPPIValue()
+    return Int(KwxFFI.wxDisplay_GetStdPPIValue())
+end
+
+function wxDisplay_InvalidateCache()
+    KwxFFI.wxDisplay_InvalidateCache()
+    nothing
 end
 

@@ -6,7 +6,7 @@ function wxPrintPreview(printout::Union{wxPrintoutBase, Nothing}, printoutForPri
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     ptr = KwxFFI.wxPrintPreview_CreateFromData(printout_ptr, printoutForPrinting_ptr, data_ptr)
     ptr == C_NULL && error("Failed to create wxPrintPreview")
-    obj = wxPrintPreview(ptr)
+    obj = _wx_attach_finalizer(wxPrintPreview(ptr), true)
     return obj
 end
 
@@ -15,111 +15,139 @@ function wxPrintPreview(printout::Union{wxPrintoutBase, Nothing}, printoutForPri
     printoutForPrinting_ptr = isnothing(printoutForPrinting) ? C_NULL : printoutForPrinting.ptr
     ptr = KwxFFI.wxPrintPreview_CreateFromDialogData(printout_ptr, printoutForPrinting_ptr, data)
     ptr == C_NULL && error("Failed to create wxPrintPreview")
-    obj = wxPrintPreview(ptr)
+    obj = _wx_attach_finalizer(wxPrintPreview(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPrintPreview_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function determine_scaling!(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("determine_scaling! called on a released object")
     KwxFFI.wxPrintPreview_DetermineScaling(obj.ptr)
     nothing
 end
 
 function draw_blank_page(obj::wxPrintPreview, canvas::Union{wxPreviewCanvas, Nothing}, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("draw_blank_page called on a released object")
     canvas_ptr = isnothing(canvas) ? C_NULL : canvas.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     return KwxFFI.wxPrintPreview_DrawBlankPage(obj.ptr, canvas_ptr, dc_ptr) != 0
 end
 
 function get_canvas(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("get_canvas called on a released object")
     return _wx_wrap(wxPreviewCanvas, KwxFFI.wxPrintPreview_GetCanvas(obj.ptr))
 end
 
 function get_current_page(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("get_current_page called on a released object")
     return Int(KwxFFI.wxPrintPreview_GetCurrentPage(obj.ptr))
 end
 
 function get_frame(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("get_frame called on a released object")
     return _wx_wrap(wxFrame, KwxFFI.wxPrintPreview_GetFrame(obj.ptr))
 end
 
 function get_max_page(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("get_max_page called on a released object")
     return Int(KwxFFI.wxPrintPreview_GetMaxPage(obj.ptr))
 end
 
 function get_min_page(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("get_min_page called on a released object")
     return Int(KwxFFI.wxPrintPreview_GetMinPage(obj.ptr))
 end
 
 function get_print_dialog_data!(obj::wxPrintPreview, ref::Union{wxPrintDialogData, Nothing})
+    obj.ptr == C_NULL && error("get_print_dialog_data! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxPrintPreview_GetPrintDialogData(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_printout(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("get_printout called on a released object")
     return _wx_wrap(wxPrintout, KwxFFI.wxPrintPreview_GetPrintout(obj.ptr))
 end
 
 function get_printout_for_printing(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("get_printout_for_printing called on a released object")
     return _wx_wrap(wxPrintout, KwxFFI.wxPrintPreview_GetPrintoutForPrinting(obj.ptr))
 end
 
 function get_zoom(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("get_zoom called on a released object")
     return Int(KwxFFI.wxPrintPreview_GetZoom(obj.ptr))
 end
 
 function is_ok(obj::wxPrintPreview)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxPrintPreview_IsOk(obj.ptr) != 0
 end
 
 function paint_page(obj::wxPrintPreview, canvas::Union{wxPrintPreview, Nothing}, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("paint_page called on a released object")
     canvas_ptr = isnothing(canvas) ? C_NULL : canvas.ptr
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     return KwxFFI.wxPrintPreview_PaintPage(obj.ptr, canvas_ptr, dc_ptr) != 0
 end
 
+if isdefined(Base, :print)
 function Base.print(obj::wxPrintPreview, interactive::Bool)
+    obj.ptr == C_NULL && error("Base.print called on a released object")
     return KwxFFI.wxPrintPreview_Print(obj.ptr, Cint(interactive)) != 0
 end
 
+end
+
 function render_page(obj::wxPrintPreview, pageNum::Integer)
+    obj.ptr == C_NULL && error("render_page called on a released object")
     return KwxFFI.wxPrintPreview_RenderPage(obj.ptr, Cint(pageNum)) != 0
 end
 
 function set_canvas!(obj::wxPrintPreview, canvas::Union{wxPreviewCanvas, Nothing})
+    obj.ptr == C_NULL && error("set_canvas! called on a released object")
     canvas_ptr = isnothing(canvas) ? C_NULL : canvas.ptr
     KwxFFI.wxPrintPreview_SetCanvas(obj.ptr, canvas_ptr)
     nothing
 end
 
 function set_current_page(obj::wxPrintPreview, pageNum::Integer)
+    obj.ptr == C_NULL && error("set_current_page called on a released object")
     return KwxFFI.wxPrintPreview_SetCurrentPage(obj.ptr, Cint(pageNum)) != 0
 end
 
 function set_frame!(obj::wxPrintPreview, frame::Union{wxFrameBase, Nothing})
+    obj.ptr == C_NULL && error("set_frame! called on a released object")
     frame_ptr = isnothing(frame) ? C_NULL : frame.ptr
     KwxFFI.wxPrintPreview_SetFrame(obj.ptr, frame_ptr)
     nothing
 end
 
 function set_ok!(obj::wxPrintPreview, isOk::Bool)
+    obj.ptr == C_NULL && error("set_ok! called on a released object")
     KwxFFI.wxPrintPreview_SetOk(obj.ptr, Cint(isOk))
     nothing
 end
 
 function set_printout!(obj::wxPrintPreview, printout::Union{wxPrintoutBase, Nothing})
+    obj.ptr == C_NULL && error("set_printout! called on a released object")
     printout_ptr = isnothing(printout) ? C_NULL : printout.ptr
     KwxFFI.wxPrintPreview_SetPrintout(obj.ptr, printout_ptr)
     nothing
 end
 
 function set_zoom!(obj::wxPrintPreview, percent::Integer)
+    obj.ptr == C_NULL && error("set_zoom! called on a released object")
     KwxFFI.wxPrintPreview_SetZoom(obj.ptr, Cint(percent))
     nothing
 end

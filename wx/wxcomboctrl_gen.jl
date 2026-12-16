@@ -9,22 +9,25 @@ function wxComboCtrl(parent::Union{wxWindow, Nothing}, id::Integer, value::Abstr
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxComboCtrl")
-    obj = wxComboCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxComboCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
-function convert_to_upper_case!(obj::wxComboCtrl)
+function convert_to_upper_case!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("convert_to_upper_case! called on a released object")
     KwxFFI.wxTextEntry_ConvertToUpperCase(obj.ptr)
     nothing
 end
 
-function forward_enable_text_changed_events!(obj::wxComboCtrl, enable::Bool)
+function forward_enable_text_changed_events!(obj::wxComboCtrlBase, enable::Bool)
+    obj.ptr == C_NULL && error("forward_enable_text_changed_events! called on a released object")
     KwxFFI.wxTextEntry_ForwardEnableTextChangedEvents(obj.ptr, Cint(enable))
     nothing
 end
 
-function set_value!(obj::wxComboCtrl, value::AbstractString)
+function set_value!(obj::wxComboCtrlBase, value::AbstractString)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxTextEntry_SetValue(obj.ptr, value_ws.ptr)
@@ -34,7 +37,8 @@ function set_value!(obj::wxComboCtrl, value::AbstractString)
     nothing
 end
 
-function change_value!(obj::wxComboCtrl, value::AbstractString)
+function change_value!(obj::wxComboCtrlBase, value::AbstractString)
+    obj.ptr == C_NULL && error("change_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxTextEntry_ChangeValue(obj.ptr, value_ws.ptr)
@@ -44,19 +48,23 @@ function change_value!(obj::wxComboCtrl, value::AbstractString)
     nothing
 end
 
-function get_value(obj::wxComboCtrl)
+function get_value(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextEntry_GetValue(obj.ptr))
 end
 
-function get_range(obj::wxComboCtrl, from::Integer, to::Integer)
+function get_range(obj::wxComboCtrlBase, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("get_range called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextEntry_GetRange(obj.ptr, Clong(from), Clong(to)))
 end
 
-function is_empty(obj::wxComboCtrl)
+function is_empty(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxTextEntry_IsEmpty(obj.ptr) != 0
 end
 
-function write_text!(obj::wxComboCtrl, text::AbstractString)
+function write_text!(obj::wxComboCtrlBase, text::AbstractString)
+    obj.ptr == C_NULL && error("write_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxTextEntry_WriteText(obj.ptr, text_ws.ptr)
@@ -66,7 +74,8 @@ function write_text!(obj::wxComboCtrl, text::AbstractString)
     nothing
 end
 
-function append_text!(obj::wxComboCtrl, text::AbstractString)
+function append_text!(obj::wxComboCtrlBase, text::AbstractString)
+    obj.ptr == C_NULL && error("append_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxTextEntry_AppendText(obj.ptr, text_ws.ptr)
@@ -76,7 +85,9 @@ function append_text!(obj::wxComboCtrl, text::AbstractString)
     nothing
 end
 
-function Base.replace!(obj::wxComboCtrl, from::Integer, to::Integer, value::AbstractString)
+if isdefined(Base, :replace!)
+function Base.replace!(obj::wxComboCtrlBase, from::Integer, to::Integer, value::AbstractString)
+    obj.ptr == C_NULL && error("Base.replace! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxTextEntry_Replace(obj.ptr, Clong(from), Clong(to), value_ws.ptr)
@@ -86,132 +97,165 @@ function Base.replace!(obj::wxComboCtrl, from::Integer, to::Integer, value::Abst
     nothing
 end
 
-function remove!(obj::wxComboCtrl, from::Integer, to::Integer)
+end
+
+function remove!(obj::wxComboCtrlBase, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("remove! called on a released object")
     KwxFFI.wxTextEntry_Remove(obj.ptr, Clong(from), Clong(to))
     nothing
 end
 
-function clear!(obj::wxComboCtrl)
+function clear!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxTextEntry_Clear(obj.ptr)
     nothing
 end
 
-function remove_selection!(obj::wxComboCtrl)
+function remove_selection!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("remove_selection! called on a released object")
     KwxFFI.wxTextEntry_RemoveSelection(obj.ptr)
     nothing
 end
 
-function Base.copy!(obj::wxComboCtrl)
+if isdefined(Base, :copy!)
+function Base.copy!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     KwxFFI.wxTextEntry_Copy(obj.ptr)
     nothing
 end
 
-function cut!(obj::wxComboCtrl)
+end
+
+function cut!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("cut! called on a released object")
     KwxFFI.wxTextEntry_Cut(obj.ptr)
     nothing
 end
 
-function paste!(obj::wxComboCtrl)
+function paste!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("paste! called on a released object")
     KwxFFI.wxTextEntry_Paste(obj.ptr)
     nothing
 end
 
-function can_copy(obj::wxComboCtrl)
+function can_copy(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("can_copy called on a released object")
     return KwxFFI.wxTextEntry_CanCopy(obj.ptr) != 0
 end
 
-function can_cut(obj::wxComboCtrl)
+function can_cut(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("can_cut called on a released object")
     return KwxFFI.wxTextEntry_CanCut(obj.ptr) != 0
 end
 
-function can_paste(obj::wxComboCtrl)
+function can_paste(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("can_paste called on a released object")
     return KwxFFI.wxTextEntry_CanPaste(obj.ptr) != 0
 end
 
-function undo!(obj::wxComboCtrl)
+function undo!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("undo! called on a released object")
     KwxFFI.wxTextEntry_Undo(obj.ptr)
     nothing
 end
 
-function redo!(obj::wxComboCtrl)
+function redo!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("redo! called on a released object")
     KwxFFI.wxTextEntry_Redo(obj.ptr)
     nothing
 end
 
-function can_undo(obj::wxComboCtrl)
+function can_undo(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("can_undo called on a released object")
     return KwxFFI.wxTextEntry_CanUndo(obj.ptr) != 0
 end
 
-function can_redo(obj::wxComboCtrl)
+function can_redo(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("can_redo called on a released object")
     return KwxFFI.wxTextEntry_CanRedo(obj.ptr) != 0
 end
 
-function set_insertion_point!(obj::wxComboCtrl, pos::Integer)
+function set_insertion_point!(obj::wxComboCtrlBase, pos::Integer)
+    obj.ptr == C_NULL && error("set_insertion_point! called on a released object")
     KwxFFI.wxTextEntry_SetInsertionPoint(obj.ptr, Clong(pos))
     nothing
 end
 
-function set_insertion_point_end!(obj::wxComboCtrl)
+function set_insertion_point_end!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("set_insertion_point_end! called on a released object")
     KwxFFI.wxTextEntry_SetInsertionPointEnd(obj.ptr)
     nothing
 end
 
-function get_insertion_point(obj::wxComboCtrl)
+function get_insertion_point(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_insertion_point called on a released object")
     return Int(KwxFFI.wxTextEntry_GetInsertionPoint(obj.ptr))
 end
 
-function get_last_position(obj::wxComboCtrl)
+function get_last_position(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_last_position called on a released object")
     return Int(KwxFFI.wxTextEntry_GetLastPosition(obj.ptr))
 end
 
-function set_selection!(obj::wxComboCtrl, from::Integer, to::Integer)
+function set_selection!(obj::wxComboCtrlBase, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxTextEntry_SetSelection(obj.ptr, Clong(from), Clong(to))
     nothing
 end
 
-function select_all!(obj::wxComboCtrl)
+function select_all!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("select_all! called on a released object")
     KwxFFI.wxTextEntry_SelectAll(obj.ptr)
     nothing
 end
 
-function select_none!(obj::wxComboCtrl)
+function select_none!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("select_none! called on a released object")
     KwxFFI.wxTextEntry_SelectNone(obj.ptr)
     nothing
 end
 
-function get_selection!(obj::wxComboCtrl, from::Ref{Clong}, to::Ref{Clong})
+function get_selection!(obj::wxComboCtrlBase, from::Ref{Clong}, to::Ref{Clong})
+    obj.ptr == C_NULL && error("get_selection! called on a released object")
     GC.@preserve from to KwxFFI.wxTextEntry_GetSelection(obj.ptr, Base.unsafe_convert(Ptr{Clong}, from), Base.unsafe_convert(Ptr{Clong}, to))
     nothing
 end
 
-function has_selection(obj::wxComboCtrl)
+function has_selection(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("has_selection called on a released object")
     return KwxFFI.wxTextEntry_HasSelection(obj.ptr) != 0
 end
 
-function get_string_selection(obj::wxComboCtrl)
+function get_string_selection(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_string_selection called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextEntry_GetStringSelection(obj.ptr))
 end
 
-function is_editable(obj::wxComboCtrl)
+function is_editable(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("is_editable called on a released object")
     return KwxFFI.wxTextEntry_IsEditable(obj.ptr) != 0
 end
 
-function set_editable!(obj::wxComboCtrl, editable::Bool)
+function set_editable!(obj::wxComboCtrlBase, editable::Bool)
+    obj.ptr == C_NULL && error("set_editable! called on a released object")
     KwxFFI.wxTextEntry_SetEditable(obj.ptr, Cint(editable))
     nothing
 end
 
-function set_max_length!(obj::wxComboCtrl, len::Integer)
+function set_max_length!(obj::wxComboCtrlBase, len::Integer)
+    obj.ptr == C_NULL && error("set_max_length! called on a released object")
     KwxFFI.wxTextEntry_SetMaxLength(obj.ptr, Culong(len))
     nothing
 end
 
-function force_upper!(obj::wxComboCtrl)
+function force_upper!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("force_upper! called on a released object")
     KwxFFI.wxTextEntry_ForceUpper(obj.ptr)
     nothing
 end
 
-function set_hint(obj::wxComboCtrl, hint::AbstractString)
+function set_hint(obj::wxComboCtrlBase, hint::AbstractString)
+    obj.ptr == C_NULL && error("set_hint called on a released object")
     hint_ws = wxString(hint)
     _result = try
         KwxFFI.wxTextEntry_SetHint(obj.ptr, hint_ws.ptr) != 0
@@ -221,82 +265,95 @@ function set_hint(obj::wxComboCtrl, hint::AbstractString)
     return _result
 end
 
-function get_hint(obj::wxComboCtrl)
+function get_hint(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_hint called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextEntry_GetHint(obj.ptr))
 end
 
-function set_margins(obj::wxComboCtrl, left::Integer, top::Integer)
+function set_margins(obj::wxComboCtrlBase, left::Integer, top::Integer)
+    obj.ptr == C_NULL && error("set_margins called on a released object")
     return KwxFFI.wxTextEntry_SetMargins(obj.ptr, Cint(left), Cint(top)) != 0
 end
 
-function get_margins!(obj::wxComboCtrl, left::Ref{Int32}, top::Ref{Int32})
+function get_margins!(obj::wxComboCtrlBase, left::Ref{Int32}, top::Ref{Int32})
+    obj.ptr == C_NULL && error("get_margins! called on a released object")
     GC.@preserve left top KwxFFI.wxTextEntry_GetMargins(obj.ptr, Base.unsafe_convert(Ptr{Int32}, left), Base.unsafe_convert(Ptr{Int32}, top))
     nothing
 end
 
-function auto_complete(obj::wxComboCtrl, count::Integer, items::Ptr{Cvoid})
+function auto_complete(obj::wxComboCtrlBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("auto_complete called on a released object")
     return KwxFFI.wxTextEntry_AutoComplete(obj.ptr, Cint(count), items) != 0
 end
 
-function auto_complete_strings(obj::wxComboCtrl, items::Union{wxArrayString, Nothing})
+function auto_complete_strings(obj::wxComboCtrlBase, items::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("auto_complete_strings called on a released object")
     items_ptr = isnothing(items) ? C_NULL : items.ptr
     return KwxFFI.wxTextEntry_AutoCompleteStrings(obj.ptr, items_ptr) != 0
 end
 
-function auto_complete_file_names(obj::wxComboCtrl)
+function auto_complete_file_names(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("auto_complete_file_names called on a released object")
     return KwxFFI.wxTextEntry_AutoCompleteFileNames(obj.ptr) != 0
 end
 
-function auto_complete_directories(obj::wxComboCtrl)
+function auto_complete_directories(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("auto_complete_directories called on a released object")
     return KwxFFI.wxTextEntry_AutoCompleteDirectories(obj.ptr) != 0
 end
 
-function auto_complete_completer(obj::wxComboCtrl, completer::Union{wxTextCompleterSimpleBase, Nothing})
+function auto_complete_completer(obj::wxComboCtrlBase, completer::Union{wxTextCompleterSimpleBase, Nothing})
+    obj.ptr == C_NULL && error("auto_complete_completer called on a released object")
     completer_ptr = isnothing(completer) ? C_NULL : completer.ptr
     return KwxFFI.wxTextEntry_AutoCompleteCompleter(obj.ptr, completer_ptr) != 0
 end
 
-function Base.copy!(obj::wxComboCtrlBase)
-    KwxFFI.wxComboCtrl_Copy(obj.ptr)
-    nothing
-end
-
-function cut!(obj::wxComboCtrlBase)
-    KwxFFI.wxComboCtrl_Cut(obj.ptr)
+function set_completer!(obj::wxComboCtrlBase, completer::Union{wxTextCompleterSimpleBase, Nothing})
+    obj.ptr == C_NULL && error("set_completer! called on a released object")
+    completer_ptr = isnothing(completer) ? C_NULL : completer.ptr
+    KwxFFI.wxTextEntry_SetCompleter(obj.ptr, completer_ptr)
     nothing
 end
 
 function dismiss!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("dismiss! called on a released object")
     KwxFFI.wxComboCtrl_Dismiss(obj.ptr)
     nothing
 end
 
 function enable_popup_animation!(obj::wxComboCtrlBase, enable::Bool)
+    obj.ptr == C_NULL && error("enable_popup_animation! called on a released object")
     KwxFFI.wxComboCtrl_EnablePopupAnimation(obj.ptr, Cint(enable))
     nothing
 end
 
 function get_bitmap_disabled(obj::wxComboCtrlBase)
-    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapDisabled(obj.ptr))
+    obj.ptr == C_NULL && error("get_bitmap_disabled called on a released object")
+    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapDisabled(obj.ptr); owned = true)
 end
 
 function get_bitmap_hover(obj::wxComboCtrlBase)
-    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapHover(obj.ptr))
+    obj.ptr == C_NULL && error("get_bitmap_hover called on a released object")
+    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapHover(obj.ptr); owned = true)
 end
 
 function get_bitmap_normal(obj::wxComboCtrlBase)
-    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapNormal(obj.ptr))
+    obj.ptr == C_NULL && error("get_bitmap_normal called on a released object")
+    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapNormal(obj.ptr); owned = true)
 end
 
 function get_bitmap_pressed(obj::wxComboCtrlBase)
-    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapPressed(obj.ptr))
+    obj.ptr == C_NULL && error("get_bitmap_pressed called on a released object")
+    return _wx_wrap(wxBitmap, KwxFFI.wxComboCtrl_GetBitmapPressed(obj.ptr); owned = true)
 end
 
 function get_button_size(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_button_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxComboCtrl_GetButtonSize(obj.ptr); owned = true)
 end
 
 function get_custom_paint_width(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_custom_paint_width called on a released object")
     return Int(KwxFFI.wxComboCtrl_GetCustomPaintWidth(obj.ptr))
 end
 
@@ -304,106 +361,68 @@ function wxComboCtrl_GetFeatures()
     return Int(KwxFFI.wxComboCtrl_GetFeatures())
 end
 
-function get_hint(obj::wxComboCtrlBase)
-    return _wx_take_wxstring(KwxFFI.wxComboCtrl_GetHint(obj.ptr))
-end
-
-function get_insertion_point(obj::wxComboCtrlBase)
-    return Int(KwxFFI.wxComboCtrl_GetInsertionPoint(obj.ptr))
-end
-
-function get_last_position(obj::wxComboCtrlBase)
-    return Int(KwxFFI.wxComboCtrl_GetLastPosition(obj.ptr))
-end
-
-function get_margins!(obj::wxComboCtrlBase, left::Ref{Int32}, top::Ref{Int32})
-    GC.@preserve left top KwxFFI.wxComboCtrl_GetMargins(obj.ptr, Base.unsafe_convert(Ptr{Int32}, left), Base.unsafe_convert(Ptr{Int32}, top))
-    nothing
-end
-
 function get_popup_control(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_popup_control called on a released object")
     return _wx_wrap(wxComboPopup, KwxFFI.wxComboCtrl_GetPopupControl(obj.ptr))
 end
 
 function get_popup_window(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_popup_window called on a released object")
     return KwxFFI.wxComboCtrl_GetPopupWindow(obj.ptr)
 end
 
 function get_popup_window_state(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_popup_window_state called on a released object")
     return Int(KwxFFI.wxComboCtrl_GetPopupWindowState(obj.ptr))
 end
 
 function get_text_ctrl(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_text_ctrl called on a released object")
     return KwxFFI.wxComboCtrl_GetTextCtrl(obj.ptr)
 end
 
 function get_text_rect(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_text_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxComboCtrl_GetTextRect(obj.ptr); owned = true)
 end
 
-function get_value(obj::wxComboCtrlBase)
-    return _wx_take_wxstring(KwxFFI.wxComboCtrl_GetValue(obj.ptr))
-end
-
 function hide_popup!(obj::wxComboCtrlBase, generateEvent::Bool)
+    obj.ptr == C_NULL && error("hide_popup! called on a released object")
     KwxFFI.wxComboCtrl_HidePopup(obj.ptr, Cint(generateEvent))
     nothing
 end
 
-function is_editable(obj::wxComboCtrlBase)
-    return KwxFFI.wxComboCtrl_IsEditable(obj.ptr) != 0
-end
-
-function is_key_popup_toggle(obj::wxComboCtrlBase, event::Union{wxKeyEvent, Nothing})
+function is_key_popup_toggle(obj::wxComboCtrlBase, event::Union{wxKeyEventBase, Nothing})
+    obj.ptr == C_NULL && error("is_key_popup_toggle called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return KwxFFI.wxComboCtrl_IsKeyPopupToggle(obj.ptr, event_ptr) != 0
 end
 
 function is_popup_shown(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("is_popup_shown called on a released object")
     return KwxFFI.wxComboCtrl_IsPopupShown(obj.ptr) != 0
 end
 
 function is_popup_window_state(obj::wxComboCtrlBase, state::Integer)
+    obj.ptr == C_NULL && error("is_popup_window_state called on a released object")
     return KwxFFI.wxComboCtrl_IsPopupWindowState(obj.ptr, Cint(state)) != 0
 end
 
-function paste!(obj::wxComboCtrlBase)
-    KwxFFI.wxComboCtrl_Paste(obj.ptr)
-    nothing
-end
-
 function popup!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("popup! called on a released object")
     KwxFFI.wxComboCtrl_Popup(obj.ptr)
     nothing
 end
 
 function prepare_background!(obj::wxComboCtrlBase, dc::Union{wxDCBase, Nothing}, x::Integer, y::Integer, width::Integer, height::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("prepare_background! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxComboCtrl_PrepareBackground(obj.ptr, dc_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(flags))
     nothing
 end
 
-function remove!(obj::wxComboCtrlBase, from::Integer, toPos::Integer)
-    KwxFFI.wxComboCtrl_Remove(obj.ptr, Clong(from), Clong(toPos))
-    nothing
-end
-
-function Base.replace!(obj::wxComboCtrlBase, from::Integer, toPos::Integer, value::AbstractString)
-    value_ws = wxString(value)
-    try
-        KwxFFI.wxComboCtrl_Replace(obj.ptr, Clong(from), Clong(toPos), value_ws.ptr)
-    finally
-        Base.delete!(value_ws)
-    end
-    nothing
-end
-
-function select_all!(obj::wxComboCtrlBase)
-    KwxFFI.wxComboCtrl_SelectAll(obj.ptr)
-    nothing
-end
-
 function set_button_bitmaps!(obj::wxComboCtrlBase, bmpNormal::Union{wxBitmapBundle, Nothing}, pushButtonBg::Bool, bmpPressed::Union{wxBitmapBundle, Nothing}, bmpHover::Union{wxBitmapBundle, Nothing}, bmpDisabled::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_button_bitmaps! called on a released object")
     bmpNormal_ptr = isnothing(bmpNormal) ? C_NULL : bmpNormal.ptr
     bmpPressed_ptr = isnothing(bmpPressed) ? C_NULL : bmpPressed.ptr
     bmpHover_ptr = isnothing(bmpHover) ? C_NULL : bmpHover.ptr
@@ -413,78 +432,63 @@ function set_button_bitmaps!(obj::wxComboCtrlBase, bmpNormal::Union{wxBitmapBund
 end
 
 function set_button_position!(obj::wxComboCtrlBase, width::Integer, height::Integer, side::Integer, spacingX::Integer)
+    obj.ptr == C_NULL && error("set_button_position! called on a released object")
     KwxFFI.wxComboCtrl_SetButtonPosition(obj.ptr, Cint(width), Cint(height), Cint(side), Cint(spacingX))
     nothing
 end
 
 function set_custom_paint_width!(obj::wxComboCtrlBase, width::Integer)
+    obj.ptr == C_NULL && error("set_custom_paint_width! called on a released object")
     KwxFFI.wxComboCtrl_SetCustomPaintWidth(obj.ptr, Cint(width))
     nothing
 end
 
-function set_hint(obj::wxComboCtrlBase, hint::AbstractString)
-    hint_ws = wxString(hint)
-    _result = try
-        KwxFFI.wxComboCtrl_SetHint(obj.ptr, hint_ws.ptr) != 0
-    finally
-        Base.delete!(hint_ws)
-    end
-    return _result
-end
-
-function set_insertion_point!(obj::wxComboCtrlBase, pos::Integer)
-    KwxFFI.wxComboCtrl_SetInsertionPoint(obj.ptr, Clong(pos))
-    nothing
-end
-
-function set_insertion_point_end!(obj::wxComboCtrlBase)
-    KwxFFI.wxComboCtrl_SetInsertionPointEnd(obj.ptr)
-    nothing
-end
-
 function set_main_control!(obj::wxComboCtrlBase, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_main_control! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     KwxFFI.wxComboCtrl_SetMainControl(obj.ptr, win_ptr)
     nothing
 end
 
 function set_margins!(obj::wxComboCtrlBase, left::Integer, top::Integer)
+    obj.ptr == C_NULL && error("set_margins! called on a released object")
     KwxFFI.wxComboCtrl_SetMargins(obj.ptr, Cint(left), Cint(top))
     nothing
 end
 
 function set_popup_anchor!(obj::wxComboCtrlBase, anchorSide::Integer)
+    obj.ptr == C_NULL && error("set_popup_anchor! called on a released object")
     KwxFFI.wxComboCtrl_SetPopupAnchor(obj.ptr, Cint(anchorSide))
     nothing
 end
 
 function set_popup_control!(obj::wxComboCtrlBase, popup::Union{wxComboPopup, Nothing})
+    obj.ptr == C_NULL && error("set_popup_control! called on a released object")
     popup_ptr = isnothing(popup) ? C_NULL : popup.ptr
     KwxFFI.wxComboCtrl_SetPopupControl(obj.ptr, popup_ptr)
     nothing
 end
 
 function set_popup_extents!(obj::wxComboCtrlBase, extLeft::Integer, extRight::Integer)
+    obj.ptr == C_NULL && error("set_popup_extents! called on a released object")
     KwxFFI.wxComboCtrl_SetPopupExtents(obj.ptr, Cint(extLeft), Cint(extRight))
     nothing
 end
 
 function set_popup_max_height!(obj::wxComboCtrlBase, height::Integer)
+    obj.ptr == C_NULL && error("set_popup_max_height! called on a released object")
     KwxFFI.wxComboCtrl_SetPopupMaxHeight(obj.ptr, Cint(height))
     nothing
 end
 
 function set_popup_min_width!(obj::wxComboCtrlBase, width::Integer)
+    obj.ptr == C_NULL && error("set_popup_min_width! called on a released object")
     KwxFFI.wxComboCtrl_SetPopupMinWidth(obj.ptr, Cint(width))
     nothing
 end
 
-function set_selection!(obj::wxComboCtrlBase, from::Integer, toPos::Integer)
-    KwxFFI.wxComboCtrl_SetSelection(obj.ptr, Clong(from), Clong(toPos))
-    nothing
-end
-
 function set_text!(obj::wxComboCtrlBase, value::AbstractString)
+    obj.ptr == C_NULL && error("set_text! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxComboCtrl_SetText(obj.ptr, value_ws.ptr)
@@ -495,21 +499,13 @@ function set_text!(obj::wxComboCtrlBase, value::AbstractString)
 end
 
 function set_text_ctrl_style!(obj::wxComboCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("set_text_ctrl_style! called on a released object")
     KwxFFI.wxComboCtrl_SetTextCtrlStyle(obj.ptr, Cint(style))
     nothing
 end
 
-function set_value!(obj::wxComboCtrlBase, value::AbstractString)
-    value_ws = wxString(value)
-    try
-        KwxFFI.wxComboCtrl_SetValue(obj.ptr, value_ws.ptr)
-    finally
-        Base.delete!(value_ws)
-    end
-    nothing
-end
-
 function set_value_by_user!(obj::wxComboCtrlBase, value::AbstractString)
+    obj.ptr == C_NULL && error("set_value_by_user! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxComboCtrl_SetValueByUser(obj.ptr, value_ws.ptr)
@@ -520,21 +516,47 @@ function set_value_by_user!(obj::wxComboCtrlBase, value::AbstractString)
 end
 
 function should_draw_focus(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("should_draw_focus called on a released object")
     return KwxFFI.wxComboCtrl_ShouldDrawFocus(obj.ptr) != 0
 end
 
 function show_popup!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("show_popup! called on a released object")
     KwxFFI.wxComboCtrl_ShowPopup(obj.ptr)
     nothing
 end
 
-function undo!(obj::wxComboCtrlBase)
-    KwxFFI.wxComboCtrl_Undo(obj.ptr)
+function use_alt_popup_window!(obj::wxComboCtrlBase, enable::Bool)
+    obj.ptr == C_NULL && error("use_alt_popup_window! called on a released object")
+    KwxFFI.wxComboCtrl_UseAltPopupWindow(obj.ptr, Cint(enable))
     nothing
 end
 
-function use_alt_popup_window!(obj::wxComboCtrlBase, enable::Bool)
-    KwxFFI.wxComboCtrl_UseAltPopupWindow(obj.ptr, Cint(enable))
+function get_button(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("get_button called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxComboCtrl_GetButton(obj.ptr))
+end
+
+function is_created(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("is_created called on a released object")
+    return KwxFFI.wxComboCtrl_IsCreated(obj.ptr) != 0
+end
+
+function on_popup_destroy!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("on_popup_destroy! called on a released object")
+    KwxFFI.wxComboCtrl_OnPopupDestroy(obj.ptr)
+    nothing
+end
+
+function on_popup_dismiss!(obj::wxComboCtrlBase, generateEvent::Bool)
+    obj.ptr == C_NULL && error("on_popup_dismiss! called on a released object")
+    KwxFFI.wxComboCtrl_OnPopupDismiss(obj.ptr, Cint(generateEvent))
+    nothing
+end
+
+function on_button_click!(obj::wxComboCtrlBase)
+    obj.ptr == C_NULL && error("on_button_click! called on a released object")
+    KwxFFI.wxComboCtrl_OnButtonClick(obj.ptr)
     nothing
 end
 

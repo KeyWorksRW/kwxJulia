@@ -5,19 +5,24 @@ function wxDCBrushChanger(dc::Union{wxDCBase, Nothing}, brush::Union{wxBrush, No
     brush_ptr = isnothing(brush) ? C_NULL : brush.ptr
     ptr = KwxFFI.wxDCBrushChanger_Create(dc_ptr, brush_ptr)
     ptr == C_NULL && error("Failed to create wxDCBrushChanger")
-    obj = wxDCBrushChanger(ptr)
+    obj = _wx_attach_finalizer(wxDCBrushChanger(ptr), true)
     return obj
 end
 
 function set!(obj::wxDCBrushChanger, brush::Union{wxBrush, Nothing})
+    obj.ptr == C_NULL && error("set! called on a released object")
     brush_ptr = isnothing(brush) ? C_NULL : brush.ptr
     KwxFFI.wxDCBrushChanger_Set(obj.ptr, brush_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDCBrushChanger)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDCBrushChanger_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

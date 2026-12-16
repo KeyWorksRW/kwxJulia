@@ -8,7 +8,7 @@ function wxVariant(value::Bool, name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
@@ -20,7 +20,7 @@ function wxVariant(value::Integer, name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
@@ -32,7 +32,7 @@ function wxVariant(value::Float64, name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
@@ -46,7 +46,7 @@ function wxVariant(value::AbstractString, name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
@@ -59,7 +59,7 @@ function wxVariant(value::Union{wxDateTime, Nothing}, name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
@@ -71,7 +71,7 @@ function wxVariant_CreateFromChar(value::Integer, name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
@@ -83,7 +83,7 @@ function wxVariant(value::Ptr{Cvoid}, name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
@@ -95,7 +95,7 @@ function wxVariant_CreateFromObject(value::Ptr{Cvoid}, name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
@@ -107,7 +107,7 @@ function wxVariant_CreateFromArrayString(value::Ptr{Cvoid}, name::AbstractString
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
@@ -122,7 +122,7 @@ function wxVariant(text::AbstractString, icon::Union{wxBitmapBundle, Nothing}, n
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
@@ -137,32 +137,36 @@ function wxVariant(text::AbstractString, icon::Union{wxBitmapBundle, Nothing}, c
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
 function wxVariant()
     ptr = KwxFFI.wxVariant_Create()
     ptr == C_NULL && error("Failed to create wxVariant")
-    obj = wxVariant(ptr)
+    obj = _wx_attach_finalizer(wxVariant(ptr), true)
     return obj
 end
 
 function get_real(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_real called on a released object")
     return Float64(KwxFFI.wxVariant_GetReal(obj.ptr))
 end
 
 function get_data_view_icon_text(obj::wxVariant, result::Union{wxDataViewIconTextBase, Nothing})
+    obj.ptr == C_NULL && error("get_data_view_icon_text called on a released object")
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     return KwxFFI.wxVariant_GetDataViewIconText(obj.ptr, result_ptr) != 0
 end
 
 function get_data_view_check_icon_text(obj::wxVariant, result::Union{wxDataViewCheckIconText, Nothing})
+    obj.ptr == C_NULL && error("get_data_view_check_icon_text called on a released object")
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     return KwxFFI.wxVariant_GetDataViewCheckIconText(obj.ptr, result_ptr) != 0
 end
 
 function set_name!(obj::wxVariant, name::AbstractString)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxVariant_SetName(obj.ptr, name_ws.ptr)
@@ -173,14 +177,17 @@ function set_name!(obj::wxVariant, name::AbstractString)
 end
 
 function get_name(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVariant_GetName(obj.ptr))
 end
 
 function is_null(obj::wxVariant)
+    obj.ptr == C_NULL && error("is_null called on a released object")
     return KwxFFI.wxVariant_IsNull(obj.ptr) != 0
 end
 
 function is_type(obj::wxVariant, type_::AbstractString)
+    obj.ptr == C_NULL && error("is_type called on a released object")
     type__ws = wxString(type_)
     _result = try
         KwxFFI.wxVariant_IsType(obj.ptr, type__ws.ptr) != 0
@@ -191,31 +198,37 @@ function is_type(obj::wxVariant, type_::AbstractString)
 end
 
 function make_null!(obj::wxVariant)
+    obj.ptr == C_NULL && error("make_null! called on a released object")
     KwxFFI.wxVariant_MakeNull(obj.ptr)
     nothing
 end
 
 function clear!(obj::wxVariant)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxVariant_Clear(obj.ptr)
     nothing
 end
 
 function set_bool!(obj::wxVariant, value::Bool)
+    obj.ptr == C_NULL && error("set_bool! called on a released object")
     KwxFFI.wxVariant_SetBool(obj.ptr, Cint(value))
     nothing
 end
 
 function set_long!(obj::wxVariant, value::Integer)
+    obj.ptr == C_NULL && error("set_long! called on a released object")
     KwxFFI.wxVariant_SetLong(obj.ptr, Clong(value))
     nothing
 end
 
 function set_double!(obj::wxVariant, value::Float64)
+    obj.ptr == C_NULL && error("set_double! called on a released object")
     KwxFFI.wxVariant_SetDouble(obj.ptr, Cdouble(value))
     nothing
 end
 
 function set_string!(obj::wxVariant, value::AbstractString)
+    obj.ptr == C_NULL && error("set_string! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxVariant_SetString(obj.ptr, value_ws.ptr)
@@ -226,127 +239,224 @@ function set_string!(obj::wxVariant, value::AbstractString)
 end
 
 function set_date_time!(obj::wxVariant, value::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("set_date_time! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxVariant_SetDateTime(obj.ptr, value_ptr)
     nothing
 end
 
 function set_void_ptr!(obj::wxVariant, value::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_void_ptr! called on a released object")
     KwxFFI.wxVariant_SetVoidPtr(obj.ptr, value)
     nothing
 end
 
 function set_object!(obj::wxVariant, value::Union{wxObject, Nothing})
+    obj.ptr == C_NULL && error("set_object! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxVariant_SetObject(obj.ptr, value_ptr)
     nothing
 end
 
-function set_array_string!(obj::wxVariant, value::Union{wxArrayString, Nothing})
+function set_array_string!(obj::wxVariant, value::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("set_array_string! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxVariant_SetArrayString(obj.ptr, value_ptr)
     nothing
 end
 
 function get_char(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_char called on a released object")
     return KwxFFI.wxVariant_GetChar(obj.ptr)
 end
 
 function get_void_ptr(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_void_ptr called on a released object")
     return KwxFFI.wxVariant_GetVoidPtr(obj.ptr)
 end
 
 function get_wx_object_ptr(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_wx_object_ptr called on a released object")
     return _wx_ref(wxObject, KwxFFI.wxVariant_GetWxObjectPtr(obj.ptr))
 end
 
 function get_array_string(obj::wxVariant)
-    return _wx_wrap(wxArrayString, KwxFFI.wxVariant_GetArrayString(obj.ptr))
+    obj.ptr == C_NULL && error("get_array_string called on a released object")
+    return _wx_wrap(wxArrayString, KwxFFI.wxVariant_GetArrayString(obj.ptr); owned = true)
 end
 
 function get_count(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxVariant_GetCount(obj.ptr))
 end
 
 function null_list!(obj::wxVariant)
+    obj.ptr == C_NULL && error("null_list! called on a released object")
     KwxFFI.wxVariant_NullList(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :append!)
 function Base.append!(obj::wxVariant, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("Base.append! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxVariant_Append(obj.ptr, value_ptr)
     nothing
 end
 
+end
+
+if isdefined(Base, :insert!)
 function Base.insert!(obj::wxVariant, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("Base.insert! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxVariant_Insert(obj.ptr, value_ptr)
     nothing
 end
 
+end
+
 function member(obj::wxVariant, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("member called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     return KwxFFI.wxVariant_Member(obj.ptr, value_ptr) != 0
 end
 
 function clear_list!(obj::wxVariant)
+    obj.ptr == C_NULL && error("clear_list! called on a released object")
     KwxFFI.wxVariant_ClearList(obj.ptr)
     nothing
 end
 
 function convert_to_long(obj::wxVariant, value::Ref{Clong})
+    obj.ptr == C_NULL && error("convert_to_long called on a released object")
     return GC.@preserve value KwxFFI.wxVariant_ConvertToLong(obj.ptr, Base.unsafe_convert(Ptr{Clong}, value)) != 0
 end
 
 function convert_to_double(obj::wxVariant, value::Ref{Cdouble})
+    obj.ptr == C_NULL && error("convert_to_double called on a released object")
     return GC.@preserve value KwxFFI.wxVariant_ConvertToDouble(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, value)) != 0
 end
 
 function convert_to_bool(obj::wxVariant, value::Ref{Int32})
+    obj.ptr == C_NULL && error("convert_to_bool called on a released object")
     return GC.@preserve value KwxFFI.wxVariant_ConvertToBool(obj.ptr, Base.unsafe_convert(Ptr{Cint}, value)) != 0
 end
 
 function item(obj::wxVariant, index::Integer)
-    return _wx_wrap(wxVariant, KwxFFI.wxVariant_Item(obj.ptr, Csize_t(index)))
+    obj.ptr == C_NULL && error("item called on a released object")
+    return _wx_wrap(wxVariant, KwxFFI.wxVariant_Item(obj.ptr, Csize_t(index)); owned = true)
 end
 
 function get_font(obj::wxVariant)
-    return _wx_wrap(wxFont, KwxFFI.wxVariant_GetFont(obj.ptr))
+    obj.ptr == C_NULL && error("get_font called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxVariant_GetFont(obj.ptr); owned = true)
+end
+
+function convert_to_char(obj::wxVariant, value::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("convert_to_char called on a released object")
+    return KwxFFI.wxVariant_ConvertToChar(obj.ptr, value) != 0
+end
+
+function convert_to_int64(obj::wxVariant, value::Ref{Clonglong})
+    obj.ptr == C_NULL && error("convert_to_int64 called on a released object")
+    return GC.@preserve value KwxFFI.wxVariant_ConvertToInt64(obj.ptr, Base.unsafe_convert(Ptr{Clonglong}, value)) != 0
+end
+
+function convert_to_u_int64(obj::wxVariant, value::Ref{Clonglong})
+    obj.ptr == C_NULL && error("convert_to_u_int64 called on a released object")
+    return GC.@preserve value KwxFFI.wxVariant_ConvertToUInt64(obj.ptr, Base.unsafe_convert(Ptr{Clonglong}, value)) != 0
+end
+
+function convert_to_string(obj::wxVariant, value::AbstractString)
+    obj.ptr == C_NULL && error("convert_to_string called on a released object")
+    value_ws = wxString(value)
+    _result = try
+        KwxFFI.wxVariant_ConvertToString(obj.ptr, value_ws.ptr) != 0
+    finally
+        Base.delete!(value_ws)
+    end
+    return _result
+end
+
+function get_any(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_any called on a released object")
+    return _wx_wrap(wxAny, KwxFFI.wxVariant_GetAny(obj.ptr); owned = true)
+end
+
+function get_date_time(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_date_time called on a released object")
+    return _wx_wrap(wxDateTime, KwxFFI.wxVariant_GetDateTime(obj.ptr); owned = true)
+end
+
+function get_long_long(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_long_long called on a released object")
+    return Int64(KwxFFI.wxVariant_GetLongLong(obj.ptr))
+end
+
+function get_u_long_long(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_u_long_long called on a released object")
+    return Int64(KwxFFI.wxVariant_GetULongLong(obj.ptr))
+end
+
+function get_integer(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_integer called on a released object")
+    return Int(KwxFFI.wxVariant_GetInteger(obj.ptr))
+end
+
+function unshare(obj::wxVariant)
+    obj.ptr == C_NULL && error("unshare called on a released object")
+    return KwxFFI.wxVariant_Unshare(obj.ptr) != 0
+end
+
+function un_share!(obj::wxVariant)
+    obj.ptr == C_NULL && error("un_share! called on a released object")
+    KwxFFI.wxVariant_UnShare(obj.ptr)
+    nothing
 end
 
 function wxVariant_GetColourPropertyValue(variant::Union{wxVariant, Nothing})
     variant_ptr = isnothing(variant) ? C_NULL : variant.ptr
-    return _wx_wrap(wxColourPropertyValue, KwxFFI.wxVariant_GetColourPropertyValue(variant_ptr))
+    return _wx_wrap(wxColourPropertyValue, KwxFFI.wxVariant_GetColourPropertyValue(variant_ptr); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxVariant)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxVariant_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_type(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_type called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVariant_GetType(obj.ptr))
 end
 
 function make_string(obj::wxVariant)
+    obj.ptr == C_NULL && error("make_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVariant_MakeString(obj.ptr))
 end
 
 function get_string(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxVariant_GetString(obj.ptr))
 end
 
 function get_bool(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_bool called on a released object")
     return KwxFFI.wxVariant_GetBool(obj.ptr) != 0
 end
 
 function get_long(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_long called on a released object")
     return Int(KwxFFI.wxVariant_GetLong(obj.ptr))
 end
 
 function get_double(obj::wxVariant)
+    obj.ptr == C_NULL && error("get_double called on a released object")
     return Float64(KwxFFI.wxVariant_GetDouble(obj.ptr))
 end
 

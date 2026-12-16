@@ -4,17 +4,27 @@ function wxWindowModalDialogEvent(id::Integer, dialog::Union{wxDialogBase, Nothi
     dialog_ptr = isnothing(dialog) ? C_NULL : dialog.ptr
     ptr = KwxFFI.wxWindowModalDialogEvent_Create(Cint(id), dialog_ptr)
     ptr == C_NULL && error("Failed to create wxWindowModalDialogEvent")
-    obj = wxWindowModalDialogEvent(ptr)
+    obj = _wx_attach_finalizer(wxWindowModalDialogEvent(ptr), true)
     return obj
 end
 
 function get_dialog(obj::wxWindowModalDialogEvent)
+    obj.ptr == C_NULL && error("get_dialog called on a released object")
     return _wx_wrap(wxDialog, KwxFFI.wxWindowModalDialogEvent_GetDialog(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxWindowModalDialogEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxWindowModalDialogEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+end
+
+function get_return_code(obj::wxWindowModalDialogEvent)
+    obj.ptr == C_NULL && error("get_return_code called on a released object")
+    return Int(KwxFFI.wxWindowModalDialogEvent_GetReturnCode(obj.ptr))
 end
 

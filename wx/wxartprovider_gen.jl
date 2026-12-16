@@ -112,3 +112,11 @@ function PopProvider()
     return KwxFFI.PopProvider() != 0
 end
 
+function wxArtProvider_GetMessageBoxIcon(flags::Integer)
+    return _wx_wrap(wxIcon, KwxFFI.wxArtProvider_GetMessageBoxIcon(Cint(flags)); owned = true)
+end
+
+function wxArtProvider_GetMessageBoxIconId(flags::Integer)
+    return _wx_take_cstring(KwxFFI.wxArtProvider_GetMessageBoxIconId(Cint(flags)))
+end
+

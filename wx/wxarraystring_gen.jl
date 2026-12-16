@@ -3,11 +3,33 @@
 function wxArrayString()
     ptr = KwxFFI.wxArrayString_Create()
     ptr == C_NULL && error("Failed to create wxArrayString")
-    obj = wxArrayString(ptr)
+    obj = _wx_attach_finalizer(wxArrayString(ptr), true)
     return obj
 end
 
-function add!(obj::wxArrayString, str::AbstractString)
+function wxArrayString(count::Integer, strings::Ptr{Cvoid})
+    ptr = KwxFFI.wxArrayString_CreateFromStrings(Cint(count), strings)
+    ptr == C_NULL && error("Failed to create wxArrayString")
+    obj = _wx_attach_finalizer(wxArrayString(ptr), true)
+    return obj
+end
+
+function wxArrayString(arg::Integer)
+    ptr = KwxFFI.wxArrayString_CreateFromArray(Cint(arg))
+    ptr == C_NULL && error("Failed to create wxArrayString")
+    obj = _wx_attach_finalizer(wxArrayString(ptr), true)
+    return obj
+end
+
+function wxArrayString_CreateCount(count::Integer)
+    ptr = KwxFFI.wxArrayString_CreateCount(Cint(count))
+    ptr == C_NULL && error("Failed to create wxArrayString")
+    obj = _wx_attach_finalizer(wxArrayString(ptr), true)
+    return obj
+end
+
+function add!(obj::wxArrayStringBase, str::AbstractString)
+    obj.ptr == C_NULL && error("add! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxArrayString_Add(obj.ptr, str_ws.ptr)
@@ -17,15 +39,22 @@ function add!(obj::wxArrayString, str::AbstractString)
     nothing
 end
 
-function get_count(obj::wxArrayString)
+function get_count(obj::wxArrayStringBase)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxArrayString_GetCount(obj.ptr))
 end
 
-function Base.count(obj::wxArrayString)
+if isdefined(Base, :count)
+function Base.count(obj::wxArrayStringBase)
+    obj.ptr == C_NULL && error("Base.count called on a released object")
     return Int(KwxFFI.wxArrayString_Count(obj.ptr))
 end
 
-function Base.insert!(obj::wxArrayString, str::AbstractString, index::Integer)
+end
+
+if isdefined(Base, :insert!)
+function Base.insert!(obj::wxArrayStringBase, str::AbstractString, index::Integer)
+    obj.ptr == C_NULL && error("Base.insert! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxArrayString_Insert(obj.ptr, str_ws.ptr, Cint(index))
@@ -35,37 +64,97 @@ function Base.insert!(obj::wxArrayString, str::AbstractString, index::Integer)
     nothing
 end
 
-function remove_at!(obj::wxArrayString, index::Integer, count::Integer)
+end
+
+function remove_at!(obj::wxArrayStringBase, index::Integer, count::Integer)
+    obj.ptr == C_NULL && error("remove_at! called on a released object")
     KwxFFI.wxArrayString_RemoveAt(obj.ptr, Cint(index), Cint(count))
     nothing
 end
 
-function is_empty(obj::wxArrayString)
+function is_empty(obj::wxArrayStringBase)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxArrayString_IsEmpty(obj.ptr) != 0
 end
 
-function item(obj::wxArrayString, index::Integer)
+function item(obj::wxArrayStringBase, index::Integer)
+    obj.ptr == C_NULL && error("item called on a released object")
     return _wx_take_wxstring(KwxFFI.wxArrayString_Item(obj.ptr, Cint(index)))
 end
 
-function Base.sort!(obj::wxArrayString, reverse::Bool)
+if isdefined(Base, :sort!)
+function Base.sort!(obj::wxArrayStringBase, reverse::Bool)
+    obj.ptr == C_NULL && error("Base.sort! called on a released object")
     KwxFFI.wxArrayString_Sort(obj.ptr, Cint(reverse))
     nothing
 end
 
-function alloc!(obj::wxArrayString, count::Integer)
+end
+
+function alloc!(obj::wxArrayStringBase, count::Integer)
+    obj.ptr == C_NULL && error("alloc! called on a released object")
     KwxFFI.wxArrayString_Alloc(obj.ptr, Cint(count))
     nothing
 end
 
-function clear!(obj::wxArrayString)
+function clear!(obj::wxArrayStringBase)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxArrayString_Clear(obj.ptr)
     nothing
 end
 
-function Base.delete!(obj::wxArrayString)
+if isdefined(Base, :empty!)
+function Base.empty!(obj::wxArrayStringBase)
+    obj.ptr == C_NULL && error("Base.empty! called on a released object")
+    KwxFFI.wxArrayString_Empty(obj.ptr)
+    nothing
+end
+
+end
+
+function shrink!(obj::wxArrayStringBase)
+    obj.ptr == C_NULL && error("shrink! called on a released object")
+    KwxFFI.wxArrayString_Shrink(obj.ptr)
+    nothing
+end
+
+function index(obj::wxArrayStringBase, item::AbstractString, case_sensitive::Bool, from_end::Bool)
+    obj.ptr == C_NULL && error("index called on a released object")
+    item_ws = wxString(item)
+    _result = try
+        Int(KwxFFI.wxArrayString_Index(obj.ptr, item_ws.ptr, Cint(case_sensitive), Cint(from_end)))
+    finally
+        Base.delete!(item_ws)
+    end
+    return _result
+end
+
+if isdefined(Base, :last)
+function Base.last(obj::wxArrayStringBase)
+    obj.ptr == C_NULL && error("Base.last called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxArrayString_Last(obj.ptr))
+end
+
+end
+
+function remove!(obj::wxArrayStringBase, item::AbstractString)
+    obj.ptr == C_NULL && error("remove! called on a released object")
+    item_ws = wxString(item)
+    try
+        KwxFFI.wxArrayString_Remove(obj.ptr, item_ws.ptr)
+    finally
+        Base.delete!(item_ws)
+    end
+    nothing
+end
+
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxArrayStringBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxArrayString_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

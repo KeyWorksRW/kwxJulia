@@ -4,29 +4,38 @@ function wxPGMultiButton(propgrid::Union{wxPropertyGrid, Nothing}, width::Intege
     propgrid_ptr = isnothing(propgrid) ? C_NULL : propgrid.ptr
     ptr = KwxFFI.wxPGMultiButton_Create(propgrid_ptr, Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxPGMultiButton")
-    obj = wxPGMultiButton(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPGMultiButton(ptr, Any[], Any[]), false)
+    isnothing(propgrid) || push!(propgrid.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPGMultiButton)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPGMultiButton_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_button(obj::wxPGMultiButton, index::Integer)
+    obj.ptr == C_NULL && error("get_button called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxPGMultiButton_GetButton(obj.ptr, Cuint(index)))
 end
 
 function get_button_id(obj::wxPGMultiButton, index::Integer)
+    obj.ptr == C_NULL && error("get_button_id called on a released object")
     return Int(KwxFFI.wxPGMultiButton_GetButtonId(obj.ptr, Cuint(index)))
 end
 
 function get_count(obj::wxPGMultiButton)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxPGMultiButton_GetCount(obj.ptr))
 end
 
 function add!(obj::wxPGMultiButton, label::AbstractString, id::Integer)
+    obj.ptr == C_NULL && error("add! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxPGMultiButton_Add(obj.ptr, label_ws.ptr, Cint(id))
@@ -37,16 +46,19 @@ function add!(obj::wxPGMultiButton, label::AbstractString, id::Integer)
 end
 
 function add_bitmap!(obj::wxPGMultiButton, bitmap::Union{wxBitmapBundle, Nothing}, id::Integer)
+    obj.ptr == C_NULL && error("add_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxPGMultiButton_AddBitmap(obj.ptr, bitmap_ptr, Cint(id))
     nothing
 end
 
 function get_primary_size(obj::wxPGMultiButton)
+    obj.ptr == C_NULL && error("get_primary_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxPGMultiButton_GetPrimarySize(obj.ptr); owned = true)
 end
 
 function finalize!(obj::wxPGMultiButton, propgrid::Union{wxPropertyGrid, Nothing}, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("finalize! called on a released object")
     propgrid_ptr = isnothing(propgrid) ? C_NULL : propgrid.ptr
     KwxFFI.wxPGMultiButton_Finalize(obj.ptr, propgrid_ptr, Cint(x), Cint(y))
     nothing

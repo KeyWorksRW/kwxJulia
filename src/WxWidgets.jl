@@ -19,10 +19,14 @@ include(joinpath(@__DIR__, "..", "wx", "wx_idiomatic_gen.jl"))
 
 # ------------------------------------------------------------ app lifecycle
 # kwxgen generates every widget type, constructor, accessor, sizer operation and
-# event primitive (wx/).  The only hand-written code is the GUI application
-# layer in core/kwxapp.jl: kwxApp_* from src/cpp/kwxApp.cpp, run_app/exit_app,
-# and the Julia event bridge.  Nothing else belongs in src/.
-include("core/kwxapp.jl")
+# event primitive (wx/), and `generate-app` emits the application layer there as
+# well: wx_app_gen.jl owns the kwxApp_* lifecycle (run_app/exit_app, backed by
+# the kwxFFI bridge (`include/kwxapp_host.h`)) and wx_events_gen.jl owns the
+# Julia event bridge over the generated wxClosure / Base.bind surface.  src/
+# therefore contains no hand-written Julia; it only wires the generated files
+# together.
+include(joinpath(@__DIR__, "..", "wx", "wx_app_gen.jl"))
+include(joinpath(@__DIR__, "..", "wx", "wx_events_gen.jl"))
 
 # --- Exports ---
 # KwxFFI submodule (for constants, events, and raw FFI access)

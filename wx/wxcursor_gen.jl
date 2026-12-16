@@ -3,7 +3,7 @@
 function wxCursor(id::Integer)
     ptr = KwxFFI.Cursor_CreateFromStock(Cint(id))
     ptr == C_NULL && error("Failed to create wxCursor")
-    obj = wxCursor(ptr)
+    obj = _wx_attach_finalizer(wxCursor(ptr), true)
     return obj
 end
 
@@ -11,7 +11,7 @@ function wxCursor(image::Union{wxImage, Nothing})
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     ptr = KwxFFI.Cursor_CreateFromImage(image_ptr)
     ptr == C_NULL && error("Failed to create wxCursor")
-    obj = wxCursor(ptr)
+    obj = _wx_attach_finalizer(wxCursor(ptr), true)
     return obj
 end
 
@@ -23,20 +23,29 @@ function wxCursor(name::AbstractString, type_::Integer, width::Integer, height::
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxCursor")
-    obj = wxCursor(ptr)
+    obj = _wx_attach_finalizer(wxCursor(ptr), true)
     return obj
 end
 
 function wxCursor(xpm::AbstractString)
     ptr = GC.@preserve xpm KwxFFI.Cursor_CreateFromXPMString(Base.unsafe_convert(Cstring, xpm))
     ptr == C_NULL && error("Failed to create wxCursor")
-    obj = wxCursor(ptr)
+    obj = _wx_attach_finalizer(wxCursor(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCursor)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCursor_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+end
+
+function get_hot_spot(obj::wxCursor)
+    obj.ptr == C_NULL && error("get_hot_spot called on a released object")
+    return _wx_wrap(wxPoint, KwxFFI.wxCursor_GetHotSpot(obj.ptr); owned = true)
 end
 

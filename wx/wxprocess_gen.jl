@@ -3,7 +3,7 @@
 function wxProcess(flags::Integer)
     ptr = KwxFFI.wxProcess_CreateFlags(Cint(flags))
     ptr == C_NULL && error("Failed to create wxProcess")
-    obj = wxProcess(ptr)
+    obj = _wx_attach_finalizer(wxProcess(ptr), true)
     return obj
 end
 
@@ -11,7 +11,7 @@ function wxProcess(parent::Union{wxEvtHandler, Nothing}, id::Integer)
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxProcess_CreateDefault(parent_ptr, Cint(id))
     ptr == C_NULL && error("Failed to create wxProcess")
-    obj = wxProcess(ptr)
+    obj = _wx_attach_finalizer(wxProcess(ptr), true)
     return obj
 end
 
@@ -19,24 +19,28 @@ function wxProcess(parent::Union{wxEvtHandler, Nothing}, redirect::Bool)
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxProcess_CreateRedirect(parent_ptr, Cint(redirect))
     ptr == C_NULL && error("Failed to create wxProcess")
-    obj = wxProcess(ptr)
+    obj = _wx_attach_finalizer(wxProcess(ptr), true)
     return obj
 end
 
 function activate(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("activate called on a released object")
     return KwxFFI.wxProcess_Activate(obj.ptr) != 0
 end
 
 function get_pid(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("get_pid called on a released object")
     return Int(KwxFFI.wxProcess_GetPid(obj.ptr))
 end
 
 function set_priority!(obj::wxProcessBase, priority::Integer)
+    obj.ptr == C_NULL && error("set_priority! called on a released object")
     KwxFFI.wxProcess_SetPriority(obj.ptr, Cuint(priority))
     nothing
 end
 
 function get_priority(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("get_priority called on a released object")
     return KwxFFI.wxProcess_GetPriority(obj.ptr)
 end
 
@@ -59,50 +63,70 @@ function wxProcess_Open(cmd::AbstractString, flags::Integer)
 end
 
 function is_input_available(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("is_input_available called on a released object")
     return KwxFFI.wxProcess_IsInputAvailable(obj.ptr) != 0
 end
 
 function is_error_available(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("is_error_available called on a released object")
     return KwxFFI.wxProcess_IsErrorAvailable(obj.ptr) != 0
 end
 
 function is_input_opened(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("is_input_opened called on a released object")
     return KwxFFI.wxProcess_IsInputOpened(obj.ptr) != 0
 end
 
+function set_pid!(obj::wxProcessBase, pid::Integer)
+    obj.ptr == C_NULL && error("set_pid! called on a released object")
+    KwxFFI.wxProcess_SetPid(obj.ptr, Clong(pid))
+    nothing
+end
+
 function close_output!(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("close_output! called on a released object")
     KwxFFI.wxProcess_CloseOutput(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxProcess_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function detach!(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("detach! called on a released object")
     KwxFFI.wxProcess_Detach(obj.ptr)
     nothing
 end
 
 function get_error_stream(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("get_error_stream called on a released object")
     return _wx_wrap(wxInputStream, KwxFFI.wxProcess_GetErrorStream(obj.ptr))
 end
 
 function get_input_stream(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("get_input_stream called on a released object")
     return _wx_wrap(wxInputStream, KwxFFI.wxProcess_GetInputStream(obj.ptr))
 end
 
 function get_output_stream(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("get_output_stream called on a released object")
     return _wx_wrap(wxOutputStream, KwxFFI.wxProcess_GetOutputStream(obj.ptr))
 end
 
 function is_redirected(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("is_redirected called on a released object")
     return KwxFFI.wxProcess_IsRedirected(obj.ptr) != 0
 end
 
 function redirect!(obj::wxProcessBase)
+    obj.ptr == C_NULL && error("redirect! called on a released object")
     KwxFFI.wxProcess_Redirect(obj.ptr)
     nothing
 end

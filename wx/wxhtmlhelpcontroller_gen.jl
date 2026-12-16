@@ -4,46 +4,99 @@ function wxHtmlHelpController(style::Integer, parentWindow::Union{wxWindow, Noth
     parentWindow_ptr = isnothing(parentWindow) ? C_NULL : parentWindow.ptr
     ptr = KwxFFI.wxHtmlHelpController_Create(Cint(style), parentWindow_ptr)
     ptr == C_NULL && error("Failed to create wxHtmlHelpController")
-    obj = wxHtmlHelpController(ptr)
+    obj = _wx_attach_finalizer(wxHtmlHelpController(ptr), true)
     return obj
 end
 
+function find_top_level_window(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("find_top_level_window called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxHtmlHelpController_FindTopLevelWindow(obj.ptr))
+end
+
+function get_parent_window(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("get_parent_window called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxHtmlHelpController_GetParentWindow(obj.ptr))
+end
+
+function get_dialog(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("get_dialog called on a released object")
+    return KwxFFI.wxHtmlHelpController_GetDialog(obj.ptr)
+end
+
+function get_help_data(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("get_help_data called on a released object")
+    return _wx_wrap(wxHtmlHelpData, KwxFFI.wxHtmlHelpController_GetHelpData(obj.ptr))
+end
+
+function get_help_window(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("get_help_window called on a released object")
+    return _wx_wrap(wxHtmlHelpWindow, KwxFFI.wxHtmlHelpController_GetHelpWindow(obj.ptr))
+end
+
+function make_modal_if_needed!(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("make_modal_if_needed! called on a released object")
+    KwxFFI.wxHtmlHelpController_MakeModalIfNeeded(obj.ptr)
+    nothing
+end
+
+function set_help_window!(obj::wxHtmlHelpController, help_window::Union{wxHtmlHelpWindow, Nothing})
+    obj.ptr == C_NULL && error("set_help_window! called on a released object")
+    help_window_ptr = isnothing(help_window) ? C_NULL : help_window.ptr
+    KwxFFI.wxHtmlHelpController_SetHelpWindow(obj.ptr, help_window_ptr)
+    nothing
+end
+
 function add_book(obj::wxHtmlHelpController, book::Ptr{Cvoid}, show_wait_msg::Integer)
+    obj.ptr == C_NULL && error("add_book called on a released object")
     return KwxFFI.wxHtmlHelpController_AddBook(obj.ptr, book, Cint(show_wait_msg)) != 0
 end
 
 function set_should_prevent_app_exit!(obj::wxHtmlHelpController, enable::Bool)
+    obj.ptr == C_NULL && error("set_should_prevent_app_exit! called on a released object")
     KwxFFI.wxHtmlHelpController_SetShouldPreventAppExit(obj.ptr, Cint(enable))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHtmlHelpController_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :display)
 function Base.display(obj::wxHtmlHelpController, x::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("Base.display called on a released object")
     return Int(KwxFFI.wxHtmlHelpController_Display(obj.ptr, x))
 end
 
+end
+
 function display_block(obj::wxHtmlHelpController, blockNo::Integer)
+    obj.ptr == C_NULL && error("display_block called on a released object")
     return KwxFFI.wxHtmlHelpController_DisplayBlock(obj.ptr, Cint(blockNo)) != 0
 end
 
 function display_contents(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("display_contents called on a released object")
     return KwxFFI.wxHtmlHelpController_DisplayContents(obj.ptr) != 0
 end
 
 function display_index(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("display_index called on a released object")
     return Int(KwxFFI.wxHtmlHelpController_DisplayIndex(obj.ptr))
 end
 
 function display_number(obj::wxHtmlHelpController, id::Integer)
+    obj.ptr == C_NULL && error("display_number called on a released object")
     return Int(KwxFFI.wxHtmlHelpController_DisplayNumber(obj.ptr, Cint(id)))
 end
 
 function display_section(obj::wxHtmlHelpController, section::AbstractString)
+    obj.ptr == C_NULL && error("display_section called on a released object")
     section_ws = wxString(section)
     _result = try
         KwxFFI.wxHtmlHelpController_DisplaySection(obj.ptr, section_ws.ptr) != 0
@@ -54,18 +107,22 @@ function display_section(obj::wxHtmlHelpController, section::AbstractString)
 end
 
 function display_section_number(obj::wxHtmlHelpController, sectionNo::Integer)
+    obj.ptr == C_NULL && error("display_section_number called on a released object")
     return KwxFFI.wxHtmlHelpController_DisplaySectionNumber(obj.ptr, Cint(sectionNo)) != 0
 end
 
 function get_frame(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("get_frame called on a released object")
     return _wx_wrap(wxFrame, KwxFFI.wxHtmlHelpController_GetFrame(obj.ptr))
 end
 
 function get_frame_parameters(obj::wxHtmlHelpController, title::Ptr{Cvoid}, width::Ref{Int32}, height::Ref{Int32}, pos_x::Ref{Int32}, pos_y::Ref{Int32}, newFrameEachTime::Ref{Int32})
+    obj.ptr == C_NULL && error("get_frame_parameters called on a released object")
     return GC.@preserve width height pos_x pos_y newFrameEachTime KwxFFI.wxHtmlHelpController_GetFrameParameters(obj.ptr, title, Base.unsafe_convert(Ptr{Cint}, width), Base.unsafe_convert(Ptr{Cint}, height), Base.unsafe_convert(Ptr{Cint}, pos_x), Base.unsafe_convert(Ptr{Cint}, pos_y), Base.unsafe_convert(Ptr{Cint}, newFrameEachTime))
 end
 
 function initialize(obj::wxHtmlHelpController, file::AbstractString)
+    obj.ptr == C_NULL && error("initialize called on a released object")
     file_ws = wxString(file)
     _result = try
         KwxFFI.wxHtmlHelpController_Initialize(obj.ptr, file_ws.ptr) != 0
@@ -75,10 +132,11 @@ function initialize(obj::wxHtmlHelpController, file::AbstractString)
     return _result
 end
 
-function keyword_search(obj::wxHtmlHelpController, keyword::AbstractString)
+function keyword_search(obj::wxHtmlHelpController, keyword::AbstractString, mode::Integer)
+    obj.ptr == C_NULL && error("keyword_search called on a released object")
     keyword_ws = wxString(keyword)
     _result = try
-        KwxFFI.wxHtmlHelpController_KeywordSearch(obj.ptr, keyword_ws.ptr) != 0
+        KwxFFI.wxHtmlHelpController_KeywordSearch(obj.ptr, keyword_ws.ptr, Cint(mode)) != 0
     finally
         Base.delete!(keyword_ws)
     end
@@ -86,6 +144,7 @@ function keyword_search(obj::wxHtmlHelpController, keyword::AbstractString)
 end
 
 function load_file(obj::wxHtmlHelpController, file::AbstractString)
+    obj.ptr == C_NULL && error("load_file called on a released object")
     file_ws = wxString(file)
     _result = try
         KwxFFI.wxHtmlHelpController_LoadFile(obj.ptr, file_ws.ptr) != 0
@@ -96,10 +155,12 @@ function load_file(obj::wxHtmlHelpController, file::AbstractString)
 end
 
 function quit(obj::wxHtmlHelpController)
+    obj.ptr == C_NULL && error("quit called on a released object")
     return KwxFFI.wxHtmlHelpController_Quit(obj.ptr) != 0
 end
 
 function read_customization!(obj::wxHtmlHelpController, cfg::Union{wxConfigBaseBase, Nothing}, path::AbstractString)
+    obj.ptr == C_NULL && error("read_customization! called on a released object")
     cfg_ptr = isnothing(cfg) ? C_NULL : cfg.ptr
     path_ws = wxString(path)
     try
@@ -111,11 +172,13 @@ function read_customization!(obj::wxHtmlHelpController, cfg::Union{wxConfigBaseB
 end
 
 function set_frame_parameters!(obj::wxHtmlHelpController, title::Ptr{Cvoid}, width::Integer, height::Integer, pos_x::Integer, pos_y::Integer, newFrameEachTime::Bool)
+    obj.ptr == C_NULL && error("set_frame_parameters! called on a released object")
     KwxFFI.wxHtmlHelpController_SetFrameParameters(obj.ptr, title, Cint(width), Cint(height), Cint(pos_x), Cint(pos_y), Cint(newFrameEachTime))
     nothing
 end
 
 function set_temp_dir!(obj::wxHtmlHelpController, path::AbstractString)
+    obj.ptr == C_NULL && error("set_temp_dir! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxHtmlHelpController_SetTempDir(obj.ptr, path_ws.ptr)
@@ -126,11 +189,13 @@ function set_temp_dir!(obj::wxHtmlHelpController, path::AbstractString)
 end
 
 function set_title_format!(obj::wxHtmlHelpController, format::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_title_format! called on a released object")
     KwxFFI.wxHtmlHelpController_SetTitleFormat(obj.ptr, format)
     nothing
 end
 
 function set_viewer!(obj::wxHtmlHelpController, viewer::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("set_viewer! called on a released object")
     viewer_ws = wxString(viewer)
     try
         KwxFFI.wxHtmlHelpController_SetViewer(obj.ptr, viewer_ws.ptr, Cint(flags))
@@ -141,6 +206,7 @@ function set_viewer!(obj::wxHtmlHelpController, viewer::AbstractString, flags::I
 end
 
 function use_config!(obj::wxHtmlHelpController, config::Union{wxConfigBaseBase, Nothing}, rootpath::AbstractString)
+    obj.ptr == C_NULL && error("use_config! called on a released object")
     config_ptr = isnothing(config) ? C_NULL : config.ptr
     rootpath_ws = wxString(rootpath)
     try
@@ -152,6 +218,7 @@ function use_config!(obj::wxHtmlHelpController, config::Union{wxConfigBaseBase, 
 end
 
 function write_customization!(obj::wxHtmlHelpController, cfg::Union{wxConfigBaseBase, Nothing}, path::AbstractString)
+    obj.ptr == C_NULL && error("write_customization! called on a released object")
     cfg_ptr = isnothing(cfg) ? C_NULL : cfg.ptr
     path_ws = wxString(path)
     try

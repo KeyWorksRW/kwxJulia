@@ -11,44 +11,52 @@ function wxHyperlinkCtrl(parent::Union{wxWindow, Nothing}, id::Integer, label::A
         Base.delete!(url_ws)
     end
     ptr == C_NULL && error("Failed to create wxHyperlinkCtrl")
-    obj = wxHyperlinkCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxHyperlinkCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_hover_colour(obj::wxHyperlinkCtrl)
-    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetHoverColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_hover_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetHoverColour(obj.ptr); owned = true)
 end
 
 function get_normal_colour(obj::wxHyperlinkCtrl)
-    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetNormalColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_normal_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetNormalColour(obj.ptr); owned = true)
 end
 
 function get_url(obj::wxHyperlinkCtrl)
+    obj.ptr == C_NULL && error("get_url called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHyperlinkCtrl_GetURL(obj.ptr))
 end
 
 function get_visited(obj::wxHyperlinkCtrl)
+    obj.ptr == C_NULL && error("get_visited called on a released object")
     return KwxFFI.wxHyperlinkCtrl_GetVisited(obj.ptr) != 0
 end
 
 function get_visited_colour(obj::wxHyperlinkCtrl)
-    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetVisitedColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_visited_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxHyperlinkCtrl_GetVisitedColour(obj.ptr); owned = true)
 end
 
 function set_hover_colour!(obj::wxHyperlinkCtrl, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_hover_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxHyperlinkCtrl_SetHoverColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_normal_colour!(obj::wxHyperlinkCtrl, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_normal_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxHyperlinkCtrl_SetNormalColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_url!(obj::wxHyperlinkCtrl, url::AbstractString)
+    obj.ptr == C_NULL && error("set_url! called on a released object")
     url_ws = wxString(url)
     try
         KwxFFI.wxHyperlinkCtrl_SetURL(obj.ptr, url_ws.ptr)
@@ -59,11 +67,13 @@ function set_url!(obj::wxHyperlinkCtrl, url::AbstractString)
 end
 
 function set_visited!(obj::wxHyperlinkCtrl, visited::Bool)
+    obj.ptr == C_NULL && error("set_visited! called on a released object")
     KwxFFI.wxHyperlinkCtrl_SetVisited(obj.ptr, Cint(visited))
     nothing
 end
 
 function set_visited_colour!(obj::wxHyperlinkCtrl, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_visited_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxHyperlinkCtrl_SetVisitedColour(obj.ptr, colour_ptr)
     nothing

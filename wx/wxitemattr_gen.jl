@@ -3,65 +3,88 @@
 function wxItemAttr()
     ptr = KwxFFI.wxItemAttr_Create()
     ptr == C_NULL && error("Failed to create wxItemAttr")
-    obj = wxItemAttr(ptr)
+    obj = _wx_attach_finalizer(wxItemAttr(ptr), true)
     return obj
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxItemAttr, other::Union{wxItemAttr, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     KwxFFI.wxItemAttr_Copy(obj.ptr, other_ptr)
     nothing
 end
 
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxItemAttr)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxItemAttr_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_text_colour!(obj::wxItemAttr, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxItemAttr_SetTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_background_colour!(obj::wxItemAttr, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxItemAttr_SetBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_font!(obj::wxItemAttr, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxItemAttr_SetFont(obj.ptr, font_ptr)
     nothing
 end
 
 function has_text_colour(obj::wxItemAttr)
+    obj.ptr == C_NULL && error("has_text_colour called on a released object")
     return KwxFFI.wxItemAttr_HasTextColour(obj.ptr) != 0
 end
 
 function has_background_colour(obj::wxItemAttr)
+    obj.ptr == C_NULL && error("has_background_colour called on a released object")
     return KwxFFI.wxItemAttr_HasBackgroundColour(obj.ptr) != 0
 end
 
 function has_font(obj::wxItemAttr)
+    obj.ptr == C_NULL && error("has_font called on a released object")
     return KwxFFI.wxItemAttr_HasFont(obj.ptr) != 0
 end
 
 function has_colours(obj::wxItemAttr)
+    obj.ptr == C_NULL && error("has_colours called on a released object")
     return KwxFFI.wxItemAttr_HasColours(obj.ptr) != 0
 end
 
 function get_text_colour(obj::wxItemAttr)
+    obj.ptr == C_NULL && error("get_text_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxItemAttr_GetTextColour(obj.ptr))
 end
 
 function get_background_colour(obj::wxItemAttr)
+    obj.ptr == C_NULL && error("get_background_colour called on a released object")
     return _wx_wrap(wxColour, KwxFFI.wxItemAttr_GetBackgroundColour(obj.ptr))
 end
 
 function get_font(obj::wxItemAttr)
+    obj.ptr == C_NULL && error("get_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxItemAttr_GetFont(obj.ptr))
+end
+
+function is_default(obj::wxItemAttr)
+    obj.ptr == C_NULL && error("is_default called on a released object")
+    return KwxFFI.wxItemAttr_IsDefault(obj.ptr) != 0
 end
 

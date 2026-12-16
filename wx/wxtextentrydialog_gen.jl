@@ -13,12 +13,13 @@ function wxTextEntryDialog(parent::Union{wxWindow, Nothing}, message::AbstractSt
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxTextEntryDialog")
-    obj = wxTextEntryDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxTextEntryDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_hint!(obj::wxTextEntryDialogBase, hint::AbstractString)
+    obj.ptr == C_NULL && error("set_hint! called on a released object")
     hint_ws = wxString(hint)
     try
         KwxFFI.wxTextEntryDialog_SetHint(obj.ptr, hint_ws.ptr)
@@ -29,16 +30,35 @@ function set_hint!(obj::wxTextEntryDialogBase, hint::AbstractString)
 end
 
 function get_value(obj::wxTextEntryDialogBase)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextEntryDialog_GetValue(obj.ptr))
 end
 
 function set_value!(obj::wxTextEntryDialogBase, value::AbstractString)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxTextEntryDialog_SetValue(obj.ptr, value_ws.ptr)
     finally
         Base.delete!(value_ws)
     end
+    nothing
+end
+
+function force_upper!(obj::wxTextEntryDialogBase)
+    obj.ptr == C_NULL && error("force_upper! called on a released object")
+    KwxFFI.wxTextEntryDialog_ForceUpper(obj.ptr)
+    nothing
+end
+
+function get_text_validator(obj::wxTextEntryDialogBase)
+    obj.ptr == C_NULL && error("get_text_validator called on a released object")
+    return _wx_wrap(wxTextValidator, KwxFFI.wxTextEntryDialog_GetTextValidator(obj.ptr))
+end
+
+function set_max_length!(obj::wxTextEntryDialogBase, len::Integer)
+    obj.ptr == C_NULL && error("set_max_length! called on a released object")
+    KwxFFI.wxTextEntryDialog_SetMaxLength(obj.ptr, Culong(len))
     nothing
 end
 

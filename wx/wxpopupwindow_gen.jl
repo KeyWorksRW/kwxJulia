@@ -4,17 +4,19 @@ function wxPopupWindow(parent::Union{wxWindow, Nothing}, flags::Integer)
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxPopupWindow_Create(parent_ptr, Cint(flags))
     ptr == C_NULL && error("Failed to create wxPopupWindow")
-    obj = wxPopupWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPopupWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function create2(obj::wxPopupWindowBase, parent::Union{wxWindow, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("create2 called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return KwxFFI.wxPopupWindow_Create2(obj.ptr, parent_ptr, Cint(flags)) != 0
 end
 
 function position!(obj::wxPopupWindowBase, ptOriginX::Integer, ptOriginY::Integer, sizeW::Integer, sizeH::Integer)
+    obj.ptr == C_NULL && error("position! called on a released object")
     KwxFFI.wxPopupWindow_Position(obj.ptr, Cint(ptOriginX), Cint(ptOriginY), Cint(sizeW), Cint(sizeH))
     nothing
 end

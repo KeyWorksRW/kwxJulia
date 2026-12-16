@@ -11,26 +11,44 @@ function wxSystemColourProperty(label::AbstractString, name::AbstractString, val
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxSystemColourProperty")
-    obj = wxSystemColourProperty(ptr)
+    obj = _wx_attach_finalizer(wxSystemColourProperty(ptr), true)
     return obj
 end
 
-function Base.delete!(obj::wxSystemColourProperty)
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxSystemColourPropertyBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSystemColourProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function get_val(obj::wxSystemColourProperty)
-    return _wx_wrap(wxColourPropertyValue, KwxFFI.wxSystemColourProperty_GetVal(obj.ptr))
 end
 
-function get_colour(obj::wxSystemColourProperty, index::Integer)
-    return _wx_wrap(wxColour, KwxFFI.wxSystemColourProperty_GetColour(obj.ptr, Cint(index)))
+function get_val(obj::wxSystemColourPropertyBase)
+    obj.ptr == C_NULL && error("get_val called on a released object")
+    return _wx_wrap(wxColourPropertyValue, KwxFFI.wxSystemColourProperty_GetVal(obj.ptr); owned = true)
 end
 
-function col_to_ind(obj::wxSystemColourProperty, colour::Union{wxColour, Nothing})
+function get_colour(obj::wxSystemColourPropertyBase, index::Integer)
+    obj.ptr == C_NULL && error("get_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxSystemColourProperty_GetColour(obj.ptr, Cint(index)); owned = true)
+end
+
+function col_to_ind(obj::wxSystemColourPropertyBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("col_to_ind called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     return Int(KwxFFI.wxSystemColourProperty_ColToInd(obj.ptr, colour_ptr))
+end
+
+function colour_to_string(obj::wxSystemColourPropertyBase, colour::Union{wxColour, Nothing}, index::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("colour_to_string called on a released object")
+    colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
+    return _wx_take_wxstring(KwxFFI.wxSystemColourProperty_ColourToString(obj.ptr, colour_ptr, Cint(index), Cint(flags)))
+end
+
+function get_custom_colour_index(obj::wxSystemColourPropertyBase)
+    obj.ptr == C_NULL && error("get_custom_colour_index called on a released object")
+    return Int(KwxFFI.wxSystemColourProperty_GetCustomColourIndex(obj.ptr))
 end
 

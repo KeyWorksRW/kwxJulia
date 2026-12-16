@@ -8,7 +8,7 @@ function wxHeaderColumnSimple(title::AbstractString, width::Integer, align::Inte
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxHeaderColumnSimple")
-    obj = wxHeaderColumnSimple(ptr)
+    obj = _wx_attach_finalizer(wxHeaderColumnSimple(ptr), true)
     return obj
 end
 
@@ -16,71 +16,88 @@ function wxHeaderColumnSimple(bitmap::Union{wxBitmapBundle, Nothing}, width::Int
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxHeaderColumnSimple_CreateWithBitmap(bitmap_ptr, Cint(width), Cint(align), Cint(flags))
     ptr == C_NULL && error("Failed to create wxHeaderColumnSimple")
-    obj = wxHeaderColumnSimple(ptr)
+    obj = _wx_attach_finalizer(wxHeaderColumnSimple(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHeaderColumnSimple_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_alignment(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("get_alignment called on a released object")
     return Int(KwxFFI.wxHeaderColumnSimple_GetAlignment(obj.ptr))
 end
 
 function get_flags(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxHeaderColumnSimple_GetFlags(obj.ptr))
 end
 
 function get_min_width(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("get_min_width called on a released object")
     return Int(KwxFFI.wxHeaderColumnSimple_GetMinWidth(obj.ptr))
 end
 
 function get_title(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHeaderColumnSimple_GetTitle(obj.ptr))
 end
 
 function get_width(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxHeaderColumnSimple_GetWidth(obj.ptr))
 end
 
 function is_sort_key(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("is_sort_key called on a released object")
     return KwxFFI.wxHeaderColumnSimple_IsSortKey(obj.ptr) != 0
 end
 
 function is_sort_order_ascending(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("is_sort_order_ascending called on a released object")
     return KwxFFI.wxHeaderColumnSimple_IsSortOrderAscending(obj.ptr) != 0
 end
 
 function set_alignment!(obj::wxHeaderColumnSimple, align::Integer)
+    obj.ptr == C_NULL && error("set_alignment! called on a released object")
     KwxFFI.wxHeaderColumnSimple_SetAlignment(obj.ptr, Cint(align))
     nothing
 end
 
 function set_bitmap!(obj::wxHeaderColumnSimple, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxHeaderColumnSimple_SetBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function set_flags!(obj::wxHeaderColumnSimple, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxHeaderColumnSimple_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_min_width!(obj::wxHeaderColumnSimple, minWidth::Integer)
+    obj.ptr == C_NULL && error("set_min_width! called on a released object")
     KwxFFI.wxHeaderColumnSimple_SetMinWidth(obj.ptr, Cint(minWidth))
     nothing
 end
 
 function set_sort_order!(obj::wxHeaderColumnSimple, ascending::Bool)
+    obj.ptr == C_NULL && error("set_sort_order! called on a released object")
     KwxFFI.wxHeaderColumnSimple_SetSortOrder(obj.ptr, Cint(ascending))
     nothing
 end
 
 function set_title!(obj::wxHeaderColumnSimple, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxHeaderColumnSimple_SetTitle(obj.ptr, title_ws.ptr)
@@ -91,7 +108,108 @@ function set_title!(obj::wxHeaderColumnSimple, title::AbstractString)
 end
 
 function set_width!(obj::wxHeaderColumnSimple, width::Integer)
+    obj.ptr == C_NULL && error("set_width! called on a released object")
     KwxFFI.wxHeaderColumnSimple_SetWidth(obj.ptr, Cint(width))
+    nothing
+end
+
+function change_flag!(obj::wxHeaderColumnSimple, flag::Integer, set::Bool)
+    obj.ptr == C_NULL && error("change_flag! called on a released object")
+    KwxFFI.wxHeaderColumnSimple_ChangeFlag(obj.ptr, Cint(flag), Cint(set))
+    nothing
+end
+
+function clear_flag!(obj::wxHeaderColumnSimple, flag::Integer)
+    obj.ptr == C_NULL && error("clear_flag! called on a released object")
+    KwxFFI.wxHeaderColumnSimple_ClearFlag(obj.ptr, Cint(flag))
+    nothing
+end
+
+function get_bitmap(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("get_bitmap called on a released object")
+    return _wx_wrap(wxBitmap, KwxFFI.wxHeaderColumnSimple_GetBitmap(obj.ptr); owned = true)
+end
+
+function get_bitmap_bundle(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("get_bitmap_bundle called on a released object")
+    return _wx_wrap(wxBitmapBundle, KwxFFI.wxHeaderColumnSimple_GetBitmapBundle(obj.ptr); owned = true)
+end
+
+function has_flag(obj::wxHeaderColumnSimple, flag::Integer)
+    obj.ptr == C_NULL && error("has_flag called on a released object")
+    return KwxFFI.wxHeaderColumnSimple_HasFlag(obj.ptr, Cint(flag)) != 0
+end
+
+function is_shown(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("is_shown called on a released object")
+    return KwxFFI.wxHeaderColumnSimple_IsShown(obj.ptr) != 0
+end
+
+function is_hidden(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("is_hidden called on a released object")
+    return KwxFFI.wxHeaderColumnSimple_IsHidden(obj.ptr) != 0
+end
+
+function is_reorderable(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("is_reorderable called on a released object")
+    return KwxFFI.wxHeaderColumnSimple_IsReorderable(obj.ptr) != 0
+end
+
+function is_resizeable(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("is_resizeable called on a released object")
+    return KwxFFI.wxHeaderColumnSimple_IsResizeable(obj.ptr) != 0
+end
+
+function is_sortable(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("is_sortable called on a released object")
+    return KwxFFI.wxHeaderColumnSimple_IsSortable(obj.ptr) != 0
+end
+
+function set_flag!(obj::wxHeaderColumnSimple, flag::Integer)
+    obj.ptr == C_NULL && error("set_flag! called on a released object")
+    KwxFFI.wxHeaderColumnSimple_SetFlag(obj.ptr, Cint(flag))
+    nothing
+end
+
+function set_hidden!(obj::wxHeaderColumnSimple, hidden::Bool)
+    obj.ptr == C_NULL && error("set_hidden! called on a released object")
+    KwxFFI.wxHeaderColumnSimple_SetHidden(obj.ptr, Cint(hidden))
+    nothing
+end
+
+function set_reorderable!(obj::wxHeaderColumnSimple, reorderable::Bool)
+    obj.ptr == C_NULL && error("set_reorderable! called on a released object")
+    KwxFFI.wxHeaderColumnSimple_SetReorderable(obj.ptr, Cint(reorderable))
+    nothing
+end
+
+function set_resizeable!(obj::wxHeaderColumnSimple, resizable::Bool)
+    obj.ptr == C_NULL && error("set_resizeable! called on a released object")
+    KwxFFI.wxHeaderColumnSimple_SetResizeable(obj.ptr, Cint(resizable))
+    nothing
+end
+
+function set_sortable!(obj::wxHeaderColumnSimple, sortable::Bool)
+    obj.ptr == C_NULL && error("set_sortable! called on a released object")
+    KwxFFI.wxHeaderColumnSimple_SetSortable(obj.ptr, Cint(sortable))
+    nothing
+end
+
+function toggle_flag!(obj::wxHeaderColumnSimple, flag::Integer)
+    obj.ptr == C_NULL && error("toggle_flag! called on a released object")
+    KwxFFI.wxHeaderColumnSimple_ToggleFlag(obj.ptr, Cint(flag))
+    nothing
+end
+
+function toggle_sort_order!(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("toggle_sort_order! called on a released object")
+    KwxFFI.wxHeaderColumnSimple_ToggleSortOrder(obj.ptr)
+    nothing
+end
+
+function unset_as_sort_key!(obj::wxHeaderColumnSimple)
+    obj.ptr == C_NULL && error("unset_as_sort_key! called on a released object")
+    KwxFFI.wxHeaderColumnSimple_UnsetAsSortKey(obj.ptr)
     nothing
 end
 

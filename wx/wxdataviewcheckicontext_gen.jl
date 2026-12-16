@@ -9,34 +9,44 @@ function wxDataViewCheckIconText(text::AbstractString, icon::Union{wxBitmapBundl
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxDataViewCheckIconText")
-    obj = wxDataViewCheckIconText(ptr)
+    obj = _wx_attach_finalizer(wxDataViewCheckIconText(ptr), true)
     return obj
 end
 
 function wxDataViewCheckIconText()
     ptr = KwxFFI.wxDataViewCheckIconText_CreateDefault()
     ptr == C_NULL && error("Failed to create wxDataViewCheckIconText")
-    obj = wxDataViewCheckIconText(ptr)
+    obj = _wx_attach_finalizer(wxDataViewCheckIconText(ptr), true)
     return obj
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxDataViewCheckIconText, other::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     KwxFFI.wxDataViewCheckIconText_Copy(obj.ptr, other)
     nothing
 end
 
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDataViewCheckIconText)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDataViewCheckIconText_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_checked_state!(obj::wxDataViewCheckIconText, state::Integer)
+    obj.ptr == C_NULL && error("set_checked_state! called on a released object")
     KwxFFI.wxDataViewCheckIconText_SetCheckedState(obj.ptr, Cint(state))
     nothing
 end
 
 function get_checked_state(obj::wxDataViewCheckIconText)
+    obj.ptr == C_NULL && error("get_checked_state called on a released object")
     return Int(KwxFFI.wxDataViewCheckIconText_GetCheckedState(obj.ptr))
 end
 

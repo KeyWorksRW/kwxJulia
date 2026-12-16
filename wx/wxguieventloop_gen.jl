@@ -3,14 +3,18 @@
 function wxGUIEventLoop()
     ptr = KwxFFI.wxGUIEventLoop_Create()
     ptr == C_NULL && error("Failed to create wxGUIEventLoop")
-    obj = wxGUIEventLoop(ptr)
+    obj = _wx_attach_finalizer(wxGUIEventLoop(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGUIEventLoop_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxGUIEventLoop_GetActive()
@@ -18,70 +22,92 @@ function wxGUIEventLoop_GetActive()
 end
 
 function is_ok(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxGUIEventLoop_IsOk(obj.ptr) != 0
 end
 
 function is_main(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("is_main called on a released object")
     return KwxFFI.wxGUIEventLoop_IsMain(obj.ptr) != 0
 end
 
+if isdefined(Base, :run)
 function Base.run(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("Base.run called on a released object")
     return Int(KwxFFI.wxGUIEventLoop_Run(obj.ptr))
 end
 
+end
+
 function is_running(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("is_running called on a released object")
     return KwxFFI.wxGUIEventLoop_IsRunning(obj.ptr) != 0
 end
 
 function exit!(obj::wxGUIEventLoop, rc::Integer)
+    obj.ptr == C_NULL && error("exit! called on a released object")
     KwxFFI.wxGUIEventLoop_Exit(obj.ptr, Cint(rc))
     nothing
 end
 
 function schedule_exit!(obj::wxGUIEventLoop, rc::Integer)
+    obj.ptr == C_NULL && error("schedule_exit! called on a released object")
     KwxFFI.wxGUIEventLoop_ScheduleExit(obj.ptr, Cint(rc))
     nothing
 end
 
 function pending(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("pending called on a released object")
     return KwxFFI.wxGUIEventLoop_Pending(obj.ptr) != 0
 end
 
 function dispatch(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("dispatch called on a released object")
     return KwxFFI.wxGUIEventLoop_Dispatch(obj.ptr) != 0
 end
 
 function dispatch_timeout(obj::wxGUIEventLoop, timeout::Integer)
+    obj.ptr == C_NULL && error("dispatch_timeout called on a released object")
     return Int(KwxFFI.wxGUIEventLoop_DispatchTimeout(obj.ptr, Culong(timeout)))
 end
 
 function wake_up!(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("wake_up! called on a released object")
     KwxFFI.wxGUIEventLoop_WakeUp(obj.ptr)
     nothing
 end
 
 function wake_up_idle!(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("wake_up_idle! called on a released object")
     KwxFFI.wxGUIEventLoop_WakeUpIdle(obj.ptr)
     nothing
 end
 
 function process_idle(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("process_idle called on a released object")
     return KwxFFI.wxGUIEventLoop_ProcessIdle(obj.ptr) != 0
 end
 
+if isdefined(Base, :yield)
 function Base.yield(obj::wxGUIEventLoop, onlyIfNeeded::Bool)
+    obj.ptr == C_NULL && error("Base.yield called on a released object")
     return KwxFFI.wxGUIEventLoop_Yield(obj.ptr, Cint(onlyIfNeeded)) != 0
 end
 
+end
+
 function yield_for(obj::wxGUIEventLoop, eventsToProcess::Integer)
+    obj.ptr == C_NULL && error("yield_for called on a released object")
     return KwxFFI.wxGUIEventLoop_YieldFor(obj.ptr, Clong(eventsToProcess)) != 0
 end
 
 function is_yielding(obj::wxGUIEventLoop)
+    obj.ptr == C_NULL && error("is_yielding called on a released object")
     return KwxFFI.wxGUIEventLoop_IsYielding(obj.ptr) != 0
 end
 
 function is_event_allowed_inside_yield(obj::wxGUIEventLoop, cat::Integer)
+    obj.ptr == C_NULL && error("is_event_allowed_inside_yield called on a released object")
     return KwxFFI.wxGUIEventLoop_IsEventAllowedInsideYield(obj.ptr, Cint(cat)) != 0
 end
 

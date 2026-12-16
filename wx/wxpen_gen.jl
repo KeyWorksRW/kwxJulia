@@ -3,7 +3,7 @@
 function wxPen()
     ptr = KwxFFI.wxPen_CreateDefault()
     ptr == C_NULL && error("Failed to create wxPen")
-    obj = wxPen(ptr)
+    obj = _wx_attach_finalizer(wxPen(ptr), true)
     return obj
 end
 
@@ -11,7 +11,7 @@ function wxPen(stipple::Union{wxBitmapBase, Nothing}, width::Integer)
     stipple_ptr = isnothing(stipple) ? C_NULL : stipple.ptr
     ptr = KwxFFI.wxPen_CreateFromBitmap(stipple_ptr, Cint(width))
     ptr == C_NULL && error("Failed to create wxPen")
-    obj = wxPen(ptr)
+    obj = _wx_attach_finalizer(wxPen(ptr), true)
     return obj
 end
 
@@ -19,109 +19,151 @@ function wxPen(col::Union{wxColour, Nothing}, width::Integer, style::Integer)
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     ptr = KwxFFI.wxPen_CreateFromColour(col_ptr, Cint(width), Cint(style))
     ptr == C_NULL && error("Failed to create wxPen")
-    obj = wxPen(ptr)
+    obj = _wx_attach_finalizer(wxPen(ptr), true)
     return obj
 end
 
 function wxPen(id::Integer)
     ptr = KwxFFI.wxPen_CreateFromStock(Cint(id))
     ptr == C_NULL && error("Failed to create wxPen")
-    obj = wxPen(ptr)
+    obj = _wx_attach_finalizer(wxPen(ptr), true)
     return obj
 end
 
 function assign!(obj::wxPen, pen::Union{wxPen, Nothing})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     pen_ptr = isnothing(pen) ? C_NULL : pen.ptr
     KwxFFI.wxPen_Assign(obj.ptr, pen_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPen)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPen_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_cap(obj::wxPen)
+    obj.ptr == C_NULL && error("get_cap called on a released object")
     return Int(KwxFFI.wxPen_GetCap(obj.ptr))
 end
 
 function get_colour!(obj::wxPen, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxPen_GetColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_dashes(obj::wxPen, ptr::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_dashes called on a released object")
     return Int(KwxFFI.wxPen_GetDashes(obj.ptr, ptr))
 end
 
 function get_join(obj::wxPen)
+    obj.ptr == C_NULL && error("get_join called on a released object")
     return Int(KwxFFI.wxPen_GetJoin(obj.ptr))
 end
 
 function get_stipple!(obj::wxPen, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_stipple! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxPen_GetStipple(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_style(obj::wxPen)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxPen_GetStyle(obj.ptr))
 end
 
 function get_width(obj::wxPen)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxPen_GetWidth(obj.ptr))
 end
 
 function is_equal(obj::wxPen, pen::Union{wxPen, Nothing})
+    obj.ptr == C_NULL && error("is_equal called on a released object")
     pen_ptr = isnothing(pen) ? C_NULL : pen.ptr
     return KwxFFI.wxPen_IsEqual(obj.ptr, pen_ptr) != 0
 end
 
 function is_ok(obj::wxPen)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxPen_IsOk(obj.ptr) != 0
 end
 
 function set_cap!(obj::wxPen, cap::Integer)
+    obj.ptr == C_NULL && error("set_cap! called on a released object")
     KwxFFI.wxPen_SetCap(obj.ptr, Cint(cap))
     nothing
 end
 
 function set_colour!(obj::wxPen, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxPen_SetColour(obj.ptr, col_ptr)
     nothing
 end
 
 function set_colour_single!(obj::wxPen, red::Integer, green::Integer, blue::Integer)
+    obj.ptr == C_NULL && error("set_colour_single! called on a released object")
     KwxFFI.wxPen_SetColourSingle(obj.ptr, Cchar(red), Cchar(green), Cchar(blue))
     nothing
 end
 
 function set_dashes!(obj::wxPen, nb_dashes::Integer, dash::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_dashes! called on a released object")
     KwxFFI.wxPen_SetDashes(obj.ptr, Cint(nb_dashes), dash)
     nothing
 end
 
 function set_join!(obj::wxPen, join::Integer)
+    obj.ptr == C_NULL && error("set_join! called on a released object")
     KwxFFI.wxPen_SetJoin(obj.ptr, Cint(join))
     nothing
 end
 
 function set_stipple!(obj::wxPen, stipple::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_stipple! called on a released object")
     stipple_ptr = isnothing(stipple) ? C_NULL : stipple.ptr
     KwxFFI.wxPen_SetStipple(obj.ptr, stipple_ptr)
     nothing
 end
 
 function set_style!(obj::wxPen, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxPen_SetStyle(obj.ptr, Cint(style))
     nothing
 end
 
 function set_width!(obj::wxPen, width::Integer)
+    obj.ptr == C_NULL && error("set_width! called on a released object")
     KwxFFI.wxPen_SetWidth(obj.ptr, Cint(width))
     nothing
+end
+
+function get_quality(obj::wxPen)
+    obj.ptr == C_NULL && error("get_quality called on a released object")
+    return Int(KwxFFI.wxPen_GetQuality(obj.ptr))
+end
+
+function get_dash_count(obj::wxPen)
+    obj.ptr == C_NULL && error("get_dash_count called on a released object")
+    return Int(KwxFFI.wxPen_GetDashCount(obj.ptr))
+end
+
+function is_transparent(obj::wxPen)
+    obj.ptr == C_NULL && error("is_transparent called on a released object")
+    return KwxFFI.wxPen_IsTransparent(obj.ptr) != 0
+end
+
+function is_non_transparent(obj::wxPen)
+    obj.ptr == C_NULL && error("is_non_transparent called on a released object")
+    return KwxFFI.wxPen_IsNonTransparent(obj.ptr) != 0
 end
 

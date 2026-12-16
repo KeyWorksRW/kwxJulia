@@ -3,32 +3,40 @@
 function wxClientDataContainer()
     ptr = KwxFFI.wxClientDataContainer_Create()
     ptr == C_NULL && error("Failed to create wxClientDataContainer")
-    obj = wxClientDataContainer(ptr)
+    obj = _wx_attach_finalizer(wxClientDataContainer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxClientDataContainerBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxClientDataContainer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_client_object!(obj::wxClientDataContainerBase, data::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_client_object! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxClientDataContainer_SetClientObject(obj.ptr, data_ptr)
     nothing
 end
 
 function get_client_object(obj::wxClientDataContainerBase)
+    obj.ptr == C_NULL && error("get_client_object called on a released object")
     return _wx_wrap(wxClientData, KwxFFI.wxClientDataContainer_GetClientObject(obj.ptr))
 end
 
 function set_client_data!(obj::wxClientDataContainerBase, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_client_data! called on a released object")
     KwxFFI.wxClientDataContainer_SetClientData(obj.ptr, data)
     nothing
 end
 
 function get_client_data(obj::wxClientDataContainerBase)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return KwxFFI.wxClientDataContainer_GetClientData(obj.ptr)
 end
 

@@ -3,17 +3,34 @@
 function wxDynamicLibrary()
     ptr = KwxFFI.wxDynamicLibrary_Create()
     ptr == C_NULL && error("Failed to create wxDynamicLibrary")
-    obj = wxDynamicLibrary(ptr)
+    obj = _wx_attach_finalizer(wxDynamicLibrary(ptr), true)
     return obj
 end
 
+function wxDynamicLibrary(libname::AbstractString, flags::Integer)
+    libname_ws = wxString(libname)
+    ptr = try
+        KwxFFI.wxDynamicLibrary_CreateFromName(libname_ws.ptr, Cint(flags))
+    finally
+        Base.delete!(libname_ws)
+    end
+    ptr == C_NULL && error("Failed to create wxDynamicLibrary")
+    obj = _wx_attach_finalizer(wxDynamicLibrary(ptr), true)
+    return obj
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDynamicLibrary)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDynamicLibrary_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function load(obj::wxDynamicLibrary, name::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("load called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.wxDynamicLibrary_Load(obj.ptr, name_ws.ptr, Cint(flags)))
@@ -24,15 +41,18 @@ function load(obj::wxDynamicLibrary, name::AbstractString, flags::Integer)
 end
 
 function unload!(obj::wxDynamicLibrary)
+    obj.ptr == C_NULL && error("unload! called on a released object")
     KwxFFI.wxDynamicLibrary_Unload(obj.ptr)
     nothing
 end
 
 function is_loaded(obj::wxDynamicLibrary)
+    obj.ptr == C_NULL && error("is_loaded called on a released object")
     return KwxFFI.wxDynamicLibrary_IsLoaded(obj.ptr) != 0
 end
 
 function has_symbol(obj::wxDynamicLibrary, name::AbstractString)
+    obj.ptr == C_NULL && error("has_symbol called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxDynamicLibrary_HasSymbol(obj.ptr, name_ws.ptr) != 0
@@ -43,6 +63,7 @@ function has_symbol(obj::wxDynamicLibrary, name::AbstractString)
 end
 
 function get_symbol(obj::wxDynamicLibrary, name::AbstractString)
+    obj.ptr == C_NULL && error("get_symbol called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxDynamicLibrary_GetSymbol(obj.ptr, name_ws.ptr)
@@ -52,11 +73,80 @@ function get_symbol(obj::wxDynamicLibrary, name::AbstractString)
     return _result
 end
 
+if isdefined(Base, :detach)
 function Base.detach(obj::wxDynamicLibrary)
+    obj.ptr == C_NULL && error("Base.detach called on a released object")
     return KwxFFI.wxDynamicLibrary_Detach(obj.ptr)
 end
 
+end
+
 function get_name(obj::wxDynamicLibrary)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDynamicLibrary_GetName(obj.ptr))
+end
+
+function wxDynamicLibrary_ListLoaded()
+    return _wx_wrap(kwxDynamicLibraryList, KwxFFI.wxDynamicLibrary_ListLoaded(); owned = true)
+end
+
+function wxDynamicLibrary_MSWGetModuleHandle(name::AbstractString, address::Ptr{Cvoid})
+    name_ws = wxString(name)
+    _result = try
+        KwxFFI.wxDynamicLibrary_MSWGetModuleHandle(name_ws.ptr, address)
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_by_ordinal(obj::wxDynamicLibrary, ordinal::Integer)
+    obj.ptr == C_NULL && error("get_by_ordinal called on a released object")
+    return KwxFFI.wxDynamicLibrary_GetByOrdinal(obj.ptr, Cint(ordinal))
+end
+
+function get_lib_handle(obj::wxDynamicLibrary)
+    obj.ptr == C_NULL && error("get_lib_handle called on a released object")
+    return KwxFFI.wxDynamicLibrary_GetLibHandle(obj.ptr)
+end
+
+function get_symbol_aor_w(obj::wxDynamicLibrary, name::AbstractString)
+    obj.ptr == C_NULL && error("get_symbol_aor_w called on a released object")
+    name_ws = wxString(name)
+    _result = try
+        KwxFFI.wxDynamicLibrary_GetSymbolAorW(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function raw_get_symbol(obj::wxDynamicLibrary, name::AbstractString)
+    obj.ptr == C_NULL && error("raw_get_symbol called on a released object")
+    name_ws = wxString(name)
+    _result = try
+        KwxFFI.wxDynamicLibrary_RawGetSymbol(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function wxDynamicLibrary_GetPluginsDirectory()
+    return _wx_take_cstring(KwxFFI.wxDynamicLibrary_GetPluginsDirectory())
+end
+
+function wxDynamicLibrary_GetProgramHandle()
+    return KwxFFI.wxDynamicLibrary_GetProgramHandle()
+end
+
+function wxDynamicLibrary_RawLoad(libname::AbstractString, flags::Integer)
+    libname_ws = wxString(libname)
+    _result = try
+        KwxFFI.wxDynamicLibrary_RawLoad(libname_ws.ptr, Cint(flags))
+    finally
+        Base.delete!(libname_ws)
+    end
+    return _result
 end
 

@@ -9,57 +9,82 @@ function wxFrame(parent::Union{wxWindow, Nothing}, id::Integer, text::AbstractSt
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxFrame")
-    obj = wxFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxFrame(ptr, Any[], Any[]), false)
+    isnothing(parent) || push!(parent.children, obj)
+    return obj
+end
+
+function wxFrame(parent::Union{wxWindow, Nothing}, id::Integer, text::AbstractString, left::Integer, top::Integer, width::Integer, height::Integer, style::Integer, backgroundStyle::Integer)
+    parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
+    text_ws = wxString(text)
+    ptr = try
+        KwxFFI.wxFrame_CreateWithBackgroundStyle(parent_ptr, Cint(id), text_ws.ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style), Cint(backgroundStyle))
+    finally
+        Base.delete!(text_ws)
+    end
+    ptr == C_NULL && error("Failed to create wxFrame")
+    obj = _wx_attach_finalizer(wxFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function centre!(obj::wxFrameBase, orientation::Integer)
+    obj.ptr == C_NULL && error("centre! called on a released object")
     KwxFFI.wxFrame_Centre(obj.ptr, Cint(orientation))
     nothing
 end
 
 function get_icon(obj::wxFrameBase)
-    return _wx_wrap(wxIcon, KwxFFI.wxFrame_GetIcon(obj.ptr))
+    obj.ptr == C_NULL && error("get_icon called on a released object")
+    return _wx_wrap(wxIcon, KwxFFI.wxFrame_GetIcon(obj.ptr); owned = true)
 end
 
 function get_title(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFrame_GetTitle(obj.ptr))
 end
 
 function iconize(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("iconize called on a released object")
     return KwxFFI.wxFrame_Iconize(obj.ptr) != 0
 end
 
 function is_full_screen(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("is_full_screen called on a released object")
     return KwxFFI.wxFrame_IsFullScreen(obj.ptr) != 0
 end
 
 function is_iconized(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("is_iconized called on a released object")
     return KwxFFI.wxFrame_IsIconized(obj.ptr) != 0
 end
 
 function is_maximized(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("is_maximized called on a released object")
     return KwxFFI.wxFrame_IsMaximized(obj.ptr) != 0
 end
 
 function maximize!(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("maximize! called on a released object")
     KwxFFI.wxFrame_Maximize(obj.ptr)
     nothing
 end
 
 function set_icon!(obj::wxFrameBase, icon::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("set_icon! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxFrame_SetIcon(obj.ptr, icon_ptr)
     nothing
 end
 
 function set_shape(obj::wxFrameBase, region::Union{wxRegion, Nothing})
+    obj.ptr == C_NULL && error("set_shape called on a released object")
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     return KwxFFI.wxFrame_SetShape(obj.ptr, region_ptr) != 0
 end
 
 function set_title!(obj::wxFrameBase, text::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxFrame_SetTitle(obj.ptr, text_ws.ptr)
@@ -70,88 +95,122 @@ function set_title!(obj::wxFrameBase, text::AbstractString)
 end
 
 function show_full_screen(obj::wxFrameBase, show::Bool, style::Integer)
+    obj.ptr == C_NULL && error("show_full_screen called on a released object")
     return KwxFFI.wxFrame_ShowFullScreen(obj.ptr, Cint(show), Cint(style)) != 0
 end
 
 function get_client_area_origin_point(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("get_client_area_origin_point called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxFrame_GetClientAreaOriginPoint(obj.ptr); owned = true)
 end
 
 function set_window_modality!(obj::wxFrameBase, modality::Integer)
+    obj.ptr == C_NULL && error("set_window_modality! called on a released object")
     KwxFFI.wxFrame_SetWindowModality(obj.ptr, Cint(modality))
     nothing
 end
 
 function process_command_item(obj::wxFrameBase, item::Union{wxMenuItem, Nothing})
+    obj.ptr == C_NULL && error("process_command_item called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return KwxFFI.wxFrame_ProcessCommandItem(obj.ptr, item_ptr) != 0
 end
 
 function do_menu_updates!(obj::wxFrameBase, menu::Union{wxMenu, Nothing})
+    obj.ptr == C_NULL && error("do_menu_updates! called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     KwxFFI.wxFrame_DoMenuUpdates(obj.ptr, menu_ptr)
     nothing
 end
 
 function is_client_area_child(obj::wxFrameBase, child::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("is_client_area_child called on a released object")
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     return KwxFFI.wxFrame_IsClientAreaChild(obj.ptr, child_ptr) != 0
 end
 
+function do_give_help!(obj::wxFrameBase, text::AbstractString, show::Bool)
+    obj.ptr == C_NULL && error("do_give_help! called on a released object")
+    GC.@preserve text KwxFFI.wxFrame_DoGiveHelp(obj.ptr, Base.unsafe_convert(Cstring, text), Cint(show))
+    nothing
+end
+
+function wxFrame_UseNativeStatusBar(useNative::Bool)
+    KwxFFI.wxFrame_UseNativeStatusBar(Cint(useNative))
+    nothing
+end
+
+function wxFrame_UsesNativeStatusBar()
+    return KwxFFI.wxFrame_UsesNativeStatusBar() != 0
+end
+
 function msw_get_task_bar_button(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("msw_get_task_bar_button called on a released object")
     return KwxFFI.wxFrame_MSWGetTaskBarButton(obj.ptr)
 end
 
 function msw_get_system_menu(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("msw_get_system_menu called on a released object")
     return _wx_wrap(wxMenu, KwxFFI.wxFrame_MSWGetSystemMenu(obj.ptr))
 end
 
 function create_status_bar(obj::wxFrameBase, number::Integer, style::Integer, id::Integer)
+    obj.ptr == C_NULL && error("create_status_bar called on a released object")
     return _wx_wrap(wxStatusBar, KwxFFI.wxFrame_CreateStatusBar(obj.ptr, Cint(number), Cint(style), Cint(id)))
 end
 
 function create_tool_bar(obj::wxFrameBase, style::Integer, id::Integer)
+    obj.ptr == C_NULL && error("create_tool_bar called on a released object")
     return _wx_wrap(wxToolBar, KwxFFI.wxFrame_CreateToolBar(obj.ptr, Clong(style), Cint(id)))
 end
 
 function get_client_area_origin_left(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("get_client_area_origin_left called on a released object")
     return Int(KwxFFI.wxFrame_GetClientAreaOrigin_left(obj.ptr))
 end
 
 function get_client_area_origin_top(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("get_client_area_origin_top called on a released object")
     return Int(KwxFFI.wxFrame_GetClientAreaOrigin_top(obj.ptr))
 end
 
 function get_menu_bar(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("get_menu_bar called on a released object")
     return _wx_wrap(wxMenuBar, KwxFFI.wxFrame_GetMenuBar(obj.ptr))
 end
 
 function get_status_bar(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("get_status_bar called on a released object")
     return _wx_wrap(wxStatusBar, KwxFFI.wxFrame_GetStatusBar(obj.ptr))
 end
 
 function get_tool_bar(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("get_tool_bar called on a released object")
     return _wx_wrap(wxToolBar, KwxFFI.wxFrame_GetToolBar(obj.ptr))
 end
 
 function restore!(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("restore! called on a released object")
     KwxFFI.wxFrame_Restore(obj.ptr)
     nothing
 end
 
 function set_menu_bar!(obj::wxFrameBase, menubar::Union{wxMenuBar, Nothing})
+    obj.ptr == C_NULL && error("set_menu_bar! called on a released object")
     menubar_ptr = isnothing(menubar) ? C_NULL : menubar.ptr
     KwxFFI.wxFrame_SetMenuBar(obj.ptr, menubar_ptr)
     nothing
 end
 
 function set_status_bar!(obj::wxFrameBase, statBar::Union{wxStatusBar, Nothing})
+    obj.ptr == C_NULL && error("set_status_bar! called on a released object")
     statBar_ptr = isnothing(statBar) ? C_NULL : statBar.ptr
     KwxFFI.wxFrame_SetStatusBar(obj.ptr, statBar_ptr)
     nothing
 end
 
 function set_status_text!(obj::wxFrameBase, text::AbstractString, number::Integer)
+    obj.ptr == C_NULL && error("set_status_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxFrame_SetStatusText(obj.ptr, text_ws.ptr, Cint(number))
@@ -162,35 +221,42 @@ function set_status_text!(obj::wxFrameBase, text::AbstractString, number::Intege
 end
 
 function set_status_widths!(obj::wxFrameBase, count::Integer, widths::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_status_widths! called on a released object")
     KwxFFI.wxFrame_SetStatusWidths(obj.ptr, Cint(count), widths)
     nothing
 end
 
 function set_tool_bar!(obj::wxFrameBase, toolbar::Union{wxToolBar, Nothing})
+    obj.ptr == C_NULL && error("set_tool_bar! called on a released object")
     toolbar_ptr = isnothing(toolbar) ? C_NULL : toolbar.ptr
     KwxFFI.wxFrame_SetToolBar(obj.ptr, toolbar_ptr)
     nothing
 end
 
 function find_item_in_menu_bar(obj::wxFrameBase, menuId::Integer)
+    obj.ptr == C_NULL && error("find_item_in_menu_bar called on a released object")
     return _wx_wrap(wxMenuItem, KwxFFI.wxFrame_FindItemInMenuBar(obj.ptr, Cint(menuId)))
 end
 
 function process_command!(obj::wxFrameBase, id::Integer)
+    obj.ptr == C_NULL && error("process_command! called on a released object")
     KwxFFI.wxFrame_ProcessCommand(obj.ptr, Cint(id))
     nothing
 end
 
 function set_status_bar_pane!(obj::wxFrameBase, n::Integer)
+    obj.ptr == C_NULL && error("set_status_bar_pane! called on a released object")
     KwxFFI.wxFrame_SetStatusBarPane(obj.ptr, Cint(n))
     nothing
 end
 
 function get_status_bar_pane(obj::wxFrameBase)
+    obj.ptr == C_NULL && error("get_status_bar_pane called on a released object")
     return Int(KwxFFI.wxFrame_GetStatusBarPane(obj.ptr))
 end
 
 function push_status_text!(obj::wxFrameBase, text::AbstractString, field::Integer)
+    obj.ptr == C_NULL && error("push_status_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxFrame_PushStatusText(obj.ptr, text_ws.ptr, Cint(field))
@@ -201,6 +267,7 @@ function push_status_text!(obj::wxFrameBase, text::AbstractString, field::Intege
 end
 
 function pop_status_text!(obj::wxFrameBase, field::Integer)
+    obj.ptr == C_NULL && error("pop_status_text! called on a released object")
     KwxFFI.wxFrame_PopStatusText(obj.ptr, Cint(field))
     nothing
 end

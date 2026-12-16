@@ -3,23 +3,35 @@
 function kwxVariantData_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxVariantData_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxVariantData")
-    obj = kwxVariantData(ptr)
+    obj = _wx_attach_finalizer(kwxVariantData(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxVariantData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxVariantData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_eq!(obj::kwxVariantData, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_eq! called on a released object")
     KwxFFI.kwxVariantData_SetOnEq(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_type!(obj::kwxVariantData, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_type! called on a released object")
     KwxFFI.kwxVariantData_SetOnGetType(obj.ptr, pFunction)
+    nothing
+end
+
+function set_hook_result!(obj::kwxVariantData, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxVariantData_SetHookResult(obj.ptr, result)
     nothing
 end
 

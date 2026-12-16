@@ -3,7 +3,7 @@
 function wxAuiNotebook()
     ptr = KwxFFI.wxAuiNotebook_CreateDefault()
     ptr == C_NULL && error("Failed to create wxAuiNotebook")
-    obj = wxAuiNotebook(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxAuiNotebook(ptr, Any[], Any[]), false)
     return obj
 end
 
@@ -11,52 +11,62 @@ function wxAuiNotebook(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxAuiNotebook_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxAuiNotebook")
-    obj = wxAuiNotebook(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxAuiNotebook(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_active_tab_ctrl(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("get_active_tab_ctrl called on a released object")
     return KwxFFI.wxAuiNotebook_GetActiveTabCtrl(obj.ptr)
 end
 
 function get_main_tab_ctrl(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("get_main_tab_ctrl called on a released object")
     return KwxFFI.wxAuiNotebook_GetMainTabCtrl(obj.ptr)
 end
 
 function get_page_kind(obj::wxAuiNotebookBase, pageIdx::Integer)
+    obj.ptr == C_NULL && error("get_page_kind called on a released object")
     return Int(KwxFFI.wxAuiNotebook_GetPageKind(obj.ptr, Cint(pageIdx)))
 end
 
 function get_page_position(obj::wxAuiNotebookBase, page::Integer)
+    obj.ptr == C_NULL && error("get_page_position called on a released object")
     return Int(KwxFFI.wxAuiNotebook_GetPagePosition(obj.ptr, Cint(page)))
 end
 
 function set_manager_flags!(obj::wxAuiNotebookBase, flags::Integer)
+    obj.ptr == C_NULL && error("set_manager_flags! called on a released object")
     KwxFFI.wxAuiNotebook_SetManagerFlags(obj.ptr, Cuint(flags))
     nothing
 end
 
 function set_page_kind(obj::wxAuiNotebookBase, pageIdx::Integer, kind::Integer)
+    obj.ptr == C_NULL && error("set_page_kind called on a released object")
     return KwxFFI.wxAuiNotebook_SetPageKind(obj.ptr, Cint(pageIdx), Cint(kind)) != 0
 end
 
 function set_window_style_flag!(obj::wxAuiNotebookBase, style::Integer)
+    obj.ptr == C_NULL && error("set_window_style_flag! called on a released object")
     KwxFFI.wxAuiNotebook_SetWindowStyleFlag(obj.ptr, Clong(style))
     nothing
 end
 
 function unsplit_all!(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("unsplit_all! called on a released object")
     KwxFFI.wxAuiNotebook_UnsplitAll(obj.ptr)
     nothing
 end
 
 function create_from_default(obj::wxAuiNotebookBase, parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer)
+    obj.ptr == C_NULL && error("create_from_default called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return KwxFFI.wxAuiNotebook_CreateFromDefault(obj.ptr, parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style)) != 0
 end
 
 function add_page_with_bitmap(obj::wxAuiNotebookBase, page::Union{wxWindow, Nothing}, caption::AbstractString, select::Bool, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("add_page_with_bitmap called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     caption_ws = wxString(caption)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
@@ -69,6 +79,7 @@ function add_page_with_bitmap(obj::wxAuiNotebookBase, page::Union{wxWindow, Noth
 end
 
 function add_page(obj::wxAuiNotebookBase, page::Union{wxWindow, Nothing}, text::AbstractString, select::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("add_page called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     text_ws = wxString(text)
     _result = try
@@ -80,70 +91,86 @@ function add_page(obj::wxAuiNotebookBase, page::Union{wxWindow, Nothing}, text::
 end
 
 function advance_selection!(obj::wxAuiNotebookBase, forward::Bool)
+    obj.ptr == C_NULL && error("advance_selection! called on a released object")
     KwxFFI.wxAuiNotebook_AdvanceSelection(obj.ptr, Cint(forward))
     nothing
 end
 
 function change_selection(obj::wxAuiNotebookBase, index::Integer)
+    obj.ptr == C_NULL && error("change_selection called on a released object")
     return Int(KwxFFI.wxAuiNotebook_ChangeSelection(obj.ptr, Cint(index)))
 end
 
 function delete_all_pages(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("delete_all_pages called on a released object")
     return KwxFFI.wxAuiNotebook_DeleteAllPages(obj.ptr) != 0
 end
 
 function delete_page(obj::wxAuiNotebookBase, page::Integer)
+    obj.ptr == C_NULL && error("delete_page called on a released object")
     return KwxFFI.wxAuiNotebook_DeletePage(obj.ptr, Cint(page)) != 0
 end
 
 function get_art_provider(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
     return _wx_wrap(wxAuiTabArt, KwxFFI.wxAuiNotebook_GetArtProvider(obj.ptr))
 end
 
 function get_current_page(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("get_current_page called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxAuiNotebook_GetCurrentPage(obj.ptr))
 end
 
 function get_height_for_page_height(obj::wxAuiNotebookBase, pageHeight::Integer)
+    obj.ptr == C_NULL && error("get_height_for_page_height called on a released object")
     return Int(KwxFFI.wxAuiNotebook_GetHeightForPageHeight(obj.ptr, Cint(pageHeight)))
 end
 
 function get_page(obj::wxAuiNotebookBase, page_idx::Integer)
+    obj.ptr == C_NULL && error("get_page called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxAuiNotebook_GetPage(obj.ptr, Cint(page_idx)))
 end
 
 function get_page_bitmap!(obj::wxAuiNotebookBase, page::Integer, bmp::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_page_bitmap! called on a released object")
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     KwxFFI.wxAuiNotebook_GetPageBitmap(obj.ptr, Cint(page), bmp_ptr)
     nothing
 end
 
 function get_page_count(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("get_page_count called on a released object")
     return Int(KwxFFI.wxAuiNotebook_GetPageCount(obj.ptr))
 end
 
 function get_page_index(obj::wxAuiNotebookBase, pageWnd::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("get_page_index called on a released object")
     pageWnd_ptr = isnothing(pageWnd) ? C_NULL : pageWnd.ptr
     return Int(KwxFFI.wxAuiNotebook_GetPageIndex(obj.ptr, pageWnd_ptr))
 end
 
 function get_page_text(obj::wxAuiNotebookBase, page::Integer)
+    obj.ptr == C_NULL && error("get_page_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiNotebook_GetPageText(obj.ptr, Cint(page)))
 end
 
 function get_page_tool_tip(obj::wxAuiNotebookBase, pageIdx::Integer)
+    obj.ptr == C_NULL && error("get_page_tool_tip called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiNotebook_GetPageToolTip(obj.ptr, Cint(pageIdx)))
 end
 
 function get_selection(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxAuiNotebook_GetSelection(obj.ptr))
 end
 
 function get_tab_ctrl_height(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("get_tab_ctrl_height called on a released object")
     return Int(KwxFFI.wxAuiNotebook_GetTabCtrlHeight(obj.ptr))
 end
 
 function insert_page_with_bitmap(obj::wxAuiNotebookBase, page_idx::Integer, page::Union{wxWindow, Nothing}, caption::AbstractString, select::Bool, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("insert_page_with_bitmap called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     caption_ws = wxString(caption)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
@@ -156,6 +183,7 @@ function insert_page_with_bitmap(obj::wxAuiNotebookBase, page_idx::Integer, page
 end
 
 function insert_page(obj::wxAuiNotebookBase, index::Integer, page::Union{wxWindow, Nothing}, text::AbstractString, select::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("insert_page called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     text_ws = wxString(text)
     _result = try
@@ -167,42 +195,50 @@ function insert_page(obj::wxAuiNotebookBase, index::Integer, page::Union{wxWindo
 end
 
 function remove_page(obj::wxAuiNotebookBase, page::Integer)
+    obj.ptr == C_NULL && error("remove_page called on a released object")
     return KwxFFI.wxAuiNotebook_RemovePage(obj.ptr, Cint(page)) != 0
 end
 
 function set_art_provider!(obj::wxAuiNotebookBase, artId::Union{wxAuiTabArtBase, Nothing})
+    obj.ptr == C_NULL && error("set_art_provider! called on a released object")
     artId_ptr = isnothing(artId) ? C_NULL : artId.ptr
     KwxFFI.wxAuiNotebook_SetArtProvider(obj.ptr, artId_ptr)
     nothing
 end
 
 function set_font(obj::wxAuiNotebookBase, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     return KwxFFI.wxAuiNotebook_SetFont(obj.ptr, font_ptr) != 0
 end
 
 function set_measuring_font!(obj::wxAuiNotebookBase, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_measuring_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxAuiNotebook_SetMeasuringFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_normal_font!(obj::wxAuiNotebookBase, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_normal_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxAuiNotebook_SetNormalFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_page_bitmap(obj::wxAuiNotebookBase, page::Integer, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_page_bitmap called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     return KwxFFI.wxAuiNotebook_SetPageBitmap(obj.ptr, Cint(page), bitmap_ptr) != 0
 end
 
 function set_page_image(obj::wxAuiNotebookBase, index::Integer, imageId::Integer)
+    obj.ptr == C_NULL && error("set_page_image called on a released object")
     return KwxFFI.wxAuiNotebook_SetPageImage(obj.ptr, Cint(index), Cint(imageId)) != 0
 end
 
 function set_page_text(obj::wxAuiNotebookBase, page::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("set_page_text called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxAuiNotebook_SetPageText(obj.ptr, Cint(page), text_ws.ptr) != 0
@@ -213,6 +249,7 @@ function set_page_text(obj::wxAuiNotebookBase, page::Integer, text::AbstractStri
 end
 
 function set_page_tool_tip(obj::wxAuiNotebookBase, page::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("set_page_tool_tip called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxAuiNotebook_SetPageToolTip(obj.ptr, Cint(page), text_ws.ptr) != 0
@@ -223,48 +260,58 @@ function set_page_tool_tip(obj::wxAuiNotebookBase, page::Integer, text::Abstract
 end
 
 function set_selected_font!(obj::wxAuiNotebookBase, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_selected_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxAuiNotebook_SetSelectedFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_selection(obj::wxAuiNotebookBase, new_page::Integer)
+    obj.ptr == C_NULL && error("set_selection called on a released object")
     return Int(KwxFFI.wxAuiNotebook_SetSelection(obj.ptr, Cint(new_page)))
 end
 
 function set_tab_ctrl_height!(obj::wxAuiNotebookBase, height::Integer)
+    obj.ptr == C_NULL && error("set_tab_ctrl_height! called on a released object")
     KwxFFI.wxAuiNotebook_SetTabCtrlHeight(obj.ptr, Cint(height))
     nothing
 end
 
 function show_window_menu(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("show_window_menu called on a released object")
     return KwxFFI.wxAuiNotebook_ShowWindowMenu(obj.ptr) != 0
 end
 
 function set_uniform_bitmap_size!(obj::wxAuiNotebookBase, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_uniform_bitmap_size! called on a released object")
     KwxFFI.wxAuiNotebook_SetUniformBitmapSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function split!(obj::wxAuiNotebookBase, page::Integer, direction::Integer)
+    obj.ptr == C_NULL && error("split! called on a released object")
     KwxFFI.wxAuiNotebook_Split(obj.ptr, Cint(page), Cint(direction))
     nothing
 end
 
 function hit_test(obj::wxAuiNotebookBase, point_x::Integer, point_y::Integer, flags::Ref{Clong})
+    obj.ptr == C_NULL && error("hit_test called on a released object")
     return Int(GC.@preserve flags KwxFFI.wxAuiNotebook_HitTest(obj.ptr, Cint(point_x), Cint(point_y), Base.unsafe_convert(Ptr{Clong}, flags)))
 end
 
 function get_all_tab_ctrls(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("get_all_tab_ctrls called on a released object")
     return _wx_wrap(wxAuiTabCtrlArray, KwxFFI.wxAuiNotebook_GetAllTabCtrls(obj.ptr); owned = true)
 end
 
 function get_pages_in_display_order(obj::wxAuiNotebookBase, tabCtrl::Union{wxAuiTabCtrl, Nothing})
+    obj.ptr == C_NULL && error("get_pages_in_display_order called on a released object")
     tabCtrl_ptr = isnothing(tabCtrl) ? C_NULL : tabCtrl.ptr
     return _wx_wrap(wxArrayInt, KwxFFI.wxAuiNotebook_GetPagesInDisplayOrder(obj.ptr, tabCtrl_ptr); owned = true)
 end
 
 function save_layout!(obj::wxAuiNotebookBase, name::AbstractString, serializer::Union{kwxAuiSerializer, Nothing})
+    obj.ptr == C_NULL && error("save_layout! called on a released object")
     name_ws = wxString(name)
     serializer_ptr = isnothing(serializer) ? C_NULL : serializer.ptr
     try
@@ -276,6 +323,7 @@ function save_layout!(obj::wxAuiNotebookBase, name::AbstractString, serializer::
 end
 
 function load_layout!(obj::wxAuiNotebookBase, name::AbstractString, deserializer::Union{kwxAuiDeserializer, Nothing})
+    obj.ptr == C_NULL && error("load_layout! called on a released object")
     name_ws = wxString(name)
     deserializer_ptr = isnothing(deserializer) ? C_NULL : deserializer.ptr
     try
@@ -287,6 +335,7 @@ function load_layout!(obj::wxAuiNotebookBase, name::AbstractString, deserializer
 end
 
 function add_page_with_bundle(obj::wxAuiNotebookBase, page::Union{wxWindow, Nothing}, caption::AbstractString, select::Bool, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("add_page_with_bundle called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     caption_ws = wxString(caption)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
@@ -299,6 +348,7 @@ function add_page_with_bundle(obj::wxAuiNotebookBase, page::Union{wxWindow, Noth
 end
 
 function insert_page_with_bundle(obj::wxAuiNotebookBase, page_idx::Integer, page::Union{wxWindow, Nothing}, caption::AbstractString, select::Bool, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("insert_page_with_bundle called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     caption_ws = wxString(caption)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
@@ -311,25 +361,41 @@ function insert_page_with_bundle(obj::wxAuiNotebookBase, page_idx::Integer, page
 end
 
 function set_page_bitmap_bundle(obj::wxAuiNotebookBase, page::Integer, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_page_bitmap_bundle called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     return KwxFFI.wxAuiNotebook_SetPageBitmapBundle(obj.ptr, Cint(page), bitmap_ptr) != 0
 end
 
 function calculate_new_split_size(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("calculate_new_split_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxAuiNotebook_CalculateNewSplitSize(obj.ptr); owned = true)
 end
 
 function get_tab_ctrl_from_point(obj::wxAuiNotebookBase, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("get_tab_ctrl_from_point called on a released object")
     return _wx_wrap(wxAuiTabCtrl, KwxFFI.wxAuiNotebook_GetTabCtrlFromPoint(obj.ptr, Cint(x), Cint(y)))
 end
 
 function find_tab_ctrl(obj::wxAuiNotebookBase, page::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("find_tab_ctrl called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     return _wx_wrap(wxAuiTabCtrl, KwxFFI.wxAuiNotebook_FindTabCtrl(obj.ptr, page_ptr))
 end
 
 function find_tab_index(obj::wxAuiNotebookBase, page::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("find_tab_index called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     return Int(KwxFFI.wxAuiNotebook_FindTabIndex(obj.ptr, page_ptr))
+end
+
+function get_aui_manager(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("get_aui_manager called on a released object")
+    return _wx_wrap(wxAuiManager, KwxFFI.wxAuiNotebook_GetAuiManager(obj.ptr))
+end
+
+function set_focus_ignoring_children!(obj::wxAuiNotebookBase)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
+    KwxFFI.wxAuiNotebook_SetFocusIgnoringChildren(obj.ptr)
+    nothing
 end
 

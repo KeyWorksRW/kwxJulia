@@ -5,18 +5,23 @@ function wxFontDialog(parent::Union{wxWindow, Nothing}, fnt::Union{wxFontData, N
     fnt_ptr = isnothing(fnt) ? C_NULL : fnt.ptr
     ptr = KwxFFI.wxFontDialog_Create(parent_ptr, fnt_ptr)
     ptr == C_NULL && error("Failed to create wxFontDialog")
-    obj = wxFontDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxFontDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFontDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFontDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_font_data!(obj::wxFontDialog, ref::Union{wxFontData, Nothing})
+    obj.ptr == C_NULL && error("get_font_data! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxFontDialog_GetFontData(obj.ptr, ref_ptr)
     nothing

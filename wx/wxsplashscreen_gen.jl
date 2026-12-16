@@ -5,20 +5,23 @@ function wxSplashScreen(bitmap::Union{wxBitmapBase, Nothing}, splashStyle::Integ
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxSplashScreen_Create(bitmap_ptr, Clong(splashStyle), Cint(milliseconds), parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxSplashScreen")
-    obj = wxSplashScreen(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSplashScreen(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_splash_window(obj::wxSplashScreen)
+    obj.ptr == C_NULL && error("get_splash_window called on a released object")
     return KwxFFI.wxSplashScreen_GetSplashWindow(obj.ptr)
 end
 
 function get_splash_style(obj::wxSplashScreen)
+    obj.ptr == C_NULL && error("get_splash_style called on a released object")
     return Int(KwxFFI.wxSplashScreen_GetSplashStyle(obj.ptr))
 end
 
 function get_timeout(obj::wxSplashScreen)
+    obj.ptr == C_NULL && error("get_timeout called on a released object")
     return Int(KwxFFI.wxSplashScreen_GetTimeout(obj.ptr))
 end
 

@@ -4,56 +4,74 @@ function wxRichTextStyleListCtrl(parent::Union{wxWindow, Nothing}, id::Integer, 
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxRichTextStyleListCtrl_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(w), Cint(h), Clong(style))
     ptr == C_NULL && error("Failed to create wxRichTextStyleListCtrl")
-    obj = wxRichTextStyleListCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRichTextStyleListCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextStyleListCtrl)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextStyleListCtrl_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function update_styles!(obj::wxRichTextStyleListCtrl)
+    obj.ptr == C_NULL && error("update_styles! called on a released object")
     KwxFFI.wxRichTextStyleListCtrl_UpdateStyles(obj.ptr)
     nothing
 end
 
 function set_style_sheet!(obj::wxRichTextStyleListCtrl, styleSheet::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("set_style_sheet! called on a released object")
     styleSheet_ptr = isnothing(styleSheet) ? C_NULL : styleSheet.ptr
     KwxFFI.wxRichTextStyleListCtrl_SetStyleSheet(obj.ptr, styleSheet_ptr)
     nothing
 end
 
 function get_style_sheet(obj::wxRichTextStyleListCtrl)
+    obj.ptr == C_NULL && error("get_style_sheet called on a released object")
     return _wx_wrap(wxRichTextStyleSheet, KwxFFI.wxRichTextStyleListCtrl_GetStyleSheet(obj.ptr))
 end
 
 function set_rich_text_ctrl!(obj::wxRichTextStyleListCtrl, ctrl::Union{wxRichTextCtrlBase, Nothing})
+    obj.ptr == C_NULL && error("set_rich_text_ctrl! called on a released object")
     ctrl_ptr = isnothing(ctrl) ? C_NULL : ctrl.ptr
     KwxFFI.wxRichTextStyleListCtrl_SetRichTextCtrl(obj.ptr, ctrl_ptr)
     nothing
 end
 
 function get_rich_text_ctrl(obj::wxRichTextStyleListCtrl)
+    obj.ptr == C_NULL && error("get_rich_text_ctrl called on a released object")
     return _wx_wrap(wxRichTextCtrl, KwxFFI.wxRichTextStyleListCtrl_GetRichTextCtrl(obj.ptr))
 end
 
 function set_style_type!(obj::wxRichTextStyleListCtrl, styleType::Integer)
+    obj.ptr == C_NULL && error("set_style_type! called on a released object")
     KwxFFI.wxRichTextStyleListCtrl_SetStyleType(obj.ptr, Cint(styleType))
     nothing
 end
 
 function get_style_type(obj::wxRichTextStyleListCtrl)
+    obj.ptr == C_NULL && error("get_style_type called on a released object")
     return Int(KwxFFI.wxRichTextStyleListCtrl_GetStyleType(obj.ptr))
 end
 
 function get_style_list_box(obj::wxRichTextStyleListCtrl)
+    obj.ptr == C_NULL && error("get_style_list_box called on a released object")
     return _wx_wrap(wxRichTextStyleListBox, KwxFFI.wxRichTextStyleListCtrl_GetStyleListBox(obj.ptr))
 end
 
 function get_style_choice(obj::wxRichTextStyleListCtrl)
+    obj.ptr == C_NULL && error("get_style_choice called on a released object")
     return _wx_wrap(wxChoice, KwxFFI.wxRichTextStyleListCtrl_GetStyleChoice(obj.ptr))
+end
+
+function style_index_to_type(obj::wxRichTextStyleListCtrl, index::Integer)
+    obj.ptr == C_NULL && error("style_index_to_type called on a released object")
+    return Int(KwxFFI.wxRichTextStyleListCtrl_StyleIndexToType(obj.ptr, Cint(index)))
 end
 

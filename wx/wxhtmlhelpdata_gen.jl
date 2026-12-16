@@ -3,17 +3,22 @@
 function wxHtmlHelpData()
     ptr = KwxFFI.wxHtmlHelpData_Create()
     ptr == C_NULL && error("Failed to create wxHtmlHelpData")
-    obj = wxHtmlHelpData(ptr)
+    obj = _wx_attach_finalizer(wxHtmlHelpData(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHtmlHelpData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHtmlHelpData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_book(obj::wxHtmlHelpData, book::AbstractString)
+    obj.ptr == C_NULL && error("add_book called on a released object")
     book_ws = wxString(book)
     _result = try
         KwxFFI.wxHtmlHelpData_AddBook(obj.ptr, book_ws.ptr) != 0
@@ -24,10 +29,12 @@ function add_book(obj::wxHtmlHelpData, book::AbstractString)
 end
 
 function find_page_by_id(obj::wxHtmlHelpData, id::Integer)
+    obj.ptr == C_NULL && error("find_page_by_id called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlHelpData_FindPageById(obj.ptr, Cint(id)))
 end
 
 function find_page_by_name(obj::wxHtmlHelpData, page::AbstractString)
+    obj.ptr == C_NULL && error("find_page_by_name called on a released object")
     page_ws = wxString(page)
     _result = try
         _wx_take_wxstring(KwxFFI.wxHtmlHelpData_FindPageByName(obj.ptr, page_ws.ptr))
@@ -38,6 +45,7 @@ function find_page_by_name(obj::wxHtmlHelpData, page::AbstractString)
 end
 
 function set_temp_dir!(obj::wxHtmlHelpData, path::AbstractString)
+    obj.ptr == C_NULL && error("set_temp_dir! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxHtmlHelpData_SetTempDir(obj.ptr, path_ws.ptr)
@@ -48,14 +56,17 @@ function set_temp_dir!(obj::wxHtmlHelpData, path::AbstractString)
 end
 
 function get_book_rec_array(obj::wxHtmlHelpData)
+    obj.ptr == C_NULL && error("get_book_rec_array called on a released object")
     return KwxFFI.wxHtmlHelpData_GetBookRecArray(obj.ptr)
 end
 
 function get_contents_array(obj::wxHtmlHelpData)
+    obj.ptr == C_NULL && error("get_contents_array called on a released object")
     return KwxFFI.wxHtmlHelpData_GetContentsArray(obj.ptr)
 end
 
 function get_index_array(obj::wxHtmlHelpData)
+    obj.ptr == C_NULL && error("get_index_array called on a released object")
     return KwxFFI.wxHtmlHelpData_GetIndexArray(obj.ptr)
 end
 

@@ -5,7 +5,7 @@ function wxOverlayDC(overlay::Union{wxOverlay, Nothing}, win::Union{wxWindow, No
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.wxOverlayDC_Create(overlay_ptr, win_ptr)
     ptr == C_NULL && error("Failed to create wxOverlayDC")
-    obj = wxOverlayDC(ptr)
+    obj = _wx_attach_finalizer(wxOverlayDC(ptr), true)
     return obj
 end
 
@@ -14,17 +14,22 @@ function wxOverlayDC(overlay::Union{wxOverlay, Nothing}, win::Union{wxWindow, No
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.wxOverlayDC_CreateWithRect(overlay_ptr, win_ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxOverlayDC")
-    obj = wxOverlayDC(ptr)
+    obj = _wx_attach_finalizer(wxOverlayDC(ptr), true)
     return obj
 end
 
 function create_gcdc(obj::wxOverlayDC)
-    return _wx_wrap(wxGCDC, KwxFFI.wxOverlayDC_CreateGCDC(obj.ptr))
+    obj.ptr == C_NULL && error("create_gcdc called on a released object")
+    return _wx_wrap(wxGCDC, KwxFFI.wxOverlayDC_CreateGCDC(obj.ptr); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxOverlayDC)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxOverlayDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

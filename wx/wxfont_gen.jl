@@ -8,21 +8,21 @@ function wxFont(pointSize::Integer, family::Integer, style::Integer, weight::Int
         Base.delete!(face_ws)
     end
     ptr == C_NULL && error("Failed to create wxFont")
-    obj = wxFont(ptr)
+    obj = _wx_attach_finalizer(wxFont(ptr), true)
     return obj
 end
 
 function wxFont(id::Integer)
     ptr = KwxFFI.wxFont_CreateFromStock(Cint(id))
     ptr == C_NULL && error("Failed to create wxFont")
-    obj = wxFont(ptr)
+    obj = _wx_attach_finalizer(wxFont(ptr), true)
     return obj
 end
 
 function wxFont()
     ptr = KwxFFI.wxFont_CreateDefault()
     ptr == C_NULL && error("Failed to create wxFont")
-    obj = wxFont(ptr)
+    obj = _wx_attach_finalizer(wxFont(ptr), true)
     return obj
 end
 
@@ -30,70 +30,95 @@ function wxFont(info::Union{wxFontInfo, Nothing})
     info_ptr = isnothing(info) ? C_NULL : info.ptr
     ptr = KwxFFI.wxFont_CreateFromInfo(info_ptr)
     ptr == C_NULL && error("Failed to create wxFont")
-    obj = wxFont(ptr)
+    obj = _wx_attach_finalizer(wxFont(ptr), true)
     return obj
 end
 
 function wxFont_CreateFromFont(other::Ptr{Cvoid})
     ptr = KwxFFI.wxFont_CreateFromFont(other)
     ptr == C_NULL && error("Failed to create wxFont")
-    obj = wxFont(ptr)
+    obj = _wx_attach_finalizer(wxFont(ptr), true)
+    return obj
+end
+
+function wxFont(nativeFontDesc::AbstractString)
+    nativeFontDesc_ws = wxString(nativeFontDesc)
+    ptr = try
+        KwxFFI.wxFont_New(nativeFontDesc_ws.ptr)
+    finally
+        Base.delete!(nativeFontDesc_ws)
+    end
+    ptr == C_NULL && error("Failed to create wxFont")
+    obj = _wx_attach_finalizer(wxFont(ptr), true)
     return obj
 end
 
 function get_fractional_point_size(obj::wxFont)
+    obj.ptr == C_NULL && error("get_fractional_point_size called on a released object")
     return Float64(KwxFFI.wxFont_GetFractionalPointSize(obj.ptr))
 end
 
 function get_pixel_size(obj::wxFont)
+    obj.ptr == C_NULL && error("get_pixel_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxFont_GetPixelSize(obj.ptr); owned = true)
 end
 
 function is_using_size_in_pixels(obj::wxFont)
+    obj.ptr == C_NULL && error("is_using_size_in_pixels called on a released object")
     return KwxFFI.wxFont_IsUsingSizeInPixels(obj.ptr) != 0
 end
 
 function get_numeric_weight(obj::wxFont)
+    obj.ptr == C_NULL && error("get_numeric_weight called on a released object")
     return Int(KwxFFI.wxFont_GetNumericWeight(obj.ptr))
 end
 
 function get_strikethrough(obj::wxFont)
+    obj.ptr == C_NULL && error("get_strikethrough called on a released object")
     return KwxFFI.wxFont_GetStrikethrough(obj.ptr) != 0
 end
 
 function get_native_font_info_desc(obj::wxFont)
+    obj.ptr == C_NULL && error("get_native_font_info_desc called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFont_GetNativeFontInfoDesc(obj.ptr))
 end
 
 function get_native_font_info_user_desc(obj::wxFont)
+    obj.ptr == C_NULL && error("get_native_font_info_user_desc called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFont_GetNativeFontInfoUserDesc(obj.ptr))
 end
 
 function is_fixed_width(obj::wxFont)
+    obj.ptr == C_NULL && error("is_fixed_width called on a released object")
     return KwxFFI.wxFont_IsFixedWidth(obj.ptr) != 0
 end
 
 function set_fractional_point_size!(obj::wxFont, pointSize::Float64)
+    obj.ptr == C_NULL && error("set_fractional_point_size! called on a released object")
     KwxFFI.wxFont_SetFractionalPointSize(obj.ptr, Cdouble(pointSize))
     nothing
 end
 
 function set_pixel_size!(obj::wxFont, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_pixel_size! called on a released object")
     KwxFFI.wxFont_SetPixelSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_numeric_weight!(obj::wxFont, weight::Integer)
+    obj.ptr == C_NULL && error("set_numeric_weight! called on a released object")
     KwxFFI.wxFont_SetNumericWeight(obj.ptr, Cint(weight))
     nothing
 end
 
 function set_strikethrough!(obj::wxFont, strikethrough::Bool)
+    obj.ptr == C_NULL && error("set_strikethrough! called on a released object")
     KwxFFI.wxFont_SetStrikethrough(obj.ptr, Cint(strikethrough))
     nothing
 end
 
 function set_native_font_info(obj::wxFont, info::AbstractString)
+    obj.ptr == C_NULL && error("set_native_font_info called on a released object")
     info_ws = wxString(info)
     _result = try
         KwxFFI.wxFont_SetNativeFontInfo(obj.ptr, info_ws.ptr) != 0
@@ -104,6 +129,7 @@ function set_native_font_info(obj::wxFont, info::AbstractString)
 end
 
 function set_native_font_info_user_desc(obj::wxFont, info::AbstractString)
+    obj.ptr == C_NULL && error("set_native_font_info_user_desc called on a released object")
     info_ws = wxString(info)
     _result = try
         KwxFFI.wxFont_SetNativeFontInfoUserDesc(obj.ptr, info_ws.ptr) != 0
@@ -114,11 +140,13 @@ function set_native_font_info_user_desc(obj::wxFont, info::AbstractString)
 end
 
 function set_symbolic_size!(obj::wxFont, size::Integer)
+    obj.ptr == C_NULL && error("set_symbolic_size! called on a released object")
     KwxFFI.wxFont_SetSymbolicSize(obj.ptr, Cint(size))
     nothing
 end
 
 function set_symbolic_size_relative_to!(obj::wxFont, size::Integer, base::Integer)
+    obj.ptr == C_NULL && error("set_symbolic_size_relative_to! called on a released object")
     KwxFFI.wxFont_SetSymbolicSizeRelativeTo(obj.ptr, Cint(size), Cint(base))
     nothing
 end
@@ -136,70 +164,85 @@ function wxFont_GetNumericWeightOf(weight::Integer)
 end
 
 function make_bold!(obj::wxFont)
+    obj.ptr == C_NULL && error("make_bold! called on a released object")
     KwxFFI.wxFont_MakeBold(obj.ptr)
     nothing
 end
 
 function make_italic!(obj::wxFont)
+    obj.ptr == C_NULL && error("make_italic! called on a released object")
     KwxFFI.wxFont_MakeItalic(obj.ptr)
     nothing
 end
 
 function make_underlined!(obj::wxFont)
+    obj.ptr == C_NULL && error("make_underlined! called on a released object")
     KwxFFI.wxFont_MakeUnderlined(obj.ptr)
     nothing
 end
 
 function make_strikethrough!(obj::wxFont)
+    obj.ptr == C_NULL && error("make_strikethrough! called on a released object")
     KwxFFI.wxFont_MakeStrikethrough(obj.ptr)
     nothing
 end
 
 function make_larger!(obj::wxFont)
+    obj.ptr == C_NULL && error("make_larger! called on a released object")
     KwxFFI.wxFont_MakeLarger(obj.ptr)
     nothing
 end
 
 function make_smaller!(obj::wxFont)
+    obj.ptr == C_NULL && error("make_smaller! called on a released object")
     KwxFFI.wxFont_MakeSmaller(obj.ptr)
     nothing
 end
 
 function scale!(obj::wxFont, factor::Float32)
+    obj.ptr == C_NULL && error("scale! called on a released object")
     KwxFFI.wxFont_Scale(obj.ptr, Cfloat(factor))
     nothing
 end
 
 function bold(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Bold(obj.ptr))
+    obj.ptr == C_NULL && error("bold called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Bold(obj.ptr); owned = true)
 end
 
 function italic(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Italic(obj.ptr))
+    obj.ptr == C_NULL && error("italic called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Italic(obj.ptr); owned = true)
 end
 
 function underlined(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Underlined(obj.ptr))
+    obj.ptr == C_NULL && error("underlined called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Underlined(obj.ptr); owned = true)
 end
 
 function strikethrough(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Strikethrough(obj.ptr))
+    obj.ptr == C_NULL && error("strikethrough called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Strikethrough(obj.ptr); owned = true)
 end
 
 function larger(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Larger(obj.ptr))
+    obj.ptr == C_NULL && error("larger called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Larger(obj.ptr); owned = true)
 end
 
 function smaller(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Smaller(obj.ptr))
+    obj.ptr == C_NULL && error("smaller called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Smaller(obj.ptr); owned = true)
 end
 
 function scaled(obj::wxFont, factor::Float32)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_Scaled(obj.ptr, Cfloat(factor)))
+    obj.ptr == C_NULL && error("scaled called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxFont_Scaled(obj.ptr, Cfloat(factor)); owned = true)
 end
 
 function get_base_font(obj::wxFont)
-    return _wx_wrap(wxFont, KwxFFI.wxFont_GetBaseFont(obj.ptr))
+    obj.ptr == C_NULL && error("get_base_font called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxFont_GetBaseFont(obj.ptr); owned = true)
 end
 
 function wxFont_AddPrivateFont(filename::AbstractString)
@@ -213,111 +256,137 @@ function wxFont_AddPrivateFont(filename::AbstractString)
 end
 
 function is_equal(obj::wxFont, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("is_equal called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     return KwxFFI.wxFont_IsEqual(obj.ptr, font_ptr) != 0
 end
 
 function assign!(obj::wxFont, other::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     KwxFFI.wxFont_Assign(obj.ptr, other_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFont)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFont_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_default_encoding(obj::wxFont)
+    obj.ptr == C_NULL && error("get_default_encoding called on a released object")
     return Int(KwxFFI.wxFont_GetDefaultEncoding(obj.ptr))
 end
 
 function get_encoding(obj::wxFont)
+    obj.ptr == C_NULL && error("get_encoding called on a released object")
     return Int(KwxFFI.wxFont_GetEncoding(obj.ptr))
 end
 
 function get_face_name(obj::wxFont)
+    obj.ptr == C_NULL && error("get_face_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFont_GetFaceName(obj.ptr))
 end
 
 function get_family(obj::wxFont)
+    obj.ptr == C_NULL && error("get_family called on a released object")
     return Int(KwxFFI.wxFont_GetFamily(obj.ptr))
 end
 
 function get_family_string(obj::wxFont)
+    obj.ptr == C_NULL && error("get_family_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFont_GetFamilyString(obj.ptr))
 end
 
 function get_point_size(obj::wxFont)
+    obj.ptr == C_NULL && error("get_point_size called on a released object")
     return Int(KwxFFI.wxFont_GetPointSize(obj.ptr))
 end
 
 function get_style(obj::wxFont)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxFont_GetStyle(obj.ptr))
 end
 
 function get_style_string(obj::wxFont)
+    obj.ptr == C_NULL && error("get_style_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFont_GetStyleString(obj.ptr))
 end
 
 function get_underlined(obj::wxFont)
+    obj.ptr == C_NULL && error("get_underlined called on a released object")
     return KwxFFI.wxFont_GetUnderlined(obj.ptr) != 0
 end
 
 function get_weight(obj::wxFont)
+    obj.ptr == C_NULL && error("get_weight called on a released object")
     return Int(KwxFFI.wxFont_GetWeight(obj.ptr))
 end
 
 function get_weight_string(obj::wxFont)
+    obj.ptr == C_NULL && error("get_weight_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFont_GetWeightString(obj.ptr))
 end
 
 function is_ok(obj::wxFont)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxFont_IsOk(obj.ptr) != 0
 end
 
 function set_default_encoding!(obj::wxFont, encoding::Integer)
+    obj.ptr == C_NULL && error("set_default_encoding! called on a released object")
     KwxFFI.wxFont_SetDefaultEncoding(obj.ptr, Cint(encoding))
     nothing
 end
 
 function set_encoding!(obj::wxFont, encoding::Integer)
+    obj.ptr == C_NULL && error("set_encoding! called on a released object")
     KwxFFI.wxFont_SetEncoding(obj.ptr, Cint(encoding))
     nothing
 end
 
-function set_face_name!(obj::wxFont, faceName::AbstractString)
+function set_face_name(obj::wxFont, faceName::AbstractString)
+    obj.ptr == C_NULL && error("set_face_name called on a released object")
     faceName_ws = wxString(faceName)
-    try
-        KwxFFI.wxFont_SetFaceName(obj.ptr, faceName_ws.ptr)
+    _result = try
+        KwxFFI.wxFont_SetFaceName(obj.ptr, faceName_ws.ptr) != 0
     finally
         Base.delete!(faceName_ws)
     end
-    nothing
+    return _result
 end
 
 function set_family!(obj::wxFont, family::Integer)
+    obj.ptr == C_NULL && error("set_family! called on a released object")
     KwxFFI.wxFont_SetFamily(obj.ptr, Cint(family))
     nothing
 end
 
 function set_point_size!(obj::wxFont, pointSize::Integer)
+    obj.ptr == C_NULL && error("set_point_size! called on a released object")
     KwxFFI.wxFont_SetPointSize(obj.ptr, Cint(pointSize))
     nothing
 end
 
 function set_style!(obj::wxFont, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxFont_SetStyle(obj.ptr, Cint(style))
     nothing
 end
 
 function set_underlined!(obj::wxFont, underlined::Integer)
+    obj.ptr == C_NULL && error("set_underlined! called on a released object")
     KwxFFI.wxFont_SetUnderlined(obj.ptr, Cint(underlined))
     nothing
 end
 
 function set_weight!(obj::wxFont, weight::Integer)
+    obj.ptr == C_NULL && error("set_weight! called on a released object")
     KwxFFI.wxFont_SetWeight(obj.ptr, Cint(weight))
     nothing
 end

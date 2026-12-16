@@ -3,32 +3,38 @@
 function kwxGridCellAttrProviderHook_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxGridCellAttrProviderHook_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxGridCellAttrProviderHook")
-    obj = kwxGridCellAttrProviderHook(ptr)
+    obj = _wx_attach_finalizer(kwxGridCellAttrProviderHook(ptr), false)
     return obj
 end
 
 function set_on_get_column_header_renderer!(obj::kwxGridCellAttrProviderHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_column_header_renderer! called on a released object")
     KwxFFI.kwxGridCellAttrProviderHook_SetOnGetColumnHeaderRenderer(obj.ptr, pFunction)
     nothing
 end
 
-function set_get_column_header_renderer_result!(obj::kwxGridCellAttrProviderHook, renderer::Ptr{Cvoid})
-    KwxFFI.kwxGridCellAttrProviderHook_SetGetColumnHeaderRendererResult(obj.ptr, renderer)
+function set_get_column_header_renderer_result!(obj::kwxGridCellAttrProviderHook, renderer::Union{wxGridColumnHeaderRendererBase, Nothing})
+    obj.ptr == C_NULL && error("set_get_column_header_renderer_result! called on a released object")
+    renderer_ptr = isnothing(renderer) ? C_NULL : renderer.ptr
+    KwxFFI.kwxGridCellAttrProviderHook_SetGetColumnHeaderRendererResult(obj.ptr, renderer_ptr)
     nothing
 end
 
 function set_on_get_attr!(obj::kwxGridCellAttrProviderHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_attr! called on a released object")
     KwxFFI.kwxGridCellAttrProviderHook_SetOnGetAttr(obj.ptr, pFunction)
     nothing
 end
 
 function set_get_attr_result!(obj::kwxGridCellAttrProviderHook, attr::Union{wxGridCellAttr, Nothing})
+    obj.ptr == C_NULL && error("set_get_attr_result! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.kwxGridCellAttrProviderHook_SetGetAttrResult(obj.ptr, attr_ptr)
     nothing
 end
 
 function get_base_attr(obj::kwxGridCellAttrProviderHook, row::Integer, col::Integer, kind::Integer)
+    obj.ptr == C_NULL && error("get_base_attr called on a released object")
     return _wx_wrap(wxGridCellAttr, KwxFFI.kwxGridCellAttrProviderHook_GetBaseAttr(obj.ptr, Cint(row), Cint(col), Cint(kind)))
 end
 

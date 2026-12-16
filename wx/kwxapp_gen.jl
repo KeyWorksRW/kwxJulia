@@ -3,73 +3,107 @@
 function kwxApp_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxApp_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxApp")
-    obj = kwxApp(ptr)
+    obj = _wx_attach_finalizer(kwxApp(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxApp)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxApp_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+function set_on_on_init!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_init! called on a released object")
+    KwxFFI.kwxApp_SetOnOnInit(obj.ptr, pFunction)
+    nothing
+end
+
+function set_on_on_run!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_run! called on a released object")
+    KwxFFI.kwxApp_SetOnOnRun(obj.ptr, pFunction)
+    nothing
+end
+
 function set_on_on_cmd_line_parsed!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_cmd_line_parsed! called on a released object")
     KwxFFI.kwxApp_SetOnOnCmdLineParsed(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_init_cmd_line!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_init_cmd_line! called on a released object")
     KwxFFI.kwxApp_SetOnOnInitCmdLine(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_exit!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_exit! called on a released object")
     KwxFFI.kwxApp_SetOnOnExit(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_filter_event!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_filter_event! called on a released object")
     KwxFFI.kwxApp_SetOnFilterEvent(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_class_info!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_class_info! called on a released object")
     KwxFFI.kwxApp_SetOnGetClassInfo(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_assert_failure!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_assert_failure! called on a released object")
     KwxFFI.kwxApp_SetOnOnAssertFailure(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_create_traits!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_create_traits! called on a released object")
     KwxFFI.kwxApp_SetOnCreateTraits(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_fatal_exception!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_fatal_exception! called on a released object")
     KwxFFI.kwxApp_SetOnOnFatalException(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_unhandled_exception!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_unhandled_exception! called on a released object")
     KwxFFI.kwxApp_SetOnOnUnhandledException(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_store_current_exception!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_store_current_exception! called on a released object")
     KwxFFI.kwxApp_SetOnStoreCurrentException(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_exception_in_main_loop!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_exception_in_main_loop! called on a released object")
     KwxFFI.kwxApp_SetOnOnExceptionInMainLoop(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_rethrow_stored_exception!(obj::kwxApp, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_rethrow_stored_exception! called on a released object")
     KwxFFI.kwxApp_SetOnRethrowStoredException(obj.ptr, pFunction)
+    nothing
+end
+
+function set_hook_result!(obj::kwxApp, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxApp_SetHookResult(obj.ptr, result)
     nothing
 end
 

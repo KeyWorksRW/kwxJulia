@@ -4,47 +4,59 @@ function wxSplitterEvent(event_type::Integer, splitter::Union{wxSplitterWindow, 
     splitter_ptr = isnothing(splitter) ? C_NULL : splitter.ptr
     ptr = KwxFFI.wxSplitterEvent_Create(Cint(event_type), splitter_ptr)
     ptr == C_NULL && error("Failed to create wxSplitterEvent")
-    obj = wxSplitterEvent(ptr)
+    obj = _wx_attach_finalizer(wxSplitterEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSplitterEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSplitterEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_sash_position!(obj::wxSplitterEvent, position::Integer)
+    obj.ptr == C_NULL && error("set_sash_position! called on a released object")
     KwxFFI.wxSplitterEvent_SetSashPosition(obj.ptr, Cint(position))
     nothing
 end
 
 function get_sash_position(obj::wxSplitterEvent)
+    obj.ptr == C_NULL && error("get_sash_position called on a released object")
     return Int(KwxFFI.wxSplitterEvent_GetSashPosition(obj.ptr))
 end
 
 function set_size!(obj::wxSplitterEvent, old_size::Integer, new_size::Integer)
+    obj.ptr == C_NULL && error("set_size! called on a released object")
     KwxFFI.wxSplitterEvent_SetSize(obj.ptr, Cint(old_size), Cint(new_size))
     nothing
 end
 
 function get_old_size(obj::wxSplitterEvent)
+    obj.ptr == C_NULL && error("get_old_size called on a released object")
     return Int(KwxFFI.wxSplitterEvent_GetOldSize(obj.ptr))
 end
 
 function get_new_size(obj::wxSplitterEvent)
+    obj.ptr == C_NULL && error("get_new_size called on a released object")
     return Int(KwxFFI.wxSplitterEvent_GetNewSize(obj.ptr))
 end
 
 function get_window_being_removed(obj::wxSplitterEvent)
+    obj.ptr == C_NULL && error("get_window_being_removed called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxSplitterEvent_GetWindowBeingRemoved(obj.ptr))
 end
 
 function get_x(obj::wxSplitterEvent)
+    obj.ptr == C_NULL && error("get_x called on a released object")
     return Int(KwxFFI.wxSplitterEvent_GetX(obj.ptr))
 end
 
 function get_y(obj::wxSplitterEvent)
+    obj.ptr == C_NULL && error("get_y called on a released object")
     return Int(KwxFFI.wxSplitterEvent_GetY(obj.ptr))
 end
 

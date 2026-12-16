@@ -5,18 +5,23 @@ function wxColourDialog(parent::Union{wxWindow, Nothing}, col::Union{wxColourDat
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     ptr = KwxFFI.wxColourDialog_Create(parent_ptr, col_ptr)
     ptr == C_NULL && error("Failed to create wxColourDialog")
-    obj = wxColourDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxColourDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxColourDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxColourDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_colour_data!(obj::wxColourDialog, ref::Union{wxColourData, Nothing})
+    obj.ptr == C_NULL && error("get_colour_data! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxColourDialog_GetColourData(obj.ptr, ref_ptr)
     nothing

@@ -11,13 +11,43 @@ function wxDateProperty(label::AbstractString, name::AbstractString, value::Unio
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxDateProperty")
-    obj = wxDateProperty(ptr)
+    obj = _wx_attach_finalizer(wxDateProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDateProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDateProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
+    nothing
+end
+
+end
+
+function get_date_picker_style(obj::wxDateProperty)
+    obj.ptr == C_NULL && error("get_date_picker_style called on a released object")
+    return Int(KwxFFI.wxDateProperty_GetDatePickerStyle(obj.ptr))
+end
+
+function get_date_value(obj::wxDateProperty)
+    obj.ptr == C_NULL && error("get_date_value called on a released object")
+    return _wx_wrap(wxDateTime, KwxFFI.wxDateProperty_GetDateValue(obj.ptr); owned = true)
+end
+
+function get_format(obj::wxDateProperty)
+    obj.ptr == C_NULL && error("get_format called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxDateProperty_GetFormat(obj.ptr))
+end
+
+function set_format!(obj::wxDateProperty, format::AbstractString)
+    obj.ptr == C_NULL && error("set_format! called on a released object")
+    format_ws = wxString(format)
+    try
+        KwxFFI.wxDateProperty_SetFormat(obj.ptr, format_ws.ptr)
+    finally
+        Base.delete!(format_ws)
+    end
     nothing
 end
 

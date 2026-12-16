@@ -8,11 +8,12 @@ function wxGridCellDateRenderer(out_format::AbstractString)
         Base.delete!(out_format_ws)
     end
     ptr == C_NULL && error("Failed to create wxGridCellDateRenderer")
-    obj = wxGridCellDateRenderer(ptr)
+    obj = _wx_attach_finalizer(wxGridCellDateRenderer(ptr), true)
     return obj
 end
 
 function set_parameters!(obj::wxGridCellDateRendererBase, params::AbstractString)
+    obj.ptr == C_NULL && error("set_parameters! called on a released object")
     params_ws = wxString(params)
     try
         KwxFFI.wxGridCellDateRenderer_SetParameters(obj.ptr, params_ws.ptr)
@@ -22,9 +23,13 @@ function set_parameters!(obj::wxGridCellDateRendererBase, params::AbstractString
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridCellDateRendererBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridCellDateRenderer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

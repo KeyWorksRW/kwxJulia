@@ -3,125 +3,170 @@
 function wxSizerFlags(proportion::Integer)
     ptr = KwxFFI.wxSizerFlags_Create(Cint(proportion))
     ptr == C_NULL && error("Failed to create wxSizerFlags")
-    obj = wxSizerFlags(ptr)
+    obj = _wx_attach_finalizer(wxSizerFlags(ptr), true)
     return obj
 end
 
+function centre!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("centre! called on a released object")
+    KwxFFI.wxSizerFlags_Centre(obj.ptr)
+    nothing
+end
+
+function centre_horizontal!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("centre_horizontal! called on a released object")
+    KwxFFI.wxSizerFlags_CentreHorizontal(obj.ptr)
+    nothing
+end
+
+function centre_vertical!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("centre_vertical! called on a released object")
+    KwxFFI.wxSizerFlags_CentreVertical(obj.ptr)
+    nothing
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSizerFlags_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function proportion!(obj::wxSizerFlags, proportion::Integer)
+    obj.ptr == C_NULL && error("proportion! called on a released object")
     KwxFFI.wxSizerFlags_Proportion(obj.ptr, Cint(proportion))
     nothing
 end
 
 function expand!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("expand! called on a released object")
     KwxFFI.wxSizerFlags_Expand(obj.ptr)
     nothing
 end
 
 function align!(obj::wxSizerFlags, alignment::Integer)
+    obj.ptr == C_NULL && error("align! called on a released object")
     KwxFFI.wxSizerFlags_Align(obj.ptr, Cint(alignment))
     nothing
 end
 
 function border!(obj::wxSizerFlags, direction::Integer)
+    obj.ptr == C_NULL && error("border! called on a released object")
     KwxFFI.wxSizerFlags_Border(obj.ptr, Cint(direction))
     nothing
 end
 
 function border_size!(obj::wxSizerFlags, direction::Integer, borderInPixels::Integer)
+    obj.ptr == C_NULL && error("border_size! called on a released object")
     KwxFFI.wxSizerFlags_BorderSize(obj.ptr, Cint(direction), Cint(borderInPixels))
     nothing
 end
 
 function double_border!(obj::wxSizerFlags, direction::Integer)
+    obj.ptr == C_NULL && error("double_border! called on a released object")
     KwxFFI.wxSizerFlags_DoubleBorder(obj.ptr, Cint(direction))
     nothing
 end
 
 function triple_border!(obj::wxSizerFlags, direction::Integer)
+    obj.ptr == C_NULL && error("triple_border! called on a released object")
     KwxFFI.wxSizerFlags_TripleBorder(obj.ptr, Cint(direction))
     nothing
 end
 
 function horz_border!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("horz_border! called on a released object")
     KwxFFI.wxSizerFlags_HorzBorder(obj.ptr)
     nothing
 end
 
 function double_horz_border!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("double_horz_border! called on a released object")
     KwxFFI.wxSizerFlags_DoubleHorzBorder(obj.ptr)
     nothing
 end
 
 function center!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("center! called on a released object")
     KwxFFI.wxSizerFlags_Center(obj.ptr)
     nothing
 end
 
 function center_horizontal!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("center_horizontal! called on a released object")
     KwxFFI.wxSizerFlags_CenterHorizontal(obj.ptr)
     nothing
 end
 
 function center_vertical!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("center_vertical! called on a released object")
     KwxFFI.wxSizerFlags_CenterVertical(obj.ptr)
     nothing
 end
 
 function left!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("left! called on a released object")
     KwxFFI.wxSizerFlags_Left(obj.ptr)
     nothing
 end
 
 function right!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("right! called on a released object")
     KwxFFI.wxSizerFlags_Right(obj.ptr)
     nothing
 end
 
 function top!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("top! called on a released object")
     KwxFFI.wxSizerFlags_Top(obj.ptr)
     nothing
 end
 
 function bottom!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("bottom! called on a released object")
     KwxFFI.wxSizerFlags_Bottom(obj.ptr)
     nothing
 end
 
 function shaped!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("shaped! called on a released object")
     KwxFFI.wxSizerFlags_Shaped(obj.ptr)
     nothing
 end
 
 function fixed_min_size!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("fixed_min_size! called on a released object")
     KwxFFI.wxSizerFlags_FixedMinSize(obj.ptr)
     nothing
 end
 
 function reserve_space_even_if_hidden!(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("reserve_space_even_if_hidden! called on a released object")
     KwxFFI.wxSizerFlags_ReserveSpaceEvenIfHidden(obj.ptr)
     nothing
 end
 
 function flag!(obj::wxSizerFlags, flag::Integer)
+    obj.ptr == C_NULL && error("flag! called on a released object")
     KwxFFI.wxSizerFlags_Flag(obj.ptr, Cint(flag))
     nothing
 end
 
 function get_proportion(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("get_proportion called on a released object")
     return Int(KwxFFI.wxSizerFlags_GetProportion(obj.ptr))
 end
 
 function get_flags(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxSizerFlags_GetFlags(obj.ptr))
 end
 
 function get_border_in_pixels(obj::wxSizerFlags)
+    obj.ptr == C_NULL && error("get_border_in_pixels called on a released object")
     return Int(KwxFFI.wxSizerFlags_GetBorderInPixels(obj.ptr))
 end
 

@@ -4,21 +4,91 @@ function wxRibbonGallery(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxRibbonGallery_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxRibbonGallery")
-    obj = wxRibbonGallery(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRibbonGallery(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+function get_key_tip(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("get_key_tip called on a released object")
+    return _wx_take_cstring(KwxFFI.wxRibbonGallery_GetKeyTip(obj.ptr))
+end
+
+function has_focusable_items(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("has_focusable_items called on a released object")
+    return KwxFFI.wxRibbonGallery_HasFocusableItems(obj.ptr) != 0
+end
+
+function focus_first_item(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("focus_first_item called on a released object")
+    return KwxFFI.wxRibbonGallery_FocusFirstItem(obj.ptr) != 0
+end
+
+function focus_last_item(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("focus_last_item called on a released object")
+    return KwxFFI.wxRibbonGallery_FocusLastItem(obj.ptr) != 0
+end
+
+function focus_next_item(obj::wxRibbonGallery, forward::Bool)
+    obj.ptr == C_NULL && error("focus_next_item called on a released object")
+    return KwxFFI.wxRibbonGallery_FocusNextItem(obj.ptr, Cint(forward)) != 0
+end
+
+function clear_focused_item!(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("clear_focused_item! called on a released object")
+    KwxFFI.wxRibbonGallery_ClearFocusedItem(obj.ptr)
+    nothing
+end
+
+function activate_focused_item!(obj::wxRibbonGallery, dropdown::Bool)
+    obj.ptr == C_NULL && error("activate_focused_item! called on a released object")
+    KwxFFI.wxRibbonGallery_ActivateFocusedItem(obj.ptr, Cint(dropdown))
+    nothing
+end
+
+function append_with_label(obj::wxRibbonGallery, bitmap::Union{wxBitmapBase, Nothing}, id::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("append_with_label called on a released object")
+    bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
+    label_ws = wxString(label)
+    _result = try
+        _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_AppendWithLabel(obj.ptr, bitmap_ptr, Cint(id), label_ws.ptr))
+    finally
+        Base.delete!(label_ws)
+    end
+    return _result
+end
+
+function get_item_label(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_label called on a released object")
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    return _wx_take_wxstring(KwxFFI.wxRibbonGallery_GetItemLabel(obj.ptr, item_ptr))
+end
+
+function set_item_label!(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing}, label::AbstractString)
+    obj.ptr == C_NULL && error("set_item_label! called on a released object")
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    label_ws = wxString(label)
+    try
+        KwxFFI.wxRibbonGallery_SetItemLabel(obj.ptr, item_ptr, label_ws.ptr)
+    finally
+        Base.delete!(label_ws)
+    end
+    nothing
+end
+
 function get_item_client_object(obj::wxRibbonGallery, item::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_item_client_object called on a released object")
     return KwxFFI.wxRibbonGallery_GetItemClientObject(obj.ptr, item)
 end
 
 function set_item_client_object!(obj::wxRibbonGallery, item::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_item_client_object! called on a released object")
     KwxFFI.wxRibbonGallery_SetItemClientObject(obj.ptr, item, data)
     nothing
 end
 
 function set_key_tip!(obj::wxRibbonGallery, keytip::AbstractString)
+    obj.ptr == C_NULL && error("set_key_tip! called on a released object")
     keytip_ws = wxString(keytip)
     try
         KwxFFI.wxRibbonGallery_SetKeyTip(obj.ptr, keytip_ws.ptr)
@@ -29,98 +99,124 @@ function set_key_tip!(obj::wxRibbonGallery, keytip::AbstractString)
 end
 
 function append(obj::wxRibbonGallery, bitmap::Union{wxBitmapBase, Nothing}, id::Integer)
+    obj.ptr == C_NULL && error("append called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
-    return KwxFFI.wxRibbonGallery_Append(obj.ptr, bitmap_ptr, Cint(id))
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_Append(obj.ptr, bitmap_ptr, Cint(id)))
 end
 
 function append_with_client_data(obj::wxRibbonGallery, bitmap::Union{wxBitmapBase, Nothing}, id::Integer, clientData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_with_client_data called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
-    return KwxFFI.wxRibbonGallery_Append_WithClientData(obj.ptr, bitmap_ptr, Cint(id), clientData)
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_Append_WithClientData(obj.ptr, bitmap_ptr, Cint(id), clientData))
 end
 
 function clear!(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxRibbonGallery_Clear(obj.ptr)
     nothing
 end
 
 function is_empty(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxRibbonGallery_IsEmpty(obj.ptr) != 0
 end
 
 function get_count(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return KwxFFI.wxRibbonGallery_GetCount(obj.ptr)
 end
 
 function get_item(obj::wxRibbonGallery, index::Integer)
-    return KwxFFI.wxRibbonGallery_GetItem(obj.ptr, Cuint(index))
+    obj.ptr == C_NULL && error("get_item called on a released object")
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_GetItem(obj.ptr, Cuint(index)))
 end
 
-function set_selection!(obj::wxRibbonGallery, item::Ptr{Cvoid})
-    KwxFFI.wxRibbonGallery_SetSelection(obj.ptr, item)
+function set_selection!(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing})
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    KwxFFI.wxRibbonGallery_SetSelection(obj.ptr, item_ptr)
     nothing
 end
 
 function get_selection(obj::wxRibbonGallery)
-    return KwxFFI.wxRibbonGallery_GetSelection(obj.ptr)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_GetSelection(obj.ptr))
 end
 
 function get_hovered_item(obj::wxRibbonGallery)
-    return KwxFFI.wxRibbonGallery_GetHoveredItem(obj.ptr)
+    obj.ptr == C_NULL && error("get_hovered_item called on a released object")
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_GetHoveredItem(obj.ptr))
 end
 
 function get_active_item(obj::wxRibbonGallery)
-    return KwxFFI.wxRibbonGallery_GetActiveItem(obj.ptr)
+    obj.ptr == C_NULL && error("get_active_item called on a released object")
+    return _wx_wrap(wxRibbonGalleryItem, KwxFFI.wxRibbonGallery_GetActiveItem(obj.ptr))
 end
 
-function set_item_client_data!(obj::wxRibbonGallery, item::Ptr{Cvoid}, data::Ptr{Cvoid})
-    KwxFFI.wxRibbonGallery_SetItemClientData(obj.ptr, item, data)
+function set_item_client_data!(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_item_client_data! called on a released object")
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    KwxFFI.wxRibbonGallery_SetItemClientData(obj.ptr, item_ptr, data)
     nothing
 end
 
-function get_item_client_data(obj::wxRibbonGallery, item::Ptr{Cvoid})
-    return KwxFFI.wxRibbonGallery_GetItemClientData(obj.ptr, item)
+function get_item_client_data(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_client_data called on a released object")
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    return KwxFFI.wxRibbonGallery_GetItemClientData(obj.ptr, item_ptr)
 end
 
 function scroll_lines(obj::wxRibbonGallery, lines::Integer)
+    obj.ptr == C_NULL && error("scroll_lines called on a released object")
     return KwxFFI.wxRibbonGallery_ScrollLines(obj.ptr, Cint(lines)) != 0
 end
 
 function scroll_pixels(obj::wxRibbonGallery, pixels::Integer)
+    obj.ptr == C_NULL && error("scroll_pixels called on a released object")
     return KwxFFI.wxRibbonGallery_ScrollPixels(obj.ptr, Cint(pixels)) != 0
 end
 
-function ensure_visible!(obj::wxRibbonGallery, item::Ptr{Cvoid})
-    KwxFFI.wxRibbonGallery_EnsureVisible(obj.ptr, item)
+function ensure_visible!(obj::wxRibbonGallery, item::Union{wxRibbonGalleryItem, Nothing})
+    obj.ptr == C_NULL && error("ensure_visible! called on a released object")
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    KwxFFI.wxRibbonGallery_EnsureVisible(obj.ptr, item_ptr)
     nothing
 end
 
 function get_up_button_state(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("get_up_button_state called on a released object")
     return Int(KwxFFI.wxRibbonGallery_GetUpButtonState(obj.ptr))
 end
 
 function get_down_button_state(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("get_down_button_state called on a released object")
     return Int(KwxFFI.wxRibbonGallery_GetDownButtonState(obj.ptr))
 end
 
 function get_extension_button_state(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("get_extension_button_state called on a released object")
     return Int(KwxFFI.wxRibbonGallery_GetExtensionButtonState(obj.ptr))
 end
 
 function is_hovered(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("is_hovered called on a released object")
     return KwxFFI.wxRibbonGallery_IsHovered(obj.ptr) != 0
 end
 
 function is_sizing_continuous(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("is_sizing_continuous called on a released object")
     return KwxFFI.wxRibbonGallery_IsSizingContinuous(obj.ptr) != 0
 end
 
-function set_art_provider!(obj::wxRibbonGallery, art::Union{wxRibbonArtProvider, Nothing})
+function set_art_provider!(obj::wxRibbonGallery, art::Union{wxRibbonArtProviderBase, Nothing})
+    obj.ptr == C_NULL && error("set_art_provider! called on a released object")
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonGallery_SetArtProvider(obj.ptr, art_ptr)
     nothing
 end
 
 function get_art_provider(obj::wxRibbonGallery)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
     return _wx_wrap(wxRibbonArtProvider, KwxFFI.wxRibbonGallery_GetArtProvider(obj.ptr))
 end
 

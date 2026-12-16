@@ -3,7 +3,7 @@
 function wxGIFHandler()
     ptr = KwxFFI.wxGIFHandler_Create()
     ptr == C_NULL && error("Failed to create wxGIFHandler")
-    obj = wxGIFHandler(ptr)
+    obj = _wx_attach_finalizer(wxGIFHandler(ptr), true)
     return obj
 end
 

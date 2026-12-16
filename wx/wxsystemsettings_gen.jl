@@ -7,7 +7,7 @@ function wxSystemSettings_GetColour(index::Integer, ref::Union{wxColour, Nothing
 end
 
 function wxSystemSettings_GetAppearance()
-    return _wx_wrap(wxSystemAppearance, KwxFFI.wxSystemSettings_GetAppearance())
+    return _wx_wrap(wxSystemAppearance, KwxFFI.wxSystemSettings_GetAppearance(); owned = true)
 end
 
 function wxSystemSettings_GetFont(index::Integer, ref::Union{wxFont, Nothing})
@@ -24,9 +24,14 @@ function wxSystemSettings_GetScreenType()
     return Int(KwxFFI.wxSystemSettings_GetScreenType())
 end
 
+function wxSystemSettings_SetScreenType(screen::Integer)
+    KwxFFI.wxSystemSettings_SetScreenType(Cint(screen))
+    nothing
+end
+
 function wxSystemSettings_SelectLightDark(colForLight::Union{wxColour, Nothing}, colForDark::Union{wxColour, Nothing})
     colForLight_ptr = isnothing(colForLight) ? C_NULL : colForLight.ptr
     colForDark_ptr = isnothing(colForDark) ? C_NULL : colForDark.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxSystemSettings_SelectLightDark(colForLight_ptr, colForDark_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxSystemSettings_SelectLightDark(colForLight_ptr, colForDark_ptr); owned = true)
 end
 

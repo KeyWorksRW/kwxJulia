@@ -11,13 +11,37 @@ function wxColourProperty(label::AbstractString, name::AbstractString, value::Un
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxColourProperty")
-    obj = wxColourProperty(ptr)
+    obj = _wx_attach_finalizer(wxColourProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxColourProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxColourProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+end
+
+function get_colour(obj::wxColourProperty, index::Integer)
+    obj.ptr == C_NULL && error("get_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxColourProperty_GetColour(obj.ptr, Cint(index)); owned = true)
+end
+
+function get_custom_colour_index(obj::wxColourProperty)
+    obj.ptr == C_NULL && error("get_custom_colour_index called on a released object")
+    return Int(KwxFFI.wxColourProperty_GetCustomColourIndex(obj.ptr))
+end
+
+function get_index_for_value(obj::wxColourProperty, value::Integer)
+    obj.ptr == C_NULL && error("get_index_for_value called on a released object")
+    return Int(KwxFFI.wxColourProperty_GetIndexForValue(obj.ptr, Cint(value)))
+end
+
+function get_item_count(obj::wxColourProperty)
+    obj.ptr == C_NULL && error("get_item_count called on a released object")
+    return KwxFFI.wxColourProperty_GetItemCount(obj.ptr)
 end
 

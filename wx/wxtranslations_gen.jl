@@ -3,14 +3,18 @@
 function wxTranslations()
     ptr = KwxFFI.wxTranslations_Create()
     ptr == C_NULL && error("Failed to create wxTranslations")
-    obj = wxTranslations(ptr)
+    obj = _wx_attach_finalizer(wxTranslations(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTranslations)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTranslations_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxTranslations_Get()
@@ -24,11 +28,13 @@ function wxTranslations_Set(translations::Union{wxTranslations, Nothing})
 end
 
 function set_language!(obj::wxTranslations, language::Integer)
+    obj.ptr == C_NULL && error("set_language! called on a released object")
     KwxFFI.wxTranslations_SetLanguage(obj.ptr, Cint(language))
     nothing
 end
 
 function set_language_name!(obj::wxTranslations, language::AbstractString)
+    obj.ptr == C_NULL && error("set_language_name! called on a released object")
     language_ws = wxString(language)
     try
         KwxFFI.wxTranslations_SetLanguageName(obj.ptr, language_ws.ptr)
@@ -39,9 +45,10 @@ function set_language_name!(obj::wxTranslations, language::AbstractString)
 end
 
 function get_available_translations(obj::wxTranslations, domain::AbstractString)
+    obj.ptr == C_NULL && error("get_available_translations called on a released object")
     domain_ws = wxString(domain)
     _result = try
-        _wx_wrap(wxArrayString, KwxFFI.wxTranslations_GetAvailableTranslations(obj.ptr, domain_ws.ptr))
+        _wx_wrap(wxArrayString, KwxFFI.wxTranslations_GetAvailableTranslations(obj.ptr, domain_ws.ptr); owned = true)
     finally
         Base.delete!(domain_ws)
     end
@@ -49,6 +56,7 @@ function get_available_translations(obj::wxTranslations, domain::AbstractString)
 end
 
 function get_best_available_translation(obj::wxTranslations, domain::AbstractString)
+    obj.ptr == C_NULL && error("get_best_available_translation called on a released object")
     domain_ws = wxString(domain)
     _result = try
         _wx_take_wxstring(KwxFFI.wxTranslations_GetBestAvailableTranslation(obj.ptr, domain_ws.ptr))
@@ -59,6 +67,7 @@ function get_best_available_translation(obj::wxTranslations, domain::AbstractStr
 end
 
 function get_best_translation(obj::wxTranslations, domain::AbstractString, msg_id_language::Integer)
+    obj.ptr == C_NULL && error("get_best_translation called on a released object")
     domain_ws = wxString(domain)
     _result = try
         _wx_take_wxstring(KwxFFI.wxTranslations_GetBestTranslation(obj.ptr, domain_ws.ptr, Cint(msg_id_language)))
@@ -69,6 +78,7 @@ function get_best_translation(obj::wxTranslations, domain::AbstractString, msg_i
 end
 
 function get_best_translation_for_name(obj::wxTranslations, domain::AbstractString, msg_id_language::AbstractString)
+    obj.ptr == C_NULL && error("get_best_translation_for_name called on a released object")
     domain_ws = wxString(domain)
     msg_id_language_ws = wxString(msg_id_language)
     _result = try
@@ -81,6 +91,7 @@ function get_best_translation_for_name(obj::wxTranslations, domain::AbstractStri
 end
 
 function add_available_catalog(obj::wxTranslations, domain::AbstractString, msg_id_language::Integer)
+    obj.ptr == C_NULL && error("add_available_catalog called on a released object")
     domain_ws = wxString(domain)
     _result = try
         KwxFFI.wxTranslations_AddAvailableCatalog(obj.ptr, domain_ws.ptr, Cint(msg_id_language)) != 0
@@ -91,10 +102,12 @@ function add_available_catalog(obj::wxTranslations, domain::AbstractString, msg_
 end
 
 function add_std_catalog(obj::wxTranslations)
+    obj.ptr == C_NULL && error("add_std_catalog called on a released object")
     return KwxFFI.wxTranslations_AddStdCatalog(obj.ptr) != 0
 end
 
 function add_catalog(obj::wxTranslations, domain::AbstractString, msg_id_language::Integer)
+    obj.ptr == C_NULL && error("add_catalog called on a released object")
     domain_ws = wxString(domain)
     _result = try
         KwxFFI.wxTranslations_AddCatalog(obj.ptr, domain_ws.ptr, Cint(msg_id_language)) != 0
@@ -105,6 +118,7 @@ function add_catalog(obj::wxTranslations, domain::AbstractString, msg_id_languag
 end
 
 function is_loaded(obj::wxTranslations, domain::AbstractString)
+    obj.ptr == C_NULL && error("is_loaded called on a released object")
     domain_ws = wxString(domain)
     _result = try
         KwxFFI.wxTranslations_IsLoaded(obj.ptr, domain_ws.ptr) != 0
@@ -115,6 +129,7 @@ function is_loaded(obj::wxTranslations, domain::AbstractString)
 end
 
 function get_translated_string(obj::wxTranslations, text::AbstractString, domain::AbstractString, context::AbstractString)
+    obj.ptr == C_NULL && error("get_translated_string called on a released object")
     text_ws = wxString(text)
     domain_ws = wxString(domain)
     context_ws = wxString(context)
@@ -128,7 +143,23 @@ function get_translated_string(obj::wxTranslations, text::AbstractString, domain
     return _result
 end
 
+function get_translated_string_plural(obj::wxTranslations, text::AbstractString, n::Integer, domain::AbstractString, context::AbstractString)
+    obj.ptr == C_NULL && error("get_translated_string_plural called on a released object")
+    text_ws = wxString(text)
+    domain_ws = wxString(domain)
+    context_ws = wxString(context)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxTranslations_GetTranslatedStringPlural(obj.ptr, text_ws.ptr, Cuint(n), domain_ws.ptr, context_ws.ptr))
+    finally
+        Base.delete!(text_ws)
+        Base.delete!(domain_ws)
+        Base.delete!(context_ws)
+    end
+    return _result
+end
+
 function get_header_value(obj::wxTranslations, header::AbstractString, domain::AbstractString)
+    obj.ptr == C_NULL && error("get_header_value called on a released object")
     header_ws = wxString(header)
     domain_ws = wxString(domain)
     _result = try

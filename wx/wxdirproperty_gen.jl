@@ -12,13 +12,17 @@ function wxDirProperty(label::AbstractString, name::AbstractString, value::Abstr
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxDirProperty")
-    obj = wxDirProperty(ptr)
+    obj = _wx_attach_finalizer(wxDirProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDirProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDirProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

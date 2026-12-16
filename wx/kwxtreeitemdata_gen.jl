@@ -4,15 +4,17 @@ function kwxTreeItemData(closure::Union{wxClosure, Nothing})
     closure_ptr = isnothing(closure) ? C_NULL : closure.ptr
     ptr = KwxFFI.kwxTreeItemData_Create(closure_ptr)
     ptr == C_NULL && error("Failed to create kwxTreeItemData")
-    obj = kwxTreeItemData(ptr)
+    obj = _wx_attach_finalizer(kwxTreeItemData(ptr), true)
     return obj
 end
 
 function get_client_closure(obj::kwxTreeItemData)
+    obj.ptr == C_NULL && error("get_client_closure called on a released object")
     return _wx_wrap(wxClosure, KwxFFI.kwxTreeItemData_GetClientClosure(obj.ptr))
 end
 
 function set_client_closure!(obj::kwxTreeItemData, closure::Union{wxClosure, Nothing})
+    obj.ptr == C_NULL && error("set_client_closure! called on a released object")
     closure_ptr = isnothing(closure) ? C_NULL : closure.ptr
     KwxFFI.kwxTreeItemData_SetClientClosure(obj.ptr, closure_ptr)
     nothing

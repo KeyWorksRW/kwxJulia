@@ -3,21 +3,27 @@
 function wxGraphicsObject()
     ptr = KwxFFI.wxGraphicsObject_Create()
     ptr == C_NULL && error("Failed to create wxGraphicsObject")
-    obj = wxGraphicsObject(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsObject(ptr), true)
     return obj
 end
 
-function Base.delete!(obj::wxGraphicsObject)
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxGraphicsObjectBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGraphicsObject_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function get_renderer(obj::wxGraphicsObject)
+end
+
+function get_renderer(obj::wxGraphicsObjectBase)
+    obj.ptr == C_NULL && error("get_renderer called on a released object")
     return _wx_wrap(wxGraphicsRenderer, KwxFFI.wxGraphicsObject_GetRenderer(obj.ptr))
 end
 
-function is_null(obj::wxGraphicsObject)
+function is_null(obj::wxGraphicsObjectBase)
+    obj.ptr == C_NULL && error("is_null called on a released object")
     return KwxFFI.wxGraphicsObject_IsNull(obj.ptr) != 0
 end
 

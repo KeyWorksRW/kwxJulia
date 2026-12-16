@@ -3,11 +3,12 @@
 function wxClosure(fun::Ptr{Cvoid}, data::Ptr{Cvoid})
     ptr = KwxFFI.wxClosure_Create(fun, data)
     ptr == C_NULL && error("Failed to create wxClosure")
-    obj = wxClosure(ptr)
+    obj = _wx_attach_finalizer(wxClosure(ptr), false)
     return obj
 end
 
 function get_data(obj::wxClosure)
+    obj.ptr == C_NULL && error("get_data called on a released object")
     return KwxFFI.wxClosure_GetData(obj.ptr)
 end
 

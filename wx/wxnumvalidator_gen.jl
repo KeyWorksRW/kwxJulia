@@ -3,99 +3,122 @@
 function wxNumValidator(is_double::Bool, style::Integer)
     ptr = KwxFFI.wxNumValidator_Create(Cint(is_double), Cint(style))
     ptr == C_NULL && error("Failed to create wxNumValidator")
-    obj = wxNumValidator(ptr)
+    obj = _wx_attach_finalizer(wxNumValidator(ptr), true)
     return obj
 end
 
 function get_max_double(obj::wxNumValidator)
+    obj.ptr == C_NULL && error("get_max_double called on a released object")
     return Float64(KwxFFI.wxNumValidator_GetMaxDouble(obj.ptr))
 end
 
 function get_max(obj::wxNumValidator)
+    obj.ptr == C_NULL && error("get_max called on a released object")
     return Int(KwxFFI.wxNumValidator_GetMax(obj.ptr))
 end
 
 function get_min_double(obj::wxNumValidator)
+    obj.ptr == C_NULL && error("get_min_double called on a released object")
     return Float64(KwxFFI.wxNumValidator_GetMinDouble(obj.ptr))
 end
 
 function get_min(obj::wxNumValidator)
+    obj.ptr == C_NULL && error("get_min called on a released object")
     return Int(KwxFFI.wxNumValidator_GetMin(obj.ptr))
 end
 
 function get_style(obj::wxNumValidator)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxNumValidator_GetStyle(obj.ptr))
 end
 
 function get_value_double(obj::wxNumValidator)
+    obj.ptr == C_NULL && error("get_value_double called on a released object")
     return Float64(KwxFFI.wxNumValidator_GetValueDouble(obj.ptr))
 end
 
 function get_value(obj::wxNumValidator)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return Int(KwxFFI.wxNumValidator_GetValue(obj.ptr))
 end
 
 function is_in_range(obj::wxNumValidator, value::Integer)
+    obj.ptr == C_NULL && error("is_in_range called on a released object")
     return KwxFFI.wxNumValidator_IsInRange(obj.ptr, Clong(value)) != 0
 end
 
 function is_in_range_double(obj::wxNumValidator, value::Float64)
+    obj.ptr == C_NULL && error("is_in_range_double called on a released object")
     return KwxFFI.wxNumValidator_IsInRangeDouble(obj.ptr, Cdouble(value)) != 0
 end
 
 function set_max!(obj::wxNumValidator, max_value::Integer)
+    obj.ptr == C_NULL && error("set_max! called on a released object")
     KwxFFI.wxNumValidator_SetMax(obj.ptr, Clong(max_value))
     nothing
 end
 
 function set_max_double!(obj::wxNumValidator, max_value::Float64)
+    obj.ptr == C_NULL && error("set_max_double! called on a released object")
     KwxFFI.wxNumValidator_SetMaxDouble(obj.ptr, Cdouble(max_value))
     nothing
 end
 
 function set_min!(obj::wxNumValidator, min_value::Integer)
+    obj.ptr == C_NULL && error("set_min! called on a released object")
     KwxFFI.wxNumValidator_SetMin(obj.ptr, Clong(min_value))
     nothing
 end
 
 function set_min_double!(obj::wxNumValidator, min_value::Float64)
+    obj.ptr == C_NULL && error("set_min_double! called on a released object")
     KwxFFI.wxNumValidator_SetMinDouble(obj.ptr, Cdouble(min_value))
     nothing
 end
 
 function set_precision!(obj::wxNumValidator, precision::Integer)
+    obj.ptr == C_NULL && error("set_precision! called on a released object")
     KwxFFI.wxNumValidator_SetPrecision(obj.ptr, Cint(precision))
     nothing
 end
 
 function set_range!(obj::wxNumValidator, min_value::Integer, max_value::Integer)
+    obj.ptr == C_NULL && error("set_range! called on a released object")
     KwxFFI.wxNumValidator_SetRange(obj.ptr, Clong(min_value), Clong(max_value))
     nothing
 end
 
 function set_range_double!(obj::wxNumValidator, min_value::Float64, max_value::Float64)
+    obj.ptr == C_NULL && error("set_range_double! called on a released object")
     KwxFFI.wxNumValidator_SetRangeDouble(obj.ptr, Cdouble(min_value), Cdouble(max_value))
     nothing
 end
 
 function set_style!(obj::wxNumValidator, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxNumValidator_SetStyle(obj.ptr, Cint(style))
     nothing
 end
 
 function set_value!(obj::wxNumValidator, value::Integer)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxNumValidator_SetValue(obj.ptr, Clong(value))
     nothing
 end
 
 function set_value_double!(obj::wxNumValidator, value::Float64)
+    obj.ptr == C_NULL && error("set_value_double! called on a released object")
     KwxFFI.wxNumValidator_SetValueDouble(obj.ptr, Cdouble(value))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxNumValidator)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxNumValidator_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

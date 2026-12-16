@@ -4,7 +4,7 @@ function wxMask(bitmap::Union{wxBitmapBase, Nothing})
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxMask_Create(bitmap_ptr)
     ptr == C_NULL && error("Failed to create wxMask")
-    obj = wxMask(ptr)
+    obj = _wx_attach_finalizer(wxMask(ptr), true)
     return obj
 end
 
@@ -13,7 +13,12 @@ function wxMask(bitmap::Union{wxBitmapBase, Nothing}, colour::Union{wxColour, No
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     ptr = KwxFFI.wxMask_CreateColoured(bitmap_ptr, colour_ptr)
     ptr == C_NULL && error("Failed to create wxMask")
-    obj = wxMask(ptr)
+    obj = _wx_attach_finalizer(wxMask(ptr), true)
     return obj
+end
+
+function get_bitmap(obj::wxMask)
+    obj.ptr == C_NULL && error("get_bitmap called on a released object")
+    return _wx_wrap(wxBitmap, KwxFFI.wxMask_GetBitmap(obj.ptr); owned = true)
 end
 

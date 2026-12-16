@@ -3,37 +3,47 @@
 function wxVideoMode(width::Integer, height::Integer, depth::Integer, freq::Integer)
     ptr = KwxFFI.wxVideoMode_Create(Cint(width), Cint(height), Cint(depth), Cint(freq))
     ptr == C_NULL && error("Failed to create wxVideoMode")
-    obj = wxVideoMode(ptr)
+    obj = _wx_attach_finalizer(wxVideoMode(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxVideoMode)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxVideoMode_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_depth(obj::wxVideoMode)
+    obj.ptr == C_NULL && error("get_depth called on a released object")
     return Int(KwxFFI.wxVideoMode_GetDepth(obj.ptr))
 end
 
 function get_height(obj::wxVideoMode)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxVideoMode_GetHeight(obj.ptr))
 end
 
 function get_refresh(obj::wxVideoMode)
+    obj.ptr == C_NULL && error("get_refresh called on a released object")
     return Int(KwxFFI.wxVideoMode_GetRefresh(obj.ptr))
 end
 
 function get_width(obj::wxVideoMode)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxVideoMode_GetWidth(obj.ptr))
 end
 
 function is_ok(obj::wxVideoMode)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxVideoMode_IsOk(obj.ptr) != 0
 end
 
 function matches(obj::wxVideoMode, other::Union{wxVideoMode, Nothing})
+    obj.ptr == C_NULL && error("matches called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxVideoMode_Matches(obj.ptr, other_ptr) != 0
 end

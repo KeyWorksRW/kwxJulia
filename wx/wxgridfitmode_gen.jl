@@ -3,34 +3,74 @@
 function wxGridFitMode()
     ptr = KwxFFI.wxGridFitMode_Create()
     ptr == C_NULL && error("Failed to create wxGridFitMode")
-    obj = wxGridFitMode(ptr)
+    obj = _wx_attach_finalizer(wxGridFitMode(ptr), true)
     return obj
 end
 
 function wxGridFitMode_CreateClip()
     ptr = KwxFFI.wxGridFitMode_CreateClip()
     ptr == C_NULL && error("Failed to create wxGridFitMode")
-    obj = wxGridFitMode(ptr)
+    obj = _wx_attach_finalizer(wxGridFitMode(ptr), true)
     return obj
 end
 
 function wxGridFitMode_CreateOverflow()
     ptr = KwxFFI.wxGridFitMode_CreateOverflow()
     ptr == C_NULL && error("Failed to create wxGridFitMode")
-    obj = wxGridFitMode(ptr)
+    obj = _wx_attach_finalizer(wxGridFitMode(ptr), true)
     return obj
 end
 
 function wxGridFitMode(ellipsizeMode::Integer)
     ptr = KwxFFI.wxGridFitMode_CreateEllipsize(Cint(ellipsizeMode))
     ptr == C_NULL && error("Failed to create wxGridFitMode")
-    obj = wxGridFitMode(ptr)
+    obj = _wx_attach_finalizer(wxGridFitMode(ptr), true)
     return obj
 end
 
+function wxGridFitMode_Clip()
+    return _wx_wrap(wxGridFitMode, KwxFFI.wxGridFitMode_Clip(); owned = true)
+end
+
+function wxGridFitMode_Ellipsize(ellipsizeMode::Integer)
+    return _wx_wrap(wxGridFitMode, KwxFFI.wxGridFitMode_Ellipsize(Cint(ellipsizeMode)); owned = true)
+end
+
+function wxGridFitMode_Overflow()
+    return _wx_wrap(wxGridFitMode, KwxFFI.wxGridFitMode_Overflow(); owned = true)
+end
+
+function wxGridFitMode_FromOverflowFlag(allow::Bool)
+    return _wx_wrap(wxGridFitMode, KwxFFI.wxGridFitMode_FromOverflowFlag(Cint(allow)); owned = true)
+end
+
+function get_ellipsize_mode(obj::wxGridFitMode)
+    obj.ptr == C_NULL && error("get_ellipsize_mode called on a released object")
+    return Int(KwxFFI.wxGridFitMode_GetEllipsizeMode(obj.ptr))
+end
+
+function is_clip(obj::wxGridFitMode)
+    obj.ptr == C_NULL && error("is_clip called on a released object")
+    return KwxFFI.wxGridFitMode_IsClip(obj.ptr) != 0
+end
+
+function is_overflow(obj::wxGridFitMode)
+    obj.ptr == C_NULL && error("is_overflow called on a released object")
+    return KwxFFI.wxGridFitMode_IsOverflow(obj.ptr) != 0
+end
+
+function is_specified(obj::wxGridFitMode)
+    obj.ptr == C_NULL && error("is_specified called on a released object")
+    return KwxFFI.wxGridFitMode_IsSpecified(obj.ptr) != 0
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridFitMode)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridFitMode_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

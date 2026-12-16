@@ -4,36 +4,42 @@ function wxListView(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxListView_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxListView")
-    obj = wxListView(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxListView(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function init!(obj::wxListView)
+    obj.ptr == C_NULL && error("init! called on a released object")
     KwxFFI.wxComboPopup_Init(obj.ptr)
     nothing
 end
 
 function destroy_popup!(obj::wxListView)
+    obj.ptr == C_NULL && error("destroy_popup! called on a released object")
     KwxFFI.wxComboPopup_DestroyPopup(obj.ptr)
     nothing
 end
 
 function get_control(obj::wxListView)
+    obj.ptr == C_NULL && error("get_control called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxComboPopup_GetControl(obj.ptr))
 end
 
 function on_popup!(obj::wxListView)
+    obj.ptr == C_NULL && error("on_popup! called on a released object")
     KwxFFI.wxComboPopup_OnPopup(obj.ptr)
     nothing
 end
 
 function on_dismiss!(obj::wxListView)
+    obj.ptr == C_NULL && error("on_dismiss! called on a released object")
     KwxFFI.wxComboPopup_OnDismiss(obj.ptr)
     nothing
 end
 
 function set_string_value!(obj::wxListView, value::AbstractString)
+    obj.ptr == C_NULL && error("set_string_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxComboPopup_SetStringValue(obj.ptr, value_ws.ptr)
@@ -44,10 +50,12 @@ function set_string_value!(obj::wxListView, value::AbstractString)
 end
 
 function get_string_value(obj::wxListView)
+    obj.ptr == C_NULL && error("get_string_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxComboPopup_GetStringValue(obj.ptr))
 end
 
 function find_item(obj::wxListView, item::AbstractString, trueItem::AbstractString)
+    obj.ptr == C_NULL && error("find_item called on a released object")
     item_ws = wxString(item)
     trueItem_ws = wxString(trueItem)
     _result = try
@@ -60,82 +68,99 @@ function find_item(obj::wxListView, item::AbstractString, trueItem::AbstractStri
 end
 
 function paint_combo_control!(obj::wxListView, dc::Union{wxDCBase, Nothing}, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("paint_combo_control! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxComboPopup_PaintComboControl(obj.ptr, dc_ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 
-function on_combo_key_event!(obj::wxListView, event::Union{wxKeyEvent, Nothing})
+function on_combo_key_event!(obj::wxListView, event::Union{wxKeyEventBase, Nothing})
+    obj.ptr == C_NULL && error("on_combo_key_event! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxComboPopup_OnComboKeyEvent(obj.ptr, event_ptr)
     nothing
 end
 
-function on_combo_char_event!(obj::wxListView, event::Union{wxKeyEvent, Nothing})
+function on_combo_char_event!(obj::wxListView, event::Union{wxKeyEventBase, Nothing})
+    obj.ptr == C_NULL && error("on_combo_char_event! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxComboPopup_OnComboCharEvent(obj.ptr, event_ptr)
     nothing
 end
 
 function on_combo_double_click!(obj::wxListView)
+    obj.ptr == C_NULL && error("on_combo_double_click! called on a released object")
     KwxFFI.wxComboPopup_OnComboDoubleClick(obj.ptr)
     nothing
 end
 
 function get_adjusted_size!(obj::wxListView, minWidth::Integer, prefHeight::Integer, maxHeight::Integer, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_adjusted_size! called on a released object")
     GC.@preserve width height KwxFFI.wxComboPopup_GetAdjustedSize(obj.ptr, Cint(minWidth), Cint(prefHeight), Cint(maxHeight), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function lazy_create(obj::wxListView)
+    obj.ptr == C_NULL && error("lazy_create called on a released object")
     return KwxFFI.wxComboPopup_LazyCreate(obj.ptr) != 0
 end
 
 function dismiss!(obj::wxListView)
+    obj.ptr == C_NULL && error("dismiss! called on a released object")
     KwxFFI.wxComboPopup_Dismiss(obj.ptr)
     nothing
 end
 
 function is_created(obj::wxListView)
+    obj.ptr == C_NULL && error("is_created called on a released object")
     return KwxFFI.wxComboPopup_IsCreated(obj.ptr) != 0
 end
 
 function get_combo_ctrl(obj::wxListView)
+    obj.ptr == C_NULL && error("get_combo_ctrl called on a released object")
     return _wx_wrap(wxComboCtrl, KwxFFI.wxComboPopup_GetComboCtrl(obj.ptr))
 end
 
 function clear_column_image!(obj::wxListView, col::Integer)
+    obj.ptr == C_NULL && error("clear_column_image! called on a released object")
     KwxFFI.wxListView_ClearColumnImage(obj.ptr, Cint(col))
     nothing
 end
 
 function focus!(obj::wxListView, index::Integer)
+    obj.ptr == C_NULL && error("focus! called on a released object")
     KwxFFI.wxListView_Focus(obj.ptr, Clong(index))
     nothing
 end
 
 function get_first_selected(obj::wxListView)
+    obj.ptr == C_NULL && error("get_first_selected called on a released object")
     return Int(KwxFFI.wxListView_GetFirstSelected(obj.ptr))
 end
 
 function get_focused_item(obj::wxListView)
+    obj.ptr == C_NULL && error("get_focused_item called on a released object")
     return Int(KwxFFI.wxListView_GetFocusedItem(obj.ptr))
 end
 
 function get_next_selected(obj::wxListView, item::Integer)
+    obj.ptr == C_NULL && error("get_next_selected called on a released object")
     return Int(KwxFFI.wxListView_GetNextSelected(obj.ptr, Clong(item)))
 end
 
 function is_selected(obj::wxListView, index::Integer)
+    obj.ptr == C_NULL && error("is_selected called on a released object")
     return KwxFFI.wxListView_IsSelected(obj.ptr, Clong(index)) != 0
 end
 
 function select!(obj::wxListView, index::Integer, select::Bool)
+    obj.ptr == C_NULL && error("select! called on a released object")
     KwxFFI.wxListView_Select(obj.ptr, Clong(index), Cint(select))
     nothing
 end
 
 function set_column_image!(obj::wxListView, col::Integer, image::Integer)
+    obj.ptr == C_NULL && error("set_column_image! called on a released object")
     KwxFFI.wxListView_SetColumnImage(obj.ptr, Cint(col), Cint(image))
     nothing
 end

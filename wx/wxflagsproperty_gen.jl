@@ -10,7 +10,7 @@ function wxFlagsProperty(label::AbstractString, name::AbstractString, label_coun
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxFlagsProperty")
-    obj = wxFlagsProperty(ptr)
+    obj = _wx_attach_finalizer(wxFlagsProperty(ptr), true)
     return obj
 end
 
@@ -25,13 +25,27 @@ function wxFlagsProperty(label::AbstractString, name::AbstractString, choices::U
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxFlagsProperty")
-    obj = wxFlagsProperty(ptr)
+    obj = _wx_attach_finalizer(wxFlagsProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFlagsProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFlagsProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+end
+
+function get_item_count(obj::wxFlagsProperty)
+    obj.ptr == C_NULL && error("get_item_count called on a released object")
+    return KwxFFI.wxFlagsProperty_GetItemCount(obj.ptr)
+end
+
+function get_label(obj::wxFlagsProperty, index::Integer)
+    obj.ptr == C_NULL && error("get_label called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxFlagsProperty_GetLabel(obj.ptr, Csize_t(index)))
 end
 

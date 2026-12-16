@@ -5,19 +5,24 @@ function wxDCFontChanger(dc::Union{wxDCBase, Nothing}, font::Union{wxFont, Nothi
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     ptr = KwxFFI.wxDCFontChanger_Create(dc_ptr, font_ptr)
     ptr == C_NULL && error("Failed to create wxDCFontChanger")
-    obj = wxDCFontChanger(ptr)
+    obj = _wx_attach_finalizer(wxDCFontChanger(ptr), true)
     return obj
 end
 
 function set!(obj::wxDCFontChanger, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxDCFontChanger_Set(obj.ptr, font_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDCFontChanger)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDCFontChanger_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

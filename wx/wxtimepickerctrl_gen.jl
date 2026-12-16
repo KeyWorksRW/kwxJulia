@@ -5,29 +5,33 @@ function wxTimePickerCtrl(parent::Union{wxWindow, Nothing}, id::Integer, date::U
     date_ptr = isnothing(date) ? C_NULL : date.ptr
     ptr = KwxFFI.wxTimePickerCtrl_Create(parent_ptr, Cint(id), date_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxTimePickerCtrl")
-    obj = wxTimePickerCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxTimePickerCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_value!(obj::wxTimePickerCtrl, dateTime::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     dateTime_ptr = isnothing(dateTime) ? C_NULL : dateTime.ptr
     KwxFFI.wxTimePickerCtrl_SetValue(obj.ptr, dateTime_ptr)
     nothing
 end
 
 function get_value!(obj::wxTimePickerCtrl, dateTime::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_value! called on a released object")
     dateTime_ptr = isnothing(dateTime) ? C_NULL : dateTime.ptr
     KwxFFI.wxTimePickerCtrl_GetValue(obj.ptr, dateTime_ptr)
     nothing
 end
 
 function set_time!(obj::wxTimePickerCtrl, hour::Integer, min::Integer, sec::Integer)
+    obj.ptr == C_NULL && error("set_time! called on a released object")
     KwxFFI.wxTimePickerCtrl_SetTime(obj.ptr, Cint(hour), Cint(min), Cint(sec))
     nothing
 end
 
 function get_time(obj::wxTimePickerCtrl, hour::Ref{Int32}, min::Ref{Int32}, sec::Ref{Int32})
+    obj.ptr == C_NULL && error("get_time called on a released object")
     return GC.@preserve hour min sec KwxFFI.wxTimePickerCtrl_GetTime(obj.ptr, Base.unsafe_convert(Ptr{Cint}, hour), Base.unsafe_convert(Ptr{Cint}, min), Base.unsafe_convert(Ptr{Cint}, sec)) != 0
 end
 

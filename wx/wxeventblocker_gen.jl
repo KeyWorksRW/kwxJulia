@@ -4,17 +4,22 @@ function wxEventBlocker(window::Union{wxWindow, Nothing}, event_type::Integer)
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     ptr = KwxFFI.wxEventBlocker_Create(window_ptr, Cint(event_type))
     ptr == C_NULL && error("Failed to create wxEventBlocker")
-    obj = wxEventBlocker(ptr)
+    obj = _wx_attach_finalizer(wxEventBlocker(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxEventBlocker)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxEventBlocker_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function block!(obj::wxEventBlocker, event_type::Integer)
+    obj.ptr == C_NULL && error("block! called on a released object")
     KwxFFI.wxEventBlocker_Block(obj.ptr, Cint(event_type))
     nothing
 end

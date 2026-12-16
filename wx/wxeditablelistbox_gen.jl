@@ -9,50 +9,62 @@ function wxEditableListBox(parent::Union{wxWindow, Nothing}, id::Integer, label:
         Base.delete!(label_ws)
     end
     ptr == C_NULL && error("Failed to create wxEditableListBox")
-    obj = wxEditableListBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxEditableListBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxEditableListBox)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxEditableListBox_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function set_strings!(obj::wxEditableListBox, strings::Union{wxArrayString, Nothing})
+end
+
+function set_strings!(obj::wxEditableListBox, strings::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("set_strings! called on a released object")
     strings_ptr = isnothing(strings) ? C_NULL : strings.ptr
     KwxFFI.wxEditableListBox_SetStrings(obj.ptr, strings_ptr)
     nothing
 end
 
-function get_strings!(obj::wxEditableListBox, strings::Union{wxArrayString, Nothing})
+function get_strings!(obj::wxEditableListBox, strings::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("get_strings! called on a released object")
     strings_ptr = isnothing(strings) ? C_NULL : strings.ptr
     KwxFFI.wxEditableListBox_GetStrings(obj.ptr, strings_ptr)
     nothing
 end
 
 function get_list_ctrl(obj::wxEditableListBox)
+    obj.ptr == C_NULL && error("get_list_ctrl called on a released object")
     return _wx_wrap(wxListCtrl, KwxFFI.wxEditableListBox_GetListCtrl(obj.ptr))
 end
 
 function get_del_button(obj::wxEditableListBox)
+    obj.ptr == C_NULL && error("get_del_button called on a released object")
     return _wx_wrap(wxBitmapButton, KwxFFI.wxEditableListBox_GetDelButton(obj.ptr))
 end
 
 function get_new_button(obj::wxEditableListBox)
+    obj.ptr == C_NULL && error("get_new_button called on a released object")
     return _wx_wrap(wxBitmapButton, KwxFFI.wxEditableListBox_GetNewButton(obj.ptr))
 end
 
 function get_up_button(obj::wxEditableListBox)
+    obj.ptr == C_NULL && error("get_up_button called on a released object")
     return _wx_wrap(wxBitmapButton, KwxFFI.wxEditableListBox_GetUpButton(obj.ptr))
 end
 
 function get_down_button(obj::wxEditableListBox)
+    obj.ptr == C_NULL && error("get_down_button called on a released object")
     return _wx_wrap(wxBitmapButton, KwxFFI.wxEditableListBox_GetDownButton(obj.ptr))
 end
 
 function get_edit_button(obj::wxEditableListBox)
+    obj.ptr == C_NULL && error("get_edit_button called on a released object")
     return _wx_wrap(wxBitmapButton, KwxFFI.wxEditableListBox_GetEditButton(obj.ptr))
 end
 

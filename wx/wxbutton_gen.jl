@@ -9,27 +9,31 @@ function wxButton(parent::Union{wxWindow, Nothing}, id::Integer, text::AbstractS
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxButton")
-    obj = wxButton(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxButton(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_background_colour(obj::wxButtonBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     return KwxFFI.wxButton_SetBackgroundColour(obj.ptr, colour_ptr) != 0
 end
 
 function set_default!(obj::wxButtonBase)
+    obj.ptr == C_NULL && error("set_default! called on a released object")
     KwxFFI.wxButton_SetDefault(obj.ptr)
     nothing
 end
 
 function set_auth_needed!(obj::wxButtonBase, show::Bool)
+    obj.ptr == C_NULL && error("set_auth_needed! called on a released object")
     KwxFFI.wxButton_SetAuthNeeded(obj.ptr, Cint(show))
     nothing
 end
 
 function get_auth_needed(obj::wxButtonBase)
+    obj.ptr == C_NULL && error("get_auth_needed called on a released object")
     return KwxFFI.wxButton_GetAuthNeeded(obj.ptr) != 0
 end
 

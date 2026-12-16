@@ -8,7 +8,7 @@ function wxToolTip(tip::AbstractString)
         Base.delete!(tip_ws)
     end
     ptr == C_NULL && error("Failed to create wxToolTip")
-    obj = wxToolTip(ptr)
+    obj = _wx_attach_finalizer(wxToolTip(ptr), true)
     return obj
 end
 
@@ -18,10 +18,12 @@ function wxToolTip_Enable(flag::Bool)
 end
 
 function get_tip(obj::wxToolTip)
+    obj.ptr == C_NULL && error("get_tip called on a released object")
     return _wx_take_wxstring(KwxFFI.wxToolTip_GetTip(obj.ptr))
 end
 
 function get_window(obj::wxToolTip)
+    obj.ptr == C_NULL && error("get_window called on a released object")
     return KwxFFI.wxToolTip_GetWindow(obj.ptr)
 end
 
@@ -46,12 +48,23 @@ function wxToolTip_SetReshow(milliseconds::Integer)
 end
 
 function set_tip!(obj::wxToolTip, tip::AbstractString)
+    obj.ptr == C_NULL && error("set_tip! called on a released object")
     tip_ws = wxString(tip)
     try
         KwxFFI.wxToolTip_SetTip(obj.ptr, tip_ws.ptr)
     finally
         Base.delete!(tip_ws)
     end
+    nothing
+end
+
+function wxToolTip_SetDarkOrLightMode()
+    KwxFFI.wxToolTip_SetDarkOrLightMode()
+    nothing
+end
+
+function wxToolTip_UpdateVisibility()
+    KwxFFI.wxToolTip_UpdateVisibility()
     nothing
 end
 

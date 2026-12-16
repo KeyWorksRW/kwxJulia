@@ -7,25 +7,37 @@ function wxWindow(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y::
     return _wx_ref(wxWindow, ptr)
 end
 
-function set_accessible!(obj::wxWindow, accessible::Union{wxAccessible, Nothing})
+function wxWindow(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer, backgroundStyle::Integer)
+    parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
+    ptr = KwxFFI.wxWindow_CreateWithBackgroundStyle(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style), Cint(backgroundStyle))
+    ptr == C_NULL && error("Failed to create wxWindow")
+    return _wx_ref(wxWindow, ptr)
+end
+
+function set_accessible!(obj::wxWindow, accessible::Union{wxAccessibleBase, Nothing})
+    obj.ptr == C_NULL && error("set_accessible! called on a released object")
     accessible_ptr = isnothing(accessible) ? C_NULL : accessible.ptr
     KwxFFI.wxWindow_SetAccessible(obj.ptr, accessible_ptr)
     nothing
 end
 
 function get_accessible(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_accessible called on a released object")
     return _wx_wrap(wxAccessible, KwxFFI.wxWindow_GetAccessible(obj.ptr))
 end
 
 function get_or_create_accessible(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_or_create_accessible called on a released object")
     return _wx_wrap(wxAccessible, KwxFFI.wxWindow_GetOrCreateAccessible(obj.ptr))
 end
 
 function create_accessible(obj::wxWindow)
+    obj.ptr == C_NULL && error("create_accessible called on a released object")
     return _wx_wrap(wxAccessible, KwxFFI.wxWindow_CreateAccessible(obj.ptr))
 end
 
 function set_accessible_name!(obj::wxWindow, name::AbstractString)
+    obj.ptr == C_NULL && error("set_accessible_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxWindow_SetAccessibleName(obj.ptr, name_ws.ptr)
@@ -36,14 +48,17 @@ function set_accessible_name!(obj::wxWindow, name::AbstractString)
 end
 
 function convert_dialog_to_pixels_ex(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("convert_dialog_to_pixels_ex called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxWindow_ConvertDialogToPixelsEx(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function convert_pixels_to_dialog_ex(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("convert_pixels_to_dialog_ex called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxWindow_ConvertPixelsToDialogEx(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function screen_to_client2(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("screen_to_client2 called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxWindow_ScreenToClient2(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
@@ -52,6 +67,7 @@ function wxWindow_NewControlId(count::Integer)
 end
 
 function centre_on_parent!(obj::wxWindow, dir::Integer)
+    obj.ptr == C_NULL && error("centre_on_parent! called on a released object")
     KwxFFI.wxWindow_CentreOnParent(obj.ptr, Cint(dir))
     nothing
 end
@@ -71,18 +87,27 @@ function wxWindow_FindWindowByName(name::AbstractString, parent::Ptr{Cvoid})
 end
 
 function get_containing_sizer(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_containing_sizer called on a released object")
     return _wx_ref(wxSizer, KwxFFI.wxWindow_GetContainingSizer(obj.ptr))
 end
 
 function get_min_size_from_known_direction(obj::wxWindow, direction::Integer, size::Integer, availableOtherDir::Integer)
+    obj.ptr == C_NULL && error("get_min_size_from_known_direction called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetMinSizeFromKnownDirection(obj.ptr, Cint(direction), Cint(size), Cint(availableOtherDir)); owned = true)
 end
 
 function is_transparent_background_supported(obj::wxWindow, reason::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("is_transparent_background_supported called on a released object")
     return KwxFFI.wxWindow_IsTransparentBackgroundSupported(obj.ptr, reason) != 0
 end
 
+function get_transparent_background_reason(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_transparent_background_reason called on a released object")
+    return _wx_take_cstring(KwxFFI.wxWindow_GetTransparentBackgroundReason(obj.ptr))
+end
+
 function post_size_event!(obj::wxWindow)
+    obj.ptr == C_NULL && error("post_size_event! called on a released object")
     KwxFFI.wxWindow_PostSizeEvent(obj.ptr)
     nothing
 end
@@ -93,325 +118,397 @@ function wxWindow_UnreserveControlId(id::Integer, count::Integer)
 end
 
 function get_window_variant(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_window_variant called on a released object")
     return Int(KwxFFI.wxWindow_GetWindowVariant(obj.ptr))
 end
 
 function set_window_variant!(obj::wxWindow, variant::Integer)
+    obj.ptr == C_NULL && error("set_window_variant! called on a released object")
     KwxFFI.wxWindow_SetWindowVariant(obj.ptr, Cint(variant))
     nothing
 end
 
 function get_layout_direction(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_layout_direction called on a released object")
     return Int(KwxFFI.wxWindow_GetLayoutDirection(obj.ptr))
 end
 
 function set_layout_direction!(obj::wxWindow, direction::Integer)
+    obj.ptr == C_NULL && error("set_layout_direction! called on a released object")
     KwxFFI.wxWindow_SetLayoutDirection(obj.ptr, Cint(direction))
     nothing
 end
 
 function set_position!(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_position! called on a released object")
     KwxFFI.wxWindow_SetPosition(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function get_screen_position!(obj::wxWindow, x::Ref{Int32}, y::Ref{Int32})
+    obj.ptr == C_NULL && error("get_screen_position! called on a released object")
     GC.@preserve x y KwxFFI.wxWindow_GetScreenPosition(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y))
     nothing
 end
 
 function get_screen_rect(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_screen_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxWindow_GetScreenRect(obj.ptr); owned = true)
 end
 
 function get_client_area_origin!(obj::wxWindow, x::Ref{Int32}, y::Ref{Int32})
+    obj.ptr == C_NULL && error("get_client_area_origin! called on a released object")
     GC.@preserve x y KwxFFI.wxWindow_GetClientAreaOrigin(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y))
     nothing
 end
 
 function get_client_rect(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_client_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxWindow_GetClientRect(obj.ptr); owned = true)
 end
 
 function client_to_window_size!(obj::wxWindow, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("client_to_window_size! called on a released object")
     GC.@preserve width height KwxFFI.wxWindow_ClientToWindowSize(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function set_size_wh!(obj::wxWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_size_wh! called on a released object")
     KwxFFI.wxWindow_SetSizeWH(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function window_to_client_size!(obj::wxWindow, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("window_to_client_size! called on a released object")
     GC.@preserve width height KwxFFI.wxWindow_WindowToClientSize(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function get_best_height(obj::wxWindow, width::Integer)
+    obj.ptr == C_NULL && error("get_best_height called on a released object")
     return Int(KwxFFI.wxWindow_GetBestHeight(obj.ptr, Cint(width)))
 end
 
 function get_best_width(obj::wxWindow, height::Integer)
+    obj.ptr == C_NULL && error("get_best_width called on a released object")
     return Int(KwxFFI.wxWindow_GetBestWidth(obj.ptr, Cint(height)))
 end
 
 function invalidate_best_size!(obj::wxWindow)
+    obj.ptr == C_NULL && error("invalidate_best_size! called on a released object")
     KwxFFI.wxWindow_InvalidateBestSize(obj.ptr)
     nothing
 end
 
 function cache_best_size!(obj::wxWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("cache_best_size! called on a released object")
     KwxFFI.wxWindow_CacheBestSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_initial_size(obj::wxWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_initial_size called on a released object")
     return KwxFFI.wxWindow_SetInitialSize(obj.ptr, Cint(width), Cint(height)) != 0
 end
 
 function centre!(obj::wxWindow, direction::Integer)
+    obj.ptr == C_NULL && error("centre! called on a released object")
     KwxFFI.wxWindow_Centre(obj.ptr, Cint(direction))
     nothing
 end
 
 function get_min_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_min_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetMinSize(obj.ptr); owned = true)
 end
 
 function get_max_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_max_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetMaxSize(obj.ptr); owned = true)
 end
 
 function set_min_client_size!(obj::wxWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_min_client_size! called on a released object")
     KwxFFI.wxWindow_SetMinClientSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_max_client_size!(obj::wxWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_max_client_size! called on a released object")
     KwxFFI.wxWindow_SetMaxClientSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function get_min_client_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_min_client_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetMinClientSize(obj.ptr); owned = true)
 end
 
 function get_max_client_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_max_client_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetMaxClientSize(obj.ptr); owned = true)
 end
 
 function get_best_virtual_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_best_virtual_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetBestVirtualSize(obj.ptr); owned = true)
 end
 
 function get_content_scale_factor(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_content_scale_factor called on a released object")
     return Float64(KwxFFI.wxWindow_GetContentScaleFactor(obj.ptr))
 end
 
 function get_dpi_scale_factor(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_dpi_scale_factor called on a released object")
     return Float64(KwxFFI.wxWindow_GetDPIScaleFactor(obj.ptr))
 end
 
 function get_window_border_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_window_border_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetWindowBorderSize(obj.ptr); owned = true)
 end
 
 function send_size_event!(obj::wxWindow, flags::Integer)
+    obj.ptr == C_NULL && error("send_size_event! called on a released object")
     KwxFFI.wxWindow_SendSizeEvent(obj.ptr, Cint(flags))
     nothing
 end
 
 function send_size_event_to_parent!(obj::wxWindow, flags::Integer)
+    obj.ptr == C_NULL && error("send_size_event_to_parent! called on a released object")
     KwxFFI.wxWindow_SendSizeEventToParent(obj.ptr, Cint(flags))
     nothing
 end
 
 function show_with_effect(obj::wxWindow, effect::Integer, timeout::Integer)
+    obj.ptr == C_NULL && error("show_with_effect called on a released object")
     return KwxFFI.wxWindow_ShowWithEffect(obj.ptr, Cint(effect), Cint(timeout)) != 0
 end
 
 function hide_with_effect(obj::wxWindow, effect::Integer, timeout::Integer)
+    obj.ptr == C_NULL && error("hide_with_effect called on a released object")
     return KwxFFI.wxWindow_HideWithEffect(obj.ptr, Cint(effect), Cint(timeout)) != 0
 end
 
 function is_this_enabled(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_this_enabled called on a released object")
     return KwxFFI.wxWindow_IsThisEnabled(obj.ptr) != 0
 end
 
 function is_shown_on_screen(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_shown_on_screen called on a released object")
     return KwxFFI.wxWindow_IsShownOnScreen(obj.ptr) != 0
 end
 
 function set_window_style!(obj::wxWindow, style::Integer)
+    obj.ptr == C_NULL && error("set_window_style! called on a released object")
     KwxFFI.wxWindow_SetWindowStyle(obj.ptr, Clong(style))
     nothing
 end
 
 function get_window_style(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_window_style called on a released object")
     return Int(KwxFFI.wxWindow_GetWindowStyle(obj.ptr))
 end
 
 function is_retained(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_retained called on a released object")
     return KwxFFI.wxWindow_IsRetained(obj.ptr) != 0
 end
 
 function toggle_window_style(obj::wxWindow, flag::Integer)
+    obj.ptr == C_NULL && error("toggle_window_style called on a released object")
     return KwxFFI.wxWindow_ToggleWindowStyle(obj.ptr, Cint(flag)) != 0
 end
 
 function get_extra_style(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_extra_style called on a released object")
     return Int(KwxFFI.wxWindow_GetExtraStyle(obj.ptr))
 end
 
 function has_extra_style(obj::wxWindow, exFlag::Integer)
+    obj.ptr == C_NULL && error("has_extra_style called on a released object")
     return KwxFFI.wxWindow_HasExtraStyle(obj.ptr, Cint(exFlag)) != 0
 end
 
 function set_theme_enabled!(obj::wxWindow, enableTheme::Bool)
+    obj.ptr == C_NULL && error("set_theme_enabled! called on a released object")
     KwxFFI.wxWindow_SetThemeEnabled(obj.ptr, Cint(enableTheme))
     nothing
 end
 
 function get_theme_enabled(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_theme_enabled called on a released object")
     return KwxFFI.wxWindow_GetThemeEnabled(obj.ptr) != 0
 end
 
 function set_focus_from_kbd!(obj::wxWindow)
+    obj.ptr == C_NULL && error("set_focus_from_kbd! called on a released object")
     KwxFFI.wxWindow_SetFocusFromKbd(obj.ptr)
     nothing
 end
 
 function accepts_focus(obj::wxWindow)
+    obj.ptr == C_NULL && error("accepts_focus called on a released object")
     return KwxFFI.wxWindow_AcceptsFocus(obj.ptr) != 0
 end
 
 function accepts_focus_recursively(obj::wxWindow)
+    obj.ptr == C_NULL && error("accepts_focus_recursively called on a released object")
     return KwxFFI.wxWindow_AcceptsFocusRecursively(obj.ptr) != 0
 end
 
 function accepts_focus_from_keyboard(obj::wxWindow)
+    obj.ptr == C_NULL && error("accepts_focus_from_keyboard called on a released object")
     return KwxFFI.wxWindow_AcceptsFocusFromKeyboard(obj.ptr) != 0
 end
 
 function disable_focus_from_keyboard!(obj::wxWindow)
+    obj.ptr == C_NULL && error("disable_focus_from_keyboard! called on a released object")
     KwxFFI.wxWindow_DisableFocusFromKeyboard(obj.ptr)
     nothing
 end
 
 function enable_focus_from_keyboard!(obj::wxWindow)
+    obj.ptr == C_NULL && error("enable_focus_from_keyboard! called on a released object")
     KwxFFI.wxWindow_EnableFocusFromKeyboard(obj.ptr)
     nothing
 end
 
 function can_be_focused(obj::wxWindow)
+    obj.ptr == C_NULL && error("can_be_focused called on a released object")
     return KwxFFI.wxWindow_CanBeFocused(obj.ptr) != 0
 end
 
 function is_focusable(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_focusable called on a released object")
     return KwxFFI.wxWindow_IsFocusable(obj.ptr) != 0
 end
 
 function can_accept_focus(obj::wxWindow)
+    obj.ptr == C_NULL && error("can_accept_focus called on a released object")
     return KwxFFI.wxWindow_CanAcceptFocus(obj.ptr) != 0
 end
 
 function can_accept_focus_from_keyboard(obj::wxWindow)
+    obj.ptr == C_NULL && error("can_accept_focus_from_keyboard called on a released object")
     return KwxFFI.wxWindow_CanAcceptFocusFromKeyboard(obj.ptr) != 0
 end
 
 function set_can_focus!(obj::wxWindow, canFocus::Bool)
+    obj.ptr == C_NULL && error("set_can_focus! called on a released object")
     KwxFFI.wxWindow_SetCanFocus(obj.ptr, Cint(canFocus))
     nothing
 end
 
 function enable_visible_focus!(obj::wxWindow, enabled::Bool)
+    obj.ptr == C_NULL && error("enable_visible_focus! called on a released object")
     KwxFFI.wxWindow_EnableVisibleFocus(obj.ptr, Cint(enabled))
     nothing
 end
 
 function navigate_in(obj::wxWindow, flags::Integer)
+    obj.ptr == C_NULL && error("navigate_in called on a released object")
     return KwxFFI.wxWindow_NavigateIn(obj.ptr, Cint(flags)) != 0
 end
 
 function navigate(obj::wxWindow, flags::Integer)
+    obj.ptr == C_NULL && error("navigate called on a released object")
     return KwxFFI.wxWindow_Navigate(obj.ptr, Cint(flags)) != 0
 end
 
 function move_before_in_tab_order!(obj::wxWindow, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("move_before_in_tab_order! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     KwxFFI.wxWindow_MoveBeforeInTabOrder(obj.ptr, win_ptr)
     nothing
 end
 
 function move_after_in_tab_order!(obj::wxWindow, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("move_after_in_tab_order! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     KwxFFI.wxWindow_MoveAfterInTabOrder(obj.ptr, win_ptr)
     nothing
 end
 
 function is_descendant(obj::wxWindow, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("is_descendant called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return KwxFFI.wxWindow_IsDescendant(obj.ptr, win_ptr) != 0
 end
 
 function set_parent!(obj::wxWindow, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_parent! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxWindow_SetParent(obj.ptr, parent_ptr)
     nothing
 end
 
 function set_event_handler!(obj::wxWindow, handler::Union{wxEvtHandler, Nothing})
+    obj.ptr == C_NULL && error("set_event_handler! called on a released object")
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     KwxFFI.wxWindow_SetEventHandler(obj.ptr, handler_ptr)
     nothing
 end
 
 function remove_event_handler(obj::wxWindow, handler::Union{wxEvtHandler, Nothing})
+    obj.ptr == C_NULL && error("remove_event_handler called on a released object")
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     return KwxFFI.wxWindow_RemoveEventHandler(obj.ptr, handler_ptr) != 0
 end
 
 function process_window_event(obj::wxWindow, event::Union{wxEvent, Nothing})
+    obj.ptr == C_NULL && error("process_window_event called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return KwxFFI.wxWindow_ProcessWindowEvent(obj.ptr, event_ptr) != 0
 end
 
 function process_window_event_locally(obj::wxWindow, event::Union{wxEvent, Nothing})
+    obj.ptr == C_NULL && error("process_window_event_locally called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return KwxFFI.wxWindow_ProcessWindowEventLocally(obj.ptr, event_ptr) != 0
 end
 
 function handle_window_event(obj::wxWindow, event::Union{wxEvent, Nothing})
+    obj.ptr == C_NULL && error("handle_window_event called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return KwxFFI.wxWindow_HandleWindowEvent(obj.ptr, event_ptr) != 0
 end
 
 function get_accelerator_table(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_accelerator_table called on a released object")
     return _wx_wrap(wxAcceleratorTable, KwxFFI.wxWindow_GetAcceleratorTable(obj.ptr))
 end
 
 function register_hot_key(obj::wxWindow, hotkeyId::Integer, modifiers::Integer, keycode::Integer)
+    obj.ptr == C_NULL && error("register_hot_key called on a released object")
     return KwxFFI.wxWindow_RegisterHotKey(obj.ptr, Cint(hotkeyId), Cint(modifiers), Cint(keycode)) != 0
 end
 
 function unregister_hot_key(obj::wxWindow, hotkeyId::Integer)
+    obj.ptr == C_NULL && error("unregister_hot_key called on a released object")
     return KwxFFI.wxWindow_UnregisterHotKey(obj.ptr, Cint(hotkeyId)) != 0
 end
 
 function get_dpi(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_dpi called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetDPI(obj.ptr); owned = true)
 end
 
 function from_dip(obj::wxWindow, value::Integer)
+    obj.ptr == C_NULL && error("from_dip called on a released object")
     return Int(KwxFFI.wxWindow_FromDIP(obj.ptr, Cint(value)))
 end
 
 function to_dip(obj::wxWindow, value::Integer)
+    obj.ptr == C_NULL && error("to_dip called on a released object")
     return Int(KwxFFI.wxWindow_ToDIP(obj.ptr, Cint(value)))
 end
 
 function from_dip_size(obj::wxWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("from_dip_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_FromDIPSize(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
@@ -425,156 +522,192 @@ function wxWindow_FromDIPSizeDefault(width::Integer, height::Integer)
 end
 
 function has_capture(obj::wxWindow)
+    obj.ptr == C_NULL && error("has_capture called on a released object")
     return KwxFFI.wxWindow_HasCapture(obj.ptr) != 0
 end
 
 function enable_touch_events(obj::wxWindow, eventsMask::Integer)
+    obj.ptr == C_NULL && error("enable_touch_events called on a released object")
     return KwxFFI.wxWindow_EnableTouchEvents(obj.ptr, Cint(eventsMask)) != 0
 end
 
 function is_frozen(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_frozen called on a released object")
     return KwxFFI.wxWindow_IsFrozen(obj.ptr) != 0
 end
 
 function set_double_buffered!(obj::wxWindow, on::Bool)
+    obj.ptr == C_NULL && error("set_double_buffered! called on a released object")
     KwxFFI.wxWindow_SetDoubleBuffered(obj.ptr, Cint(on))
     nothing
 end
 
 function is_double_buffered(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_double_buffered called on a released object")
     return KwxFFI.wxWindow_IsDoubleBuffered(obj.ptr) != 0
 end
 
 function get_update_client_rect(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_update_client_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxWindow_GetUpdateClientRect(obj.ptr); owned = true)
 end
 
 function set_own_background_colour!(obj::wxWindow, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_own_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxWindow_SetOwnBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function use_bg_col(obj::wxWindow)
+    obj.ptr == C_NULL && error("use_bg_col called on a released object")
     return KwxFFI.wxWindow_UseBgCol(obj.ptr) != 0
 end
 
 function use_background_colour(obj::wxWindow)
+    obj.ptr == C_NULL && error("use_background_colour called on a released object")
     return KwxFFI.wxWindow_UseBackgroundColour(obj.ptr) != 0
 end
 
 function inherits_background_colour(obj::wxWindow)
+    obj.ptr == C_NULL && error("inherits_background_colour called on a released object")
     return KwxFFI.wxWindow_InheritsBackgroundColour(obj.ptr) != 0
 end
 
 function set_own_foreground_colour!(obj::wxWindow, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_own_foreground_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxWindow_SetOwnForegroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function use_foreground_colour(obj::wxWindow)
+    obj.ptr == C_NULL && error("use_foreground_colour called on a released object")
     return KwxFFI.wxWindow_UseForegroundColour(obj.ptr) != 0
 end
 
 function inherits_foreground_colour(obj::wxWindow)
+    obj.ptr == C_NULL && error("inherits_foreground_colour called on a released object")
     return KwxFFI.wxWindow_InheritsForegroundColour(obj.ptr) != 0
 end
 
 function set_background_style(obj::wxWindow, style::Integer)
+    obj.ptr == C_NULL && error("set_background_style called on a released object")
     return KwxFFI.wxWindow_SetBackgroundStyle(obj.ptr, Cint(style)) != 0
 end
 
 function get_background_style(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_background_style called on a released object")
     return Int(KwxFFI.wxWindow_GetBackgroundStyle(obj.ptr))
 end
 
 function has_transparent_background(obj::wxWindow)
+    obj.ptr == C_NULL && error("has_transparent_background called on a released object")
     return KwxFFI.wxWindow_HasTransparentBackground(obj.ptr) != 0
 end
 
 function set_own_font!(obj::wxWindow, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_own_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxWindow_SetOwnFont(obj.ptr, font_ptr)
     nothing
 end
 
 function enable_input_method!(obj::wxWindow, enable::Bool)
+    obj.ptr == C_NULL && error("enable_input_method! called on a released object")
     KwxFFI.wxWindow_EnableInputMethod(obj.ptr, Cint(enable))
     nothing
 end
 
 function is_input_method_enabled(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_input_method_enabled called on a released object")
     return KwxFFI.wxWindow_IsInputMethodEnabled(obj.ptr) != 0
 end
 
 function update_input_method_cursor_rect!(obj::wxWindow, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("update_input_method_cursor_rect! called on a released object")
     KwxFFI.wxWindow_UpdateInputMethodCursorRect(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 
 function get_input_method_cursor_rect(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_input_method_cursor_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxWindow_GetInputMethodCursorRect(obj.ptr); owned = true)
 end
 
 function hit_test(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("hit_test called on a released object")
     return Int(KwxFFI.wxWindow_HitTest(obj.ptr, Cint(x), Cint(y)))
 end
 
 function get_border(obj::wxWindow, flags::Integer)
+    obj.ptr == C_NULL && error("get_border called on a released object")
     return Int(KwxFFI.wxWindow_GetBorder(obj.ptr, Clong(flags)))
 end
 
 function has_multiple_pages(obj::wxWindow)
+    obj.ptr == C_NULL && error("has_multiple_pages called on a released object")
     return KwxFFI.wxWindow_HasMultiplePages(obj.ptr) != 0
 end
 
 function can_scroll(obj::wxWindow, orient::Integer)
+    obj.ptr == C_NULL && error("can_scroll called on a released object")
     return KwxFFI.wxWindow_CanScroll(obj.ptr, Cint(orient)) != 0
 end
 
 function has_scrollbar(obj::wxWindow, orient::Integer)
+    obj.ptr == C_NULL && error("has_scrollbar called on a released object")
     return KwxFFI.wxWindow_HasScrollbar(obj.ptr, Cint(orient)) != 0
 end
 
 function get_scrollbar_size(obj::wxWindow, orient::Integer)
+    obj.ptr == C_NULL && error("get_scrollbar_size called on a released object")
     return Int(KwxFFI.wxWindow_GetScrollbarSize(obj.ptr, Cint(orient)))
 end
 
 function scroll_lines(obj::wxWindow, lines::Integer)
+    obj.ptr == C_NULL && error("scroll_lines called on a released object")
     return KwxFFI.wxWindow_ScrollLines(obj.ptr, Cint(lines)) != 0
 end
 
 function scroll_pages(obj::wxWindow, pages::Integer)
+    obj.ptr == C_NULL && error("scroll_pages called on a released object")
     return KwxFFI.wxWindow_ScrollPages(obj.ptr, Cint(pages)) != 0
 end
 
 function line_up(obj::wxWindow)
+    obj.ptr == C_NULL && error("line_up called on a released object")
     return KwxFFI.wxWindow_LineUp(obj.ptr) != 0
 end
 
 function line_down(obj::wxWindow)
+    obj.ptr == C_NULL && error("line_down called on a released object")
     return KwxFFI.wxWindow_LineDown(obj.ptr) != 0
 end
 
 function page_up(obj::wxWindow)
+    obj.ptr == C_NULL && error("page_up called on a released object")
     return KwxFFI.wxWindow_PageUp(obj.ptr) != 0
 end
 
 function page_down(obj::wxWindow)
+    obj.ptr == C_NULL && error("page_down called on a released object")
     return KwxFFI.wxWindow_PageDown(obj.ptr) != 0
 end
 
 function always_show_scrollbars!(obj::wxWindow, horz::Bool, vert::Bool)
+    obj.ptr == C_NULL && error("always_show_scrollbars! called on a released object")
     KwxFFI.wxWindow_AlwaysShowScrollbars(obj.ptr, Cint(horz), Cint(vert))
     nothing
 end
 
 function is_scrollbar_always_shown(obj::wxWindow, orient::Integer)
+    obj.ptr == C_NULL && error("is_scrollbar_always_shown called on a released object")
     return KwxFFI.wxWindow_IsScrollbarAlwaysShown(obj.ptr, Cint(orient)) != 0
 end
 
 function set_help_text!(obj::wxWindow, text::AbstractString)
+    obj.ptr == C_NULL && error("set_help_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxWindow_SetHelpText(obj.ptr, text_ws.ptr)
@@ -585,179 +718,373 @@ function set_help_text!(obj::wxWindow, text::AbstractString)
 end
 
 function get_help_text(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_help_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxWindow_GetHelpText(obj.ptr))
 end
 
 function unset_tool_tip!(obj::wxWindow)
+    obj.ptr == C_NULL && error("unset_tool_tip! called on a released object")
     KwxFFI.wxWindow_UnsetToolTip(obj.ptr)
     nothing
 end
 
 function get_tool_tip_text(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_tool_tip_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxWindow_GetToolTipText(obj.ptr))
 end
 
 function drag_accept_files!(obj::wxWindow, accept::Bool)
+    obj.ptr == C_NULL && error("drag_accept_files! called on a released object")
     KwxFFI.wxWindow_DragAcceptFiles(obj.ptr, Cint(accept))
     nothing
 end
 
 function set_containing_sizer!(obj::wxWindow, sizer::Union{wxSizer, Nothing})
+    obj.ptr == C_NULL && error("set_containing_sizer! called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     KwxFFI.wxWindow_SetContainingSizer(obj.ptr, sizer_ptr)
     nothing
 end
 
 function set_transparent(obj::wxWindow, alpha::Integer)
+    obj.ptr == C_NULL && error("set_transparent called on a released object")
     return KwxFFI.wxWindow_SetTransparent(obj.ptr, Cuchar(alpha)) != 0
 end
 
 function can_set_transparent(obj::wxWindow)
+    obj.ptr == C_NULL && error("can_set_transparent called on a released object")
     return KwxFFI.wxWindow_CanSetTransparent(obj.ptr) != 0
 end
 
 function get_palette(obj::wxWindow)
-    return _wx_wrap(wxPalette, KwxFFI.wxWindow_GetPalette(obj.ptr))
+    obj.ptr == C_NULL && error("get_palette called on a released object")
+    return _wx_wrap(wxPalette, KwxFFI.wxWindow_GetPalette(obj.ptr); owned = true)
 end
 
 function set_palette!(obj::wxWindow, palette::Union{wxPalette, Nothing})
+    obj.ptr == C_NULL && error("set_palette! called on a released object")
     palette_ptr = isnothing(palette) ? C_NULL : palette.ptr
     KwxFFI.wxWindow_SetPalette(obj.ptr, palette_ptr)
     nothing
 end
 
 function has_custom_palette(obj::wxWindow)
+    obj.ptr == C_NULL && error("has_custom_palette called on a released object")
     return KwxFFI.wxWindow_HasCustomPalette(obj.ptr) != 0
 end
 
 function inherit_attributes!(obj::wxWindow)
+    obj.ptr == C_NULL && error("inherit_attributes! called on a released object")
     KwxFFI.wxWindow_InheritAttributes(obj.ptr)
     nothing
 end
 
 function should_inherit_colours(obj::wxWindow)
+    obj.ptr == C_NULL && error("should_inherit_colours called on a released object")
     return KwxFFI.wxWindow_ShouldInheritColours(obj.ptr) != 0
 end
 
 function get_popup_menu_selection_from_user(obj::wxWindow, menu::Union{wxMenu, Nothing}, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("get_popup_menu_selection_from_user called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     return Int(KwxFFI.wxWindow_GetPopupMenuSelectionFromUser(obj.ptr, menu_ptr, Cint(x), Cint(y)))
 end
 
 function adjust_for_layout_direction(obj::wxWindow, x::Integer, width::Integer, widthTotal::Integer)
+    obj.ptr == C_NULL && error("adjust_for_layout_direction called on a released object")
     return Int(KwxFFI.wxWindow_AdjustForLayoutDirection(obj.ptr, Cint(x), Cint(width), Cint(widthTotal)))
 end
 
 function begin_repositioning_children(obj::wxWindow)
+    obj.ptr == C_NULL && error("begin_repositioning_children called on a released object")
     return KwxFFI.wxWindow_BeginRepositioningChildren(obj.ptr) != 0
 end
 
 function end_repositioning_children!(obj::wxWindow)
+    obj.ptr == C_NULL && error("end_repositioning_children! called on a released object")
     KwxFFI.wxWindow_EndRepositioningChildren(obj.ptr)
     nothing
 end
 
 function is_client_area_child(obj::wxWindow, child::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("is_client_area_child called on a released object")
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     return KwxFFI.wxWindow_IsClientAreaChild(obj.ptr, child_ptr) != 0
 end
 
 function from_phys(obj::wxWindow, value::Integer)
+    obj.ptr == C_NULL && error("from_phys called on a released object")
     return Int(KwxFFI.wxWindow_FromPhys(obj.ptr, Cint(value)))
 end
 
 function to_phys(obj::wxWindow, value::Integer)
+    obj.ptr == C_NULL && error("to_phys called on a released object")
     return Int(KwxFFI.wxWindow_ToPhys(obj.ptr, Cint(value)))
 end
 
 function get_help_text_at_point(obj::wxWindow, x::Integer, y::Integer, origin::Integer)
+    obj.ptr == C_NULL && error("get_help_text_at_point called on a released object")
     return _wx_take_wxstring(KwxFFI.wxWindow_GetHelpTextAtPoint(obj.ptr, Cint(x), Cint(y), Cint(origin)))
 end
 
 function get_help_id_at_point(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("get_help_id_at_point called on a released object")
     return Int(KwxFFI.wxWindow_GetHelpIdAtPoint(obj.ptr, Cint(x), Cint(y)))
 end
 
 function copy_tool_tip(obj::wxWindow, tip::Union{wxToolTip, Nothing})
+    obj.ptr == C_NULL && error("copy_tool_tip called on a released object")
     tip_ptr = isnothing(tip) ? C_NULL : tip.ptr
     return KwxFFI.wxWindow_CopyToolTip(obj.ptr, tip_ptr) != 0
 end
 
 function can_be_outside_client_area(obj::wxWindow)
+    obj.ptr == C_NULL && error("can_be_outside_client_area called on a released object")
     return KwxFFI.wxWindow_CanBeOutsideClientArea(obj.ptr) != 0
 end
 
 function can_apply_theme_border(obj::wxWindow)
+    obj.ptr == C_NULL && error("can_apply_theme_border called on a released object")
     return KwxFFI.wxWindow_CanApplyThemeBorder(obj.ptr) != 0
 end
 
 function is_top_navigation_domain(obj::wxWindow, kind::Integer)
+    obj.ptr == C_NULL && error("is_top_navigation_domain called on a released object")
     return KwxFFI.wxWindow_IsTopNavigationDomain(obj.ptr, Cint(kind)) != 0
 end
 
+function as_window(obj::wxWindow)
+    obj.ptr == C_NULL && error("as_window called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_AsWindow(obj.ptr))
+end
+
+function wxWindow_GetCapture()
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetCapture())
+end
+
+function get_grand_parent(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_grand_parent called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetGrandParent(obj.ptr))
+end
+
+function get_next_sibling(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_next_sibling called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetNextSibling(obj.ptr))
+end
+
+function get_prev_sibling(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_prev_sibling called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetPrevSibling(obj.ptr))
+end
+
+function get_ancestor_with_custom_palette(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_ancestor_with_custom_palette called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetAncestorWithCustomPalette(obj.ptr))
+end
+
+function get_main_window_of_composite_control(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_main_window_of_composite_control called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxWindow_GetMainWindowOfCompositeControl(obj.ptr))
+end
+
+function find_window_for_name(obj::wxWindow, name::AbstractString)
+    obj.ptr == C_NULL && error("find_window_for_name called on a released object")
+    name_ws = wxString(name)
+    _result = try
+        _wx_ref(wxWindow, KwxFFI.wxWindow_FindWindowForName(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_scroll_helper(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_scroll_helper called on a released object")
+    return KwxFFI.wxWindow_GetScrollHelper(obj.ptr)
+end
+
+function get_client_object(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_client_object called on a released object")
+    return _wx_wrap(wxClientData, KwxFFI.wxWindow_GetClientObject(obj.ptr))
+end
+
+function get_cursor_bundle(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_cursor_bundle called on a released object")
+    return _wx_wrap(wxCursorBundle, KwxFFI.wxWindow_GetCursorBundle(obj.ptr); owned = true)
+end
+
+function get_border_default(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_border_default called on a released object")
+    return Int(KwxFFI.wxWindow_GetBorderDefault(obj.ptr))
+end
+
+function get_best_size_wh!(obj::wxWindow, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_best_size_wh! called on a released object")
+    GC.@preserve width height KwxFFI.wxWindow_GetBestSizeWH(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function get_client_size_wh!(obj::wxWindow, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_client_size_wh! called on a released object")
+    GC.@preserve width height KwxFFI.wxWindow_GetClientSizeWH(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function get_size_wh!(obj::wxWindow, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_size_wh! called on a released object")
+    GC.@preserve width height KwxFFI.wxWindow_GetSizeWH(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function get_virtual_size_wh!(obj::wxWindow, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_virtual_size_wh! called on a released object")
+    GC.@preserve width height KwxFFI.wxWindow_GetVirtualSizeWH(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function get_position_xy!(obj::wxWindow, x::Ref{Int32}, y::Ref{Int32})
+    obj.ptr == C_NULL && error("get_position_xy! called on a released object")
+    GC.@preserve x y KwxFFI.wxWindow_GetPositionXY(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y))
+    nothing
+end
+
+function get_screen_position_point(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_screen_position_point called on a released object")
+    return _wx_wrap(wxPoint, KwxFFI.wxWindow_GetScreenPositionPoint(obj.ptr); owned = true)
+end
+
+function get_view_start_pixels!(obj::wxWindow, x::Ref{Int32}, y::Ref{Int32})
+    obj.ptr == C_NULL && error("get_view_start_pixels! called on a released object")
+    GC.@preserve x y KwxFFI.wxWindow_GetViewStartPixels(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y))
+    nothing
+end
+
+function get_view_start_pixels_point(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_view_start_pixels_point called on a released object")
+    return _wx_wrap(wxPoint, KwxFFI.wxWindow_GetViewStartPixelsPoint(obj.ptr); owned = true)
+end
+
+function is_exposed_area(obj::wxWindow, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("is_exposed_area called on a released object")
+    return KwxFFI.wxWindow_IsExposedArea(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height)) != 0
+end
+
+function get_default_attributes!(obj::wxWindow, font::Union{wxFont, Nothing}, foreground::Union{wxColour, Nothing}, background::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_default_attributes! called on a released object")
+    font_ptr = isnothing(font) ? C_NULL : font.ptr
+    foreground_ptr = isnothing(foreground) ? C_NULL : foreground.ptr
+    background_ptr = isnothing(background) ? C_NULL : background.ptr
+    KwxFFI.wxWindow_GetDefaultAttributes(obj.ptr, font_ptr, foreground_ptr, background_ptr)
+    nothing
+end
+
+function is_unlinked(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_unlinked called on a released object")
+    return KwxFFI.wxWindow_IsUnlinked(obj.ptr) != 0
+end
+
+function inform_first_direction(obj::wxWindow, direction::Integer, size::Integer, availableOtherDir::Integer)
+    obj.ptr == C_NULL && error("inform_first_direction called on a released object")
+    return KwxFFI.wxWindow_InformFirstDirection(obj.ptr, Cint(direction), Cint(size), Cint(availableOtherDir)) != 0
+end
+
+function on_internal_idle!(obj::wxWindow)
+    obj.ptr == C_NULL && error("on_internal_idle! called on a released object")
+    KwxFFI.wxWindow_OnInternalIdle(obj.ptr)
+    nothing
+end
+
+function post_size_event_to_parent!(obj::wxWindow)
+    obj.ptr == C_NULL && error("post_size_event_to_parent! called on a released object")
+    KwxFFI.wxWindow_PostSizeEventToParent(obj.ptr)
+    nothing
+end
+
 function add_child!(obj::wxWindow, child::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("add_child! called on a released object")
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     KwxFFI.wxWindow_AddChild(obj.ptr, child_ptr)
     nothing
 end
 
 function capture_mouse!(obj::wxWindow)
+    obj.ptr == C_NULL && error("capture_mouse! called on a released object")
     KwxFFI.wxWindow_CaptureMouse(obj.ptr)
     nothing
 end
 
 function center!(obj::wxWindow, direction::Integer)
+    obj.ptr == C_NULL && error("center! called on a released object")
     KwxFFI.wxWindow_Center(obj.ptr, Cint(direction))
     nothing
 end
 
 function center_on_parent!(obj::wxWindow, dir::Integer)
+    obj.ptr == C_NULL && error("center_on_parent! called on a released object")
     KwxFFI.wxWindow_CenterOnParent(obj.ptr, Cint(dir))
     nothing
 end
 
 function clear_background!(obj::wxWindow)
+    obj.ptr == C_NULL && error("clear_background! called on a released object")
     KwxFFI.wxWindow_ClearBackground(obj.ptr)
     nothing
 end
 
 function client_to_screen(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("client_to_screen called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxWindow_ClientToScreen(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxWindow, force::Bool)
-    return KwxFFI.wxWindow_Close(obj.ptr, Cint(force)) != 0
+    obj.ptr == C_NULL && error("Base.close called on a released object")
+    _result = KwxFFI.wxWindow_Close(obj.ptr, Cint(force)) != 0
+    if _result
+        obj.ptr = C_NULL
+    end
+    return _result
 end
 
-function convert_dialog_to_pixels(obj::wxWindow)
-    return _wx_wrap(wxPoint, KwxFFI.wxWindow_ConvertDialogToPixels(obj.ptr); owned = true)
 end
 
-function convert_pixels_to_dialog(obj::wxWindow)
-    return _wx_wrap(wxPoint, KwxFFI.wxWindow_ConvertPixelsToDialog(obj.ptr); owned = true)
+function convert_dialog_to_pixels(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("convert_dialog_to_pixels called on a released object")
+    return _wx_wrap(wxPoint, KwxFFI.wxWindow_ConvertDialogToPixels(obj.ptr, Cint(x), Cint(y)); owned = true)
+end
+
+function convert_pixels_to_dialog(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("convert_pixels_to_dialog called on a released object")
+    return _wx_wrap(wxPoint, KwxFFI.wxWindow_ConvertPixelsToDialog(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function destroy(obj::wxWindow)
+    obj.ptr == C_NULL && error("destroy called on a released object")
     return KwxFFI.wxWindow_Destroy(obj.ptr) != 0
 end
 
 function destroy_children(obj::wxWindow)
+    obj.ptr == C_NULL && error("destroy_children called on a released object")
     return KwxFFI.wxWindow_DestroyChildren(obj.ptr) != 0
 end
 
 function disable(obj::wxWindow)
+    obj.ptr == C_NULL && error("disable called on a released object")
     return KwxFFI.wxWindow_Disable(obj.ptr) != 0
 end
 
 function enable(obj::wxWindow, enable::Bool)
+    obj.ptr == C_NULL && error("enable called on a released object")
     return KwxFFI.wxWindow_Enable(obj.ptr, Cint(enable)) != 0
 end
 
 function find_focus(obj::wxWindow)
+    obj.ptr == C_NULL && error("find_focus called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxWindow_FindFocus(obj.ptr))
 end
 
 function find_window(obj::wxWindow, name::AbstractString)
+    obj.ptr == C_NULL && error("find_window called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_ref(wxWindow, KwxFFI.wxWindow_FindWindow(obj.ptr, name_ws.ptr))
@@ -768,159 +1095,196 @@ function find_window(obj::wxWindow, name::AbstractString)
 end
 
 function find_window_by_id_self(obj::wxWindow, id::Integer)
+    obj.ptr == C_NULL && error("find_window_by_id_self called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxWindow_FindWindowByIdSelf(obj.ptr, Cint(id)))
 end
 
 function fit!(obj::wxWindow)
+    obj.ptr == C_NULL && error("fit! called on a released object")
     KwxFFI.wxWindow_Fit(obj.ptr)
     nothing
 end
 
 function fit_inside!(obj::wxWindow)
+    obj.ptr == C_NULL && error("fit_inside! called on a released object")
     KwxFFI.wxWindow_FitInside(obj.ptr)
     nothing
 end
 
 function freeze!(obj::wxWindow)
+    obj.ptr == C_NULL && error("freeze! called on a released object")
     KwxFFI.wxWindow_Freeze(obj.ptr)
     nothing
 end
 
 function get_effective_min_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_effective_min_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetEffectiveMinSize(obj.ptr); owned = true)
 end
 
 function get_auto_layout(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_auto_layout called on a released object")
     return Int(KwxFFI.wxWindow_GetAutoLayout(obj.ptr))
 end
 
 function get_background_colour!(obj::wxWindow, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_background_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxWindow_GetBackgroundColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_best_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_best_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetBestSize(obj.ptr); owned = true)
 end
 
 function get_caret(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_caret called on a released object")
     return _wx_wrap(wxCaret, KwxFFI.wxWindow_GetCaret(obj.ptr))
 end
 
 function get_char_height(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_char_height called on a released object")
     return Int(KwxFFI.wxWindow_GetCharHeight(obj.ptr))
 end
 
 function get_char_width(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_char_width called on a released object")
     return Int(KwxFFI.wxWindow_GetCharWidth(obj.ptr))
 end
 
 function get_children(obj::wxWindow, result::Ptr{Cvoid}, count::Integer)
+    obj.ptr == C_NULL && error("get_children called on a released object")
     return Int(KwxFFI.wxWindow_GetChildren(obj.ptr, result, Cint(count)))
 end
 
 function get_client_data(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return _wx_wrap(wxClientData, KwxFFI.wxWindow_GetClientData(obj.ptr))
 end
 
 function get_client_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_client_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetClientSize(obj.ptr); owned = true)
 end
 
 function get_cursor(obj::wxWindow)
-    return _wx_wrap(wxCursor, KwxFFI.wxWindow_GetCursor(obj.ptr))
+    obj.ptr == C_NULL && error("get_cursor called on a released object")
+    return _wx_wrap(wxCursor, KwxFFI.wxWindow_GetCursor(obj.ptr); owned = true)
 end
 
 function get_drop_target(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_drop_target called on a released object")
     return _wx_wrap(wxDropTarget, KwxFFI.wxWindow_GetDropTarget(obj.ptr))
 end
 
 function get_event_handler(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_event_handler called on a released object")
     return _wx_ref(wxEvtHandler, KwxFFI.wxWindow_GetEventHandler(obj.ptr))
 end
 
 function get_font!(obj::wxWindow, ref::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_font! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxWindow_GetFont(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_foreground_colour!(obj::wxWindow, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_foreground_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxWindow_GetForegroundColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_handle(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_handle called on a released object")
     return KwxFFI.wxWindow_GetHandle(obj.ptr)
 end
 
 function get_id(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return Int(KwxFFI.wxWindow_GetId(obj.ptr))
 end
 
 function get_label(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxWindow_GetLabel(obj.ptr))
 end
 
 function get_label_empty(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_label_empty called on a released object")
     return Int(KwxFFI.wxWindow_GetLabelEmpty(obj.ptr))
 end
 
 function get_max_height(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_max_height called on a released object")
     return Int(KwxFFI.wxWindow_GetMaxHeight(obj.ptr))
 end
 
 function get_max_width(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_max_width called on a released object")
     return Int(KwxFFI.wxWindow_GetMaxWidth(obj.ptr))
 end
 
 function get_min_height(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_min_height called on a released object")
     return Int(KwxFFI.wxWindow_GetMinHeight(obj.ptr))
 end
 
 function get_min_width(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_min_width called on a released object")
     return Int(KwxFFI.wxWindow_GetMinWidth(obj.ptr))
 end
 
 function get_name(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxWindow_GetName(obj.ptr))
 end
 
 function get_parent(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_parent called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxWindow_GetParent(obj.ptr))
 end
 
 function get_position(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_position called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxWindow_GetPosition(obj.ptr); owned = true)
 end
 
 function get_rect(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxWindow_GetRect(obj.ptr); owned = true)
 end
 
 function get_scroll_pos(obj::wxWindow, orient::Integer)
+    obj.ptr == C_NULL && error("get_scroll_pos called on a released object")
     return Int(KwxFFI.wxWindow_GetScrollPos(obj.ptr, Cint(orient)))
 end
 
 function get_scroll_range(obj::wxWindow, orient::Integer)
+    obj.ptr == C_NULL && error("get_scroll_range called on a released object")
     return Int(KwxFFI.wxWindow_GetScrollRange(obj.ptr, Cint(orient)))
 end
 
 function get_scroll_thumb(obj::wxWindow, orient::Integer)
+    obj.ptr == C_NULL && error("get_scroll_thumb called on a released object")
     return Int(KwxFFI.wxWindow_GetScrollThumb(obj.ptr, Cint(orient)))
 end
 
 function get_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetSize(obj.ptr); owned = true)
 end
 
 function get_sizer(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_sizer called on a released object")
     return _wx_ref(wxSizer, KwxFFI.wxWindow_GetSizer(obj.ptr))
 end
 
 function get_text_extent!(obj::wxWindow, string::AbstractString, x::Ref{Int32}, y::Ref{Int32}, descent::Ref{Int32}, externalLeading::Ref{Int32}, theFont::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_text_extent! called on a released object")
     string_ws = wxString(string)
     theFont_ptr = isnothing(theFont) ? C_NULL : theFont.ptr
     try
@@ -931,225 +1295,289 @@ function get_text_extent!(obj::wxWindow, string::AbstractString, x::Ref{Int32}, 
     nothing
 end
 
+function get_text_extent_size(obj::wxWindow, string::AbstractString, theFont::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_text_extent_size called on a released object")
+    string_ws = wxString(string)
+    theFont_ptr = isnothing(theFont) ? C_NULL : theFont.ptr
+    _result = try
+        _wx_wrap(wxSize, KwxFFI.wxWindow_GetTextExtentSize(obj.ptr, string_ws.ptr, theFont_ptr); owned = true)
+    finally
+        Base.delete!(string_ws)
+    end
+    return _result
+end
+
 function get_tool_tip(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_tool_tip called on a released object")
     return _wx_take_wxstring(KwxFFI.wxWindow_GetToolTip(obj.ptr))
 end
 
 function get_update_region(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_update_region called on a released object")
     return _wx_wrap(wxRegion, KwxFFI.wxWindow_GetUpdateRegion(obj.ptr))
 end
 
 function get_validator(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_validator called on a released object")
     return _wx_wrap(wxValidator, KwxFFI.wxWindow_GetValidator(obj.ptr))
 end
 
 function get_virtual_size(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_virtual_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWindow_GetVirtualSize(obj.ptr); owned = true)
 end
 
 function get_window_style_flag(obj::wxWindow)
+    obj.ptr == C_NULL && error("get_window_style_flag called on a released object")
     return Int(KwxFFI.wxWindow_GetWindowStyleFlag(obj.ptr))
 end
 
 function has_flag(obj::wxWindow, flag::Integer)
+    obj.ptr == C_NULL && error("has_flag called on a released object")
     return KwxFFI.wxWindow_HasFlag(obj.ptr, Cint(flag)) != 0
 end
 
 function has_focus(obj::wxWindow)
+    obj.ptr == C_NULL && error("has_focus called on a released object")
     return KwxFFI.wxWindow_HasFocus(obj.ptr) != 0
 end
 
 function hide(obj::wxWindow)
+    obj.ptr == C_NULL && error("hide called on a released object")
     return KwxFFI.wxWindow_Hide(obj.ptr) != 0
 end
 
 function init_dialog!(obj::wxWindow)
+    obj.ptr == C_NULL && error("init_dialog! called on a released object")
     KwxFFI.wxWindow_InitDialog(obj.ptr)
     nothing
 end
 
 function is_being_deleted(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_being_deleted called on a released object")
     return KwxFFI.wxWindow_IsBeingDeleted(obj.ptr) != 0
 end
 
 function is_enabled(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_enabled called on a released object")
     return KwxFFI.wxWindow_IsEnabled(obj.ptr) != 0
 end
 
 function is_exposed(obj::wxWindow, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("is_exposed called on a released object")
     return KwxFFI.wxWindow_IsExposed(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height)) != 0
 end
 
 function is_shown(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_shown called on a released object")
     return KwxFFI.wxWindow_IsShown(obj.ptr) != 0
 end
 
 function is_top_level(obj::wxWindow)
+    obj.ptr == C_NULL && error("is_top_level called on a released object")
     return KwxFFI.wxWindow_IsTopLevel(obj.ptr) != 0
 end
 
 function layout(obj::wxWindow)
+    obj.ptr == C_NULL && error("layout called on a released object")
     return Int(KwxFFI.wxWindow_Layout(obj.ptr))
 end
 
 function lower!(obj::wxWindow)
+    obj.ptr == C_NULL && error("lower! called on a released object")
     KwxFFI.wxWindow_Lower(obj.ptr)
     nothing
 end
 
 function move!(obj::wxWindow, x::Integer, y::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("move! called on a released object")
     KwxFFI.wxWindow_Move(obj.ptr, Cint(x), Cint(y), Cint(flags))
     nothing
 end
 
 function pop_event_handler(obj::wxWindow, deleteHandler::Bool)
+    obj.ptr == C_NULL && error("pop_event_handler called on a released object")
     return KwxFFI.wxWindow_PopEventHandler(obj.ptr, Cint(deleteHandler))
 end
 
 function popup_menu(obj::wxWindow, menu::Union{wxMenu, Nothing}, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("popup_menu called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     return Int(KwxFFI.wxWindow_PopupMenu(obj.ptr, menu_ptr, Cint(x), Cint(y)))
 end
 
 function prepare_dc!(obj::wxWindow, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("prepare_dc! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxWindow_PrepareDC(obj.ptr, dc_ptr)
     nothing
 end
 
 function push_event_handler!(obj::wxWindow, handler::Union{wxEvtHandler, Nothing})
+    obj.ptr == C_NULL && error("push_event_handler! called on a released object")
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     KwxFFI.wxWindow_PushEventHandler(obj.ptr, handler_ptr)
     nothing
 end
 
 function raise!(obj::wxWindow)
+    obj.ptr == C_NULL && error("raise! called on a released object")
     KwxFFI.wxWindow_Raise(obj.ptr)
     nothing
 end
 
 function refresh!(obj::wxWindow, eraseBackground::Bool)
+    obj.ptr == C_NULL && error("refresh! called on a released object")
     KwxFFI.wxWindow_Refresh(obj.ptr, Cint(eraseBackground))
     nothing
 end
 
 function refresh_rect!(obj::wxWindow, eraseBackground::Bool, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("refresh_rect! called on a released object")
     KwxFFI.wxWindow_RefreshRect(obj.ptr, Cint(eraseBackground), Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 
 function release_mouse!(obj::wxWindow)
+    obj.ptr == C_NULL && error("release_mouse! called on a released object")
     KwxFFI.wxWindow_ReleaseMouse(obj.ptr)
     nothing
 end
 
 function remove_child!(obj::wxWindow, child::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("remove_child! called on a released object")
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     KwxFFI.wxWindow_RemoveChild(obj.ptr, child_ptr)
     nothing
 end
 
 function reparent(obj::wxWindow, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("reparent called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     return Int(KwxFFI.wxWindow_Reparent(obj.ptr, parent_ptr))
 end
 
 function screen_to_client(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("screen_to_client called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxWindow_ScreenToClient(obj.ptr, Cint(x), Cint(y)); owned = true)
 end
 
 function scroll_window!(obj::wxWindow, dx::Integer, dy::Integer)
+    obj.ptr == C_NULL && error("scroll_window! called on a released object")
     KwxFFI.wxWindow_ScrollWindow(obj.ptr, Cint(dx), Cint(dy))
     nothing
 end
 
 function scroll_window_rect!(obj::wxWindow, dx::Integer, dy::Integer, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("scroll_window_rect! called on a released object")
     KwxFFI.wxWindow_ScrollWindowRect(obj.ptr, Cint(dx), Cint(dy), Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 
+function set_on_do_get_best_client_size!(obj::wxWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_get_best_client_size! called on a released object")
+    KwxFFI.wxWindow_SetOnDoGetBestClientSize(obj.ptr, pFunction)
+    nothing
+end
+
 function set_accelerator_table!(obj::wxWindow, accel::Union{wxAcceleratorTable, Nothing})
+    obj.ptr == C_NULL && error("set_accelerator_table! called on a released object")
     accel_ptr = isnothing(accel) ? C_NULL : accel.ptr
     KwxFFI.wxWindow_SetAcceleratorTable(obj.ptr, accel_ptr)
     nothing
 end
 
 function set_auto_layout!(obj::wxWindow, autoLayout::Bool)
+    obj.ptr == C_NULL && error("set_auto_layout! called on a released object")
     KwxFFI.wxWindow_SetAutoLayout(obj.ptr, Cint(autoLayout))
     nothing
 end
 
 function set_background_colour(obj::wxWindow, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     return KwxFFI.wxWindow_SetBackgroundColour(obj.ptr, colour_ptr) != 0
 end
 
 function set_caret!(obj::wxWindow, caret::Union{wxCaret, Nothing})
+    obj.ptr == C_NULL && error("set_caret! called on a released object")
     caret_ptr = isnothing(caret) ? C_NULL : caret.ptr
     KwxFFI.wxWindow_SetCaret(obj.ptr, caret_ptr)
     nothing
 end
 
 function set_client_data!(obj::wxWindow, data::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_client_data! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxWindow_SetClientData(obj.ptr, data_ptr)
     nothing
 end
 
 function set_client_object!(obj::wxWindow, data::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_client_object! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxWindow_SetClientObject(obj.ptr, data_ptr)
     nothing
 end
 
 function set_client_size!(obj::wxWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_client_size! called on a released object")
     KwxFFI.wxWindow_SetClientSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_cursor(obj::wxWindow, cursor::Union{wxCursor, Nothing})
+    obj.ptr == C_NULL && error("set_cursor called on a released object")
     cursor_ptr = isnothing(cursor) ? C_NULL : cursor.ptr
     return Int(KwxFFI.wxWindow_SetCursor(obj.ptr, cursor_ptr))
 end
 
 function set_cursor_bundle!(obj::wxWindow, bundle::Union{wxCursorBundle, Nothing})
+    obj.ptr == C_NULL && error("set_cursor_bundle! called on a released object")
     bundle_ptr = isnothing(bundle) ? C_NULL : bundle.ptr
     KwxFFI.wxWindow_SetCursorBundle(obj.ptr, bundle_ptr)
     nothing
 end
 
 function set_drop_target!(obj::wxWindow, dropTarget::Union{wxDropTargetBase, Nothing})
+    obj.ptr == C_NULL && error("set_drop_target! called on a released object")
     dropTarget_ptr = isnothing(dropTarget) ? C_NULL : dropTarget.ptr
     KwxFFI.wxWindow_SetDropTarget(obj.ptr, dropTarget_ptr)
     nothing
 end
 
 function set_extra_style!(obj::wxWindow, exStyle::Integer)
+    obj.ptr == C_NULL && error("set_extra_style! called on a released object")
     KwxFFI.wxWindow_SetExtraStyle(obj.ptr, Clong(exStyle))
     nothing
 end
 
 function set_focus!(obj::wxWindow)
+    obj.ptr == C_NULL && error("set_focus! called on a released object")
     KwxFFI.wxWindow_SetFocus(obj.ptr)
     nothing
 end
 
 function set_font(obj::wxWindow, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     return KwxFFI.wxWindow_SetFont(obj.ptr, font_ptr) != 0
 end
 
 function set_foreground_colour(obj::wxWindow, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_foreground_colour called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     return Int(KwxFFI.wxWindow_SetForegroundColour(obj.ptr, colour_ptr))
 end
 
 function set_id!(obj::wxWindow, id::Integer)
+    obj.ptr == C_NULL && error("set_id! called on a released object")
     KwxFFI.wxWindow_SetId(obj.ptr, Cint(id))
     nothing
 end
 
 function set_label!(obj::wxWindow, title::AbstractString)
+    obj.ptr == C_NULL && error("set_label! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxWindow_SetLabel(obj.ptr, title_ws.ptr)
@@ -1160,6 +1588,7 @@ function set_label!(obj::wxWindow, title::AbstractString)
 end
 
 function set_name!(obj::wxWindow, name::AbstractString)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxWindow_SetName(obj.ptr, name_ws.ptr)
@@ -1170,48 +1599,57 @@ function set_name!(obj::wxWindow, name::AbstractString)
 end
 
 function set_scroll_pos!(obj::wxWindow, orient::Integer, pos::Integer, refresh::Bool)
+    obj.ptr == C_NULL && error("set_scroll_pos! called on a released object")
     KwxFFI.wxWindow_SetScrollPos(obj.ptr, Cint(orient), Cint(pos), Cint(refresh))
     nothing
 end
 
 function set_scrollbar!(obj::wxWindow, orient::Integer, pos::Integer, thumbVisible::Integer, range::Integer, refresh::Bool)
+    obj.ptr == C_NULL && error("set_scrollbar! called on a released object")
     KwxFFI.wxWindow_SetScrollbar(obj.ptr, Cint(orient), Cint(pos), Cint(thumbVisible), Cint(range), Cint(refresh))
     nothing
 end
 
 function set_size!(obj::wxWindow, x::Integer, y::Integer, width::Integer, height::Integer, sizeFlags::Integer)
+    obj.ptr == C_NULL && error("set_size! called on a released object")
     KwxFFI.wxWindow_SetSize(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(sizeFlags))
     nothing
 end
 
 function set_size_hints!(obj::wxWindow, minW::Integer, minH::Integer, maxW::Integer, maxH::Integer, incW::Integer, incH::Integer)
+    obj.ptr == C_NULL && error("set_size_hints! called on a released object")
     KwxFFI.wxWindow_SetSizeHints(obj.ptr, Cint(minW), Cint(minH), Cint(maxW), Cint(maxH), Cint(incW), Cint(incH))
     nothing
 end
 
 function set_min_size!(obj::wxWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_min_size! called on a released object")
     KwxFFI.wxWindow_SetMinSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_max_size!(obj::wxWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_max_size! called on a released object")
     KwxFFI.wxWindow_SetMaxSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_sizer!(obj::wxWindow, sizer::Union{wxSizer, Nothing}, deleteOld::Bool)
+    obj.ptr == C_NULL && error("set_sizer! called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     KwxFFI.wxWindow_SetSizer(obj.ptr, sizer_ptr, Cint(deleteOld))
     nothing
 end
 
 function set_sizer_and_fit!(obj::wxWindow, sizer::Union{wxSizer, Nothing}, deleteOld::Bool)
+    obj.ptr == C_NULL && error("set_sizer_and_fit! called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     KwxFFI.wxWindow_SetSizerAndFit(obj.ptr, sizer_ptr, Cint(deleteOld))
     nothing
 end
 
 function set_tool_tip!(obj::wxWindow, tip::AbstractString)
+    obj.ptr == C_NULL && error("set_tool_tip! called on a released object")
     tip_ws = wxString(tip)
     try
         KwxFFI.wxWindow_SetToolTip(obj.ptr, tip_ws.ptr)
@@ -1222,53 +1660,67 @@ function set_tool_tip!(obj::wxWindow, tip::AbstractString)
 end
 
 function set_validator!(obj::wxWindow, validator::Union{wxValidatorBase, Nothing})
+    obj.ptr == C_NULL && error("set_validator! called on a released object")
     validator_ptr = isnothing(validator) ? C_NULL : validator.ptr
     KwxFFI.wxWindow_SetValidator(obj.ptr, validator_ptr)
     nothing
 end
 
 function set_window_style_flag!(obj::wxWindow, style::Integer)
+    obj.ptr == C_NULL && error("set_window_style_flag! called on a released object")
     KwxFFI.wxWindow_SetWindowStyleFlag(obj.ptr, Clong(style))
     nothing
 end
 
+if isdefined(Base, :show)
 function Base.show(obj::wxWindow)
+    obj.ptr == C_NULL && error("Base.show called on a released object")
     return KwxFFI.wxWindow_Show(obj.ptr) != 0
 end
 
+end
+
 function thaw!(obj::wxWindow)
+    obj.ptr == C_NULL && error("thaw! called on a released object")
     KwxFFI.wxWindow_Thaw(obj.ptr)
     nothing
 end
 
 function transfer_data_from_window(obj::wxWindow)
+    obj.ptr == C_NULL && error("transfer_data_from_window called on a released object")
     return KwxFFI.wxWindow_TransferDataFromWindow(obj.ptr) != 0
 end
 
 function transfer_data_to_window(obj::wxWindow)
+    obj.ptr == C_NULL && error("transfer_data_to_window called on a released object")
     return KwxFFI.wxWindow_TransferDataToWindow(obj.ptr) != 0
 end
 
 function update!(obj::wxWindow)
+    obj.ptr == C_NULL && error("update! called on a released object")
     KwxFFI.wxWindow_Update(obj.ptr)
     nothing
 end
 
 function update_window_ui!(obj::wxWindow, flags::Integer)
+    obj.ptr == C_NULL && error("update_window_ui! called on a released object")
     KwxFFI.wxWindow_UpdateWindowUI(obj.ptr, Clong(flags))
     nothing
 end
 
 function validate(obj::wxWindow)
+    obj.ptr == C_NULL && error("validate called on a released object")
     return KwxFFI.wxWindow_Validate(obj.ptr) != 0
 end
 
 function set_virtual_size!(obj::wxWindow, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_virtual_size! called on a released object")
     KwxFFI.wxWindow_SetVirtualSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function warp_pointer!(obj::wxWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("warp_pointer! called on a released object")
     KwxFFI.wxWindow_WarpPointer(obj.ptr, Cint(x), Cint(y))
     nothing
 end

@@ -8,115 +8,142 @@ function wxAuiPaneLayoutInfo(name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxAuiPaneLayoutInfo")
-    obj = wxAuiPaneLayoutInfo(ptr)
+    obj = _wx_attach_finalizer(wxAuiPaneLayoutInfo(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_name(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiPaneLayoutInfo_GetName(obj.ptr))
 end
 
 function get_dock_direction(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_direction called on a released object")
     return Int(KwxFFI.wxAuiPaneLayoutInfo_GetDockDirection(obj.ptr))
 end
 
 function get_dock_layer(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_layer called on a released object")
     return Int(KwxFFI.wxAuiPaneLayoutInfo_GetDockLayer(obj.ptr))
 end
 
 function get_dock_row(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_row called on a released object")
     return Int(KwxFFI.wxAuiPaneLayoutInfo_GetDockRow(obj.ptr))
 end
 
 function get_dock_pos(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_pos called on a released object")
     return Int(KwxFFI.wxAuiPaneLayoutInfo_GetDockPos(obj.ptr))
 end
 
 function get_dock_proportion(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_proportion called on a released object")
     return Int(KwxFFI.wxAuiPaneLayoutInfo_GetDockProportion(obj.ptr))
 end
 
 function get_dock_size(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("get_dock_size called on a released object")
     return Int(KwxFFI.wxAuiPaneLayoutInfo_GetDockSize(obj.ptr))
 end
 
 function set_dock_direction!(obj::wxAuiPaneLayoutInfo, direction::Integer)
+    obj.ptr == C_NULL && error("set_dock_direction! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetDockDirection(obj.ptr, Cint(direction))
     nothing
 end
 
 function set_dock_layer!(obj::wxAuiPaneLayoutInfo, layer::Integer)
+    obj.ptr == C_NULL && error("set_dock_layer! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetDockLayer(obj.ptr, Cint(layer))
     nothing
 end
 
 function set_dock_row!(obj::wxAuiPaneLayoutInfo, row::Integer)
+    obj.ptr == C_NULL && error("set_dock_row! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetDockRow(obj.ptr, Cint(row))
     nothing
 end
 
 function set_dock_pos!(obj::wxAuiPaneLayoutInfo, pos::Integer)
+    obj.ptr == C_NULL && error("set_dock_pos! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetDockPos(obj.ptr, Cint(pos))
     nothing
 end
 
 function set_dock_proportion!(obj::wxAuiPaneLayoutInfo, proportion::Integer)
+    obj.ptr == C_NULL && error("set_dock_proportion! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetDockProportion(obj.ptr, Cint(proportion))
     nothing
 end
 
 function set_dock_size!(obj::wxAuiPaneLayoutInfo, size::Integer)
+    obj.ptr == C_NULL && error("set_dock_size! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetDockSize(obj.ptr, Cint(size))
     nothing
 end
 
 function get_floating_pos(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("get_floating_pos called on a released object")
     return _wx_wrap(wxPoint, KwxFFI.wxAuiPaneLayoutInfo_GetFloatingPos(obj.ptr); owned = true)
 end
 
 function set_floating_pos!(obj::wxAuiPaneLayoutInfo, pos_x::Integer, pos_y::Integer)
+    obj.ptr == C_NULL && error("set_floating_pos! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetFloatingPos(obj.ptr, Cint(pos_x), Cint(pos_y))
     nothing
 end
 
 function get_floating_size(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("get_floating_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxAuiPaneLayoutInfo_GetFloatingSize(obj.ptr); owned = true)
 end
 
 function set_floating_size!(obj::wxAuiPaneLayoutInfo, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_floating_size! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetFloatingSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function get_floating_client_size(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("get_floating_client_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxAuiPaneLayoutInfo_GetFloatingClientSize(obj.ptr); owned = true)
 end
 
 function set_floating_client_size!(obj::wxAuiPaneLayoutInfo, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_floating_client_size! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetFloatingClientSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function is_maximized(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("is_maximized called on a released object")
     return KwxFFI.wxAuiPaneLayoutInfo_IsMaximized(obj.ptr) != 0
 end
 
 function set_maximized!(obj::wxAuiPaneLayoutInfo, maximized::Bool)
+    obj.ptr == C_NULL && error("set_maximized! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetMaximized(obj.ptr, Cint(maximized))
     nothing
 end
 
 function is_hidden(obj::wxAuiPaneLayoutInfo)
+    obj.ptr == C_NULL && error("is_hidden called on a released object")
     return KwxFFI.wxAuiPaneLayoutInfo_IsHidden(obj.ptr) != 0
 end
 
 function set_hidden!(obj::wxAuiPaneLayoutInfo, hidden::Bool)
+    obj.ptr == C_NULL && error("set_hidden! called on a released object")
     KwxFFI.wxAuiPaneLayoutInfo_SetHidden(obj.ptr, Cint(hidden))
     nothing
 end

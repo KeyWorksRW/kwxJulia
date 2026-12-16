@@ -8,38 +8,73 @@ function wxMetafile(filePath::AbstractString)
         Base.delete!(filePath_ws)
     end
     ptr == C_NULL && error("Failed to create wxMetafile")
-    obj = wxMetafile(ptr)
+    obj = _wx_attach_finalizer(wxMetafile(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMetafile)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMetafile_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_ok(obj::wxMetafile)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxMetafile_IsOk(obj.ptr) != 0
 end
 
 function play(obj::wxMetafile, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("play called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     return KwxFFI.wxMetafile_Play(obj.ptr, dc_ptr) != 0
 end
 
 function set_clipboard(obj::wxMetafile, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_clipboard called on a released object")
     return KwxFFI.wxMetafile_SetClipboard(obj.ptr, Cint(width), Cint(height)) != 0
 end
 
 function get_width(obj::wxMetafile)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxMetafile_GetWidth(obj.ptr))
 end
 
 function get_height(obj::wxMetafile)
+    obj.ptr == C_NULL && error("get_height called on a released object")
     return Int(KwxFFI.wxMetafile_GetHeight(obj.ptr))
 end
 
 function get_size(obj::wxMetafile)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxMetafile_GetSize(obj.ptr); owned = true)
+end
+
+function is_null(obj::wxMetafile)
+    obj.ptr == C_NULL && error("is_null called on a released object")
+    return KwxFFI.wxMetafile_IsNull(obj.ptr) != 0
+end
+
+function ok(obj::wxMetafile)
+    obj.ptr == C_NULL && error("ok called on a released object")
+    return KwxFFI.wxMetafile_Ok(obj.ptr) != 0
+end
+
+function is_free(obj::wxMetafile)
+    obj.ptr == C_NULL && error("is_free called on a released object")
+    return KwxFFI.wxMetafile_IsFree(obj.ptr) != 0
+end
+
+function realize_resource(obj::wxMetafile)
+    obj.ptr == C_NULL && error("realize_resource called on a released object")
+    return KwxFFI.wxMetafile_RealizeResource(obj.ptr) != 0
+end
+
+function get_resource_handle(obj::wxMetafile)
+    obj.ptr == C_NULL && error("get_resource_handle called on a released object")
+    return KwxFFI.wxMetafile_GetResourceHandle(obj.ptr)
 end
 

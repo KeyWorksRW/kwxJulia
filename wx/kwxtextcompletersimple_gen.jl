@@ -3,17 +3,22 @@
 function kwxTextCompleterSimple_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxTextCompleterSimple_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxTextCompleterSimple")
-    obj = kwxTextCompleterSimple(ptr)
+    obj = _wx_attach_finalizer(kwxTextCompleterSimple(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxTextCompleterSimple)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxTextCompleterSimple_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_get_completions!(obj::kwxTextCompleterSimple, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_completions! called on a released object")
     KwxFFI.kwxTextCompleterSimple_SetOnGetCompletions(obj.ptr, pFunction)
     nothing
 end

@@ -3,21 +3,27 @@
 function wxGridCellCoordsArray()
     ptr = KwxFFI.wxGridCellCoordsArray_Create()
     ptr == C_NULL && error("Failed to create wxGridCellCoordsArray")
-    obj = wxGridCellCoordsArray(ptr)
+    obj = _wx_attach_finalizer(wxGridCellCoordsArray(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridCellCoordsArray)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridCellCoordsArray_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxGridCellCoordsArray)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxGridCellCoordsArray_GetCount(obj.ptr))
 end
 
 function item!(obj::wxGridCellCoordsArray, index::Integer, col::Ref{Int32}, row::Ref{Int32})
+    obj.ptr == C_NULL && error("item! called on a released object")
     GC.@preserve col row KwxFFI.wxGridCellCoordsArray_Item(obj.ptr, Cint(index), Base.unsafe_convert(Ptr{Int32}, col), Base.unsafe_convert(Ptr{Int32}, row))
     nothing
 end

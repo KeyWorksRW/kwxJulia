@@ -3,25 +3,45 @@
 function wxSemaphore(initial::Integer, maxCount::Integer)
     ptr = KwxFFI.wxSemaphore_Create(Cint(initial), Cint(maxCount))
     ptr == C_NULL && error("Failed to create wxSemaphore")
-    obj = wxSemaphore(ptr)
+    obj = _wx_attach_finalizer(wxSemaphore(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSemaphore)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSemaphore_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :wait)
 function Base.wait(obj::wxSemaphore)
+    obj.ptr == C_NULL && error("Base.wait called on a released object")
     return Int(KwxFFI.wxSemaphore_Wait(obj.ptr))
 end
 
+end
+
 function wait_timeout(obj::wxSemaphore, milliseconds::Integer)
+    obj.ptr == C_NULL && error("wait_timeout called on a released object")
     return Int(KwxFFI.wxSemaphore_WaitTimeout(obj.ptr, Cint(milliseconds)))
 end
 
 function post(obj::wxSemaphore)
+    obj.ptr == C_NULL && error("post called on a released object")
     return Int(KwxFFI.wxSemaphore_Post(obj.ptr))
+end
+
+function is_ok(obj::wxSemaphore)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
+    return KwxFFI.wxSemaphore_IsOk(obj.ptr) != 0
+end
+
+function try_wait(obj::wxSemaphore)
+    obj.ptr == C_NULL && error("try_wait called on a released object")
+    return Int(KwxFFI.wxSemaphore_TryWait(obj.ptr))
 end
 

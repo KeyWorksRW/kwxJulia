@@ -3,7 +3,7 @@
 function wxRealPoint(x::Float64, y::Float64)
     ptr = KwxFFI.wxRealPoint_Create(Cdouble(x), Cdouble(y))
     ptr == C_NULL && error("Failed to create wxRealPoint")
-    obj = wxRealPoint(ptr)
+    obj = _wx_attach_finalizer(wxRealPoint(ptr), true)
     return obj
 end
 
@@ -11,30 +11,38 @@ function wxRealPoint(point::Union{wxPoint, Nothing})
     point_ptr = isnothing(point) ? C_NULL : point.ptr
     ptr = KwxFFI.wxRealPoint_CreateFromPoint(point_ptr)
     ptr == C_NULL && error("Failed to create wxRealPoint")
-    obj = wxRealPoint(ptr)
+    obj = _wx_attach_finalizer(wxRealPoint(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRealPoint)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRealPoint_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_x(obj::wxRealPoint)
+    obj.ptr == C_NULL && error("get_x called on a released object")
     return Float64(KwxFFI.wxRealPoint_GetX(obj.ptr))
 end
 
 function get_y(obj::wxRealPoint)
+    obj.ptr == C_NULL && error("get_y called on a released object")
     return Float64(KwxFFI.wxRealPoint_GetY(obj.ptr))
 end
 
 function set_x!(obj::wxRealPoint, x::Float64)
+    obj.ptr == C_NULL && error("set_x! called on a released object")
     KwxFFI.wxRealPoint_SetX(obj.ptr, Cdouble(x))
     nothing
 end
 
 function set_y!(obj::wxRealPoint, y::Float64)
+    obj.ptr == C_NULL && error("set_y! called on a released object")
     KwxFFI.wxRealPoint_SetY(obj.ptr, Cdouble(y))
     nothing
 end

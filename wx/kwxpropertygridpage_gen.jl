@@ -3,32 +3,40 @@
 function kwxPropertyGridPage_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxPropertyGridPage_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxPropertyGridPage")
-    obj = kwxPropertyGridPage(ptr)
+    obj = _wx_attach_finalizer(kwxPropertyGridPage(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxPropertyGridPage)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxPropertyGridPage_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_is_handling_all_events!(obj::kwxPropertyGridPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_handling_all_events! called on a released object")
     KwxFFI.kwxPropertyGridPage_SetOnIsHandlingAllEvents(obj.ptr, pFunction)
     nothing
 end
 
 function set_is_handling_all_events_result!(obj::kwxPropertyGridPage, result::Bool)
+    obj.ptr == C_NULL && error("set_is_handling_all_events_result! called on a released object")
     KwxFFI.kwxPropertyGridPage_SetIsHandlingAllEventsResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_on_init!(obj::kwxPropertyGridPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_init! called on a released object")
     KwxFFI.kwxPropertyGridPage_SetOnInit(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_on_show!(obj::kwxPropertyGridPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_show! called on a released object")
     KwxFFI.kwxPropertyGridPage_SetOnOnShow(obj.ptr, pFunction)
     nothing
 end

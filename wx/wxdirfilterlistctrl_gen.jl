@@ -4,12 +4,13 @@ function wxDirFilterListCtrl(parent::Union{wxGenericDirCtrl, Nothing}, id::Integ
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxDirFilterListCtrl_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxDirFilterListCtrl")
-    obj = wxDirFilterListCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDirFilterListCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function fill_filter_list!(obj::wxDirFilterListCtrl, filter::AbstractString, default_filter::Integer)
+    obj.ptr == C_NULL && error("fill_filter_list! called on a released object")
     filter_ws = wxString(filter)
     try
         KwxFFI.wxDirFilterListCtrl_FillFilterList(obj.ptr, filter_ws.ptr, Cint(default_filter))
@@ -19,9 +20,13 @@ function fill_filter_list!(obj::wxDirFilterListCtrl, filter::AbstractString, def
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDirFilterListCtrl)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDirFilterListCtrl_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

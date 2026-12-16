@@ -9,68 +9,107 @@ function wxAuiMDIParentFrame(parent::Union{wxWindow, Nothing}, id::Integer, titl
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxAuiMDIParentFrame")
-    obj = wxAuiMDIParentFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxAuiMDIParentFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_active_child(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("get_active_child called on a released object")
     return _wx_wrap(wxAuiMDIChildFrame, KwxFFI.wxAuiMDIParentFrame_GetActiveChild(obj.ptr))
 end
 
 function set_active_child!(obj::wxAuiMDIParentFrameBase, child::Union{wxAuiMDIChildFrameBase, Nothing})
+    obj.ptr == C_NULL && error("set_active_child! called on a released object")
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     KwxFFI.wxAuiMDIParentFrame_SetActiveChild(obj.ptr, child_ptr)
     nothing
 end
 
 function activate_next!(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("activate_next! called on a released object")
     KwxFFI.wxAuiMDIParentFrame_ActivateNext(obj.ptr)
     nothing
 end
 
 function activate_previous!(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("activate_previous! called on a released object")
     KwxFFI.wxAuiMDIParentFrame_ActivatePrevious(obj.ptr)
     nothing
 end
 
 function cascade!(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("cascade! called on a released object")
     KwxFFI.wxAuiMDIParentFrame_Cascade(obj.ptr)
     nothing
 end
 
 function tile!(obj::wxAuiMDIParentFrameBase, orient::Integer)
+    obj.ptr == C_NULL && error("tile! called on a released object")
     KwxFFI.wxAuiMDIParentFrame_Tile(obj.ptr, Cint(orient))
     nothing
 end
 
 function get_menu_bar(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("get_menu_bar called on a released object")
     return _wx_wrap(wxMenuBar, KwxFFI.wxAuiMDIParentFrame_GetMenuBar(obj.ptr))
 end
 
 function set_menu_bar!(obj::wxAuiMDIParentFrameBase, menuBar::Union{wxMenuBar, Nothing})
+    obj.ptr == C_NULL && error("set_menu_bar! called on a released object")
     menuBar_ptr = isnothing(menuBar) ? C_NULL : menuBar.ptr
     KwxFFI.wxAuiMDIParentFrame_SetMenuBar(obj.ptr, menuBar_ptr)
     nothing
 end
 
 function get_status_bar(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("get_status_bar called on a released object")
     return _wx_wrap(wxStatusBar, KwxFFI.wxAuiMDIParentFrame_GetStatusBar(obj.ptr))
 end
 
 function create_status_bar(obj::wxAuiMDIParentFrameBase, number::Integer, style::Integer, id::Integer)
+    obj.ptr == C_NULL && error("create_status_bar called on a released object")
     return _wx_wrap(wxStatusBar, KwxFFI.wxAuiMDIParentFrame_CreateStatusBar(obj.ptr, Cint(number), Cint(style), Cint(id)))
 end
 
 function get_tool_bar(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("get_tool_bar called on a released object")
     return _wx_wrap(wxToolBar, KwxFFI.wxAuiMDIParentFrame_GetToolBar(obj.ptr))
 end
 
 function create_tool_bar(obj::wxAuiMDIParentFrameBase, style::Integer, id::Integer)
+    obj.ptr == C_NULL && error("create_tool_bar called on a released object")
     return _wx_wrap(wxToolBar, KwxFFI.wxAuiMDIParentFrame_CreateToolBar(obj.ptr, Cint(style), Cint(id)))
 end
 
 function get_notebook(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("get_notebook called on a released object")
     return _wx_wrap(wxAuiNotebook, KwxFFI.wxAuiMDIParentFrame_GetNotebook(obj.ptr))
+end
+
+function get_art_provider(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
+    return _wx_wrap(wxAuiTabArt, KwxFFI.wxAuiMDIParentFrame_GetArtProvider(obj.ptr))
+end
+
+function get_client_window(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("get_client_window called on a released object")
+    return _wx_wrap(wxAuiMDIClientWindow, KwxFFI.wxAuiMDIParentFrame_GetClientWindow(obj.ptr))
+end
+
+function get_window_menu(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("get_window_menu called on a released object")
+    return _wx_wrap(wxMenu, KwxFFI.wxAuiMDIParentFrame_GetWindowMenu(obj.ptr))
+end
+
+function arrange_icons!(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("arrange_icons! called on a released object")
+    KwxFFI.wxAuiMDIParentFrame_ArrangeIcons(obj.ptr)
+    nothing
+end
+
+function on_create_client(obj::wxAuiMDIParentFrameBase)
+    obj.ptr == C_NULL && error("on_create_client called on a released object")
+    return _wx_wrap(wxAuiMDIClientWindow, KwxFFI.wxAuiMDIParentFrame_OnCreateClient(obj.ptr))
 end
 

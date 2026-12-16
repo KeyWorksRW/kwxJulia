@@ -3,25 +3,32 @@
 function wxSocketEvent(id::Integer)
     ptr = KwxFFI.wxSocketEvent_Create(Cint(id))
     ptr == C_NULL && error("Failed to create wxSocketEvent")
-    obj = wxSocketEvent(ptr)
+    obj = _wx_attach_finalizer(wxSocketEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSocketEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSocketEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_client_data(obj::wxSocketEvent)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return KwxFFI.wxSocketEvent_GetClientData(obj.ptr)
 end
 
 function get_socket(obj::wxSocketEvent)
+    obj.ptr == C_NULL && error("get_socket called on a released object")
     return _wx_wrap(wxSocketBase, KwxFFI.wxSocketEvent_GetSocket(obj.ptr))
 end
 
 function get_socket_event(obj::wxSocketEvent)
+    obj.ptr == C_NULL && error("get_socket_event called on a released object")
     return Int(KwxFFI.wxSocketEvent_GetSocketEvent(obj.ptr))
 end
 

@@ -3,17 +3,22 @@
 function kwxTimer_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxTimer_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxTimer")
-    obj = kwxTimer(ptr)
+    obj = _wx_attach_finalizer(kwxTimer(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxTimer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxTimer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_notify!(obj::kwxTimer, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_notify! called on a released object")
     KwxFFI.kwxTimer_SetOnNotify(obj.ptr, pFunction)
     nothing
 end

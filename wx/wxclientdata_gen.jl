@@ -3,13 +3,23 @@
 function wxClientData()
     ptr = KwxFFI.wxClientData_Create()
     ptr == C_NULL && error("Failed to create wxClientData")
-    obj = wxClientData(ptr)
+    obj = _wx_attach_finalizer(wxClientData(ptr), true)
     return obj
 end
 
+function set_on_delete!(obj::wxClientDataBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_delete! called on a released object")
+    KwxFFI.wxClientData_SetOnDelete(obj.ptr, pFunction)
+    nothing
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxClientDataBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxClientData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

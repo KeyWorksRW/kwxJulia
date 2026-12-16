@@ -3,7 +3,7 @@
 function wxColourPropertyValue()
     ptr = KwxFFI.wxColourPropertyValue_Create()
     ptr == C_NULL && error("Failed to create wxColourPropertyValue")
-    obj = wxColourPropertyValue(ptr)
+    obj = _wx_attach_finalizer(wxColourPropertyValue(ptr), true)
     return obj
 end
 
@@ -11,7 +11,7 @@ function wxColourPropertyValue(type_::Integer, colour::Union{wxColour, Nothing})
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     ptr = KwxFFI.wxColourPropertyValue_CreateWithType(Cuint(type_), colour_ptr)
     ptr == C_NULL && error("Failed to create wxColourPropertyValue")
-    obj = wxColourPropertyValue(ptr)
+    obj = _wx_attach_finalizer(wxColourPropertyValue(ptr), true)
     return obj
 end
 
@@ -19,36 +19,45 @@ function wxColourPropertyValue(colour::Union{wxColour, Nothing})
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     ptr = KwxFFI.wxColourPropertyValue_CreateFromColour(colour_ptr)
     ptr == C_NULL && error("Failed to create wxColourPropertyValue")
-    obj = wxColourPropertyValue(ptr)
+    obj = _wx_attach_finalizer(wxColourPropertyValue(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxColourPropertyValue)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxColourPropertyValue_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function init!(obj::wxColourPropertyValue, type_::Integer, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("init! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxColourPropertyValue_Init(obj.ptr, Cuint(type_), colour_ptr)
     nothing
 end
 
 function get_type(obj::wxColourPropertyValue)
+    obj.ptr == C_NULL && error("get_type called on a released object")
     return KwxFFI.wxColourPropertyValue_GetType(obj.ptr)
 end
 
 function set_type!(obj::wxColourPropertyValue, type_::Integer)
+    obj.ptr == C_NULL && error("set_type! called on a released object")
     KwxFFI.wxColourPropertyValue_SetType(obj.ptr, Cuint(type_))
     nothing
 end
 
 function get_colour(obj::wxColourPropertyValue)
-    return _wx_wrap(wxColour, KwxFFI.wxColourPropertyValue_GetColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxColourPropertyValue_GetColour(obj.ptr); owned = true)
 end
 
 function set_colour!(obj::wxColourPropertyValue, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxColourPropertyValue_SetColour(obj.ptr, colour_ptr)
     nothing

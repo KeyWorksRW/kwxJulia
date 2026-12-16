@@ -6,18 +6,23 @@ function wxAuiFloatingFrame(parent::Union{wxWindow, Nothing}, ownerMgr::Union{wx
     pane_ptr = isnothing(pane) ? C_NULL : pane.ptr
     ptr = KwxFFI.wxAuiFloatingFrame_Create(parent_ptr, ownerMgr_ptr, pane_ptr, Cint(id), Cint(style))
     ptr == C_NULL && error("Failed to create wxAuiFloatingFrame")
-    obj = wxAuiFloatingFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxAuiFloatingFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiFloatingFrame)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiFloatingFrame_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_owner_manager(obj::wxAuiFloatingFrame)
+    obj.ptr == C_NULL && error("get_owner_manager called on a released object")
     return _wx_wrap(wxAuiManager, KwxFFI.wxAuiFloatingFrame_GetOwnerManager(obj.ptr))
 end
 

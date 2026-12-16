@@ -1,8 +1,8 @@
 # Minimal Julia wxWidgets Example
 # Demonstrates basic app lifecycle with an empty window.
 #
-# Every widget call below comes from the generated wx/ tree (kwxgen); the only
-# hand-written API used is the application layer in src/core/kwxapp.jl.
+# Every call below comes from the generated wx/ tree: the widgets from `kwxgen
+# generate`, the application layer from `kwxgen generate-app`.
 
 push!(LOAD_PATH, joinpath(@__DIR__, ".."))
 

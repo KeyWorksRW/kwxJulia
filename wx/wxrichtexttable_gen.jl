@@ -4,81 +4,103 @@ function wxRichTextTable(parent::Union{wxRichTextObjectBase, Nothing})
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxRichTextTable_Create(parent_ptr)
     ptr == C_NULL && error("Failed to create wxRichTextTable")
-    obj = wxRichTextTable(ptr)
+    obj = _wx_attach_finalizer(wxRichTextTable(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextTable)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextTable_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_row_count(obj::wxRichTextTable)
+    obj.ptr == C_NULL && error("get_row_count called on a released object")
     return Int(KwxFFI.wxRichTextTable_GetRowCount(obj.ptr))
 end
 
 function set_row_count!(obj::wxRichTextTable, count::Integer)
+    obj.ptr == C_NULL && error("set_row_count! called on a released object")
     KwxFFI.wxRichTextTable_SetRowCount(obj.ptr, Cint(count))
     nothing
 end
 
 function get_column_count(obj::wxRichTextTable)
+    obj.ptr == C_NULL && error("get_column_count called on a released object")
     return Int(KwxFFI.wxRichTextTable_GetColumnCount(obj.ptr))
 end
 
 function set_column_count!(obj::wxRichTextTable, count::Integer)
+    obj.ptr == C_NULL && error("set_column_count! called on a released object")
     KwxFFI.wxRichTextTable_SetColumnCount(obj.ptr, Cint(count))
     nothing
 end
 
 function get_cell(obj::wxRichTextTable, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_cell called on a released object")
     return _wx_wrap(wxRichTextCell, KwxFFI.wxRichTextTable_GetCell(obj.ptr, Cint(row), Cint(col)))
 end
 
 function get_cell_at_position(obj::wxRichTextTable, pos::Integer)
+    obj.ptr == C_NULL && error("get_cell_at_position called on a released object")
     return _wx_wrap(wxRichTextCell, KwxFFI.wxRichTextTable_GetCellAtPosition(obj.ptr, Clong(pos)))
 end
 
 function get_cell_row_column_position(obj::wxRichTextTable, pos::Integer, row::Ref{Int32}, col::Ref{Int32})
+    obj.ptr == C_NULL && error("get_cell_row_column_position called on a released object")
     return GC.@preserve row col KwxFFI.wxRichTextTable_GetCellRowColumnPosition(obj.ptr, Clong(pos), Base.unsafe_convert(Ptr{Int32}, row), Base.unsafe_convert(Ptr{Int32}, col)) != 0
 end
 
 function get_focused_cell!(obj::wxRichTextTable, row::Ref{Int32}, col::Ref{Int32})
+    obj.ptr == C_NULL && error("get_focused_cell! called on a released object")
     GC.@preserve row col KwxFFI.wxRichTextTable_GetFocusedCell(obj.ptr, Base.unsafe_convert(Ptr{Int32}, row), Base.unsafe_convert(Ptr{Int32}, col))
     nothing
 end
 
 function clear_table!(obj::wxRichTextTable)
+    obj.ptr == C_NULL && error("clear_table! called on a released object")
     KwxFFI.wxRichTextTable_ClearTable(obj.ptr)
     nothing
 end
 
 function create_table(obj::wxRichTextTable, rows::Integer, cols::Integer)
+    obj.ptr == C_NULL && error("create_table called on a released object")
     return KwxFFI.wxRichTextTable_CreateTable(obj.ptr, Cint(rows), Cint(cols)) != 0
 end
 
 function delete_rows(obj::wxRichTextTable, startRow::Integer, noRows::Integer)
+    obj.ptr == C_NULL && error("delete_rows called on a released object")
     return KwxFFI.wxRichTextTable_DeleteRows(obj.ptr, Cint(startRow), Cint(noRows)) != 0
 end
 
 function delete_columns(obj::wxRichTextTable, startCol::Integer, noCols::Integer)
+    obj.ptr == C_NULL && error("delete_columns called on a released object")
     return KwxFFI.wxRichTextTable_DeleteColumns(obj.ptr, Cint(startCol), Cint(noCols)) != 0
 end
 
 function add_rows(obj::wxRichTextTable, startRow::Integer, noRows::Integer, attr::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("add_rows called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     return KwxFFI.wxRichTextTable_AddRows(obj.ptr, Cint(startRow), Cint(noRows), attr_ptr) != 0
 end
 
 function add_columns(obj::wxRichTextTable, startCol::Integer, noCols::Integer, attr::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("add_columns called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     return KwxFFI.wxRichTextTable_AddColumns(obj.ptr, Cint(startCol), Cint(noCols), attr_ptr) != 0
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxRichTextTable, arg::Union{wxRichTextTable, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     arg_ptr = isnothing(arg) ? C_NULL : arg.ptr
     KwxFFI.wxRichTextTable_Copy(obj.ptr, arg_ptr)
     nothing
+end
+
 end
 

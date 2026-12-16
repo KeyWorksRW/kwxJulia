@@ -3,17 +3,19 @@
 function wxTimerEx()
     ptr = KwxFFI.wxTimerEx_Create()
     ptr == C_NULL && error("Failed to create wxTimerEx")
-    obj = wxTimerEx(ptr)
+    obj = _wx_attach_finalizer(wxTimerEx(ptr), true)
     return obj
 end
 
 function connect!(obj::wxTimerEx, closure::Union{wxClosure, Nothing})
+    obj.ptr == C_NULL && error("connect! called on a released object")
     closure_ptr = isnothing(closure) ? C_NULL : closure.ptr
     KwxFFI.wxTimerEx_Connect(obj.ptr, closure_ptr)
     nothing
 end
 
 function get_closure(obj::wxTimerEx)
+    obj.ptr == C_NULL && error("get_closure called on a released object")
     return _wx_wrap(wxClosure, KwxFFI.wxTimerEx_GetClosure(obj.ptr))
 end
 

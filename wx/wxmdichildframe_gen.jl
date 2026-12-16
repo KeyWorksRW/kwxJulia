@@ -9,17 +9,24 @@ function wxMDIChildFrame(parent::Union{wxWindow, Nothing}, id::Integer, text::Ab
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxMDIChildFrame")
-    obj = wxMDIChildFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxMDIChildFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function activate!(obj::wxMDIChildFrameBase)
+    obj.ptr == C_NULL && error("activate! called on a released object")
     KwxFFI.wxMDIChildFrame_Activate(obj.ptr)
     nothing
 end
 
 function get_mdi_parent(obj::wxMDIChildFrameBase)
+    obj.ptr == C_NULL && error("get_mdi_parent called on a released object")
     return _wx_wrap(wxMDIParentFrame, KwxFFI.wxMDIChildFrame_GetMDIParent(obj.ptr))
+end
+
+function get_mdi_parent_frame(obj::wxMDIChildFrameBase)
+    obj.ptr == C_NULL && error("get_mdi_parent_frame called on a released object")
+    return _wx_wrap(wxMDIParentFrame, KwxFFI.wxMDIChildFrame_GetMDIParentFrame(obj.ptr))
 end
 

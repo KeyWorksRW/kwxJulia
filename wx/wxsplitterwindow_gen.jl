@@ -4,125 +4,162 @@ function wxSplitterWindow(parent::Union{wxWindow, Nothing}, id::Integer, left::I
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxSplitterWindow_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxSplitterWindow")
-    obj = wxSplitterWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxSplitterWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+function set_focus_ignoring_children!(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
+    KwxFFI.wxSplitterWindow_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
 function sash_hit_test(obj::wxSplitterWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("sash_hit_test called on a released object")
     return KwxFFI.wxSplitterWindow_SashHitTest(obj.ptr, Cint(x), Cint(y)) != 0
 end
 
 function size_windows!(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("size_windows! called on a released object")
     KwxFFI.wxSplitterWindow_SizeWindows(obj.ptr)
     nothing
 end
 
 function get_border_size(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("get_border_size called on a released object")
     return Int(KwxFFI.wxSplitterWindow_GetBorderSize(obj.ptr))
 end
 
 function get_minimum_pane_size(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("get_minimum_pane_size called on a released object")
     return Int(KwxFFI.wxSplitterWindow_GetMinimumPaneSize(obj.ptr))
 end
 
 function get_sash_position(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("get_sash_position called on a released object")
     return Int(KwxFFI.wxSplitterWindow_GetSashPosition(obj.ptr))
 end
 
 function get_sash_size(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("get_sash_size called on a released object")
     return Int(KwxFFI.wxSplitterWindow_GetSashSize(obj.ptr))
 end
 
 function get_split_mode(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("get_split_mode called on a released object")
     return Int(KwxFFI.wxSplitterWindow_GetSplitMode(obj.ptr))
 end
 
 function get_window1(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("get_window1 called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxSplitterWindow_GetWindow1(obj.ptr))
 end
 
 function get_window2(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("get_window2 called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxSplitterWindow_GetWindow2(obj.ptr))
 end
 
 function initialize!(obj::wxSplitterWindow, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("initialize! called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     KwxFFI.wxSplitterWindow_Initialize(obj.ptr, window_ptr)
     nothing
 end
 
 function is_split(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("is_split called on a released object")
     return KwxFFI.wxSplitterWindow_IsSplit(obj.ptr) != 0
 end
 
 function replace_window(obj::wxSplitterWindow, winOld::Union{wxWindow, Nothing}, winNew::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("replace_window called on a released object")
     winOld_ptr = isnothing(winOld) ? C_NULL : winOld.ptr
     winNew_ptr = isnothing(winNew) ? C_NULL : winNew.ptr
     return KwxFFI.wxSplitterWindow_ReplaceWindow(obj.ptr, winOld_ptr, winNew_ptr) != 0
 end
 
 function set_border_size!(obj::wxSplitterWindow, width::Integer)
+    obj.ptr == C_NULL && error("set_border_size! called on a released object")
     KwxFFI.wxSplitterWindow_SetBorderSize(obj.ptr, Cint(width))
     nothing
 end
 
+function set_sash_size!(obj::wxSplitterWindow, width::Integer)
+    obj.ptr == C_NULL && error("set_sash_size! called on a released object")
+    KwxFFI.wxSplitterWindow_SetSashSize(obj.ptr, Cint(width))
+    nothing
+end
+
 function set_minimum_pane_size!(obj::wxSplitterWindow, min::Integer)
+    obj.ptr == C_NULL && error("set_minimum_pane_size! called on a released object")
     KwxFFI.wxSplitterWindow_SetMinimumPaneSize(obj.ptr, Cint(min))
     nothing
 end
 
 function set_sash_position!(obj::wxSplitterWindow, position::Integer, redraw::Bool)
+    obj.ptr == C_NULL && error("set_sash_position! called on a released object")
     KwxFFI.wxSplitterWindow_SetSashPosition(obj.ptr, Cint(position), Cint(redraw))
     nothing
 end
 
 function set_split_mode!(obj::wxSplitterWindow, mode::Integer)
+    obj.ptr == C_NULL && error("set_split_mode! called on a released object")
     KwxFFI.wxSplitterWindow_SetSplitMode(obj.ptr, Cint(mode))
     nothing
 end
 
 function split_horizontally(obj::wxSplitterWindow, window1::Union{wxWindow, Nothing}, window2::Union{wxWindow, Nothing}, sashPosition::Integer)
+    obj.ptr == C_NULL && error("split_horizontally called on a released object")
     window1_ptr = isnothing(window1) ? C_NULL : window1.ptr
     window2_ptr = isnothing(window2) ? C_NULL : window2.ptr
     return KwxFFI.wxSplitterWindow_SplitHorizontally(obj.ptr, window1_ptr, window2_ptr, Cint(sashPosition)) != 0
 end
 
 function split_vertically(obj::wxSplitterWindow, window1::Union{wxWindow, Nothing}, window2::Union{wxWindow, Nothing}, sashPosition::Integer)
+    obj.ptr == C_NULL && error("split_vertically called on a released object")
     window1_ptr = isnothing(window1) ? C_NULL : window1.ptr
     window2_ptr = isnothing(window2) ? C_NULL : window2.ptr
     return KwxFFI.wxSplitterWindow_SplitVertically(obj.ptr, window1_ptr, window2_ptr, Cint(sashPosition)) != 0
 end
 
 function unsplit(obj::wxSplitterWindow, toRemove::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("unsplit called on a released object")
     toRemove_ptr = isnothing(toRemove) ? C_NULL : toRemove.ptr
     return KwxFFI.wxSplitterWindow_Unsplit(obj.ptr, toRemove_ptr) != 0
 end
 
 function get_sash_gravity(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("get_sash_gravity called on a released object")
     return Float64(KwxFFI.wxSplitterWindow_GetSashGravity(obj.ptr))
 end
 
 function set_sash_gravity!(obj::wxSplitterWindow, gravity::Float64)
+    obj.ptr == C_NULL && error("set_sash_gravity! called on a released object")
     KwxFFI.wxSplitterWindow_SetSashGravity(obj.ptr, Cdouble(gravity))
     nothing
 end
 
 function update_size!(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("update_size! called on a released object")
     KwxFFI.wxSplitterWindow_UpdateSize(obj.ptr)
     nothing
 end
 
 function set_sash_invisible!(obj::wxSplitterWindow, invisible::Bool)
+    obj.ptr == C_NULL && error("set_sash_invisible! called on a released object")
     KwxFFI.wxSplitterWindow_SetSashInvisible(obj.ptr, Cint(invisible))
     nothing
 end
 
 function is_sash_invisible(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("is_sash_invisible called on a released object")
     return KwxFFI.wxSplitterWindow_IsSashInvisible(obj.ptr) != 0
 end
 
 function get_default_sash_size(obj::wxSplitterWindow)
+    obj.ptr == C_NULL && error("get_default_sash_size called on a released object")
     return Int(KwxFFI.wxSplitterWindow_GetDefaultSashSize(obj.ptr))
 end
 

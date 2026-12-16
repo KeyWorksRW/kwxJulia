@@ -3,7 +3,7 @@
 function wxRichTextProperties()
     ptr = KwxFFI.wxRichTextProperties_Create()
     ptr == C_NULL && error("Failed to create wxRichTextProperties")
-    obj = wxRichTextProperties(ptr)
+    obj = _wx_attach_finalizer(wxRichTextProperties(ptr), true)
     return obj
 end
 
@@ -11,32 +11,43 @@ function wxRichTextProperties(props::Union{wxRichTextProperties, Nothing})
     props_ptr = isnothing(props) ? C_NULL : props.ptr
     ptr = KwxFFI.wxRichTextProperties_CreateCopy(props_ptr)
     ptr == C_NULL && error("Failed to create wxRichTextProperties")
-    obj = wxRichTextProperties(ptr)
+    obj = _wx_attach_finalizer(wxRichTextProperties(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextProperties)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextProperties_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxRichTextProperties, props::Union{wxRichTextProperties, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     props_ptr = isnothing(props) ? C_NULL : props.ptr
     KwxFFI.wxRichTextProperties_Copy(obj.ptr, props_ptr)
     nothing
 end
 
+end
+
 function clear!(obj::wxRichTextProperties)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxRichTextProperties_Clear(obj.ptr)
     nothing
 end
 
 function get_count(obj::wxRichTextProperties)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return KwxFFI.wxRichTextProperties_GetCount(obj.ptr)
 end
 
 function has_property(obj::wxRichTextProperties, name::AbstractString)
+    obj.ptr == C_NULL && error("has_property called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxRichTextProperties_HasProperty(obj.ptr, name_ws.ptr) != 0
@@ -47,6 +58,7 @@ function has_property(obj::wxRichTextProperties, name::AbstractString)
 end
 
 function find(obj::wxRichTextProperties, name::AbstractString)
+    obj.ptr == C_NULL && error("find called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.wxRichTextProperties_Find(obj.ptr, name_ws.ptr))
@@ -57,6 +69,7 @@ function find(obj::wxRichTextProperties, name::AbstractString)
 end
 
 function remove(obj::wxRichTextProperties, name::AbstractString)
+    obj.ptr == C_NULL && error("remove called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxRichTextProperties_Remove(obj.ptr, name_ws.ptr) != 0
@@ -67,6 +80,7 @@ function remove(obj::wxRichTextProperties, name::AbstractString)
 end
 
 function get_property_string(obj::wxRichTextProperties, name::AbstractString)
+    obj.ptr == C_NULL && error("get_property_string called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_take_wxstring(KwxFFI.wxRichTextProperties_GetPropertyString(obj.ptr, name_ws.ptr))
@@ -77,6 +91,7 @@ function get_property_string(obj::wxRichTextProperties, name::AbstractString)
 end
 
 function get_property_long(obj::wxRichTextProperties, name::AbstractString)
+    obj.ptr == C_NULL && error("get_property_long called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.wxRichTextProperties_GetPropertyLong(obj.ptr, name_ws.ptr))
@@ -87,6 +102,7 @@ function get_property_long(obj::wxRichTextProperties, name::AbstractString)
 end
 
 function get_property_bool(obj::wxRichTextProperties, name::AbstractString)
+    obj.ptr == C_NULL && error("get_property_bool called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxRichTextProperties_GetPropertyBool(obj.ptr, name_ws.ptr) != 0
@@ -97,6 +113,7 @@ function get_property_bool(obj::wxRichTextProperties, name::AbstractString)
 end
 
 function get_property_double(obj::wxRichTextProperties, name::AbstractString)
+    obj.ptr == C_NULL && error("get_property_double called on a released object")
     name_ws = wxString(name)
     _result = try
         Float64(KwxFFI.wxRichTextProperties_GetPropertyDouble(obj.ptr, name_ws.ptr))
@@ -107,6 +124,7 @@ function get_property_double(obj::wxRichTextProperties, name::AbstractString)
 end
 
 function set_property_string!(obj::wxRichTextProperties, name::AbstractString, value::AbstractString)
+    obj.ptr == C_NULL && error("set_property_string! called on a released object")
     name_ws = wxString(name)
     value_ws = wxString(value)
     try
@@ -119,6 +137,7 @@ function set_property_string!(obj::wxRichTextProperties, name::AbstractString, v
 end
 
 function set_property_long!(obj::wxRichTextProperties, name::AbstractString, value::Integer)
+    obj.ptr == C_NULL && error("set_property_long! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxRichTextProperties_SetPropertyLong(obj.ptr, name_ws.ptr, Clong(value))
@@ -129,6 +148,7 @@ function set_property_long!(obj::wxRichTextProperties, name::AbstractString, val
 end
 
 function set_property_bool!(obj::wxRichTextProperties, name::AbstractString, value::Bool)
+    obj.ptr == C_NULL && error("set_property_bool! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxRichTextProperties_SetPropertyBool(obj.ptr, name_ws.ptr, Cint(value))
@@ -139,6 +159,7 @@ function set_property_bool!(obj::wxRichTextProperties, name::AbstractString, val
 end
 
 function set_property_double!(obj::wxRichTextProperties, name::AbstractString, value::Float64)
+    obj.ptr == C_NULL && error("set_property_double! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxRichTextProperties_SetPropertyDouble(obj.ptr, name_ws.ptr, Cdouble(value))
@@ -149,16 +170,19 @@ function set_property_double!(obj::wxRichTextProperties, name::AbstractString, v
 end
 
 function get_property_names(obj::wxRichTextProperties)
+    obj.ptr == C_NULL && error("get_property_names called on a released object")
     return _wx_wrap(wxArrayString, KwxFFI.wxRichTextProperties_GetPropertyNames(obj.ptr); owned = true)
 end
 
 function remove_properties!(obj::wxRichTextProperties, props::Union{wxRichTextProperties, Nothing})
+    obj.ptr == C_NULL && error("remove_properties! called on a released object")
     props_ptr = isnothing(props) ? C_NULL : props.ptr
     KwxFFI.wxRichTextProperties_RemoveProperties(obj.ptr, props_ptr)
     nothing
 end
 
 function merge_properties!(obj::wxRichTextProperties, props::Union{wxRichTextProperties, Nothing})
+    obj.ptr == C_NULL && error("merge_properties! called on a released object")
     props_ptr = isnothing(props) ? C_NULL : props.ptr
     KwxFFI.wxRichTextProperties_MergeProperties(obj.ptr, props_ptr)
     nothing

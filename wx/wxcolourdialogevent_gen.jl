@@ -5,21 +5,27 @@ function wxColourDialogEvent(id::Integer, dialog::Union{wxColourDialog, Nothing}
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     ptr = KwxFFI.wxColourDialogEvent_Create(Cint(id), dialog_ptr, colour_ptr)
     ptr == C_NULL && error("Failed to create wxColourDialogEvent")
-    obj = wxColourDialogEvent(ptr)
+    obj = _wx_attach_finalizer(wxColourDialogEvent(ptr), true)
     return obj
 end
 
 function get_colour(obj::wxColourDialogEvent)
-    return _wx_wrap(wxColour, KwxFFI.wxColourDialogEvent_GetColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxColourDialogEvent_GetColour(obj.ptr); owned = true)
 end
 
 function get_dialog(obj::wxColourDialogEvent)
+    obj.ptr == C_NULL && error("get_dialog called on a released object")
     return _wx_wrap(wxColourDialog, KwxFFI.wxColourDialogEvent_GetDialog(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxColourDialogEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxColourDialogEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

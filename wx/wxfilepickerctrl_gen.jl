@@ -13,16 +13,39 @@ function wxFilePickerCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::Inte
         Base.delete!(wildcard_ws)
     end
     ptr == C_NULL && error("Failed to create wxFilePickerCtrl")
-    obj = wxFilePickerCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxFilePickerCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+function set_focus_ignoring_children!(obj::wxFilePickerCtrl)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
+    KwxFFI.wxFilePickerCtrl_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
+function get_event_type(obj::wxFilePickerCtrl)
+    obj.ptr == C_NULL && error("get_event_type called on a released object")
+    return Int(KwxFFI.wxFilePickerCtrl_GetEventType(obj.ptr))
+end
+
+function get_text_ctrl_value(obj::wxFilePickerCtrl)
+    obj.ptr == C_NULL && error("get_text_ctrl_value called on a released object")
+    return _wx_take_cstring(KwxFFI.wxFilePickerCtrl_GetTextCtrlValue(obj.ptr))
+end
+
+function is_cwd_to_update(obj::wxFilePickerCtrl)
+    obj.ptr == C_NULL && error("is_cwd_to_update called on a released object")
+    return KwxFFI.wxFilePickerCtrl_IsCwdToUpdate(obj.ptr) != 0
+end
+
 function get_path(obj::wxFilePickerCtrl)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFilePickerCtrl_GetPath(obj.ptr))
 end
 
 function set_path!(obj::wxFilePickerCtrl, path::AbstractString)
+    obj.ptr == C_NULL && error("set_path! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxFilePickerCtrl_SetPath(obj.ptr, path_ws.ptr)
@@ -33,6 +56,7 @@ function set_path!(obj::wxFilePickerCtrl, path::AbstractString)
 end
 
 function set_initial_directory!(obj::wxFilePickerCtrl, dir::AbstractString)
+    obj.ptr == C_NULL && error("set_initial_directory! called on a released object")
     dir_ws = wxString(dir)
     try
         KwxFFI.wxFilePickerCtrl_SetInitialDirectory(obj.ptr, dir_ws.ptr)
@@ -43,6 +67,7 @@ function set_initial_directory!(obj::wxFilePickerCtrl, dir::AbstractString)
 end
 
 function set_file_name!(obj::wxFilePickerCtrl, filename::AbstractString)
+    obj.ptr == C_NULL && error("set_file_name! called on a released object")
     filename_ws = wxString(filename)
     try
         KwxFFI.wxFilePickerCtrl_SetFileName(obj.ptr, filename_ws.ptr)
@@ -53,6 +78,7 @@ function set_file_name!(obj::wxFilePickerCtrl, filename::AbstractString)
 end
 
 function get_file_name(obj::wxFilePickerCtrl)
+    obj.ptr == C_NULL && error("get_file_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFilePickerCtrl_GetFileName(obj.ptr))
 end
 

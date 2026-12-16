@@ -3,72 +3,131 @@
 function wxAffineMatrix2D()
     ptr = KwxFFI.wxAffineMatrix2D_Create()
     ptr == C_NULL && error("Failed to create wxAffineMatrix2D")
-    obj = wxAffineMatrix2D(ptr)
+    obj = _wx_attach_finalizer(wxAffineMatrix2D(ptr), true)
     return obj
 end
 
+function wxAffineMatrix2D(other::Union{wxAffineMatrix2D, Nothing})
+    other_ptr = isnothing(other) ? C_NULL : other.ptr
+    ptr = KwxFFI.wxAffineMatrix2D_CreateCopy(other_ptr)
+    ptr == C_NULL && error("Failed to create wxAffineMatrix2D")
+    obj = _wx_attach_finalizer(wxAffineMatrix2D(ptr), true)
+    return obj
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAffineMatrix2D)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAffineMatrix2D_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set!(obj::wxAffineMatrix2D, m11::Float64, m12::Float64, m21::Float64, m22::Float64, tr_x::Float64, tr_y::Float64)
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxAffineMatrix2D_Set(obj.ptr, Cdouble(m11), Cdouble(m12), Cdouble(m21), Cdouble(m22), Cdouble(tr_x), Cdouble(tr_y))
     nothing
 end
 
+if isdefined(Base, :get!)
 function Base.get!(obj::wxAffineMatrix2D, m11::Ref{Cdouble}, m12::Ref{Cdouble}, m21::Ref{Cdouble}, m22::Ref{Cdouble}, tr_x::Ref{Cdouble}, tr_y::Ref{Cdouble})
+    obj.ptr == C_NULL && error("Base.get! called on a released object")
     GC.@preserve m11 m12 m21 m22 tr_x tr_y KwxFFI.wxAffineMatrix2D_Get(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, m11), Base.unsafe_convert(Ptr{Cdouble}, m12), Base.unsafe_convert(Ptr{Cdouble}, m21), Base.unsafe_convert(Ptr{Cdouble}, m22), Base.unsafe_convert(Ptr{Cdouble}, tr_x), Base.unsafe_convert(Ptr{Cdouble}, tr_y))
     nothing
 end
 
+end
+
 function concat!(obj::wxAffineMatrix2D, other::Union{wxAffineMatrix2D, Nothing})
+    obj.ptr == C_NULL && error("concat! called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     KwxFFI.wxAffineMatrix2D_Concat(obj.ptr, other_ptr)
     nothing
 end
 
 function invert(obj::wxAffineMatrix2D)
+    obj.ptr == C_NULL && error("invert called on a released object")
     return KwxFFI.wxAffineMatrix2D_Invert(obj.ptr) != 0
 end
 
 function is_identity(obj::wxAffineMatrix2D)
+    obj.ptr == C_NULL && error("is_identity called on a released object")
     return KwxFFI.wxAffineMatrix2D_IsIdentity(obj.ptr) != 0
 end
 
 function is_equal(obj::wxAffineMatrix2D, other::Union{wxAffineMatrix2D, Nothing})
+    obj.ptr == C_NULL && error("is_equal called on a released object")
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     return KwxFFI.wxAffineMatrix2D_IsEqual(obj.ptr, other_ptr) != 0
 end
 
 function translate!(obj::wxAffineMatrix2D, dx::Float64, dy::Float64)
+    obj.ptr == C_NULL && error("translate! called on a released object")
     KwxFFI.wxAffineMatrix2D_Translate(obj.ptr, Cdouble(dx), Cdouble(dy))
     nothing
 end
 
 function scale!(obj::wxAffineMatrix2D, x_scale::Float64, y_scale::Float64)
+    obj.ptr == C_NULL && error("scale! called on a released object")
     KwxFFI.wxAffineMatrix2D_Scale(obj.ptr, Cdouble(x_scale), Cdouble(y_scale))
     nothing
 end
 
 function rotate!(obj::wxAffineMatrix2D, radians::Float64)
+    obj.ptr == C_NULL && error("rotate! called on a released object")
     KwxFFI.wxAffineMatrix2D_Rotate(obj.ptr, Cdouble(radians))
     nothing
 end
 
 function mirror!(obj::wxAffineMatrix2D, direction::Integer)
+    obj.ptr == C_NULL && error("mirror! called on a released object")
     KwxFFI.wxAffineMatrix2D_Mirror(obj.ptr, Cint(direction))
     nothing
 end
 
 function transform_point!(obj::wxAffineMatrix2D, x::Ref{Cdouble}, y::Ref{Cdouble})
+    obj.ptr == C_NULL && error("transform_point! called on a released object")
     GC.@preserve x y KwxFFI.wxAffineMatrix2D_TransformPoint(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, x), Base.unsafe_convert(Ptr{Cdouble}, y))
     nothing
 end
 
 function transform_distance!(obj::wxAffineMatrix2D, x::Ref{Cdouble}, y::Ref{Cdouble})
+    obj.ptr == C_NULL && error("transform_distance! called on a released object")
     GC.@preserve x y KwxFFI.wxAffineMatrix2D_TransformDistance(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, x), Base.unsafe_convert(Ptr{Cdouble}, y))
+    nothing
+end
+
+function get_matrix!(obj::wxAffineMatrix2D, matrix::Union{wxMatrix2D, Nothing}, translation::Union{wxPoint2DDouble, Nothing})
+    obj.ptr == C_NULL && error("get_matrix! called on a released object")
+    matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
+    translation_ptr = isnothing(translation) ? C_NULL : translation.ptr
+    KwxFFI.wxAffineMatrix2D_GetMatrix(obj.ptr, matrix_ptr, translation_ptr)
+    nothing
+end
+
+function set_matrix!(obj::wxAffineMatrix2D, matrix::Union{wxMatrix2D, Nothing}, translation::Union{wxPoint2DDouble, Nothing})
+    obj.ptr == C_NULL && error("set_matrix! called on a released object")
+    matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
+    translation_ptr = isnothing(translation) ? C_NULL : translation.ptr
+    KwxFFI.wxAffineMatrix2D_SetMatrix(obj.ptr, matrix_ptr, translation_ptr)
+    nothing
+end
+
+function transform_point_to!(obj::wxAffineMatrix2D, src::Union{wxPoint2DDouble, Nothing}, dst::Union{wxPoint2DDouble, Nothing})
+    obj.ptr == C_NULL && error("transform_point_to! called on a released object")
+    src_ptr = isnothing(src) ? C_NULL : src.ptr
+    dst_ptr = isnothing(dst) ? C_NULL : dst.ptr
+    KwxFFI.wxAffineMatrix2D_TransformPointTo(obj.ptr, src_ptr, dst_ptr)
+    nothing
+end
+
+function transform_distance_to!(obj::wxAffineMatrix2D, src::Union{wxPoint2DDouble, Nothing}, dst::Union{wxPoint2DDouble, Nothing})
+    obj.ptr == C_NULL && error("transform_distance_to! called on a released object")
+    src_ptr = isnothing(src) ? C_NULL : src.ptr
+    dst_ptr = isnothing(dst) ? C_NULL : dst.ptr
+    KwxFFI.wxAffineMatrix2D_TransformDistanceTo(obj.ptr, src_ptr, dst_ptr)
     nothing
 end
 

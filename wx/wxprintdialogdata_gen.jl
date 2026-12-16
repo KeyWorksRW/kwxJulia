@@ -3,7 +3,7 @@
 function wxPrintDialogData()
     ptr = KwxFFI.wxPrintDialogData_CreateDefault()
     ptr == C_NULL && error("Failed to create wxPrintDialogData")
-    obj = wxPrintDialogData(ptr)
+    obj = _wx_attach_finalizer(wxPrintDialogData(ptr), true)
     return obj
 end
 
@@ -11,162 +11,235 @@ function wxPrintDialogData(printData::Union{wxPrintData, Nothing})
     printData_ptr = isnothing(printData) ? C_NULL : printData.ptr
     ptr = KwxFFI.wxPrintDialogData_CreateFromData(printData_ptr)
     ptr == C_NULL && error("Failed to create wxPrintDialogData")
-    obj = wxPrintDialogData(ptr)
+    obj = _wx_attach_finalizer(wxPrintDialogData(ptr), true)
     return obj
 end
 
+function get_enable_current_page(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_enable_current_page called on a released object")
+    return KwxFFI.wxPrintDialogData_GetEnableCurrentPage(obj.ptr) != 0
+end
+
+function get_max_page_ranges(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_max_page_ranges called on a released object")
+    return Int(KwxFFI.wxPrintDialogData_GetMaxPageRanges(obj.ptr))
+end
+
+function get_specified_pages(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_specified_pages called on a released object")
+    return KwxFFI.wxPrintDialogData_GetSpecifiedPages(obj.ptr) != 0
+end
+
+function is_ok(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
+    return KwxFFI.wxPrintDialogData_IsOk(obj.ptr) != 0
+end
+
+function ok(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("ok called on a released object")
+    return KwxFFI.wxPrintDialogData_Ok(obj.ptr) != 0
+end
+
+function set_current_page!(obj::wxPrintDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("set_current_page! called on a released object")
+    KwxFFI.wxPrintDialogData_SetCurrentPage(obj.ptr, Cint(flag))
+    nothing
+end
+
+function set_max_page_ranges!(obj::wxPrintDialogData, max_page_ranges::Integer)
+    obj.ptr == C_NULL && error("set_max_page_ranges! called on a released object")
+    KwxFFI.wxPrintDialogData_SetMaxPageRanges(obj.ptr, Cint(max_page_ranges))
+    nothing
+end
+
 function assign!(obj::wxPrintDialogData, data::Union{wxPrintDialogData, Nothing})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxPrintDialogData_Assign(obj.ptr, data_ptr)
     nothing
 end
 
 function enable_current_page!(obj::wxPrintDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_current_page! called on a released object")
     KwxFFI.wxPrintDialogData_EnableCurrentPage(obj.ptr, Cint(flag))
     nothing
 end
 
 function get_current_page(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_current_page called on a released object")
     return KwxFFI.wxPrintDialogData_GetCurrentPage(obj.ptr) != 0
 end
 
 function assign_data!(obj::wxPrintDialogData, data::Union{wxPrintData, Nothing})
+    obj.ptr == C_NULL && error("assign_data! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxPrintDialogData_AssignData(obj.ptr, data_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPrintDialogData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function enable_help!(obj::wxPrintDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_help! called on a released object")
     KwxFFI.wxPrintDialogData_EnableHelp(obj.ptr, Cint(flag))
     nothing
 end
 
 function enable_page_numbers!(obj::wxPrintDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_page_numbers! called on a released object")
     KwxFFI.wxPrintDialogData_EnablePageNumbers(obj.ptr, Cint(flag))
     nothing
 end
 
 function enable_print_to_file!(obj::wxPrintDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_print_to_file! called on a released object")
     KwxFFI.wxPrintDialogData_EnablePrintToFile(obj.ptr, Cint(flag))
     nothing
 end
 
 function enable_selection!(obj::wxPrintDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_selection! called on a released object")
     KwxFFI.wxPrintDialogData_EnableSelection(obj.ptr, Cint(flag))
     nothing
 end
 
 function get_all_pages(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_all_pages called on a released object")
     return Int(KwxFFI.wxPrintDialogData_GetAllPages(obj.ptr))
 end
 
 function get_collate(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_collate called on a released object")
     return KwxFFI.wxPrintDialogData_GetCollate(obj.ptr) != 0
 end
 
 function get_enable_help(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_enable_help called on a released object")
     return KwxFFI.wxPrintDialogData_GetEnableHelp(obj.ptr) != 0
 end
 
 function get_enable_page_numbers(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_enable_page_numbers called on a released object")
     return KwxFFI.wxPrintDialogData_GetEnablePageNumbers(obj.ptr) != 0
 end
 
 function get_enable_print_to_file(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_enable_print_to_file called on a released object")
     return KwxFFI.wxPrintDialogData_GetEnablePrintToFile(obj.ptr) != 0
 end
 
 function get_enable_selection(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_enable_selection called on a released object")
     return KwxFFI.wxPrintDialogData_GetEnableSelection(obj.ptr) != 0
 end
 
 function get_from_page(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_from_page called on a released object")
     return Int(KwxFFI.wxPrintDialogData_GetFromPage(obj.ptr))
 end
 
 function get_max_page(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_max_page called on a released object")
     return Int(KwxFFI.wxPrintDialogData_GetMaxPage(obj.ptr))
 end
 
 function get_min_page(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_min_page called on a released object")
     return Int(KwxFFI.wxPrintDialogData_GetMinPage(obj.ptr))
 end
 
 function get_no_copies(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_no_copies called on a released object")
     return Int(KwxFFI.wxPrintDialogData_GetNoCopies(obj.ptr))
 end
 
 function get_print_data!(obj::wxPrintDialogData, ref::Union{wxPrintData, Nothing})
+    obj.ptr == C_NULL && error("get_print_data! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxPrintDialogData_GetPrintData(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_print_to_file(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_print_to_file called on a released object")
     return KwxFFI.wxPrintDialogData_GetPrintToFile(obj.ptr) != 0
 end
 
 function get_selection(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return KwxFFI.wxPrintDialogData_GetSelection(obj.ptr) != 0
 end
 
 function get_to_page(obj::wxPrintDialogData)
+    obj.ptr == C_NULL && error("get_to_page called on a released object")
     return Int(KwxFFI.wxPrintDialogData_GetToPage(obj.ptr))
 end
 
 function set_all_pages!(obj::wxPrintDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("set_all_pages! called on a released object")
     KwxFFI.wxPrintDialogData_SetAllPages(obj.ptr, Cint(flag))
     nothing
 end
 
 function set_collate!(obj::wxPrintDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("set_collate! called on a released object")
     KwxFFI.wxPrintDialogData_SetCollate(obj.ptr, Cint(flag))
     nothing
 end
 
 function set_from_page!(obj::wxPrintDialogData, value::Integer)
+    obj.ptr == C_NULL && error("set_from_page! called on a released object")
     KwxFFI.wxPrintDialogData_SetFromPage(obj.ptr, Cint(value))
     nothing
 end
 
 function set_max_page!(obj::wxPrintDialogData, value::Integer)
+    obj.ptr == C_NULL && error("set_max_page! called on a released object")
     KwxFFI.wxPrintDialogData_SetMaxPage(obj.ptr, Cint(value))
     nothing
 end
 
 function set_min_page!(obj::wxPrintDialogData, value::Integer)
+    obj.ptr == C_NULL && error("set_min_page! called on a released object")
     KwxFFI.wxPrintDialogData_SetMinPage(obj.ptr, Cint(value))
     nothing
 end
 
 function set_no_copies!(obj::wxPrintDialogData, value::Integer)
+    obj.ptr == C_NULL && error("set_no_copies! called on a released object")
     KwxFFI.wxPrintDialogData_SetNoCopies(obj.ptr, Cint(value))
     nothing
 end
 
 function set_print_data!(obj::wxPrintDialogData, printData::Union{wxPrintData, Nothing})
+    obj.ptr == C_NULL && error("set_print_data! called on a released object")
     printData_ptr = isnothing(printData) ? C_NULL : printData.ptr
     KwxFFI.wxPrintDialogData_SetPrintData(obj.ptr, printData_ptr)
     nothing
 end
 
 function set_print_to_file!(obj::wxPrintDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("set_print_to_file! called on a released object")
     KwxFFI.wxPrintDialogData_SetPrintToFile(obj.ptr, Cint(flag))
     nothing
 end
 
 function set_selection!(obj::wxPrintDialogData, flag::Bool)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxPrintDialogData_SetSelection(obj.ptr, Cint(flag))
     nothing
 end
 
 function set_to_page!(obj::wxPrintDialogData, value::Integer)
+    obj.ptr == C_NULL && error("set_to_page! called on a released object")
     KwxFFI.wxPrintDialogData_SetToPage(obj.ptr, Cint(value))
     nothing
 end

@@ -3,7 +3,7 @@
 function wxIconBundle()
     ptr = KwxFFI.wxIconBundle_CreateDefault()
     ptr == C_NULL && error("Failed to create wxIconBundle")
-    obj = wxIconBundle(ptr)
+    obj = _wx_attach_finalizer(wxIconBundle(ptr), true)
     return obj
 end
 
@@ -15,7 +15,7 @@ function wxIconBundle(file::AbstractString, type_::Integer)
         Base.delete!(file_ws)
     end
     ptr == C_NULL && error("Failed to create wxIconBundle")
-    obj = wxIconBundle(ptr)
+    obj = _wx_attach_finalizer(wxIconBundle(ptr), true)
     return obj
 end
 
@@ -23,31 +23,33 @@ function wxIconBundle(icon::Union{wxIcon, Nothing})
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     ptr = KwxFFI.wxIconBundle_CreateFromIcon(icon_ptr)
     ptr == C_NULL && error("Failed to create wxIconBundle")
-    obj = wxIconBundle(ptr)
+    obj = _wx_attach_finalizer(wxIconBundle(ptr), true)
     return obj
 end
 
 function wxIconBundle(data::Ptr{Cvoid}, size::Integer, bitmap_type::Integer)
     ptr = KwxFFI.wxIconBundle_CreateFromData(data, Csize_t(size), Cint(bitmap_type))
     ptr == C_NULL && error("Failed to create wxIconBundle")
-    obj = wxIconBundle(ptr)
+    obj = _wx_attach_finalizer(wxIconBundle(ptr), true)
     return obj
 end
 
 function wxIconBundle_CreateFromBase64(base64::Ptr{Cvoid}, len::Integer, bitmap_type::Integer)
     ptr = KwxFFI.wxIconBundle_CreateFromBase64(base64, Csize_t(len), Cint(bitmap_type))
     ptr == C_NULL && error("Failed to create wxIconBundle")
-    obj = wxIconBundle(ptr)
+    obj = _wx_attach_finalizer(wxIconBundle(ptr), true)
     return obj
 end
 
 function add_icon!(obj::wxIconBundle, icon::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("add_icon! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxIconBundle_AddIcon(obj.ptr, icon_ptr)
     nothing
 end
 
 function add_icon_from_file!(obj::wxIconBundle, file::AbstractString, type_::Integer)
+    obj.ptr == C_NULL && error("add_icon_from_file! called on a released object")
     file_ws = wxString(file)
     try
         KwxFFI.wxIconBundle_AddIconFromFile(obj.ptr, file_ws.ptr, Cint(type_))
@@ -58,29 +60,37 @@ function add_icon_from_file!(obj::wxIconBundle, file::AbstractString, type_::Int
 end
 
 function assign!(obj::wxIconBundle, ref::Union{wxIconBundle, Nothing})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxIconBundle_Assign(obj.ptr, ref_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxIconBundle)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxIconBundle_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_icon!(obj::wxIconBundle, width::Integer, height::Integer, flags::Integer, ref::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("get_icon! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxIconBundle_GetIcon(obj.ptr, Cint(width), Cint(height), Cint(flags), ref_ptr)
     nothing
 end
 
 function add_icon_from_data!(obj::wxIconBundle, data::Ptr{Cvoid}, size::Integer, bitmap_type::Integer)
+    obj.ptr == C_NULL && error("add_icon_from_data! called on a released object")
     KwxFFI.wxIconBundle_AddIconFromData(obj.ptr, data, Csize_t(size), Cint(bitmap_type))
     nothing
 end
 
 function add_icon_from_base64!(obj::wxIconBundle, base64::Ptr{Cvoid}, len::Integer, bitmap_type::Integer)
+    obj.ptr == C_NULL && error("add_icon_from_base64! called on a released object")
     KwxFFI.wxIconBundle_AddIconFromBase64(obj.ptr, base64, Csize_t(len), Cint(bitmap_type))
     nothing
 end

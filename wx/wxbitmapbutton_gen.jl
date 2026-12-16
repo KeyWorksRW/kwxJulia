@@ -5,7 +5,7 @@ function wxBitmapButton(parent::Union{wxWindow, Nothing}, id::Integer, bitmap::U
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxBitmapButton_Create(parent_ptr, Cint(id), bitmap_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxBitmapButton")
-    obj = wxBitmapButton(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxBitmapButton(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -14,92 +14,104 @@ function wxBitmapButton(parent::Union{wxWindow, Nothing}, id::Integer, bitmap::P
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxBitmapButton_CreateWithBundle(parent_ptr, Cint(id), bitmap, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxBitmapButton")
-    obj = wxBitmapButton(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxBitmapButton(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_bitmap_disabled!(obj::wxBitmapButtonBase, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_bitmap_disabled! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxBitmapButton_GetBitmapDisabled(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_bitmap_focus!(obj::wxBitmapButtonBase, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_bitmap_focus! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxBitmapButton_GetBitmapFocus(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_bitmap_label!(obj::wxBitmapButtonBase, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_bitmap_label! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxBitmapButton_GetBitmapLabel(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_bitmap_selected!(obj::wxBitmapButtonBase, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_bitmap_selected! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxBitmapButton_GetBitmapSelected(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_margin_x(obj::wxBitmapButtonBase)
+    obj.ptr == C_NULL && error("get_margin_x called on a released object")
     return Int(KwxFFI.wxBitmapButton_GetMarginX(obj.ptr))
 end
 
 function get_margin_y(obj::wxBitmapButtonBase)
+    obj.ptr == C_NULL && error("get_margin_y called on a released object")
     return Int(KwxFFI.wxBitmapButton_GetMarginY(obj.ptr))
 end
 
-function set_bitmap_disabled!(obj::wxBitmapButtonBase, disabled::Union{wxBitmapBase, Nothing})
-    disabled_ptr = isnothing(disabled) ? C_NULL : disabled.ptr
-    KwxFFI.wxBitmapButton_SetBitmapDisabled(obj.ptr, disabled_ptr)
+function set_bitmap_disabled!(obj::wxBitmapButtonBase, disabled::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_bitmap_disabled! called on a released object")
+    KwxFFI.wxBitmapButton_SetBitmapDisabled(obj.ptr, disabled)
     nothing
 end
 
-function set_bitmap_focus!(obj::wxBitmapButtonBase, focus::Union{wxBitmapBase, Nothing})
-    focus_ptr = isnothing(focus) ? C_NULL : focus.ptr
-    KwxFFI.wxBitmapButton_SetBitmapFocus(obj.ptr, focus_ptr)
+function set_bitmap_focus!(obj::wxBitmapButtonBase, focus::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_bitmap_focus! called on a released object")
+    KwxFFI.wxBitmapButton_SetBitmapFocus(obj.ptr, focus)
     nothing
 end
 
-function set_bitmap_label!(obj::wxBitmapButtonBase, bitmap::Union{wxBitmapBase, Nothing})
-    bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
-    KwxFFI.wxBitmapButton_SetBitmapLabel(obj.ptr, bitmap_ptr)
+function set_bitmap_label!(obj::wxBitmapButtonBase, bitmap::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_bitmap_label! called on a released object")
+    KwxFFI.wxBitmapButton_SetBitmapLabel(obj.ptr, bitmap)
     nothing
 end
 
 function set_bitmap_selected!(obj::wxBitmapButtonBase, sel::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap_selected! called on a released object")
     sel_ptr = isnothing(sel) ? C_NULL : sel.ptr
     KwxFFI.wxBitmapButton_SetBitmapSelected(obj.ptr, sel_ptr)
     nothing
 end
 
 function set_bitmap_disabled_bundle!(obj::wxBitmapButtonBase, disabled::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap_disabled_bundle! called on a released object")
     disabled_ptr = isnothing(disabled) ? C_NULL : disabled.ptr
     KwxFFI.wxBitmapButton_SetBitmapDisabledBundle(obj.ptr, disabled_ptr)
     nothing
 end
 
 function set_bitmap_focus_bundle!(obj::wxBitmapButtonBase, focus::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap_focus_bundle! called on a released object")
     focus_ptr = isnothing(focus) ? C_NULL : focus.ptr
     KwxFFI.wxBitmapButton_SetBitmapFocusBundle(obj.ptr, focus_ptr)
     nothing
 end
 
 function set_bitmap_label_bundle!(obj::wxBitmapButtonBase, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap_label_bundle! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxBitmapButton_SetBitmapLabelBundle(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function set_bitmap_selected_bundle!(obj::wxBitmapButtonBase, sel::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap_selected_bundle! called on a released object")
     sel_ptr = isnothing(sel) ? C_NULL : sel.ptr
     KwxFFI.wxBitmapButton_SetBitmapSelectedBundle(obj.ptr, sel_ptr)
     nothing
 end
 
 function set_margins!(obj::wxBitmapButtonBase, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_margins! called on a released object")
     KwxFFI.wxBitmapButton_SetMargins(obj.ptr, Cint(x), Cint(y))
     nothing
 end

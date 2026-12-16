@@ -4,41 +4,62 @@ function wxGridTableMessage(table::Union{wxGridTableBaseBase, Nothing}, message_
     table_ptr = isnothing(table) ? C_NULL : table.ptr
     ptr = KwxFFI.wxGridTableMessage_Create(table_ptr, Cint(message_id), Cint(command_int), Cint(command_int2))
     ptr == C_NULL && error("Failed to create wxGridTableMessage")
-    obj = wxGridTableMessage(ptr)
+    obj = _wx_attach_finalizer(wxGridTableMessage(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridTableMessage)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridTableMessage_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_table_object(obj::wxGridTableMessage)
+    obj.ptr == C_NULL && error("get_table_object called on a released object")
     return _wx_wrap(wxGridTableBase, KwxFFI.wxGridTableMessage_GetTableObject(obj.ptr))
 end
 
 function get_command_int(obj::wxGridTableMessage)
+    obj.ptr == C_NULL && error("get_command_int called on a released object")
     return Int(KwxFFI.wxGridTableMessage_GetCommandInt(obj.ptr))
 end
 
 function get_command_int2(obj::wxGridTableMessage)
+    obj.ptr == C_NULL && error("get_command_int2 called on a released object")
     return Int(KwxFFI.wxGridTableMessage_GetCommandInt2(obj.ptr))
 end
 
 function set_table_object!(obj::wxGridTableMessage, table::Union{wxGridTableBaseBase, Nothing})
+    obj.ptr == C_NULL && error("set_table_object! called on a released object")
     table_ptr = isnothing(table) ? C_NULL : table.ptr
     KwxFFI.wxGridTableMessage_SetTableObject(obj.ptr, table_ptr)
     nothing
 end
 
 function set_command_int!(obj::wxGridTableMessage, command_int::Integer)
+    obj.ptr == C_NULL && error("set_command_int! called on a released object")
     KwxFFI.wxGridTableMessage_SetCommandInt(obj.ptr, Cint(command_int))
     nothing
 end
 
 function set_command_int2!(obj::wxGridTableMessage, command_int2::Integer)
+    obj.ptr == C_NULL && error("set_command_int2! called on a released object")
     KwxFFI.wxGridTableMessage_SetCommandInt2(obj.ptr, Cint(command_int2))
+    nothing
+end
+
+function get_id(obj::wxGridTableMessage)
+    obj.ptr == C_NULL && error("get_id called on a released object")
+    return Int(KwxFFI.wxGridTableMessage_GetId(obj.ptr))
+end
+
+function set_id!(obj::wxGridTableMessage, id::Integer)
+    obj.ptr == C_NULL && error("set_id! called on a released object")
+    KwxFFI.wxGridTableMessage_SetId(obj.ptr, Cint(id))
     nothing
 end
 

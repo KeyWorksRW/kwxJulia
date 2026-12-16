@@ -4,17 +4,22 @@ function wxZipOutputStream(stream::Union{wxOutputStreamBase, Nothing}, level::In
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     ptr = KwxFFI.wxZipOutputStream_Create(stream_ptr, Cint(level))
     ptr == C_NULL && error("Failed to create wxZipOutputStream")
-    obj = wxZipOutputStream(ptr)
+    obj = _wx_attach_finalizer(wxZipOutputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxZipOutputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxZipOutputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function put_next_entry(obj::wxZipOutputStream, entry_name::AbstractString, size::Int64)
+    obj.ptr == C_NULL && error("put_next_entry called on a released object")
     entry_name_ws = wxString(entry_name)
     _result = try
         KwxFFI.wxZipOutputStream_PutNextEntry(obj.ptr, entry_name_ws.ptr, Clonglong(size)) != 0
@@ -25,6 +30,7 @@ function put_next_entry(obj::wxZipOutputStream, entry_name::AbstractString, size
 end
 
 function put_next_entry_date(obj::wxZipOutputStream, entry_name::AbstractString, dt::Union{wxDateTime, Nothing}, size::Int64)
+    obj.ptr == C_NULL && error("put_next_entry_date called on a released object")
     entry_name_ws = wxString(entry_name)
     dt_ptr = isnothing(dt) ? C_NULL : dt.ptr
     _result = try
@@ -36,6 +42,7 @@ function put_next_entry_date(obj::wxZipOutputStream, entry_name::AbstractString,
 end
 
 function put_next_dir_entry(obj::wxZipOutputStream, entry_name::AbstractString)
+    obj.ptr == C_NULL && error("put_next_dir_entry called on a released object")
     entry_name_ws = wxString(entry_name)
     _result = try
         KwxFFI.wxZipOutputStream_PutNextDirEntry(obj.ptr, entry_name_ws.ptr) != 0
@@ -46,6 +53,7 @@ function put_next_dir_entry(obj::wxZipOutputStream, entry_name::AbstractString)
 end
 
 function put_next_dir_entry_date(obj::wxZipOutputStream, entry_name::AbstractString, dt::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("put_next_dir_entry_date called on a released object")
     entry_name_ws = wxString(entry_name)
     dt_ptr = isnothing(dt) ? C_NULL : dt.ptr
     _result = try
@@ -57,37 +65,48 @@ function put_next_dir_entry_date(obj::wxZipOutputStream, entry_name::AbstractStr
 end
 
 function put_entry(obj::wxZipOutputStream, entry::Union{wxZipEntry, Nothing})
+    obj.ptr == C_NULL && error("put_entry called on a released object")
     entry_ptr = isnothing(entry) ? C_NULL : entry.ptr
     return KwxFFI.wxZipOutputStream_PutEntry(obj.ptr, entry_ptr) != 0
 end
 
 function copy_entry(obj::wxZipOutputStream, entry::Ptr{Cvoid}, input_stream::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("copy_entry called on a released object")
     return KwxFFI.wxZipOutputStream_CopyEntry(obj.ptr, entry, input_stream) != 0
 end
 
 function copy_archive_meta_data(obj::wxZipOutputStream, input_stream::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("copy_archive_meta_data called on a released object")
     return KwxFFI.wxZipOutputStream_CopyArchiveMetaData(obj.ptr, input_stream) != 0
 end
 
 function write!(obj::wxZipOutputStream, buffer::Ptr{Cvoid}, size::Integer)
+    obj.ptr == C_NULL && error("write! called on a released object")
     KwxFFI.wxZipOutputStream_Write(obj.ptr, buffer, Cint(size))
     nothing
 end
 
 function sync!(obj::wxZipOutputStream)
+    obj.ptr == C_NULL && error("sync! called on a released object")
     KwxFFI.wxZipOutputStream_Sync(obj.ptr)
     nothing
 end
 
 function close_entry(obj::wxZipOutputStream)
+    obj.ptr == C_NULL && error("close_entry called on a released object")
     return KwxFFI.wxZipOutputStream_CloseEntry(obj.ptr) != 0
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxZipOutputStream)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxZipOutputStream_Close(obj.ptr) != 0
 end
 
+end
+
 function set_comment!(obj::wxZipOutputStream, comment::AbstractString)
+    obj.ptr == C_NULL && error("set_comment! called on a released object")
     comment_ws = wxString(comment)
     try
         KwxFFI.wxZipOutputStream_SetComment(obj.ptr, comment_ws.ptr)
@@ -98,20 +117,24 @@ function set_comment!(obj::wxZipOutputStream, comment::AbstractString)
 end
 
 function get_level(obj::wxZipOutputStream)
+    obj.ptr == C_NULL && error("get_level called on a released object")
     return Int(KwxFFI.wxZipOutputStream_GetLevel(obj.ptr))
 end
 
 function set_level!(obj::wxZipOutputStream, level::Integer)
+    obj.ptr == C_NULL && error("set_level! called on a released object")
     KwxFFI.wxZipOutputStream_SetLevel(obj.ptr, Cint(level))
     nothing
 end
 
 function set_format!(obj::wxZipOutputStream, format::Integer)
+    obj.ptr == C_NULL && error("set_format! called on a released object")
     KwxFFI.wxZipOutputStream_SetFormat(obj.ptr, Cint(format))
     nothing
 end
 
 function get_format(obj::wxZipOutputStream)
+    obj.ptr == C_NULL && error("get_format called on a released object")
     return Int(KwxFFI.wxZipOutputStream_GetFormat(obj.ptr))
 end
 

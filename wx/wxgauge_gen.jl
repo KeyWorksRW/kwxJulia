@@ -4,35 +4,41 @@ function wxGauge(parent::Union{wxWindow, Nothing}, id::Integer, range::Integer, 
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxGauge_Create(parent_ptr, Cint(id), Cint(range), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxGauge")
-    obj = wxGauge(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGauge(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_range(obj::wxGauge)
+    obj.ptr == C_NULL && error("get_range called on a released object")
     return Int(KwxFFI.wxGauge_GetRange(obj.ptr))
 end
 
 function get_value(obj::wxGauge)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return Int(KwxFFI.wxGauge_GetValue(obj.ptr))
 end
 
 function set_range!(obj::wxGauge, range::Integer)
+    obj.ptr == C_NULL && error("set_range! called on a released object")
     KwxFFI.wxGauge_SetRange(obj.ptr, Cint(range))
     nothing
 end
 
 function set_value!(obj::wxGauge, pos::Integer)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     KwxFFI.wxGauge_SetValue(obj.ptr, Cint(pos))
     nothing
 end
 
 function pulse!(obj::wxGauge)
+    obj.ptr == C_NULL && error("pulse! called on a released object")
     KwxFFI.wxGauge_Pulse(obj.ptr)
     nothing
 end
 
 function is_vertical(obj::wxGauge)
+    obj.ptr == C_NULL && error("is_vertical called on a released object")
     return KwxFFI.wxGauge_IsVertical(obj.ptr) != 0
 end
 

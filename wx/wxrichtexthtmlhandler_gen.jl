@@ -10,17 +10,22 @@ function wxRichTextHTMLHandler(name::AbstractString, ext::AbstractString, type_:
         Base.delete!(ext_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextHTMLHandler")
-    obj = wxRichTextHTMLHandler(ptr)
+    obj = _wx_attach_finalizer(wxRichTextHTMLHandler(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextHTMLHandler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextHTMLHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function can_handle(obj::wxRichTextHTMLHandler, filename::AbstractString)
+    obj.ptr == C_NULL && error("can_handle called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxRichTextHTMLHandler_CanHandle(obj.ptr, filename_ws.ptr) != 0
@@ -31,15 +36,18 @@ function can_handle(obj::wxRichTextHTMLHandler, filename::AbstractString)
 end
 
 function clear_temporary_image_locations!(obj::wxRichTextHTMLHandler)
+    obj.ptr == C_NULL && error("clear_temporary_image_locations! called on a released object")
     KwxFFI.wxRichTextHTMLHandler_ClearTemporaryImageLocations(obj.ptr)
     nothing
 end
 
 function delete_temporary_images(obj::wxRichTextHTMLHandler)
+    obj.ptr == C_NULL && error("delete_temporary_images called on a released object")
     return KwxFFI.wxRichTextHTMLHandler_DeleteTemporaryImages(obj.ptr) != 0
 end
 
 function set_temp_dir!(obj::wxRichTextHTMLHandler, tempDir::AbstractString)
+    obj.ptr == C_NULL && error("set_temp_dir! called on a released object")
     tempDir_ws = wxString(tempDir)
     try
         KwxFFI.wxRichTextHTMLHandler_SetTempDir(obj.ptr, tempDir_ws.ptr)
@@ -50,16 +58,30 @@ function set_temp_dir!(obj::wxRichTextHTMLHandler, tempDir::AbstractString)
 end
 
 function get_temp_dir(obj::wxRichTextHTMLHandler)
+    obj.ptr == C_NULL && error("get_temp_dir called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextHTMLHandler_GetTempDir(obj.ptr))
 end
 
 function set_font_size_mapping!(obj::wxRichTextHTMLHandler, mapping::Union{wxArrayInt, Nothing})
+    obj.ptr == C_NULL && error("set_font_size_mapping! called on a released object")
     mapping_ptr = isnothing(mapping) ? C_NULL : mapping.ptr
     KwxFFI.wxRichTextHTMLHandler_SetFontSizeMapping(obj.ptr, mapping_ptr)
     nothing
 end
 
 function get_font_size_mapping(obj::wxRichTextHTMLHandler)
+    obj.ptr == C_NULL && error("get_font_size_mapping called on a released object")
     return _wx_wrap(wxArrayInt, KwxFFI.wxRichTextHTMLHandler_GetFontSizeMapping(obj.ptr); owned = true)
+end
+
+function get_temporary_image_locations!(obj::wxRichTextHTMLHandler, locations::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_temporary_image_locations! called on a released object")
+    KwxFFI.wxRichTextHTMLHandler_GetTemporaryImageLocations(obj.ptr, locations)
+    nothing
+end
+
+function wxRichTextHTMLHandler_SetFileCounter(counter::Integer)
+    KwxFFI.wxRichTextHTMLHandler_SetFileCounter(Cint(counter))
+    nothing
 end
 

@@ -3,129 +3,154 @@
 function wxGridBagSizer(vgap::Integer, hgap::Integer)
     ptr = KwxFFI.wxGridBagSizer_Create(Cint(vgap), Cint(hgap))
     ptr == C_NULL && error("Failed to create wxGridBagSizer")
-    obj = wxGridBagSizer(ptr)
+    obj = _wx_attach_finalizer(wxGridBagSizer(ptr), false)
     return obj
 end
 
 function get_cell_size(obj::wxGridBagSizer, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_cell_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxGridBagSizer_GetCellSize(obj.ptr, Cint(row), Cint(col)); owned = true)
 end
 
 function find_item(obj::wxGridBagSizer, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("find_item called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return _wx_wrap(wxSizerItem, KwxFFI.wxGridBagSizer_FindItem(obj.ptr, window_ptr))
 end
 
 function find_item_sizer(obj::wxGridBagSizer, sizer::Union{wxSizer, Nothing})
+    obj.ptr == C_NULL && error("find_item_sizer called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     return _wx_wrap(wxSizerItem, KwxFFI.wxGridBagSizer_FindItemSizer(obj.ptr, sizer_ptr))
 end
 
 function find_item_at_point(obj::wxGridBagSizer, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("find_item_at_point called on a released object")
     return _wx_wrap(wxSizerItem, KwxFFI.wxGridBagSizer_FindItemAtPoint(obj.ptr, Cint(x), Cint(y)))
 end
 
 function find_item_with_data(obj::wxGridBagSizer, userData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("find_item_with_data called on a released object")
     return _wx_wrap(wxSizerItem, KwxFFI.wxGridBagSizer_FindItemWithData(obj.ptr, userData))
 end
 
 function add_window(obj::wxGridBagSizer, window::Union{wxWindow, Nothing}, row::Integer, col::Integer, rowspan::Integer, colspan::Integer, flag::Integer, border::Integer, userData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("add_window called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return _wx_wrap(wxSizerItem, KwxFFI.wxGridBagSizer_AddWindow(obj.ptr, window_ptr, Cint(row), Cint(col), Cint(rowspan), Cint(colspan), Cint(flag), Cint(border), userData))
 end
 
 function add_sizer(obj::wxGridBagSizer, sizer::Union{wxSizer, Nothing}, row::Integer, col::Integer, rowspan::Integer, colspan::Integer, flag::Integer, border::Integer, userData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("add_sizer called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     return _wx_wrap(wxSizerItem, KwxFFI.wxGridBagSizer_AddSizer(obj.ptr, sizer_ptr, Cint(row), Cint(col), Cint(rowspan), Cint(colspan), Cint(flag), Cint(border), userData))
 end
 
 function add_spacer(obj::wxGridBagSizer, width::Integer, height::Integer, row::Integer, col::Integer, rowspan::Integer, colspan::Integer, flag::Integer, border::Integer, userData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("add_spacer called on a released object")
     return _wx_wrap(wxSizerItem, KwxFFI.wxGridBagSizer_AddSpacer(obj.ptr, Cint(width), Cint(height), Cint(row), Cint(col), Cint(rowspan), Cint(colspan), Cint(flag), Cint(border), userData))
 end
 
 function get_item_position!(obj::wxGridBagSizer, window::Union{wxWindow, Nothing}, row::Ref{Int32}, col::Ref{Int32})
+    obj.ptr == C_NULL && error("get_item_position! called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     GC.@preserve row col KwxFFI.wxGridBagSizer_GetItemPosition(obj.ptr, window_ptr, Base.unsafe_convert(Ptr{Int32}, row), Base.unsafe_convert(Ptr{Int32}, col))
     nothing
 end
 
 function get_item_position_sizer!(obj::wxGridBagSizer, sizer::Union{wxSizer, Nothing}, row::Ref{Int32}, col::Ref{Int32})
+    obj.ptr == C_NULL && error("get_item_position_sizer! called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     GC.@preserve row col KwxFFI.wxGridBagSizer_GetItemPositionSizer(obj.ptr, sizer_ptr, Base.unsafe_convert(Ptr{Int32}, row), Base.unsafe_convert(Ptr{Int32}, col))
     nothing
 end
 
 function get_item_position_index!(obj::wxGridBagSizer, index::Integer, row::Ref{Int32}, col::Ref{Int32})
+    obj.ptr == C_NULL && error("get_item_position_index! called on a released object")
     GC.@preserve row col KwxFFI.wxGridBagSizer_GetItemPositionIndex(obj.ptr, Csize_t(index), Base.unsafe_convert(Ptr{Int32}, row), Base.unsafe_convert(Ptr{Int32}, col))
     nothing
 end
 
 function set_item_position(obj::wxGridBagSizer, window::Union{wxWindow, Nothing}, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("set_item_position called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return KwxFFI.wxGridBagSizer_SetItemPosition(obj.ptr, window_ptr, Cint(row), Cint(col)) != 0
 end
 
 function set_item_position_sizer(obj::wxGridBagSizer, sizer::Union{wxSizer, Nothing}, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("set_item_position_sizer called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     return KwxFFI.wxGridBagSizer_SetItemPositionSizer(obj.ptr, sizer_ptr, Cint(row), Cint(col)) != 0
 end
 
 function set_item_position_index(obj::wxGridBagSizer, index::Integer, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("set_item_position_index called on a released object")
     return KwxFFI.wxGridBagSizer_SetItemPositionIndex(obj.ptr, Csize_t(index), Cint(row), Cint(col)) != 0
 end
 
 function get_item_span!(obj::wxGridBagSizer, window::Union{wxWindow, Nothing}, rowspan::Ref{Int32}, colspan::Ref{Int32})
+    obj.ptr == C_NULL && error("get_item_span! called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     GC.@preserve rowspan colspan KwxFFI.wxGridBagSizer_GetItemSpan(obj.ptr, window_ptr, Base.unsafe_convert(Ptr{Int32}, rowspan), Base.unsafe_convert(Ptr{Int32}, colspan))
     nothing
 end
 
 function get_item_span_sizer!(obj::wxGridBagSizer, sizer::Union{wxSizer, Nothing}, rowspan::Ref{Int32}, colspan::Ref{Int32})
+    obj.ptr == C_NULL && error("get_item_span_sizer! called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     GC.@preserve rowspan colspan KwxFFI.wxGridBagSizer_GetItemSpanSizer(obj.ptr, sizer_ptr, Base.unsafe_convert(Ptr{Int32}, rowspan), Base.unsafe_convert(Ptr{Int32}, colspan))
     nothing
 end
 
 function get_item_span_index!(obj::wxGridBagSizer, index::Integer, rowspan::Ref{Int32}, colspan::Ref{Int32})
+    obj.ptr == C_NULL && error("get_item_span_index! called on a released object")
     GC.@preserve rowspan colspan KwxFFI.wxGridBagSizer_GetItemSpanIndex(obj.ptr, Csize_t(index), Base.unsafe_convert(Ptr{Int32}, rowspan), Base.unsafe_convert(Ptr{Int32}, colspan))
     nothing
 end
 
 function set_item_span(obj::wxGridBagSizer, window::Union{wxWindow, Nothing}, rowspan::Integer, colspan::Integer)
+    obj.ptr == C_NULL && error("set_item_span called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return KwxFFI.wxGridBagSizer_SetItemSpan(obj.ptr, window_ptr, Cint(rowspan), Cint(colspan)) != 0
 end
 
 function set_item_span_sizer(obj::wxGridBagSizer, sizer::Union{wxSizer, Nothing}, rowspan::Integer, colspan::Integer)
+    obj.ptr == C_NULL && error("set_item_span_sizer called on a released object")
     sizer_ptr = isnothing(sizer) ? C_NULL : sizer.ptr
     return KwxFFI.wxGridBagSizer_SetItemSpanSizer(obj.ptr, sizer_ptr, Cint(rowspan), Cint(colspan)) != 0
 end
 
 function set_item_span_index(obj::wxGridBagSizer, index::Integer, rowspan::Integer, colspan::Integer)
+    obj.ptr == C_NULL && error("set_item_span_index called on a released object")
     return KwxFFI.wxGridBagSizer_SetItemSpanIndex(obj.ptr, Csize_t(index), Cint(rowspan), Cint(colspan)) != 0
 end
 
 function find_item_at_position(obj::wxGridBagSizer, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("find_item_at_position called on a released object")
     return _wx_wrap(wxSizerItem, KwxFFI.wxGridBagSizer_FindItemAtPosition(obj.ptr, Cint(row), Cint(col)))
 end
 
 function check_for_intersection(obj::wxGridBagSizer, item::Union{wxGBSizerItem, Nothing}, excludeItem::Union{wxGBSizerItem, Nothing})
+    obj.ptr == C_NULL && error("check_for_intersection called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     excludeItem_ptr = isnothing(excludeItem) ? C_NULL : excludeItem.ptr
     return KwxFFI.wxGridBagSizer_CheckForIntersection(obj.ptr, item_ptr, excludeItem_ptr) != 0
 end
 
 function check_for_intersection_pos(obj::wxGridBagSizer, row::Integer, col::Integer, rowspan::Integer, colspan::Integer, excludeItem::Union{wxGBSizerItem, Nothing})
+    obj.ptr == C_NULL && error("check_for_intersection_pos called on a released object")
     excludeItem_ptr = isnothing(excludeItem) ? C_NULL : excludeItem.ptr
     return KwxFFI.wxGridBagSizer_CheckForIntersectionPos(obj.ptr, Cint(row), Cint(col), Cint(rowspan), Cint(colspan), excludeItem_ptr) != 0
 end
 
 function get_empty_cell_size!(obj::wxGridBagSizer, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_empty_cell_size! called on a released object")
     GC.@preserve width height KwxFFI.wxGridBagSizer_GetEmptyCellSize(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function set_empty_cell_size!(obj::wxGridBagSizer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_empty_cell_size! called on a released object")
     KwxFFI.wxGridBagSizer_SetEmptyCellSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end

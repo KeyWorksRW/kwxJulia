@@ -4,19 +4,79 @@ function kwxNativeWindow(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}, 
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.kwxNativeWindow_Create(pObject, parent_ptr, Cint(id), handle)
     ptr == C_NULL && error("Failed to create kwxNativeWindow")
-    obj = kwxNativeWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(kwxNativeWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+function kwxNativeWindow(pObject::Ptr{Cvoid}, parent::Union{wxWindow, Nothing}, id::Integer, text::AbstractString, width::Integer, height::Integer)
+    parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
+    text_ws = wxString(text)
+    ptr = try
+        KwxFFI.kwxNativeWindow_CreateWithSplitButton(pObject, parent_ptr, Cint(id), text_ws.ptr, Cint(width), Cint(height))
+    finally
+        Base.delete!(text_ws)
+    end
+    ptr == C_NULL && error("Failed to create kwxNativeWindow")
+    obj = _wx_attach_finalizer(kwxNativeWindow(ptr, Any[], Any[]), false)
+    isnothing(parent) || push!(parent.children, obj)
+    return obj
+end
+
+function kwxNativeWindow_MakeNativeHandle(parent::Union{wxWindow, Nothing}, class_name::AbstractString, caption::AbstractString, x::Integer, y::Integer, width::Integer, height::Integer, style::Integer, id::Integer)
+    parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
+    class_name_ws = wxString(class_name)
+    caption_ws = wxString(caption)
+    _result = try
+        KwxFFI.kwxNativeWindow_MakeNativeHandle(parent_ptr, class_name_ws.ptr, caption_ws.ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(style), Cint(id))
+    finally
+        Base.delete!(class_name_ws)
+        Base.delete!(caption_ws)
+    end
+    return _result
+end
+
+function kwxNativeWindow_DestroyNativeHandle(handle::Ptr{Cvoid})
+    KwxFFI.kwxNativeWindow_DestroyNativeHandle(handle)
+    nothing
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxNativeWindow)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxNativeWindow_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_msw_notify!(obj::kwxNativeWindow, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_msw_notify! called on a released object")
     KwxFFI.kwxNativeWindow_SetOnMSWNotify(obj.ptr, pFunction)
+    nothing
+end
+
+function get_notify_code(obj::kwxNativeWindow, lParam::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_notify_code called on a released object")
+    return Int(KwxFFI.kwxNativeWindow_GetNotifyCode(obj.ptr, lParam))
+end
+
+function get_notify_button_rect!(obj::kwxNativeWindow, lParam::Ptr{Cvoid}, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_notify_button_rect! called on a released object")
+    GC.@preserve x y width height KwxFFI.kwxNativeWindow_GetNotifyButtonRect(obj.ptr, lParam, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function set_notify_result!(obj::kwxNativeWindow, result::Ptr{Cvoid}, value::Integer)
+    obj.ptr == C_NULL && error("set_notify_result! called on a released object")
+    KwxFFI.kwxNativeWindow_SetNotifyResult(obj.ptr, result, Csize_t(value))
+    nothing
+end
+
+function set_hook_result!(obj::kwxNativeWindow, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxNativeWindow_SetHookResult(obj.ptr, result)
     nothing
 end
 

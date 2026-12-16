@@ -3,17 +3,22 @@
 function wxHTTP()
     ptr = KwxFFI.wxHTTP_Create()
     ptr == C_NULL && error("Failed to create wxHTTP")
-    obj = wxHTTP(ptr)
+    obj = _wx_attach_finalizer(wxHTTP(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHTTP)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHTTP_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function connect(obj::wxHTTP, host::AbstractString)
+    obj.ptr == C_NULL && error("connect called on a released object")
     host_ws = wxString(host)
     _result = try
         KwxFFI.wxHTTP_Connect(obj.ptr, host_ws.ptr) != 0
@@ -24,6 +29,7 @@ function connect(obj::wxHTTP, host::AbstractString)
 end
 
 function connect_port(obj::wxHTTP, host::AbstractString, port::Integer)
+    obj.ptr == C_NULL && error("connect_port called on a released object")
     host_ws = wxString(host)
     _result = try
         KwxFFI.wxHTTP_ConnectPort(obj.ptr, host_ws.ptr, Cint(port)) != 0
@@ -34,15 +40,18 @@ function connect_port(obj::wxHTTP, host::AbstractString, port::Integer)
 end
 
 function connect_addr(obj::wxHTTP, address::Union{wxSockAddressBase, Nothing}, wait::Bool)
+    obj.ptr == C_NULL && error("connect_addr called on a released object")
     address_ptr = isnothing(address) ? C_NULL : address.ptr
     return KwxFFI.wxHTTP_ConnectAddr(obj.ptr, address_ptr, Cint(wait)) != 0
 end
 
 function abort(obj::wxHTTP)
+    obj.ptr == C_NULL && error("abort called on a released object")
     return KwxFFI.wxHTTP_Abort(obj.ptr) != 0
 end
 
 function get_input_stream(obj::wxHTTP, path::AbstractString)
+    obj.ptr == C_NULL && error("get_input_stream called on a released object")
     path_ws = wxString(path)
     _result = try
         _wx_wrap(wxInputStream, KwxFFI.wxHTTP_GetInputStream(obj.ptr, path_ws.ptr))
@@ -53,10 +62,12 @@ function get_input_stream(obj::wxHTTP, path::AbstractString)
 end
 
 function get_content_type(obj::wxHTTP)
+    obj.ptr == C_NULL && error("get_content_type called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHTTP_GetContentType(obj.ptr))
 end
 
 function get_header(obj::wxHTTP, header::AbstractString)
+    obj.ptr == C_NULL && error("get_header called on a released object")
     header_ws = wxString(header)
     _result = try
         _wx_take_wxstring(KwxFFI.wxHTTP_GetHeader(obj.ptr, header_ws.ptr))
@@ -67,10 +78,12 @@ function get_header(obj::wxHTTP, header::AbstractString)
 end
 
 function get_response(obj::wxHTTP)
+    obj.ptr == C_NULL && error("get_response called on a released object")
     return Int(KwxFFI.wxHTTP_GetResponse(obj.ptr))
 end
 
 function set_method!(obj::wxHTTP, method::AbstractString)
+    obj.ptr == C_NULL && error("set_method! called on a released object")
     method_ws = wxString(method)
     try
         KwxFFI.wxHTTP_SetMethod(obj.ptr, method_ws.ptr)
@@ -81,6 +94,7 @@ function set_method!(obj::wxHTTP, method::AbstractString)
 end
 
 function set_header!(obj::wxHTTP, header::AbstractString, header_data::AbstractString)
+    obj.ptr == C_NULL && error("set_header! called on a released object")
     header_ws = wxString(header)
     header_data_ws = wxString(header_data)
     try
@@ -93,6 +107,7 @@ function set_header!(obj::wxHTTP, header::AbstractString, header_data::AbstractS
 end
 
 function set_post_text(obj::wxHTTP, content_type::AbstractString, text::AbstractString)
+    obj.ptr == C_NULL && error("set_post_text called on a released object")
     content_type_ws = wxString(content_type)
     text_ws = wxString(text)
     _result = try
@@ -105,6 +120,7 @@ function set_post_text(obj::wxHTTP, content_type::AbstractString, text::Abstract
 end
 
 function set_post_buffer(obj::wxHTTP, content_type::AbstractString, buffer::Union{wxMemoryBuffer, Nothing})
+    obj.ptr == C_NULL && error("set_post_buffer called on a released object")
     content_type_ws = wxString(content_type)
     buffer_ptr = isnothing(buffer) ? C_NULL : buffer.ptr
     _result = try
@@ -116,11 +132,13 @@ function set_post_buffer(obj::wxHTTP, content_type::AbstractString, buffer::Unio
 end
 
 function set_proxy_mode!(obj::wxHTTP, enable_proxy::Bool)
+    obj.ptr == C_NULL && error("set_proxy_mode! called on a released object")
     KwxFFI.wxHTTP_SetProxyMode(obj.ptr, Cint(enable_proxy))
     nothing
 end
 
 function get_cookie(obj::wxHTTP, cookie::AbstractString)
+    obj.ptr == C_NULL && error("get_cookie called on a released object")
     cookie_ws = wxString(cookie)
     _result = try
         _wx_take_wxstring(KwxFFI.wxHTTP_GetCookie(obj.ptr, cookie_ws.ptr))
@@ -131,6 +149,7 @@ function get_cookie(obj::wxHTTP, cookie::AbstractString)
 end
 
 function has_cookies(obj::wxHTTP)
+    obj.ptr == C_NULL && error("has_cookies called on a released object")
     return KwxFFI.wxHTTP_HasCookies(obj.ptr) != 0
 end
 

@@ -4,96 +4,116 @@ function wxNotebook(parent::Union{wxWindow, Nothing}, id::Integer, left::Integer
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxNotebook_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxNotebook")
-    obj = wxNotebook(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxNotebook(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function assign_image_list!(obj::wxNotebook, imageList::Union{wxImageList, Nothing})
+    obj.ptr == C_NULL && error("assign_image_list! called on a released object")
     imageList_ptr = isnothing(imageList) ? C_NULL : imageList.ptr
     KwxFFI.wxNotebook_AssignImageList(obj.ptr, imageList_ptr)
     nothing
 end
 
 function get_current_page(obj::wxNotebook)
+    obj.ptr == C_NULL && error("get_current_page called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxNotebook_GetCurrentPage(obj.ptr))
 end
 
 function get_controller_size(obj::wxNotebook)
+    obj.ptr == C_NULL && error("get_controller_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxNotebook_GetControllerSize(obj.ptr); owned = true)
 end
 
 function calc_size_from_page(obj::wxNotebook, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("calc_size_from_page called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxNotebook_CalcSizeFromPage(obj.ptr, Cint(width), Cint(height)); owned = true)
 end
 
 function get_internal_border(obj::wxNotebook)
+    obj.ptr == C_NULL && error("get_internal_border called on a released object")
     return KwxFFI.wxNotebook_GetInternalBorder(obj.ptr)
 end
 
 function set_internal_border!(obj::wxNotebook, border::Integer)
+    obj.ptr == C_NULL && error("set_internal_border! called on a released object")
     KwxFFI.wxNotebook_SetInternalBorder(obj.ptr, Cuint(border))
     nothing
 end
 
 function set_control_margin!(obj::wxNotebook, margin::Integer)
+    obj.ptr == C_NULL && error("set_control_margin! called on a released object")
     KwxFFI.wxNotebook_SetControlMargin(obj.ptr, Cint(margin))
     nothing
 end
 
 function get_control_margin(obj::wxNotebook)
+    obj.ptr == C_NULL && error("get_control_margin called on a released object")
     return Int(KwxFFI.wxNotebook_GetControlMargin(obj.ptr))
 end
 
 function is_vertical(obj::wxNotebook)
+    obj.ptr == C_NULL && error("is_vertical called on a released object")
     return KwxFFI.wxNotebook_IsVertical(obj.ptr) != 0
 end
 
 function set_fit_to_current_page!(obj::wxNotebook, fit::Bool)
+    obj.ptr == C_NULL && error("set_fit_to_current_page! called on a released object")
     KwxFFI.wxNotebook_SetFitToCurrentPage(obj.ptr, Cint(fit))
     nothing
 end
 
 function get_fit_to_current_page(obj::wxNotebook)
+    obj.ptr == C_NULL && error("get_fit_to_current_page called on a released object")
     return KwxFFI.wxNotebook_GetFitToCurrentPage(obj.ptr) != 0
 end
 
 function change_selection(obj::wxNotebook, nPage::Integer)
+    obj.ptr == C_NULL && error("change_selection called on a released object")
     return Int(KwxFFI.wxNotebook_ChangeSelection(obj.ptr, Cint(nPage)))
 end
 
 function find_page(obj::wxNotebook, page::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("find_page called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     return Int(KwxFFI.wxNotebook_FindPage(obj.ptr, page_ptr))
 end
 
 function set_tab_size!(obj::wxNotebook, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_tab_size! called on a released object")
     KwxFFI.wxNotebook_SetTabSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function get_tab_rect(obj::wxNotebook, page::Integer)
+    obj.ptr == C_NULL && error("get_tab_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxNotebook_GetTabRect(obj.ptr, Cint(page)); owned = true)
 end
 
 function get_tab_orientation(obj::wxNotebook)
+    obj.ptr == C_NULL && error("get_tab_orientation called on a released object")
     return Int(KwxFFI.wxNotebook_GetTabOrientation(obj.ptr))
 end
 
 function get_theme_background_colour(obj::wxNotebook)
-    return _wx_wrap(wxColour, KwxFFI.wxNotebook_GetThemeBackgroundColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_theme_background_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxNotebook_GetThemeBackgroundColour(obj.ptr); owned = true)
 end
 
 function send_page_changing_event(obj::wxNotebook, nPage::Integer)
+    obj.ptr == C_NULL && error("send_page_changing_event called on a released object")
     return KwxFFI.wxNotebook_SendPageChangingEvent(obj.ptr, Cint(nPage)) != 0
 end
 
 function send_page_changed_event!(obj::wxNotebook, nPageOld::Integer, nPageNew::Integer)
+    obj.ptr == C_NULL && error("send_page_changed_event! called on a released object")
     KwxFFI.wxNotebook_SendPageChangedEvent(obj.ptr, Cint(nPageOld), Cint(nPageNew))
     nothing
 end
 
 function add_page(obj::wxNotebook, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("add_page called on a released object")
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)
     _result = try
@@ -105,51 +125,63 @@ function add_page(obj::wxNotebook, pPage::Union{wxWindow, Nothing}, strText::Abs
 end
 
 function advance_selection!(obj::wxNotebook, bForward::Bool)
+    obj.ptr == C_NULL && error("advance_selection! called on a released object")
     KwxFFI.wxNotebook_AdvanceSelection(obj.ptr, Cint(bForward))
     nothing
 end
 
 function delete_all_pages(obj::wxNotebook)
+    obj.ptr == C_NULL && error("delete_all_pages called on a released object")
     return KwxFFI.wxNotebook_DeleteAllPages(obj.ptr) != 0
 end
 
 function delete_page(obj::wxNotebook, nPage::Integer)
+    obj.ptr == C_NULL && error("delete_page called on a released object")
     return KwxFFI.wxNotebook_DeletePage(obj.ptr, Cint(nPage)) != 0
 end
 
 function get_image_list(obj::wxNotebook)
+    obj.ptr == C_NULL && error("get_image_list called on a released object")
     return _wx_wrap(wxImageList, KwxFFI.wxNotebook_GetImageList(obj.ptr))
 end
 
 function get_page(obj::wxNotebook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxNotebook_GetPage(obj.ptr, Cint(nPage)))
 end
 
 function get_page_count(obj::wxNotebook)
+    obj.ptr == C_NULL && error("get_page_count called on a released object")
     return Int(KwxFFI.wxNotebook_GetPageCount(obj.ptr))
 end
 
 function get_page_image(obj::wxNotebook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page_image called on a released object")
     return Int(KwxFFI.wxNotebook_GetPageImage(obj.ptr, Cint(nPage)))
 end
 
 function get_page_text(obj::wxNotebook, nPage::Integer)
+    obj.ptr == C_NULL && error("get_page_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxNotebook_GetPageText(obj.ptr, Cint(nPage)))
 end
 
 function get_row_count(obj::wxNotebook)
+    obj.ptr == C_NULL && error("get_row_count called on a released object")
     return Int(KwxFFI.wxNotebook_GetRowCount(obj.ptr))
 end
 
 function get_selection(obj::wxNotebook)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxNotebook_GetSelection(obj.ptr))
 end
 
 function hit_test(obj::wxNotebook, x::Integer, y::Integer, flags::Ref{Clong})
+    obj.ptr == C_NULL && error("hit_test called on a released object")
     return Int(GC.@preserve flags KwxFFI.wxNotebook_HitTest(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Clong}, flags)))
 end
 
 function insert_page(obj::wxNotebook, nPage::Integer, pPage::Union{wxWindow, Nothing}, strText::AbstractString, bSelect::Bool, imageId::Integer)
+    obj.ptr == C_NULL && error("insert_page called on a released object")
     pPage_ptr = isnothing(pPage) ? C_NULL : pPage.ptr
     strText_ws = wxString(strText)
     _result = try
@@ -161,30 +193,36 @@ function insert_page(obj::wxNotebook, nPage::Integer, pPage::Union{wxWindow, Not
 end
 
 function remove_page(obj::wxNotebook, nPage::Integer)
+    obj.ptr == C_NULL && error("remove_page called on a released object")
     return KwxFFI.wxNotebook_RemovePage(obj.ptr, Cint(nPage)) != 0
 end
 
 function set_image_list!(obj::wxNotebook, imageList::Union{wxImageList, Nothing})
+    obj.ptr == C_NULL && error("set_image_list! called on a released object")
     imageList_ptr = isnothing(imageList) ? C_NULL : imageList.ptr
     KwxFFI.wxNotebook_SetImageList(obj.ptr, imageList_ptr)
     nothing
 end
 
 function set_padding!(obj::wxNotebook, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_padding! called on a released object")
     KwxFFI.wxNotebook_SetPadding(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_page_image(obj::wxNotebook, nPage::Integer, nImage::Integer)
+    obj.ptr == C_NULL && error("set_page_image called on a released object")
     return KwxFFI.wxNotebook_SetPageImage(obj.ptr, Cint(nPage), Cint(nImage)) != 0
 end
 
 function set_page_size!(obj::wxNotebook, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_page_size! called on a released object")
     KwxFFI.wxNotebook_SetPageSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function set_page_text(obj::wxNotebook, nPage::Integer, strText::AbstractString)
+    obj.ptr == C_NULL && error("set_page_text called on a released object")
     strText_ws = wxString(strText)
     _result = try
         KwxFFI.wxNotebook_SetPageText(obj.ptr, Cint(nPage), strText_ws.ptr) != 0
@@ -195,6 +233,7 @@ function set_page_text(obj::wxNotebook, nPage::Integer, strText::AbstractString)
 end
 
 function set_selection(obj::wxNotebook, nPage::Integer)
+    obj.ptr == C_NULL && error("set_selection called on a released object")
     return Int(KwxFFI.wxNotebook_SetSelection(obj.ptr, Cint(nPage)))
 end
 

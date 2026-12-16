@@ -4,12 +4,13 @@ function wxDataViewListCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::In
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxDataViewListCtrl_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxDataViewListCtrl")
-    obj = wxDataViewListCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDataViewListCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function append_column(obj::wxDataViewListCtrl, column::Union{wxDataViewColumn, Nothing}, variantType::AbstractString)
+    obj.ptr == C_NULL && error("append_column called on a released object")
     column_ptr = isnothing(column) ? C_NULL : column.ptr
     variantType_ws = wxString(variantType)
     _result = try
@@ -21,6 +22,7 @@ function append_column(obj::wxDataViewListCtrl, column::Union{wxDataViewColumn, 
 end
 
 function prepend_column(obj::wxDataViewListCtrl, column::Union{wxDataViewColumn, Nothing}, variantType::AbstractString)
+    obj.ptr == C_NULL && error("prepend_column called on a released object")
     column_ptr = isnothing(column) ? C_NULL : column.ptr
     variantType_ws = wxString(variantType)
     _result = try
@@ -32,6 +34,7 @@ function prepend_column(obj::wxDataViewListCtrl, column::Union{wxDataViewColumn,
 end
 
 function insert_column(obj::wxDataViewListCtrl, pos::Integer, column::Union{wxDataViewColumn, Nothing}, variantType::AbstractString)
+    obj.ptr == C_NULL && error("insert_column called on a released object")
     column_ptr = isnothing(column) ? C_NULL : column.ptr
     variantType_ws = wxString(variantType)
     _result = try
@@ -43,10 +46,12 @@ function insert_column(obj::wxDataViewListCtrl, pos::Integer, column::Union{wxDa
 end
 
 function get_store(obj::wxDataViewListCtrl)
+    obj.ptr == C_NULL && error("get_store called on a released object")
     return _wx_wrap(wxDataViewListStore, KwxFFI.wxDataViewListCtrl_GetStore(obj.ptr))
 end
 
 function append_text_column(obj::wxDataViewListCtrl, label::AbstractString, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_text_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewListCtrl_AppendTextColumn(obj.ptr, label_ws.ptr, Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -57,6 +62,7 @@ function append_text_column(obj::wxDataViewListCtrl, label::AbstractString, mode
 end
 
 function append_toggle_column(obj::wxDataViewListCtrl, label::AbstractString, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_toggle_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewListCtrl_AppendToggleColumn(obj.ptr, label_ws.ptr, Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -67,6 +73,7 @@ function append_toggle_column(obj::wxDataViewListCtrl, label::AbstractString, mo
 end
 
 function append_progress_column(obj::wxDataViewListCtrl, label::AbstractString, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_progress_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewListCtrl_AppendProgressColumn(obj.ptr, label_ws.ptr, Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -77,6 +84,7 @@ function append_progress_column(obj::wxDataViewListCtrl, label::AbstractString, 
 end
 
 function append_icon_text_column(obj::wxDataViewListCtrl, label::AbstractString, mode::Integer, width::Integer, align::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("append_icon_text_column called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxDataViewColumn, KwxFFI.wxDataViewListCtrl_AppendIconTextColumn(obj.ptr, label_ws.ptr, Cint(mode), Cint(width), Cint(align), Cint(flags)))
@@ -87,68 +95,81 @@ function append_icon_text_column(obj::wxDataViewListCtrl, label::AbstractString,
 end
 
 function item_to_row(obj::wxDataViewListCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("item_to_row called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return Int(KwxFFI.wxDataViewListCtrl_ItemToRow(obj.ptr, item_ptr))
 end
 
 function row_to_item!(obj::wxDataViewListCtrl, row::Integer, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("row_to_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewListCtrl_RowToItem(obj.ptr, Cint(row), item_ptr)
     nothing
 end
 
 function get_selected_row(obj::wxDataViewListCtrl)
+    obj.ptr == C_NULL && error("get_selected_row called on a released object")
     return Int(KwxFFI.wxDataViewListCtrl_GetSelectedRow(obj.ptr))
 end
 
 function select_row!(obj::wxDataViewListCtrl, row::Integer)
+    obj.ptr == C_NULL && error("select_row! called on a released object")
     KwxFFI.wxDataViewListCtrl_SelectRow(obj.ptr, Cuint(row))
     nothing
 end
 
 function unselect_row!(obj::wxDataViewListCtrl, row::Integer)
+    obj.ptr == C_NULL && error("unselect_row! called on a released object")
     KwxFFI.wxDataViewListCtrl_UnselectRow(obj.ptr, Cuint(row))
     nothing
 end
 
 function append_item!(obj::wxDataViewListCtrl, values::Ptr{Cvoid}, data::Integer)
+    obj.ptr == C_NULL && error("append_item! called on a released object")
     KwxFFI.wxDataViewListCtrl_AppendItem(obj.ptr, values, Csize_t(data))
     nothing
 end
 
 function prepend_item!(obj::wxDataViewListCtrl, values::Ptr{Cvoid}, data::Integer)
+    obj.ptr == C_NULL && error("prepend_item! called on a released object")
     KwxFFI.wxDataViewListCtrl_PrependItem(obj.ptr, values, Csize_t(data))
     nothing
 end
 
 function insert_item!(obj::wxDataViewListCtrl, row::Integer, values::Ptr{Cvoid}, data::Integer)
+    obj.ptr == C_NULL && error("insert_item! called on a released object")
     KwxFFI.wxDataViewListCtrl_InsertItem(obj.ptr, Cuint(row), values, Csize_t(data))
     nothing
 end
 
 function delete_item!(obj::wxDataViewListCtrl, row::Integer)
+    obj.ptr == C_NULL && error("delete_item! called on a released object")
     KwxFFI.wxDataViewListCtrl_DeleteItem(obj.ptr, Cuint(row))
     nothing
 end
 
 function delete_all_items!(obj::wxDataViewListCtrl)
+    obj.ptr == C_NULL && error("delete_all_items! called on a released object")
     KwxFFI.wxDataViewListCtrl_DeleteAllItems(obj.ptr)
     nothing
 end
 
 function set_value!(obj::wxDataViewListCtrl, value::Union{wxVariant, Nothing}, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxDataViewListCtrl_SetValue(obj.ptr, value_ptr, Cuint(row), Cuint(col))
     nothing
 end
 
 function get_value!(obj::wxDataViewListCtrl, value::Union{wxVariant, Nothing}, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_value! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxDataViewListCtrl_GetValue(obj.ptr, value_ptr, Cuint(row), Cuint(col))
     nothing
 end
 
 function set_text_value!(obj::wxDataViewListCtrl, value::AbstractString, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("set_text_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxDataViewListCtrl_SetTextValue(obj.ptr, value_ws.ptr, Cuint(row), Cuint(col))
@@ -159,34 +180,41 @@ function set_text_value!(obj::wxDataViewListCtrl, value::AbstractString, row::In
 end
 
 function get_text_value(obj::wxDataViewListCtrl, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_text_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDataViewListCtrl_GetTextValue(obj.ptr, Cuint(row), Cuint(col)))
 end
 
 function set_toggle_value!(obj::wxDataViewListCtrl, value::Bool, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("set_toggle_value! called on a released object")
     KwxFFI.wxDataViewListCtrl_SetToggleValue(obj.ptr, Cint(value), Cuint(row), Cuint(col))
     nothing
 end
 
 function get_toggle_value(obj::wxDataViewListCtrl, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("get_toggle_value called on a released object")
     return KwxFFI.wxDataViewListCtrl_GetToggleValue(obj.ptr, Cuint(row), Cuint(col)) != 0
 end
 
 function set_item_data!(obj::wxDataViewListCtrl, item::Union{wxDataViewItem, Nothing}, data::Integer)
+    obj.ptr == C_NULL && error("set_item_data! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxDataViewListCtrl_SetItemData(obj.ptr, item_ptr, Csize_t(data))
     nothing
 end
 
 function get_item_data(obj::wxDataViewListCtrl, item::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item_data called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     return UInt(KwxFFI.wxDataViewListCtrl_GetItemData(obj.ptr, item_ptr))
 end
 
 function get_item_count(obj::wxDataViewListCtrl)
+    obj.ptr == C_NULL && error("get_item_count called on a released object")
     return Int(KwxFFI.wxDataViewListCtrl_GetItemCount(obj.ptr))
 end
 
 function is_row_selected(obj::wxDataViewListCtrl, row::Integer)
+    obj.ptr == C_NULL && error("is_row_selected called on a released object")
     return KwxFFI.wxDataViewListCtrl_IsRowSelected(obj.ptr, Cuint(row)) != 0
 end
 

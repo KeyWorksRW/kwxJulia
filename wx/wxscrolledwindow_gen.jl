@@ -4,149 +4,194 @@ function wxScrolledWindow(parent::Union{wxWindow, Nothing}, id::Integer, left::I
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxScrolledWindow_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxScrolledWindow")
-    obj = wxScrolledWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxScrolledWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_scroll_rate!(obj::wxScrolledWindowBase, xstep::Integer, ystep::Integer)
+    obj.ptr == C_NULL && error("set_scroll_rate! called on a released object")
     KwxFFI.wxScrolledWindow_SetScrollRate(obj.ptr, Cint(xstep), Cint(ystep))
     nothing
 end
 
+function get_target_rect(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("get_target_rect called on a released object")
+    return _wx_wrap(wxRect, KwxFFI.wxScrolledWindow_GetTargetRect(obj.ptr); owned = true)
+end
+
+function is_auto_scrolling(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("is_auto_scrolling called on a released object")
+    return KwxFFI.wxScrolledWindow_IsAutoScrolling(obj.ptr) != 0
+end
+
+function stop_auto_scrolling!(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("stop_auto_scrolling! called on a released object")
+    KwxFFI.wxScrolledWindow_StopAutoScrolling(obj.ptr)
+    nothing
+end
+
 function adjust_scrollbars!(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("adjust_scrollbars! called on a released object")
     KwxFFI.wxScrolledWindow_AdjustScrollbars(obj.ptr)
     nothing
 end
 
-function calc_scrolled_position!(obj::wxScrolledWindowBase, x::Integer, y::Integer, arg::Integer)
-    KwxFFI.wxScrolledWindow_CalcScrolledPosition(obj.ptr, Cint(x), Cint(y), Cint(arg))
+function calc_scrolled_position!(obj::wxScrolledWindowBase, x::Integer, y::Integer, xx::Ref{Int32}, yy::Ref{Int32})
+    obj.ptr == C_NULL && error("calc_scrolled_position! called on a released object")
+    GC.@preserve xx yy KwxFFI.wxScrolledWindow_CalcScrolledPosition(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Cint}, xx), Base.unsafe_convert(Ptr{Cint}, yy))
     nothing
 end
 
-function calc_unscrolled_position!(obj::wxScrolledWindowBase, x::Integer, y::Integer, arg::Integer)
-    KwxFFI.wxScrolledWindow_CalcUnscrolledPosition(obj.ptr, Cint(x), Cint(y), Cint(arg))
+function calc_unscrolled_position!(obj::wxScrolledWindowBase, x::Integer, y::Integer, xx::Ref{Int32}, yy::Ref{Int32})
+    obj.ptr == C_NULL && error("calc_unscrolled_position! called on a released object")
+    GC.@preserve xx yy KwxFFI.wxScrolledWindow_CalcUnscrolledPosition(obj.ptr, Cint(x), Cint(y), Base.unsafe_convert(Ptr{Cint}, xx), Base.unsafe_convert(Ptr{Cint}, yy))
     nothing
 end
 
 function enable_scrolling!(obj::wxScrolledWindowBase, x_scrolling::Bool, y_scrolling::Bool)
+    obj.ptr == C_NULL && error("enable_scrolling! called on a released object")
     KwxFFI.wxScrolledWindow_EnableScrolling(obj.ptr, Cint(x_scrolling), Cint(y_scrolling))
     nothing
 end
 
 function get_scale_x(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("get_scale_x called on a released object")
     return Float64(KwxFFI.wxScrolledWindow_GetScaleX(obj.ptr))
 end
 
 function get_scale_y(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("get_scale_y called on a released object")
     return Float64(KwxFFI.wxScrolledWindow_GetScaleY(obj.ptr))
 end
 
 function get_scroll_page_size(obj::wxScrolledWindowBase, orient::Integer)
+    obj.ptr == C_NULL && error("get_scroll_page_size called on a released object")
     return Int(KwxFFI.wxScrolledWindow_GetScrollPageSize(obj.ptr, Cint(orient)))
 end
 
-function get_scroll_pixels_per_unit!(obj::wxScrolledWindowBase, arg::Integer)
-    KwxFFI.wxScrolledWindow_GetScrollPixelsPerUnit(obj.ptr, Cint(arg))
+function get_scroll_pixels_per_unit!(obj::wxScrolledWindowBase, x::Ref{Int32}, y::Ref{Int32})
+    obj.ptr == C_NULL && error("get_scroll_pixels_per_unit! called on a released object")
+    GC.@preserve x y KwxFFI.wxScrolledWindow_GetScrollPixelsPerUnit(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
     nothing
 end
 
 function get_target_window(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("get_target_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxScrolledWindow_GetTargetWindow(obj.ptr))
 end
 
-function get_view_start!(obj::wxScrolledWindowBase, arg::Integer)
-    KwxFFI.wxScrolledWindow_GetViewStart(obj.ptr, Cint(arg))
+function get_view_start!(obj::wxScrolledWindowBase, x::Ref{Int32}, y::Ref{Int32})
+    obj.ptr == C_NULL && error("get_view_start! called on a released object")
+    GC.@preserve x y KwxFFI.wxScrolledWindow_GetViewStart(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
     nothing
 end
 
-function get_virtual_size!(obj::wxScrolledWindowBase, arg::Integer)
-    KwxFFI.wxScrolledWindow_GetVirtualSize(obj.ptr, Cint(arg))
+function get_virtual_size!(obj::wxScrolledWindowBase, x::Ref{Int32}, y::Ref{Int32})
+    obj.ptr == C_NULL && error("get_virtual_size! called on a released object")
+    GC.@preserve x y KwxFFI.wxScrolledWindow_GetVirtualSize(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
     nothing
 end
 
 function on_draw!(obj::wxScrolledWindowBase, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("on_draw! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxScrolledWindow_OnDraw(obj.ptr, dc_ptr)
     nothing
 end
 
 function prepare_dc!(obj::wxScrolledWindowBase, dc::Union{wxDCBase, Nothing})
+    obj.ptr == C_NULL && error("prepare_dc! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxScrolledWindow_PrepareDC(obj.ptr, dc_ptr)
     nothing
 end
 
 function scroll!(obj::wxScrolledWindowBase, x_pos::Integer, y_pos::Integer)
+    obj.ptr == C_NULL && error("scroll! called on a released object")
     KwxFFI.wxScrolledWindow_Scroll(obj.ptr, Cint(x_pos), Cint(y_pos))
     nothing
 end
 
 function set_scale!(obj::wxScrolledWindowBase, xScale::Float64, yScale::Float64)
+    obj.ptr == C_NULL && error("set_scale! called on a released object")
     KwxFFI.wxScrolledWindow_SetScale(obj.ptr, Cdouble(xScale), Cdouble(yScale))
     nothing
 end
 
 function set_scroll_page_size!(obj::wxScrolledWindowBase, orient::Integer, pageSize::Integer)
+    obj.ptr == C_NULL && error("set_scroll_page_size! called on a released object")
     KwxFFI.wxScrolledWindow_SetScrollPageSize(obj.ptr, Cint(orient), Cint(pageSize))
     nothing
 end
 
 function set_scrollbars!(obj::wxScrolledWindowBase, pixelsPerUnitX::Integer, pixelsPerUnitY::Integer, noUnitsX::Integer, noUnitsY::Integer, xPos::Integer, yPos::Integer, noRefresh::Bool)
+    obj.ptr == C_NULL && error("set_scrollbars! called on a released object")
     KwxFFI.wxScrolledWindow_SetScrollbars(obj.ptr, Cint(pixelsPerUnitX), Cint(pixelsPerUnitY), Cint(noUnitsX), Cint(noUnitsY), Cint(xPos), Cint(yPos), Cint(noRefresh))
     nothing
 end
 
 function show_scrollbars!(obj::wxScrolledWindowBase, showh::Integer, showv::Integer)
+    obj.ptr == C_NULL && error("show_scrollbars! called on a released object")
     KwxFFI.wxScrolledWindow_ShowScrollbars(obj.ptr, Cint(showh), Cint(showv))
     nothing
 end
 
 function set_target_window!(obj::wxScrolledWindowBase, target::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_target_window! called on a released object")
     target_ptr = isnothing(target) ? C_NULL : target.ptr
     KwxFFI.wxScrolledWindow_SetTargetWindow(obj.ptr, target_ptr)
     nothing
 end
 
-function view_start!(obj::wxScrolledWindowBase, arg::Integer)
-    KwxFFI.wxScrolledWindow_ViewStart(obj.ptr, Cint(arg))
+function view_start!(obj::wxScrolledWindowBase, x::Ref{Int32}, y::Ref{Int32})
+    obj.ptr == C_NULL && error("view_start! called on a released object")
+    GC.@preserve x y KwxFFI.wxScrolledWindow_ViewStart(obj.ptr, Base.unsafe_convert(Ptr{Cint}, x), Base.unsafe_convert(Ptr{Cint}, y))
     nothing
 end
 
 function get_scroll_lines(obj::wxScrolledWindowBase, orient::Integer)
+    obj.ptr == C_NULL && error("get_scroll_lines called on a released object")
     return Int(KwxFFI.wxScrolledWindow_GetScrollLines(obj.ptr, Cint(orient)))
 end
 
 function is_scrollbar_shown(obj::wxScrolledWindowBase, orient::Integer)
+    obj.ptr == C_NULL && error("is_scrollbar_shown called on a released object")
     return KwxFFI.wxScrolledWindow_IsScrollbarShown(obj.ptr, Cint(orient)) != 0
 end
 
 function disable_keyboard_scrolling!(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("disable_keyboard_scrolling! called on a released object")
     KwxFFI.wxScrolledWindow_DisableKeyboardScrolling(obj.ptr)
     nothing
 end
 
 function get_view_start_pixels!(obj::wxScrolledWindowBase, x::Ref{Int32}, y::Ref{Int32})
+    obj.ptr == C_NULL && error("get_view_start_pixels! called on a released object")
     GC.@preserve x y KwxFFI.wxScrolledWindow_GetViewStartPixels(obj.ptr, Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y))
     nothing
 end
 
 function enable_auto_scroll_inside!(obj::wxScrolledWindowBase, insideWidth::Integer)
+    obj.ptr == C_NULL && error("enable_auto_scroll_inside! called on a released object")
     KwxFFI.wxScrolledWindow_EnableAutoScrollInside(obj.ptr, Cint(insideWidth))
     nothing
 end
 
 function disable_auto_scroll_outside!(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("disable_auto_scroll_outside! called on a released object")
     KwxFFI.wxScrolledWindow_DisableAutoScrollOutside(obj.ptr)
     nothing
 end
 
 function enable_autoscroll_without_capture!(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("enable_autoscroll_without_capture! called on a released object")
     KwxFFI.wxScrolledWindow_EnableAutoscrollWithoutCapture(obj.ptr)
     nothing
 end
 
 function disable_autoscroll_without_capture!(obj::wxScrolledWindowBase)
+    obj.ptr == C_NULL && error("disable_autoscroll_without_capture! called on a released object")
     KwxFFI.wxScrolledWindow_DisableAutoscrollWithoutCapture(obj.ptr)
     nothing
 end

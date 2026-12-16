@@ -5,7 +5,7 @@ function wxPreviewCanvas(preview::Union{wxPrintPreview, Nothing}, parent::Union{
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxPreviewCanvas_Create(preview_ptr, parent_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxPreviewCanvas")
-    obj = wxPreviewCanvas(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPreviewCanvas(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end

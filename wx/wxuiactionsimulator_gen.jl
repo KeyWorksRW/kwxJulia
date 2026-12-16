@@ -3,58 +3,73 @@
 function wxUIActionSimulator()
     ptr = KwxFFI.wxUIActionSimulator_Create()
     ptr == C_NULL && error("Failed to create wxUIActionSimulator")
-    obj = wxUIActionSimulator(ptr)
+    obj = _wx_attach_finalizer(wxUIActionSimulator(ptr), true)
     return obj
 end
 
 function char(obj::wxUIActionSimulator, keycode::Integer, modifiers::Integer)
+    obj.ptr == C_NULL && error("char called on a released object")
     return KwxFFI.wxUIActionSimulator_Char(obj.ptr, Cint(keycode), Cint(modifiers)) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxUIActionSimulator)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxUIActionSimulator_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function key_down(obj::wxUIActionSimulator, keycode::Integer, modifiers::Integer)
+    obj.ptr == C_NULL && error("key_down called on a released object")
     return KwxFFI.wxUIActionSimulator_KeyDown(obj.ptr, Cint(keycode), Cint(modifiers)) != 0
 end
 
 function key_up(obj::wxUIActionSimulator, keycode::Integer, modifiers::Integer)
+    obj.ptr == C_NULL && error("key_up called on a released object")
     return KwxFFI.wxUIActionSimulator_KeyUp(obj.ptr, Cint(keycode), Cint(modifiers)) != 0
 end
 
 function mouse_click(obj::wxUIActionSimulator, button::Integer)
+    obj.ptr == C_NULL && error("mouse_click called on a released object")
     return KwxFFI.wxUIActionSimulator_MouseClick(obj.ptr, Cint(button)) != 0
 end
 
 function mouse_dbl_click(obj::wxUIActionSimulator, button::Integer)
+    obj.ptr == C_NULL && error("mouse_dbl_click called on a released object")
     return KwxFFI.wxUIActionSimulator_MouseDblClick(obj.ptr, Cint(button)) != 0
 end
 
 function mouse_down(obj::wxUIActionSimulator, button::Integer)
+    obj.ptr == C_NULL && error("mouse_down called on a released object")
     return KwxFFI.wxUIActionSimulator_MouseDown(obj.ptr, Cint(button)) != 0
 end
 
 function mouse_drag_drop(obj::wxUIActionSimulator, x1::Integer, y1::Integer, x2::Integer, y2::Integer, button::Integer)
+    obj.ptr == C_NULL && error("mouse_drag_drop called on a released object")
     return KwxFFI.wxUIActionSimulator_MouseDragDrop(obj.ptr, Cint(x1), Cint(y1), Cint(x2), Cint(y2), Cint(button)) != 0
 end
 
 function mouse_move(obj::wxUIActionSimulator, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("mouse_move called on a released object")
     return KwxFFI.wxUIActionSimulator_MouseMove(obj.ptr, Cint(x), Cint(y)) != 0
 end
 
 function mouse_move_to_window(obj::wxUIActionSimulator, window::Union{wxWindow, Nothing}, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("mouse_move_to_window called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return KwxFFI.wxUIActionSimulator_MouseMoveToWindow(obj.ptr, window_ptr, Cint(x), Cint(y)) != 0
 end
 
 function mouse_up(obj::wxUIActionSimulator, button::Integer)
+    obj.ptr == C_NULL && error("mouse_up called on a released object")
     return KwxFFI.wxUIActionSimulator_MouseUp(obj.ptr, Cint(button)) != 0
 end
 
 function select(obj::wxUIActionSimulator, text::AbstractString)
+    obj.ptr == C_NULL && error("select called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxUIActionSimulator_Select(obj.ptr, text_ws.ptr) != 0
@@ -65,6 +80,7 @@ function select(obj::wxUIActionSimulator, text::AbstractString)
 end
 
 function text(obj::wxUIActionSimulator, text::AbstractString)
+    obj.ptr == C_NULL && error("text called on a released object")
     text_ws = wxString(text)
     _result = try
         KwxFFI.wxUIActionSimulator_Text(obj.ptr, text_ws.ptr) != 0

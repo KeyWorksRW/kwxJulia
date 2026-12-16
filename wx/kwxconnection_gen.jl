@@ -3,11 +3,19 @@
 function kwxConnection(pObject::Ptr{Cvoid}, buffer::Ptr{Cvoid}, size::Integer)
     ptr = KwxFFI.kwxConnection_Create(pObject, buffer, Cint(size))
     ptr == C_NULL && error("Failed to create kwxConnection")
-    obj = kwxConnection(ptr)
+    obj = _wx_attach_finalizer(kwxConnection(ptr), true)
+    return obj
+end
+
+function kwxConnection()
+    ptr = KwxFFI.kwxConnection_CreateDefault()
+    ptr == C_NULL && error("Failed to create kwxConnection")
+    obj = _wx_attach_finalizer(kwxConnection(ptr), true)
     return obj
 end
 
 function advise(obj::kwxConnection, item::AbstractString, data::Ptr{Cvoid}, size::Integer, format::Integer)
+    obj.ptr == C_NULL && error("advise called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.kwxConnection_Advise(obj.ptr, item_ws.ptr, data, Cint(size), Cint(format)))
@@ -18,25 +26,28 @@ function advise(obj::kwxConnection, item::AbstractString, data::Ptr{Cvoid}, size
 end
 
 function compress!(obj::kwxConnection, enable::Integer)
+    obj.ptr == C_NULL && error("compress! called on a released object")
     KwxFFI.kwxConnection_Compress(obj.ptr, Cint(enable))
     nothing
 end
 
-function create_default(obj::kwxConnection)
-    return _wx_wrap(kwxConnection, KwxFFI.kwxConnection_CreateDefault(obj.ptr))
-end
-
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxConnection)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxConnection_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function disconnect(obj::kwxConnection)
+    obj.ptr == C_NULL && error("disconnect called on a released object")
     return KwxFFI.kwxConnection_Disconnect(obj.ptr) != 0
 end
 
 function execute(obj::kwxConnection, data::AbstractString, size::Integer, format::Integer)
+    obj.ptr == C_NULL && error("execute called on a released object")
     data_ws = wxString(data)
     _result = try
         KwxFFI.kwxConnection_Execute(obj.ptr, data_ws.ptr, Cint(size), Cint(format)) != 0
@@ -47,6 +58,7 @@ function execute(obj::kwxConnection, data::AbstractString, size::Integer, format
 end
 
 function poke(obj::kwxConnection, item::AbstractString, data::Ptr{Cvoid}, size::Integer, format::Integer)
+    obj.ptr == C_NULL && error("poke called on a released object")
     item_ws = wxString(item)
     _result = try
         KwxFFI.kwxConnection_Poke(obj.ptr, item_ws.ptr, data, Cint(size), Cint(format)) != 0
@@ -57,6 +69,7 @@ function poke(obj::kwxConnection, item::AbstractString, data::Ptr{Cvoid}, size::
 end
 
 function request(obj::kwxConnection, item::AbstractString, size::Union{wxSize, Nothing}, format::Integer)
+    obj.ptr == C_NULL && error("request called on a released object")
     item_ws = wxString(item)
     size_ptr = isnothing(size) ? C_NULL : size.ptr
     _result = try
@@ -68,41 +81,55 @@ function request(obj::kwxConnection, item::AbstractString, size::Union{wxSize, N
 end
 
 function set_on_advise!(obj::kwxConnection, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_advise! called on a released object")
     KwxFFI.kwxConnection_SetOnAdvise(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_disconnect!(obj::kwxConnection, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_disconnect! called on a released object")
     KwxFFI.kwxConnection_SetOnDisconnect(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_execute!(obj::kwxConnection, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_execute! called on a released object")
     KwxFFI.kwxConnection_SetOnExecute(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_poke!(obj::kwxConnection, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_poke! called on a released object")
     KwxFFI.kwxConnection_SetOnPoke(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_request!(obj::kwxConnection, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_request! called on a released object")
     KwxFFI.kwxConnection_SetOnRequest(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_start_advise!(obj::kwxConnection, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_start_advise! called on a released object")
     KwxFFI.kwxConnection_SetOnStartAdvise(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_stop_advise!(obj::kwxConnection, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_stop_advise! called on a released object")
     KwxFFI.kwxConnection_SetOnStopAdvise(obj.ptr, pFunction)
     nothing
 end
 
+function set_hook_result!(obj::kwxConnection, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxConnection_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function start_advise(obj::kwxConnection, item::AbstractString)
+    obj.ptr == C_NULL && error("start_advise called on a released object")
     item_ws = wxString(item)
     _result = try
         KwxFFI.kwxConnection_StartAdvise(obj.ptr, item_ws.ptr) != 0
@@ -113,6 +140,7 @@ function start_advise(obj::kwxConnection, item::AbstractString)
 end
 
 function stop_advise(obj::kwxConnection, item::AbstractString)
+    obj.ptr == C_NULL && error("stop_advise called on a released object")
     item_ws = wxString(item)
     _result = try
         KwxFFI.kwxConnection_StopAdvise(obj.ptr, item_ws.ptr) != 0

@@ -5,31 +5,46 @@ function wxGenericCalendarCtrl(parent::Union{wxWindow, Nothing}, id::Integer, da
     date_ptr = isnothing(date) ? C_NULL : date.ptr
     ptr = KwxFFI.wxGenericCalendarCtrl_Create(parent_ptr, Cint(id), date_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxGenericCalendarCtrl")
-    obj = wxGenericCalendarCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericCalendarCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function enable_year_change!(obj::wxGenericCalendarCtrl, enable::Bool)
+    obj.ptr == C_NULL && error("enable_year_change! called on a released object")
     KwxFFI.wxGenericCalendarCtrl_EnableYearChange(obj.ptr, Cint(enable))
     nothing
 end
 
 function get_lower_date_limit!(obj::wxGenericCalendarCtrl, date::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_lower_date_limit! called on a released object")
     KwxFFI.wxGenericCalendarCtrl_GetLowerDateLimit(obj.ptr, date)
     nothing
 end
 
 function get_upper_date_limit!(obj::wxGenericCalendarCtrl, date::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_upper_date_limit! called on a released object")
     KwxFFI.wxGenericCalendarCtrl_GetUpperDateLimit(obj.ptr, date)
     nothing
 end
 
 function set_lower_date_limit(obj::wxGenericCalendarCtrl, date::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_lower_date_limit called on a released object")
     return KwxFFI.wxGenericCalendarCtrl_SetLowerDateLimit(obj.ptr, date) != 0
 end
 
 function set_upper_date_limit(obj::wxGenericCalendarCtrl, date::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_upper_date_limit called on a released object")
     return KwxFFI.wxGenericCalendarCtrl_SetUpperDateLimit(obj.ptr, date) != 0
+end
+
+function get_month_control(obj::wxGenericCalendarCtrl)
+    obj.ptr == C_NULL && error("get_month_control called on a released object")
+    return _wx_ref(wxControl, KwxFFI.wxGenericCalendarCtrl_GetMonthControl(obj.ptr))
+end
+
+function get_year_control(obj::wxGenericCalendarCtrl)
+    obj.ptr == C_NULL && error("get_year_control called on a released object")
+    return _wx_ref(wxControl, KwxFFI.wxGenericCalendarCtrl_GetYearControl(obj.ptr))
 end
 

@@ -9,43 +9,51 @@ function wxAuiMDIChildFrame(parent::Union{wxAuiMDIParentFrameBase, Nothing}, id:
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxAuiMDIChildFrame")
-    obj = wxAuiMDIChildFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxAuiMDIChildFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function activate!(obj::wxAuiMDIChildFrameBase)
+    obj.ptr == C_NULL && error("activate! called on a released object")
     KwxFFI.wxAuiMDIChildFrame_Activate(obj.ptr)
     nothing
 end
 
 function get_menu_bar(obj::wxAuiMDIChildFrameBase)
+    obj.ptr == C_NULL && error("get_menu_bar called on a released object")
     return _wx_wrap(wxMenuBar, KwxFFI.wxAuiMDIChildFrame_GetMenuBar(obj.ptr))
 end
 
 function set_menu_bar!(obj::wxAuiMDIChildFrameBase, menuBar::Union{wxMenuBar, Nothing})
+    obj.ptr == C_NULL && error("set_menu_bar! called on a released object")
     menuBar_ptr = isnothing(menuBar) ? C_NULL : menuBar.ptr
     KwxFFI.wxAuiMDIChildFrame_SetMenuBar(obj.ptr, menuBar_ptr)
     nothing
 end
 
 function get_status_bar(obj::wxAuiMDIChildFrameBase)
+    obj.ptr == C_NULL && error("get_status_bar called on a released object")
     return _wx_wrap(wxStatusBar, KwxFFI.wxAuiMDIChildFrame_GetStatusBar(obj.ptr))
 end
 
 function create_status_bar(obj::wxAuiMDIChildFrameBase, number::Integer, style::Integer, id::Integer)
+    obj.ptr == C_NULL && error("create_status_bar called on a released object")
     return _wx_wrap(wxStatusBar, KwxFFI.wxAuiMDIChildFrame_CreateStatusBar(obj.ptr, Cint(number), Cint(style), Cint(id)))
 end
 
 function get_tool_bar(obj::wxAuiMDIChildFrameBase)
+    obj.ptr == C_NULL && error("get_tool_bar called on a released object")
     return _wx_wrap(wxToolBar, KwxFFI.wxAuiMDIChildFrame_GetToolBar(obj.ptr))
 end
 
 function create_tool_bar(obj::wxAuiMDIChildFrameBase, style::Integer, id::Integer)
+    obj.ptr == C_NULL && error("create_tool_bar called on a released object")
     return _wx_wrap(wxToolBar, KwxFFI.wxAuiMDIChildFrame_CreateToolBar(obj.ptr, Clong(style), Cint(id)))
 end
 
 function set_title!(obj::wxAuiMDIChildFrameBase, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxAuiMDIChildFrame_SetTitle(obj.ptr, title_ws.ptr)
@@ -56,30 +64,46 @@ function set_title!(obj::wxAuiMDIChildFrameBase, title::AbstractString)
 end
 
 function get_title(obj::wxAuiMDIChildFrameBase)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiMDIChildFrame_GetTitle(obj.ptr))
 end
 
 function set_icons!(obj::wxAuiMDIChildFrameBase, icons::Union{wxIconBundle, Nothing})
+    obj.ptr == C_NULL && error("set_icons! called on a released object")
     icons_ptr = isnothing(icons) ? C_NULL : icons.ptr
     KwxFFI.wxAuiMDIChildFrame_SetIcons(obj.ptr, icons_ptr)
     nothing
 end
 
 function get_icons(obj::wxAuiMDIChildFrameBase)
-    return _wx_wrap(wxIconBundle, KwxFFI.wxAuiMDIChildFrame_GetIcons(obj.ptr))
+    obj.ptr == C_NULL && error("get_icons called on a released object")
+    return _wx_wrap(wxIconBundle, KwxFFI.wxAuiMDIChildFrame_GetIcons(obj.ptr); owned = true)
 end
 
 function set_icon!(obj::wxAuiMDIChildFrameBase, icon::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("set_icon! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxAuiMDIChildFrame_SetIcon(obj.ptr, icon_ptr)
     nothing
 end
 
 function get_icon(obj::wxAuiMDIChildFrameBase)
-    return _wx_wrap(wxIcon, KwxFFI.wxAuiMDIChildFrame_GetIcon(obj.ptr))
+    obj.ptr == C_NULL && error("get_icon called on a released object")
+    return _wx_wrap(wxIcon, KwxFFI.wxAuiMDIChildFrame_GetIcon(obj.ptr); owned = true)
 end
 
 function get_mdi_parent(obj::wxAuiMDIChildFrameBase)
+    obj.ptr == C_NULL && error("get_mdi_parent called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxAuiMDIChildFrame_GetMDIParent(obj.ptr))
+end
+
+function get_mdi_parent_frame(obj::wxAuiMDIChildFrameBase)
+    obj.ptr == C_NULL && error("get_mdi_parent_frame called on a released object")
+    return _wx_wrap(wxAuiMDIParentFrame, KwxFFI.wxAuiMDIChildFrame_GetMDIParentFrame(obj.ptr))
+end
+
+function get_mdi_parent_frame_base(obj::wxAuiMDIChildFrameBase)
+    obj.ptr == C_NULL && error("get_mdi_parent_frame_base called on a released object")
+    return _wx_wrap(wxMDIParentFrame, KwxFFI.wxAuiMDIChildFrame_GetMDIParentFrameBase(obj.ptr))
 end
 

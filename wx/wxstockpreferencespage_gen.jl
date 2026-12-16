@@ -3,33 +3,40 @@
 function wxStockPreferencesPage(kind::Integer)
     ptr = KwxFFI.wxStockPreferencesPage_Create(Cint(kind))
     ptr == C_NULL && error("Failed to create wxStockPreferencesPage")
-    obj = wxStockPreferencesPage(ptr)
+    obj = _wx_attach_finalizer(wxStockPreferencesPage(ptr), true)
     return obj
 end
 
 function wxStockPreferencesPage(kind::Integer, pObject::Ptr{Cvoid})
     ptr = KwxFFI.wxStockPreferencesPage_CreateWithState(Cint(kind), pObject)
     ptr == C_NULL && error("Failed to create wxStockPreferencesPage")
-    obj = wxStockPreferencesPage(ptr)
+    obj = _wx_attach_finalizer(wxStockPreferencesPage(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxStockPreferencesPage)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxStockPreferencesPage_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_kind(obj::wxStockPreferencesPage)
+    obj.ptr == C_NULL && error("get_kind called on a released object")
     return Int(KwxFFI.wxStockPreferencesPage_GetKind(obj.ptr))
 end
 
 function set_on_create_window!(obj::wxStockPreferencesPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_create_window! called on a released object")
     KwxFFI.wxStockPreferencesPage_SetOnCreateWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_create_window_result!(obj::wxStockPreferencesPage, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_on_create_window_result! called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     KwxFFI.wxStockPreferencesPage_SetOnCreateWindowResult(obj.ptr, window_ptr)
     nothing

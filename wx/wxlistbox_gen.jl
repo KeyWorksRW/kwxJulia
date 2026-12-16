@@ -4,12 +4,13 @@ function wxListBox(parent::Union{wxWindow, Nothing}, id::Integer, left::Integer,
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxListBox_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(n), str, Cint(style))
     ptr == C_NULL && error("Failed to create wxListBox")
-    obj = wxListBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxListBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
-function append_string!(obj::wxListBox, item::AbstractString)
+function append_string!(obj::wxListBoxBase, item::AbstractString)
+    obj.ptr == C_NULL && error("append_string! called on a released object")
     item_ws = wxString(item)
     try
         KwxFFI.wxItemContainer_AppendString(obj.ptr, item_ws.ptr)
@@ -19,45 +20,60 @@ function append_string!(obj::wxListBox, item::AbstractString)
     nothing
 end
 
-function set_client_object!(obj::wxListBox, n::Integer, clientData::Union{wxClientDataBase, Nothing})
+function set_client_object!(obj::wxListBoxBase, n::Integer, clientData::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_client_object! called on a released object")
     clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
     KwxFFI.wxItemContainer_SetClientObject(obj.ptr, Cuint(n), clientData_ptr)
     nothing
 end
 
-function get_client_object(obj::wxListBox, n::Integer)
+function get_client_object(obj::wxListBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("get_client_object called on a released object")
     return _wx_wrap(wxClientData, KwxFFI.wxItemContainer_GetClientObject(obj.ptr, Cuint(n)))
 end
 
-function detach_client_object(obj::wxListBox, n::Integer)
+function detach_client_object(obj::wxListBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("detach_client_object called on a released object")
     return _wx_wrap(wxClientData, KwxFFI.wxItemContainer_DetachClientObject(obj.ptr, Cuint(n)))
 end
 
-function get_client_data_type(obj::wxListBox)
+function get_client_data_type(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("get_client_data_type called on a released object")
     return Int(KwxFFI.wxItemContainer_GetClientDataType(obj.ptr))
 end
 
-function has_client_object_data(obj::wxListBox)
+function has_client_object_data(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("has_client_object_data called on a released object")
     return KwxFFI.wxItemContainer_HasClientObjectData(obj.ptr) != 0
 end
 
-function has_client_untyped_data(obj::wxListBox)
+function has_client_untyped_data(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("has_client_untyped_data called on a released object")
     return KwxFFI.wxItemContainer_HasClientUntypedData(obj.ptr) != 0
 end
 
-function get_count(obj::wxListBox)
+function get_strings(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("get_strings called on a released object")
+    return _wx_wrap(wxArrayString, KwxFFI.wxItemContainer_GetStrings(obj.ptr); owned = true)
+end
+
+function get_count(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return KwxFFI.wxItemContainer_GetCount(obj.ptr)
 end
 
-function is_empty(obj::wxListBox)
+function is_empty(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxItemContainer_IsEmpty(obj.ptr) != 0
 end
 
-function get_string(obj::wxListBox, n::Integer)
+function get_string(obj::wxListBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("get_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxItemContainer_GetString(obj.ptr, Cuint(n)))
 end
 
-function set_string!(obj::wxListBox, n::Integer, s::AbstractString)
+function set_string!(obj::wxListBoxBase, n::Integer, s::AbstractString)
+    obj.ptr == C_NULL && error("set_string! called on a released object")
     s_ws = wxString(s)
     try
         KwxFFI.wxItemContainer_SetString(obj.ptr, Cuint(n), s_ws.ptr)
@@ -67,7 +83,8 @@ function set_string!(obj::wxListBox, n::Integer, s::AbstractString)
     nothing
 end
 
-function find_string(obj::wxListBox, s::AbstractString, caseSensitive::Bool)
+function find_string(obj::wxListBoxBase, s::AbstractString, caseSensitive::Bool)
+    obj.ptr == C_NULL && error("find_string called on a released object")
     s_ws = wxString(s)
     _result = try
         Int(KwxFFI.wxItemContainer_FindString(obj.ptr, s_ws.ptr, Cint(caseSensitive)))
@@ -77,16 +94,19 @@ function find_string(obj::wxListBox, s::AbstractString, caseSensitive::Bool)
     return _result
 end
 
-function set_selection!(obj::wxListBox, n::Integer)
+function set_selection!(obj::wxListBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxItemContainer_SetSelection(obj.ptr, Cint(n))
     nothing
 end
 
-function get_selection(obj::wxListBox)
+function get_selection(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxItemContainer_GetSelection(obj.ptr))
 end
 
-function set_string_selection(obj::wxListBox, s::AbstractString)
+function set_string_selection(obj::wxListBoxBase, s::AbstractString)
+    obj.ptr == C_NULL && error("set_string_selection called on a released object")
     s_ws = wxString(s)
     _result = try
         KwxFFI.wxItemContainer_SetStringSelection(obj.ptr, s_ws.ptr) != 0
@@ -96,16 +116,19 @@ function set_string_selection(obj::wxListBox, s::AbstractString)
     return _result
 end
 
-function get_string_selection(obj::wxListBox)
+function get_string_selection(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("get_string_selection called on a released object")
     return _wx_take_wxstring(KwxFFI.wxItemContainer_GetStringSelection(obj.ptr))
 end
 
-function select!(obj::wxListBox, n::Integer)
+function select!(obj::wxListBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("select! called on a released object")
     KwxFFI.wxItemContainer_Select(obj.ptr, Cint(n))
     nothing
 end
 
-function append(obj::wxListBox, item::AbstractString)
+function append(obj::wxListBoxBase, item::AbstractString)
+    obj.ptr == C_NULL && error("append called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxItemContainer_Append(obj.ptr, item_ws.ptr))
@@ -115,11 +138,23 @@ function append(obj::wxListBox, item::AbstractString)
     return _result
 end
 
-function append_items(obj::wxListBox, count::Integer, items::Ptr{Cvoid})
+function append_items(obj::wxListBoxBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_items called on a released object")
     return Int(KwxFFI.wxItemContainer_AppendItems(obj.ptr, Cint(count), items))
 end
 
-function insert(obj::wxListBox, item::AbstractString, pos::Integer)
+function append_items_with_data(obj::wxListBoxBase, count::Integer, items::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_items_with_data called on a released object")
+    return Int(KwxFFI.wxItemContainer_AppendItemsWithData(obj.ptr, Cint(count), items, data))
+end
+
+function append_items_with_client_object(obj::wxListBoxBase, count::Integer, items::Ptr{Cvoid}, clientObjects::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_items_with_client_object called on a released object")
+    return Int(KwxFFI.wxItemContainer_AppendItemsWithClientObject(obj.ptr, Cint(count), items, clientObjects))
+end
+
+function insert(obj::wxListBoxBase, item::AbstractString, pos::Integer)
+    obj.ptr == C_NULL && error("insert called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxItemContainer_Insert(obj.ptr, item_ws.ptr, Cuint(pos)))
@@ -129,43 +164,123 @@ function insert(obj::wxListBox, item::AbstractString, pos::Integer)
     return _result
 end
 
-function insert_items(obj::wxListBox, count::Integer, items::Ptr{Cvoid}, pos::Integer)
+function insert_items(obj::wxListBoxBase, count::Integer, items::Ptr{Cvoid}, pos::Integer)
+    obj.ptr == C_NULL && error("insert_items called on a released object")
     return Int(KwxFFI.wxItemContainer_InsertItems(obj.ptr, Cint(count), items, Cuint(pos)))
 end
 
-function set!(obj::wxListBox, count::Integer, items::Ptr{Cvoid})
+function insert_strings!(obj::wxListBoxBase, count::Integer, items::Ptr{Cvoid}, pos::Integer)
+    obj.ptr == C_NULL && error("insert_strings! called on a released object")
+    KwxFFI.wxItemContainer_InsertStrings(obj.ptr, Cint(count), items, Cuint(pos))
+    nothing
+end
+
+function set!(obj::wxListBoxBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxItemContainer_Set(obj.ptr, Cint(count), items)
     nothing
 end
 
-function clear!(obj::wxListBox)
+function set_strings!(obj::wxListBoxBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_strings! called on a released object")
+    KwxFFI.wxItemContainer_SetStrings(obj.ptr, Cint(count), items)
+    nothing
+end
+
+function clear!(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxItemContainer_Clear(obj.ptr)
     nothing
 end
 
-function Base.delete!(obj::wxListBox, pos::Integer)
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxListBoxBase, pos::Integer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxItemContainer_Delete(obj.ptr, Cuint(pos))
     nothing
 end
 
-function is_sorted(obj::wxListBox)
+end
+
+function is_sorted(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("is_sorted called on a released object")
     return KwxFFI.wxItemContainer_IsSorted(obj.ptr) != 0
 end
 
-function set_client_data!(obj::wxListBox, n::Integer, clientData::Ptr{Cvoid})
+function set_client_data!(obj::wxListBoxBase, n::Integer, clientData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_client_data! called on a released object")
     KwxFFI.wxItemContainer_SetClientData(obj.ptr, Cuint(n), clientData)
     nothing
 end
 
-function get_client_data(obj::wxListBox, n::Integer)
+function get_client_data(obj::wxListBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return KwxFFI.wxItemContainer_GetClientData(obj.ptr, Cuint(n))
 end
 
-function has_client_data(obj::wxListBox)
+function has_client_data(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("has_client_data called on a released object")
     return KwxFFI.wxItemContainer_HasClientData(obj.ptr) != 0
 end
 
+function append_and_ensure_visible!(obj::wxListBoxBase, item::AbstractString)
+    obj.ptr == C_NULL && error("append_and_ensure_visible! called on a released object")
+    item_ws = wxString(item)
+    try
+        KwxFFI.wxListBox_AppendAndEnsureVisible(obj.ptr, item_ws.ptr)
+    finally
+        Base.delete!(item_ws)
+    end
+    nothing
+end
+
+function deselect!(obj::wxListBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("deselect! called on a released object")
+    KwxFFI.wxListBox_Deselect(obj.ptr, Cint(n))
+    nothing
+end
+
+function deselect_all!(obj::wxListBoxBase, itemToLeaveSelected::Integer)
+    obj.ptr == C_NULL && error("deselect_all! called on a released object")
+    KwxFFI.wxListBox_DeselectAll(obj.ptr, Cint(itemToLeaveSelected))
+    nothing
+end
+
+function has_multiple_selection(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("has_multiple_selection called on a released object")
+    return KwxFFI.wxListBox_HasMultipleSelection(obj.ptr) != 0
+end
+
+function refresh_item(obj::wxListBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("refresh_item called on a released object")
+    return KwxFFI.wxListBox_RefreshItem(obj.ptr, Csize_t(n)) != 0
+end
+
+function set_first_item_string!(obj::wxListBoxBase, item::AbstractString)
+    obj.ptr == C_NULL && error("set_first_item_string! called on a released object")
+    item_ws = wxString(item)
+    try
+        KwxFFI.wxListBox_SetFirstItemString(obj.ptr, item_ws.ptr)
+    finally
+        Base.delete!(item_ws)
+    end
+    nothing
+end
+
+function set_horizontal_extent!(obj::wxListBoxBase, extent::AbstractString)
+    obj.ptr == C_NULL && error("set_horizontal_extent! called on a released object")
+    extent_ws = wxString(extent)
+    try
+        KwxFFI.wxListBox_SetHorizontalExtent(obj.ptr, extent_ws.ptr)
+    finally
+        Base.delete!(extent_ws)
+    end
+    nothing
+end
+
+if isdefined(Base, :append!)
 function Base.append!(obj::wxListBoxBase, item::AbstractString)
+    obj.ptr == C_NULL && error("Base.append! called on a released object")
     item_ws = wxString(item)
     try
         KwxFFI.wxListBox_Append(obj.ptr, item_ws.ptr)
@@ -175,16 +290,21 @@ function Base.append!(obj::wxListBoxBase, item::AbstractString)
     nothing
 end
 
+end
+
 function get_item(obj::wxListBoxBase, n::Integer)
-    return KwxFFI.wxListBox_GetItem(obj.ptr, Csize_t(n))
+    obj.ptr == C_NULL && error("get_item called on a released object")
+    return _wx_wrap(wxOwnerDrawn, KwxFFI.wxListBox_GetItem(obj.ptr, Csize_t(n)))
 end
 
 function set_font(obj::wxListBoxBase, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     return KwxFFI.wxListBox_SetFont(obj.ptr, font_ptr) != 0
 end
 
 function append_data!(obj::wxListBoxBase, item::AbstractString, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_data! called on a released object")
     item_ws = wxString(item)
     try
         KwxFFI.wxListBox_AppendData(obj.ptr, item_ws.ptr, data)
@@ -194,17 +314,8 @@ function append_data!(obj::wxListBoxBase, item::AbstractString, data::Ptr{Cvoid}
     nothing
 end
 
-function clear!(obj::wxListBoxBase)
-    KwxFFI.wxListBox_Clear(obj.ptr)
-    nothing
-end
-
-function Base.delete!(obj::wxListBoxBase, index::Integer)
-    KwxFFI.wxListBox_Delete(obj.ptr, Cint(index))
-    nothing
-end
-
 function find_string(obj::wxListBoxBase, str::AbstractString)
+    obj.ptr == C_NULL && error("find_string called on a released object")
     str_ws = wxString(str)
     _result = try
         Int(KwxFFI.wxListBox_FindString(obj.ptr, str_ws.ptr))
@@ -214,62 +325,43 @@ function find_string(obj::wxListBoxBase, str::AbstractString)
     return _result
 end
 
-function get_client_data(obj::wxListBoxBase, index::Integer)
-    return _wx_wrap(wxClientData, KwxFFI.wxListBox_GetClientData(obj.ptr, Cint(index)))
-end
-
-function get_count(obj::wxListBoxBase)
-    return Int(KwxFFI.wxListBox_GetCount(obj.ptr))
-end
-
-function get_selection(obj::wxListBoxBase)
-    return Int(KwxFFI.wxListBox_GetSelection(obj.ptr))
-end
-
 function get_selections(obj::wxListBoxBase, aSelections::Ptr{Cvoid}, allocated::Integer)
+    obj.ptr == C_NULL && error("get_selections called on a released object")
     return Int(KwxFFI.wxListBox_GetSelections(obj.ptr, aSelections, Cint(allocated)))
 end
 
-function get_string(obj::wxListBoxBase, index::Integer)
-    return _wx_take_wxstring(KwxFFI.wxListBox_GetString(obj.ptr, Cint(index)))
-end
-
 function insert_items!(obj::wxListBoxBase, items::Ptr{Cvoid}, pos::Integer, count::Integer)
+    obj.ptr == C_NULL && error("insert_items! called on a released object")
     KwxFFI.wxListBox_InsertItems(obj.ptr, items, Cint(pos), Cint(count))
     nothing
 end
 
 function is_selected(obj::wxListBoxBase, index::Integer)
+    obj.ptr == C_NULL && error("is_selected called on a released object")
     return KwxFFI.wxListBox_IsSelected(obj.ptr, Cint(index)) != 0
 end
 
 function set_client_data!(obj::wxListBoxBase, index::Integer, clientData::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_client_data! called on a released object")
     clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
     KwxFFI.wxListBox_SetClientData(obj.ptr, Cint(index), clientData_ptr)
     nothing
 end
 
 function set_first_item!(obj::wxListBoxBase, index::Integer)
+    obj.ptr == C_NULL && error("set_first_item! called on a released object")
     KwxFFI.wxListBox_SetFirstItem(obj.ptr, Cint(index))
     nothing
 end
 
 function set_selection!(obj::wxListBoxBase, index::Integer, select::Bool)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxListBox_SetSelection(obj.ptr, Cint(index), Cint(select))
     nothing
 end
 
-function set_string!(obj::wxListBoxBase, index::Integer, str::AbstractString)
-    str_ws = wxString(str)
-    try
-        KwxFFI.wxListBox_SetString(obj.ptr, Cint(index), str_ws.ptr)
-    finally
-        Base.delete!(str_ws)
-    end
-    nothing
-end
-
 function set_string_selection!(obj::wxListBoxBase, str::AbstractString, sel::Bool)
+    obj.ptr == C_NULL && error("set_string_selection! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxListBox_SetStringSelection(obj.ptr, str_ws.ptr, Cint(sel))
@@ -280,19 +372,46 @@ function set_string_selection!(obj::wxListBoxBase, str::AbstractString, sel::Boo
 end
 
 function ensure_visible!(obj::wxListBoxBase, index::Integer)
+    obj.ptr == C_NULL && error("ensure_visible! called on a released object")
     KwxFFI.wxListBox_EnsureVisible(obj.ptr, Cint(index))
     nothing
 end
 
 function hit_test(obj::wxListBoxBase, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("hit_test called on a released object")
     return Int(KwxFFI.wxListBox_HitTest(obj.ptr, Cint(x), Cint(y)))
 end
 
 function get_top_item(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("get_top_item called on a released object")
     return Int(KwxFFI.wxListBox_GetTopItem(obj.ptr))
 end
 
 function get_count_per_page(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("get_count_per_page called on a released object")
     return Int(KwxFFI.wxListBox_GetCountPerPage(obj.ptr))
+end
+
+if isdefined(Base, :sort!)
+function Base.sort!(obj::wxListBoxBase)
+    obj.ptr == C_NULL && error("Base.sort! called on a released object")
+    KwxFFI.wxListBox_Sort(obj.ptr)
+    nothing
+end
+
+end
+
+function set_strings!(obj::wxListBoxBase, strings::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("set_strings! called on a released object")
+    strings_ptr = isnothing(strings) ? C_NULL : strings.ptr
+    KwxFFI.wxListBox_SetStrings(obj.ptr, strings_ptr)
+    nothing
+end
+
+function set!(obj::wxListBoxBase, items::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("set! called on a released object")
+    items_ptr = isnothing(items) ? C_NULL : items.ptr
+    KwxFFI.wxListBox_Set(obj.ptr, items_ptr)
+    nothing
 end
 

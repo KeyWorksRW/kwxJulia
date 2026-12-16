@@ -8,45 +8,52 @@ function wxAcceleratorEntry(str::AbstractString)
         Base.delete!(str_ws)
     end
     ptr == C_NULL && error("Failed to create wxAcceleratorEntry")
-    obj = wxAcceleratorEntry(ptr)
+    obj = _wx_attach_finalizer(wxAcceleratorEntry(ptr), true)
     return obj
 end
 
 function wxAcceleratorEntry(flags::Integer, keyCode::Integer, cmd::Integer)
     ptr = KwxFFI.wxAcceleratorEntry_Create(Cint(flags), Cint(keyCode), Cint(cmd))
     ptr == C_NULL && error("Failed to create wxAcceleratorEntry")
-    obj = wxAcceleratorEntry(ptr)
+    obj = _wx_attach_finalizer(wxAcceleratorEntry(ptr), true)
     return obj
 end
 
 function set_menu_item!(obj::wxAcceleratorEntry, item::Union{wxMenuItem, Nothing})
+    obj.ptr == C_NULL && error("set_menu_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxAcceleratorEntry_SetMenuItem(obj.ptr, item_ptr)
     nothing
 end
 
 function get_menu_item(obj::wxAcceleratorEntry)
+    obj.ptr == C_NULL && error("get_menu_item called on a released object")
     return _wx_wrap(wxMenuItem, KwxFFI.wxAcceleratorEntry_GetMenuItem(obj.ptr))
 end
 
 function is_ok(obj::wxAcceleratorEntry)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxAcceleratorEntry_IsOk(obj.ptr) != 0
 end
 
-function matches_event(obj::wxAcceleratorEntry, event::Union{wxKeyEvent, Nothing})
+function matches_event(obj::wxAcceleratorEntry, event::Union{wxKeyEventBase, Nothing})
+    obj.ptr == C_NULL && error("matches_event called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     return KwxFFI.wxAcceleratorEntry_MatchesEvent(obj.ptr, event_ptr) != 0
 end
 
 function to_string(obj::wxAcceleratorEntry)
+    obj.ptr == C_NULL && error("to_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAcceleratorEntry_ToString(obj.ptr))
 end
 
 function to_raw_string(obj::wxAcceleratorEntry)
+    obj.ptr == C_NULL && error("to_raw_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAcceleratorEntry_ToRawString(obj.ptr))
 end
 
 function from_string(obj::wxAcceleratorEntry, str::AbstractString)
+    obj.ptr == C_NULL && error("from_string called on a released object")
     str_ws = wxString(str)
     _result = try
         KwxFFI.wxAcceleratorEntry_FromString(obj.ptr, str_ws.ptr) != 0
@@ -56,25 +63,33 @@ function from_string(obj::wxAcceleratorEntry, str::AbstractString)
     return _result
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAcceleratorEntry)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAcceleratorEntry_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_command(obj::wxAcceleratorEntry)
+    obj.ptr == C_NULL && error("get_command called on a released object")
     return Int(KwxFFI.wxAcceleratorEntry_GetCommand(obj.ptr))
 end
 
 function get_flags(obj::wxAcceleratorEntry)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxAcceleratorEntry_GetFlags(obj.ptr))
 end
 
 function get_key_code(obj::wxAcceleratorEntry)
+    obj.ptr == C_NULL && error("get_key_code called on a released object")
     return Int(KwxFFI.wxAcceleratorEntry_GetKeyCode(obj.ptr))
 end
 
 function set!(obj::wxAcceleratorEntry, flags::Integer, keyCode::Integer, cmd::Integer, item::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxAcceleratorEntry_Set(obj.ptr, Cint(flags), Cint(keyCode), Cint(cmd), item)
     nothing
 end

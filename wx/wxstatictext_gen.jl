@@ -9,17 +9,40 @@ function wxStaticText(parent::Union{wxWindow, Nothing}, id::Integer, text::Abstr
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxStaticText")
-    obj = wxStaticText(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxStaticText(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
-function wrap!(obj::wxStaticText, width::Integer)
+function wrap!(obj::wxStaticTextBaseBase, width::Integer)
+    obj.ptr == C_NULL && error("wrap! called on a released object")
     KwxFFI.wxStaticText_Wrap(obj.ptr, Cint(width))
     nothing
 end
 
-function is_ellipsized(obj::wxStaticText)
+function is_ellipsized(obj::wxStaticTextBaseBase)
+    obj.ptr == C_NULL && error("is_ellipsized called on a released object")
     return KwxFFI.wxStaticText_IsEllipsized(obj.ptr) != 0
+end
+
+function get_min_size_from_known_direction(obj::wxStaticTextBaseBase, direction::Integer, size::Integer, availableOtherDir::Integer)
+    obj.ptr == C_NULL && error("get_min_size_from_known_direction called on a released object")
+    return _wx_wrap(wxSize, KwxFFI.wxStaticTextBase_GetMinSizeFromKnownDirection(obj.ptr, Cint(direction), Cint(size), Cint(availableOtherDir)); owned = true)
+end
+
+function accepts_focus(obj::wxStaticTextBaseBase)
+    obj.ptr == C_NULL && error("accepts_focus called on a released object")
+    return KwxFFI.wxStaticTextBase_AcceptsFocus(obj.ptr) != 0
+end
+
+function has_transparent_background(obj::wxStaticTextBaseBase)
+    obj.ptr == C_NULL && error("has_transparent_background called on a released object")
+    return KwxFFI.wxStaticTextBase_HasTransparentBackground(obj.ptr) != 0
+end
+
+function set_window_style_flag!(obj::wxStaticTextBaseBase, style::Integer)
+    obj.ptr == C_NULL && error("set_window_style_flag! called on a released object")
+    KwxFFI.wxStaticTextBase_SetWindowStyleFlag(obj.ptr, Clong(style))
+    nothing
 end
 

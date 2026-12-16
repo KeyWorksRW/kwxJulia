@@ -4,12 +4,13 @@ function wxToolBar(parent::Union{wxWindow, Nothing}, id::Integer, left::Integer,
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxToolBar_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxToolBar")
-    obj = wxToolBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxToolBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function add_tool2!(obj::wxToolBar, toolId::Integer, label::AbstractString, bmp::Union{wxBitmapBase, Nothing}, bmpDisabled::Union{wxBitmapBase, Nothing}, itemKind::Integer, shortHelp::AbstractString, longHelp::AbstractString)
+    obj.ptr == C_NULL && error("add_tool2! called on a released object")
     label_ws = wxString(label)
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     bmpDisabled_ptr = isnothing(bmpDisabled) ? C_NULL : bmpDisabled.ptr
@@ -26,45 +27,78 @@ function add_tool2!(obj::wxToolBar, toolId::Integer, label::AbstractString, bmp:
 end
 
 function get_tool_margins(obj::wxToolBar)
+    obj.ptr == C_NULL && error("get_tool_margins called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxToolBar_GetToolMargins(obj.ptr); owned = true)
 end
 
 function set_max_rows_cols!(obj::wxToolBar, rows::Integer, cols::Integer)
+    obj.ptr == C_NULL && error("set_max_rows_cols! called on a released object")
     KwxFFI.wxToolBar_SetMaxRowsCols(obj.ptr, Cint(rows), Cint(cols))
     nothing
 end
 
 function get_max_rows(obj::wxToolBar)
+    obj.ptr == C_NULL && error("get_max_rows called on a released object")
     return Int(KwxFFI.wxToolBar_GetMaxRows(obj.ptr))
 end
 
 function get_max_cols(obj::wxToolBar)
+    obj.ptr == C_NULL && error("get_max_cols called on a released object")
     return Int(KwxFFI.wxToolBar_GetMaxCols(obj.ptr))
 end
 
 function get_direction(obj::wxToolBar)
+    obj.ptr == C_NULL && error("get_direction called on a released object")
     return Int(KwxFFI.wxToolBar_GetDirection(obj.ptr))
 end
 
 function get_tool_by_pos(obj::wxToolBar, pos::Integer)
-    return KwxFFI.wxToolBar_GetToolByPos(obj.ptr, Cint(pos))
+    obj.ptr == C_NULL && error("get_tool_by_pos called on a released object")
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_GetToolByPos(obj.ptr, Cint(pos)))
 end
 
 function set_rows!(obj::wxToolBar, nRows::Integer)
+    obj.ptr == C_NULL && error("set_rows! called on a released object")
     KwxFFI.wxToolBar_SetRows(obj.ptr, Cint(nRows))
     nothing
 end
 
-function add_control(obj::wxToolBar, ctrl::Union{wxControl, Nothing})
+function on_left_click(obj::wxToolBar, toolid::Integer, toggleDown::Bool)
+    obj.ptr == C_NULL && error("on_left_click called on a released object")
+    return KwxFFI.wxToolBar_OnLeftClick(obj.ptr, Cint(toolid), Cint(toggleDown)) != 0
+end
+
+function on_right_click!(obj::wxToolBar, toolid::Integer, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("on_right_click! called on a released object")
+    KwxFFI.wxToolBar_OnRightClick(obj.ptr, Cint(toolid), Clong(x), Clong(y))
+    nothing
+end
+
+function on_mouse_enter!(obj::wxToolBar, toolid::Integer)
+    obj.ptr == C_NULL && error("on_mouse_enter! called on a released object")
+    KwxFFI.wxToolBar_OnMouseEnter(obj.ptr, Cint(toolid))
+    nothing
+end
+
+function add_control(obj::wxToolBar, ctrl::Union{wxControl, Nothing}, label::AbstractString)
+    obj.ptr == C_NULL && error("add_control called on a released object")
     ctrl_ptr = isnothing(ctrl) ? C_NULL : ctrl.ptr
-    return KwxFFI.wxToolBar_AddControl(obj.ptr, ctrl_ptr) != 0
+    label_ws = wxString(label)
+    _result = try
+        _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_AddControl(obj.ptr, ctrl_ptr, label_ws.ptr))
+    finally
+        Base.delete!(label_ws)
+    end
+    return _result
 end
 
 function add_separator(obj::wxToolBar)
-    return KwxFFI.wxToolBar_AddSeparator(obj.ptr)
+    obj.ptr == C_NULL && error("add_separator called on a released object")
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_AddSeparator(obj.ptr))
 end
 
 function add_tool(obj::wxToolBar, toolid::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, bmpDisabled::Union{wxBitmapBase, Nothing}, kind::Integer, shortHelp::AbstractString, longHelp::AbstractString, data::Union{wxObject, Nothing})
+    obj.ptr == C_NULL && error("add_tool called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     bmpDisabled_ptr = isnothing(bmpDisabled) ? C_NULL : bmpDisabled.ptr
@@ -72,7 +106,7 @@ function add_tool(obj::wxToolBar, toolid::Integer, label::AbstractString, bitmap
     longHelp_ws = wxString(longHelp)
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     _result = try
-        KwxFFI.wxToolBar_AddTool(obj.ptr, Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, Cint(kind), shortHelp_ws.ptr, longHelp_ws.ptr, data_ptr)
+        _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_AddTool(obj.ptr, Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, Cint(kind), shortHelp_ws.ptr, longHelp_ws.ptr, data_ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(shortHelp_ws)
@@ -81,97 +115,152 @@ function add_tool(obj::wxToolBar, toolid::Integer, label::AbstractString, bitmap
     return _result
 end
 
+function add_tool_bundle(obj::wxToolBar, toolid::Integer, label::AbstractString, bitmap::Union{wxBitmapBundle, Nothing}, bmpDisabled::Union{wxBitmapBundle, Nothing}, kind::Integer, shortHelp::AbstractString, longHelp::AbstractString, data::Union{wxObject, Nothing})
+    obj.ptr == C_NULL && error("add_tool_bundle called on a released object")
+    label_ws = wxString(label)
+    bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
+    bmpDisabled_ptr = isnothing(bmpDisabled) ? C_NULL : bmpDisabled.ptr
+    shortHelp_ws = wxString(shortHelp)
+    longHelp_ws = wxString(longHelp)
+    data_ptr = isnothing(data) ? C_NULL : data.ptr
+    _result = try
+        _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_AddToolBundle(obj.ptr, Cint(toolid), label_ws.ptr, bitmap_ptr, bmpDisabled_ptr, Cint(kind), shortHelp_ws.ptr, longHelp_ws.ptr, data_ptr))
+    finally
+        Base.delete!(label_ws)
+        Base.delete!(shortHelp_ws)
+        Base.delete!(longHelp_ws)
+    end
+    return _result
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxToolBar)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxToolBar_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function delete_tool(obj::wxToolBar, id::Integer)
+    obj.ptr == C_NULL && error("delete_tool called on a released object")
     return KwxFFI.wxToolBar_DeleteTool(obj.ptr, Cint(id)) != 0
 end
 
+function delete_detached_tool!(obj::wxToolBar, tool::Union{wxToolBarToolBase, Nothing})
+    obj.ptr == C_NULL && error("delete_detached_tool! called on a released object")
+    tool_ptr = isnothing(tool) ? C_NULL : tool.ptr
+    KwxFFI.wxToolBar_DeleteDetachedTool(obj.ptr, tool_ptr)
+    nothing
+end
+
 function delete_tool_by_pos(obj::wxToolBar, pos::Integer)
+    obj.ptr == C_NULL && error("delete_tool_by_pos called on a released object")
     return KwxFFI.wxToolBar_DeleteToolByPos(obj.ptr, Cint(pos)) != 0
 end
 
 function enable_tool!(obj::wxToolBar, id::Integer, enable::Bool)
+    obj.ptr == C_NULL && error("enable_tool! called on a released object")
     KwxFFI.wxToolBar_EnableTool(obj.ptr, Cint(id), Cint(enable))
     nothing
 end
 
 function get_margins(obj::wxToolBar)
-    return _wx_wrap(wxPoint, KwxFFI.wxToolBar_GetMargins(obj.ptr); owned = true)
+    obj.ptr == C_NULL && error("get_margins called on a released object")
+    return _wx_wrap(wxSize, KwxFFI.wxToolBar_GetMargins(obj.ptr); owned = true)
 end
 
 function get_tool_bitmap_size(obj::wxToolBar)
+    obj.ptr == C_NULL && error("get_tool_bitmap_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxToolBar_GetToolBitmapSize(obj.ptr); owned = true)
 end
 
 function get_tool_client_data(obj::wxToolBar, id::Integer)
+    obj.ptr == C_NULL && error("get_tool_client_data called on a released object")
     return _wx_ref(wxObject, KwxFFI.wxToolBar_GetToolClientData(obj.ptr, Cint(id)))
 end
 
 function get_tool_enabled(obj::wxToolBar, id::Integer)
+    obj.ptr == C_NULL && error("get_tool_enabled called on a released object")
     return KwxFFI.wxToolBar_GetToolEnabled(obj.ptr, Cint(id)) != 0
 end
 
 function get_tool_long_help(obj::wxToolBar, id::Integer)
+    obj.ptr == C_NULL && error("get_tool_long_help called on a released object")
     return _wx_take_wxstring(KwxFFI.wxToolBar_GetToolLongHelp(obj.ptr, Cint(id)))
 end
 
 function get_tool_packing(obj::wxToolBar)
+    obj.ptr == C_NULL && error("get_tool_packing called on a released object")
     return Int(KwxFFI.wxToolBar_GetToolPacking(obj.ptr))
 end
 
 function get_tool_short_help(obj::wxToolBar, id::Integer)
+    obj.ptr == C_NULL && error("get_tool_short_help called on a released object")
     return _wx_take_wxstring(KwxFFI.wxToolBar_GetToolShortHelp(obj.ptr, Cint(id)))
 end
 
 function get_tool_size(obj::wxToolBar)
+    obj.ptr == C_NULL && error("get_tool_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxToolBar_GetToolSize(obj.ptr); owned = true)
 end
 
 function get_tool_state(obj::wxToolBar, id::Integer)
+    obj.ptr == C_NULL && error("get_tool_state called on a released object")
     return KwxFFI.wxToolBar_GetToolState(obj.ptr, Cint(id)) != 0
 end
 
 function insert_control!(obj::wxToolBar, pos::Integer, ctrl::Union{wxControl, Nothing})
+    obj.ptr == C_NULL && error("insert_control! called on a released object")
     ctrl_ptr = isnothing(ctrl) ? C_NULL : ctrl.ptr
     KwxFFI.wxToolBar_InsertControl(obj.ptr, Cint(pos), ctrl_ptr)
     nothing
 end
 
 function insert_separator!(obj::wxToolBar, pos::Integer)
+    obj.ptr == C_NULL && error("insert_separator! called on a released object")
     KwxFFI.wxToolBar_InsertSeparator(obj.ptr, Cint(pos))
     nothing
 end
 
 function realize(obj::wxToolBar)
+    obj.ptr == C_NULL && error("realize called on a released object")
     return KwxFFI.wxToolBar_Realize(obj.ptr) != 0
 end
 
 function remove_tool(obj::wxToolBar, id::Integer)
-    return KwxFFI.wxToolBar_RemoveTool(obj.ptr, Cint(id))
+    obj.ptr == C_NULL && error("remove_tool called on a released object")
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_RemoveTool(obj.ptr, Cint(id)))
+end
+
+function add_detached_tool(obj::wxToolBar, tool::Union{wxToolBarToolBase, Nothing})
+    obj.ptr == C_NULL && error("add_detached_tool called on a released object")
+    tool_ptr = isnothing(tool) ? C_NULL : tool.ptr
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_AddDetachedTool(obj.ptr, tool_ptr))
 end
 
 function set_margins!(obj::wxToolBar, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_margins! called on a released object")
     KwxFFI.wxToolBar_SetMargins(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function set_tool_bitmap_size!(obj::wxToolBar, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("set_tool_bitmap_size! called on a released object")
     KwxFFI.wxToolBar_SetToolBitmapSize(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function set_tool_client_data!(obj::wxToolBar, id::Integer, data::Union{wxObject, Nothing})
+    obj.ptr == C_NULL && error("set_tool_client_data! called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     KwxFFI.wxToolBar_SetToolClientData(obj.ptr, Cint(id), data_ptr)
     nothing
 end
 
 function set_tool_long_help!(obj::wxToolBar, id::Integer, str::AbstractString)
+    obj.ptr == C_NULL && error("set_tool_long_help! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxToolBar_SetToolLongHelp(obj.ptr, Cint(id), str_ws.ptr)
@@ -182,16 +271,19 @@ function set_tool_long_help!(obj::wxToolBar, id::Integer, str::AbstractString)
 end
 
 function set_tool_packing!(obj::wxToolBar, packing::Integer)
+    obj.ptr == C_NULL && error("set_tool_packing! called on a released object")
     KwxFFI.wxToolBar_SetToolPacking(obj.ptr, Cint(packing))
     nothing
 end
 
 function set_tool_separation!(obj::wxToolBar, separation::Integer)
+    obj.ptr == C_NULL && error("set_tool_separation! called on a released object")
     KwxFFI.wxToolBar_SetToolSeparation(obj.ptr, Cint(separation))
     nothing
 end
 
 function set_tool_short_help!(obj::wxToolBar, id::Integer, str::AbstractString)
+    obj.ptr == C_NULL && error("set_tool_short_help! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxToolBar_SetToolShortHelp(obj.ptr, Cint(id), str_ws.ptr)
@@ -202,11 +294,13 @@ function set_tool_short_help!(obj::wxToolBar, id::Integer, str::AbstractString)
 end
 
 function toggle_tool!(obj::wxToolBar, id::Integer, toggle::Bool)
+    obj.ptr == C_NULL && error("toggle_tool! called on a released object")
     KwxFFI.wxToolBar_ToggleTool(obj.ptr, Cint(id), Cint(toggle))
     nothing
 end
 
 function add_check_tool!(obj::wxToolBar, toolid::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, bmpDisabled::Union{wxBitmapBase, Nothing}, shortHelp::AbstractString, longHelp::AbstractString)
+    obj.ptr == C_NULL && error("add_check_tool! called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     bmpDisabled_ptr = isnothing(bmpDisabled) ? C_NULL : bmpDisabled.ptr
@@ -223,6 +317,7 @@ function add_check_tool!(obj::wxToolBar, toolid::Integer, label::AbstractString,
 end
 
 function add_radio_tool!(obj::wxToolBar, toolid::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, bmpDisabled::Union{wxBitmapBase, Nothing}, shortHelp::AbstractString, longHelp::AbstractString)
+    obj.ptr == C_NULL && error("add_radio_tool! called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     bmpDisabled_ptr = isnothing(bmpDisabled) ? C_NULL : bmpDisabled.ptr
@@ -239,14 +334,17 @@ function add_radio_tool!(obj::wxToolBar, toolid::Integer, label::AbstractString,
 end
 
 function add_stretchable_space(obj::wxToolBar)
-    return KwxFFI.wxToolBar_AddStretchableSpace(obj.ptr)
+    obj.ptr == C_NULL && error("add_stretchable_space called on a released object")
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_AddStretchableSpace(obj.ptr))
 end
 
 function insert_stretchable_space(obj::wxToolBar, pos::Integer)
-    return KwxFFI.wxToolBar_InsertStretchableSpace(obj.ptr, Csize_t(pos))
+    obj.ptr == C_NULL && error("insert_stretchable_space called on a released object")
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_InsertStretchableSpace(obj.ptr, Csize_t(pos)))
 end
 
 function insert_tool!(obj::wxToolBar, pos::Integer, toolid::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, bmpDisabled::Union{wxBitmapBase, Nothing}, kind::Integer, shortHelp::AbstractString, longHelp::AbstractString)
+    obj.ptr == C_NULL && error("insert_tool! called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     bmpDisabled_ptr = isnothing(bmpDisabled) ? C_NULL : bmpDisabled.ptr
@@ -263,56 +361,68 @@ function insert_tool!(obj::wxToolBar, pos::Integer, toolid::Integer, label::Abst
 end
 
 function clear_tools!(obj::wxToolBar)
+    obj.ptr == C_NULL && error("clear_tools! called on a released object")
     KwxFFI.wxToolBar_ClearTools(obj.ptr)
     nothing
 end
 
 function find_control(obj::wxToolBar, id::Integer)
+    obj.ptr == C_NULL && error("find_control called on a released object")
     return _wx_ref(wxControl, KwxFFI.wxToolBar_FindControl(obj.ptr, Cint(id)))
 end
 
 function find_tool_for_position(obj::wxToolBar, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("find_tool_for_position called on a released object")
     return KwxFFI.wxToolBar_FindToolForPosition(obj.ptr, Cint(x), Cint(y))
 end
 
 function find_by_id(obj::wxToolBar, id::Integer)
-    return KwxFFI.wxToolBar_FindById(obj.ptr, Cint(id))
+    obj.ptr == C_NULL && error("find_by_id called on a released object")
+    return _wx_wrap(wxToolBarToolBase, KwxFFI.wxToolBar_FindById(obj.ptr, Cint(id)))
 end
 
 function get_tool_pos(obj::wxToolBar, id::Integer)
+    obj.ptr == C_NULL && error("get_tool_pos called on a released object")
     return Int(KwxFFI.wxToolBar_GetToolPos(obj.ptr, Cint(id)))
 end
 
 function get_tool_separation(obj::wxToolBar)
+    obj.ptr == C_NULL && error("get_tool_separation called on a released object")
     return Int(KwxFFI.wxToolBar_GetToolSeparation(obj.ptr))
 end
 
 function get_tools_count(obj::wxToolBar)
+    obj.ptr == C_NULL && error("get_tools_count called on a released object")
     return KwxFFI.wxToolBar_GetToolsCount(obj.ptr)
 end
 
 function is_vertical(obj::wxToolBar)
+    obj.ptr == C_NULL && error("is_vertical called on a released object")
     return KwxFFI.wxToolBar_IsVertical(obj.ptr) != 0
 end
 
 function set_tool_normal_bitmap!(obj::wxToolBar, id::Integer, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_tool_normal_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxToolBar_SetToolNormalBitmap(obj.ptr, Cint(id), bitmap_ptr)
     nothing
 end
 
 function set_tool_disabled_bitmap!(obj::wxToolBar, id::Integer, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_tool_disabled_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxToolBar_SetToolDisabledBitmap(obj.ptr, Cint(id), bitmap_ptr)
     nothing
 end
 
 function set_dropdown_menu(obj::wxToolBar, id::Integer, menu::Union{wxMenu, Nothing})
+    obj.ptr == C_NULL && error("set_dropdown_menu called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     return KwxFFI.wxToolBar_SetDropdownMenu(obj.ptr, Cint(id), menu_ptr) != 0
 end
 
 function set_toggle!(obj::wxToolBar, id::Integer, toggle::Bool)
+    obj.ptr == C_NULL && error("set_toggle! called on a released object")
     KwxFFI.wxToolBar_SetToggle(obj.ptr, Cint(id), Cint(toggle))
     nothing
 end

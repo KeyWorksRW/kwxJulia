@@ -3,7 +3,7 @@
 function wxPoint2DDouble(x::Float64, y::Float64)
     ptr = KwxFFI.wxPoint2DDouble_Create(Cdouble(x), Cdouble(y))
     ptr == C_NULL && error("Failed to create wxPoint2DDouble")
-    obj = wxPoint2DDouble(ptr)
+    obj = _wx_attach_finalizer(wxPoint2DDouble(ptr), true)
     return obj
 end
 
@@ -11,41 +11,77 @@ function wxPoint2DDouble(pt::Union{wxPoint, Nothing})
     pt_ptr = isnothing(pt) ? C_NULL : pt.ptr
     ptr = KwxFFI.wxPoint2DDouble_CreateFromPoint(pt_ptr)
     ptr == C_NULL && error("Failed to create wxPoint2DDouble")
-    obj = wxPoint2DDouble(ptr)
+    obj = _wx_attach_finalizer(wxPoint2DDouble(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPoint2DDouble)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPoint2DDouble_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_x(obj::wxPoint2DDouble)
+    obj.ptr == C_NULL && error("get_x called on a released object")
     return Float64(KwxFFI.wxPoint2DDouble_GetX(obj.ptr))
 end
 
 function get_y(obj::wxPoint2DDouble)
+    obj.ptr == C_NULL && error("get_y called on a released object")
     return Float64(KwxFFI.wxPoint2DDouble_GetY(obj.ptr))
 end
 
 function set_x!(obj::wxPoint2DDouble, x::Float64)
+    obj.ptr == C_NULL && error("set_x! called on a released object")
     KwxFFI.wxPoint2DDouble_SetX(obj.ptr, Cdouble(x))
     nothing
 end
 
 function set_y!(obj::wxPoint2DDouble, y::Float64)
+    obj.ptr == C_NULL && error("set_y! called on a released object")
     KwxFFI.wxPoint2DDouble_SetY(obj.ptr, Cdouble(y))
     nothing
 end
 
 function add!(obj::wxPoint2DDouble, dx::Float64, dy::Float64)
+    obj.ptr == C_NULL && error("add! called on a released object")
     KwxFFI.wxPoint2DDouble_Add(obj.ptr, Cdouble(dx), Cdouble(dy))
     nothing
 end
 
 function subtract!(obj::wxPoint2DDouble, dx::Float64, dy::Float64)
+    obj.ptr == C_NULL && error("subtract! called on a released object")
     KwxFFI.wxPoint2DDouble_Subtract(obj.ptr, Cdouble(dx), Cdouble(dy))
+    nothing
+end
+
+function get_rounded(obj::wxPoint2DDouble)
+    obj.ptr == C_NULL && error("get_rounded called on a released object")
+    return _wx_wrap(wxPoint, KwxFFI.wxPoint2DDouble_GetRounded(obj.ptr); owned = true)
+end
+
+function get_floor(obj::wxPoint2DDouble)
+    obj.ptr == C_NULL && error("get_floor called on a released object")
+    return _wx_wrap(wxPoint, KwxFFI.wxPoint2DDouble_GetFloor(obj.ptr); owned = true)
+end
+
+function get_vector_angle(obj::wxPoint2DDouble)
+    obj.ptr == C_NULL && error("get_vector_angle called on a released object")
+    return Float64(KwxFFI.wxPoint2DDouble_GetVectorAngle(obj.ptr))
+end
+
+function get_vector_length(obj::wxPoint2DDouble)
+    obj.ptr == C_NULL && error("get_vector_length called on a released object")
+    return Float64(KwxFFI.wxPoint2DDouble_GetVectorLength(obj.ptr))
+end
+
+function normalize!(obj::wxPoint2DDouble)
+    obj.ptr == C_NULL && error("normalize! called on a released object")
+    KwxFFI.wxPoint2DDouble_Normalize(obj.ptr)
     nothing
 end
 

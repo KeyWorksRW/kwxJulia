@@ -3,23 +3,29 @@
 function wxDateEvent()
     ptr = KwxFFI.wxDateEvent_Create()
     ptr == C_NULL && error("Failed to create wxDateEvent")
-    obj = wxDateEvent(ptr)
+    obj = _wx_attach_finalizer(wxDateEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDateEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDateEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_date!(obj::wxDateEvent, date::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("get_date! called on a released object")
     date_ptr = isnothing(date) ? C_NULL : date.ptr
     KwxFFI.wxDateEvent_GetDate(obj.ptr, date_ptr)
     nothing
 end
 
 function set_date!(obj::wxDateEvent, date::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("set_date! called on a released object")
     date_ptr = isnothing(date) ? C_NULL : date.ptr
     KwxFFI.wxDateEvent_SetDate(obj.ptr, date_ptr)
     nothing

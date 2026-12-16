@@ -8,67 +8,82 @@ function kwxRichTextDrawingHandler(pObject::Ptr{Cvoid}, name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create kwxRichTextDrawingHandler")
-    obj = kwxRichTextDrawingHandler(ptr)
+    obj = _wx_attach_finalizer(kwxRichTextDrawingHandler(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxRichTextDrawingHandler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_has_virtual_attributes!(obj::kwxRichTextDrawingHandler, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_has_virtual_attributes! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetOnHasVirtualAttributes(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_virtual_attributes!(obj::kwxRichTextDrawingHandler, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_virtual_attributes! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetOnGetVirtualAttributes(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_virtual_subobject_attributes_count!(obj::kwxRichTextDrawingHandler, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_virtual_subobject_attributes_count! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetOnGetVirtualSubobjectAttributesCount(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_has_virtual_text!(obj::kwxRichTextDrawingHandler, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_has_virtual_text! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetOnHasVirtualText(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_virtual_text!(obj::kwxRichTextDrawingHandler, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_virtual_text! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetOnGetVirtualText(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_has_virtual_attributes_with_data!(obj::kwxRichTextDrawingHandler, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_has_virtual_attributes_with_data! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetOnHasVirtualAttributesWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_virtual_attributes_with_data!(obj::kwxRichTextDrawingHandler, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_virtual_attributes_with_data! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetOnGetVirtualAttributesWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_virtual_subobject_attributes_count_with_data!(obj::kwxRichTextDrawingHandler, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_virtual_subobject_attributes_count_with_data! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetOnGetVirtualSubobjectAttributesCountWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_has_virtual_text_with_data!(obj::kwxRichTextDrawingHandler, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_has_virtual_text_with_data! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetOnHasVirtualTextWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_virtual_text_with_data!(obj::kwxRichTextDrawingHandler, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_virtual_text_with_data! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetOnGetVirtualTextWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_virtual_text_result!(obj::kwxRichTextDrawingHandler, text::AbstractString)
+    obj.ptr == C_NULL && error("set_virtual_text_result! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.kwxRichTextDrawingHandler_SetVirtualTextResult(obj.ptr, text_ws.ptr)
@@ -79,21 +94,25 @@ function set_virtual_text_result!(obj::kwxRichTextDrawingHandler, text::Abstract
 end
 
 function set_has_virtual_attributes_result!(obj::kwxRichTextDrawingHandler, result::Bool)
+    obj.ptr == C_NULL && error("set_has_virtual_attributes_result! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetHasVirtualAttributesResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_virtual_attributes_result!(obj::kwxRichTextDrawingHandler, result::Bool)
+    obj.ptr == C_NULL && error("set_get_virtual_attributes_result! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetGetVirtualAttributesResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_virtual_subobject_attributes_count_result!(obj::kwxRichTextDrawingHandler, result::Integer)
+    obj.ptr == C_NULL && error("set_get_virtual_subobject_attributes_count_result! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetGetVirtualSubobjectAttributesCountResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_has_virtual_text_result!(obj::kwxRichTextDrawingHandler, result::Bool)
+    obj.ptr == C_NULL && error("set_has_virtual_text_result! called on a released object")
     KwxFFI.kwxRichTextDrawingHandler_SetHasVirtualTextResult(obj.ptr, Cint(result))
     nothing
 end

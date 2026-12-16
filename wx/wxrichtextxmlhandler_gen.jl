@@ -10,13 +10,34 @@ function wxRichTextXMLHandler(name::AbstractString, ext::AbstractString, type_::
         Base.delete!(ext_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextXMLHandler")
-    obj = wxRichTextXMLHandler(ptr)
+    obj = _wx_attach_finalizer(wxRichTextXMLHandler(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextXMLHandler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextXMLHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
+    nothing
+end
+
+end
+
+function wxRichTextXMLHandler_ClearNodeToClassMap()
+    KwxFFI.wxRichTextXMLHandler_ClearNodeToClassMap()
+    nothing
+end
+
+function wxRichTextXMLHandler_RegisterNodeName(nodeName::AbstractString, className::AbstractString)
+    nodeName_ws = wxString(nodeName)
+    className_ws = wxString(className)
+    try
+        KwxFFI.wxRichTextXMLHandler_RegisterNodeName(nodeName_ws.ptr, className_ws.ptr)
+    finally
+        Base.delete!(nodeName_ws)
+        Base.delete!(className_ws)
+    end
     nothing
 end
 

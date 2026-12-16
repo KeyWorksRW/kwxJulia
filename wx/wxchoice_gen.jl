@@ -4,12 +4,13 @@ function wxChoice(parent::Union{wxWindow, Nothing}, id::Integer, left::Integer, 
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxChoice_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(n), str, Cint(style))
     ptr == C_NULL && error("Failed to create wxChoice")
-    obj = wxChoice(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxChoice(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
-function append_string!(obj::wxChoice, item::AbstractString)
+function append_string!(obj::wxChoiceBase, item::AbstractString)
+    obj.ptr == C_NULL && error("append_string! called on a released object")
     item_ws = wxString(item)
     try
         KwxFFI.wxItemContainer_AppendString(obj.ptr, item_ws.ptr)
@@ -19,45 +20,60 @@ function append_string!(obj::wxChoice, item::AbstractString)
     nothing
 end
 
-function set_client_object!(obj::wxChoice, n::Integer, clientData::Union{wxClientDataBase, Nothing})
+function set_client_object!(obj::wxChoiceBase, n::Integer, clientData::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_client_object! called on a released object")
     clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
     KwxFFI.wxItemContainer_SetClientObject(obj.ptr, Cuint(n), clientData_ptr)
     nothing
 end
 
-function get_client_object(obj::wxChoice, n::Integer)
+function get_client_object(obj::wxChoiceBase, n::Integer)
+    obj.ptr == C_NULL && error("get_client_object called on a released object")
     return _wx_wrap(wxClientData, KwxFFI.wxItemContainer_GetClientObject(obj.ptr, Cuint(n)))
 end
 
-function detach_client_object(obj::wxChoice, n::Integer)
+function detach_client_object(obj::wxChoiceBase, n::Integer)
+    obj.ptr == C_NULL && error("detach_client_object called on a released object")
     return _wx_wrap(wxClientData, KwxFFI.wxItemContainer_DetachClientObject(obj.ptr, Cuint(n)))
 end
 
-function get_client_data_type(obj::wxChoice)
+function get_client_data_type(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("get_client_data_type called on a released object")
     return Int(KwxFFI.wxItemContainer_GetClientDataType(obj.ptr))
 end
 
-function has_client_object_data(obj::wxChoice)
+function has_client_object_data(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("has_client_object_data called on a released object")
     return KwxFFI.wxItemContainer_HasClientObjectData(obj.ptr) != 0
 end
 
-function has_client_untyped_data(obj::wxChoice)
+function has_client_untyped_data(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("has_client_untyped_data called on a released object")
     return KwxFFI.wxItemContainer_HasClientUntypedData(obj.ptr) != 0
 end
 
-function get_count(obj::wxChoice)
+function get_strings(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("get_strings called on a released object")
+    return _wx_wrap(wxArrayString, KwxFFI.wxItemContainer_GetStrings(obj.ptr); owned = true)
+end
+
+function get_count(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return KwxFFI.wxItemContainer_GetCount(obj.ptr)
 end
 
-function is_empty(obj::wxChoice)
+function is_empty(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxItemContainer_IsEmpty(obj.ptr) != 0
 end
 
-function get_string(obj::wxChoice, n::Integer)
+function get_string(obj::wxChoiceBase, n::Integer)
+    obj.ptr == C_NULL && error("get_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxItemContainer_GetString(obj.ptr, Cuint(n)))
 end
 
-function set_string!(obj::wxChoice, n::Integer, s::AbstractString)
+function set_string!(obj::wxChoiceBase, n::Integer, s::AbstractString)
+    obj.ptr == C_NULL && error("set_string! called on a released object")
     s_ws = wxString(s)
     try
         KwxFFI.wxItemContainer_SetString(obj.ptr, Cuint(n), s_ws.ptr)
@@ -67,7 +83,8 @@ function set_string!(obj::wxChoice, n::Integer, s::AbstractString)
     nothing
 end
 
-function find_string(obj::wxChoice, s::AbstractString, caseSensitive::Bool)
+function find_string(obj::wxChoiceBase, s::AbstractString, caseSensitive::Bool)
+    obj.ptr == C_NULL && error("find_string called on a released object")
     s_ws = wxString(s)
     _result = try
         Int(KwxFFI.wxItemContainer_FindString(obj.ptr, s_ws.ptr, Cint(caseSensitive)))
@@ -77,16 +94,19 @@ function find_string(obj::wxChoice, s::AbstractString, caseSensitive::Bool)
     return _result
 end
 
-function set_selection!(obj::wxChoice, n::Integer)
+function set_selection!(obj::wxChoiceBase, n::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
     KwxFFI.wxItemContainer_SetSelection(obj.ptr, Cint(n))
     nothing
 end
 
-function get_selection(obj::wxChoice)
+function get_selection(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return Int(KwxFFI.wxItemContainer_GetSelection(obj.ptr))
 end
 
-function set_string_selection(obj::wxChoice, s::AbstractString)
+function set_string_selection(obj::wxChoiceBase, s::AbstractString)
+    obj.ptr == C_NULL && error("set_string_selection called on a released object")
     s_ws = wxString(s)
     _result = try
         KwxFFI.wxItemContainer_SetStringSelection(obj.ptr, s_ws.ptr) != 0
@@ -96,16 +116,19 @@ function set_string_selection(obj::wxChoice, s::AbstractString)
     return _result
 end
 
-function get_string_selection(obj::wxChoice)
+function get_string_selection(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("get_string_selection called on a released object")
     return _wx_take_wxstring(KwxFFI.wxItemContainer_GetStringSelection(obj.ptr))
 end
 
-function select!(obj::wxChoice, n::Integer)
+function select!(obj::wxChoiceBase, n::Integer)
+    obj.ptr == C_NULL && error("select! called on a released object")
     KwxFFI.wxItemContainer_Select(obj.ptr, Cint(n))
     nothing
 end
 
-function append(obj::wxChoice, item::AbstractString)
+function append(obj::wxChoiceBase, item::AbstractString)
+    obj.ptr == C_NULL && error("append called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxItemContainer_Append(obj.ptr, item_ws.ptr))
@@ -115,11 +138,23 @@ function append(obj::wxChoice, item::AbstractString)
     return _result
 end
 
-function append_items(obj::wxChoice, count::Integer, items::Ptr{Cvoid})
+function append_items(obj::wxChoiceBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_items called on a released object")
     return Int(KwxFFI.wxItemContainer_AppendItems(obj.ptr, Cint(count), items))
 end
 
-function insert(obj::wxChoice, item::AbstractString, pos::Integer)
+function append_items_with_data(obj::wxChoiceBase, count::Integer, items::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_items_with_data called on a released object")
+    return Int(KwxFFI.wxItemContainer_AppendItemsWithData(obj.ptr, Cint(count), items, data))
+end
+
+function append_items_with_client_object(obj::wxChoiceBase, count::Integer, items::Ptr{Cvoid}, clientObjects::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_items_with_client_object called on a released object")
+    return Int(KwxFFI.wxItemContainer_AppendItemsWithClientObject(obj.ptr, Cint(count), items, clientObjects))
+end
+
+function insert(obj::wxChoiceBase, item::AbstractString, pos::Integer)
+    obj.ptr == C_NULL && error("insert called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxItemContainer_Insert(obj.ptr, item_ws.ptr, Cuint(pos)))
@@ -129,43 +164,68 @@ function insert(obj::wxChoice, item::AbstractString, pos::Integer)
     return _result
 end
 
-function insert_items(obj::wxChoice, count::Integer, items::Ptr{Cvoid}, pos::Integer)
+function insert_items(obj::wxChoiceBase, count::Integer, items::Ptr{Cvoid}, pos::Integer)
+    obj.ptr == C_NULL && error("insert_items called on a released object")
     return Int(KwxFFI.wxItemContainer_InsertItems(obj.ptr, Cint(count), items, Cuint(pos)))
 end
 
-function set!(obj::wxChoice, count::Integer, items::Ptr{Cvoid})
+function insert_strings!(obj::wxChoiceBase, count::Integer, items::Ptr{Cvoid}, pos::Integer)
+    obj.ptr == C_NULL && error("insert_strings! called on a released object")
+    KwxFFI.wxItemContainer_InsertStrings(obj.ptr, Cint(count), items, Cuint(pos))
+    nothing
+end
+
+function set!(obj::wxChoiceBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxItemContainer_Set(obj.ptr, Cint(count), items)
     nothing
 end
 
-function clear!(obj::wxChoice)
+function set_strings!(obj::wxChoiceBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_strings! called on a released object")
+    KwxFFI.wxItemContainer_SetStrings(obj.ptr, Cint(count), items)
+    nothing
+end
+
+function clear!(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxItemContainer_Clear(obj.ptr)
     nothing
 end
 
-function Base.delete!(obj::wxChoice, pos::Integer)
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxChoiceBase, pos::Integer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxItemContainer_Delete(obj.ptr, Cuint(pos))
     nothing
 end
 
-function is_sorted(obj::wxChoice)
+end
+
+function is_sorted(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("is_sorted called on a released object")
     return KwxFFI.wxItemContainer_IsSorted(obj.ptr) != 0
 end
 
-function set_client_data!(obj::wxChoice, n::Integer, clientData::Ptr{Cvoid})
+function set_client_data!(obj::wxChoiceBase, n::Integer, clientData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_client_data! called on a released object")
     KwxFFI.wxItemContainer_SetClientData(obj.ptr, Cuint(n), clientData)
     nothing
 end
 
-function get_client_data(obj::wxChoice, n::Integer)
+function get_client_data(obj::wxChoiceBase, n::Integer)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return KwxFFI.wxItemContainer_GetClientData(obj.ptr, Cuint(n))
 end
 
-function has_client_data(obj::wxChoice)
+function has_client_data(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("has_client_data called on a released object")
     return KwxFFI.wxItemContainer_HasClientData(obj.ptr) != 0
 end
 
+if isdefined(Base, :append!)
 function Base.append!(obj::wxChoiceBase, item::AbstractString)
+    obj.ptr == C_NULL && error("Base.append! called on a released object")
     item_ws = wxString(item)
     try
         KwxFFI.wxChoice_Append(obj.ptr, item_ws.ptr)
@@ -175,7 +235,10 @@ function Base.append!(obj::wxChoiceBase, item::AbstractString)
     nothing
 end
 
+end
+
 function append_with_client_data(obj::wxChoiceBase, item::AbstractString, clientData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_with_client_data called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxChoice_AppendWithClientData(obj.ptr, item_ws.ptr, clientData))
@@ -186,6 +249,7 @@ function append_with_client_data(obj::wxChoiceBase, item::AbstractString, client
 end
 
 function append_with_client_object(obj::wxChoiceBase, item::AbstractString, clientData::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("append_with_client_object called on a released object")
     item_ws = wxString(item)
     clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
     _result = try
@@ -196,17 +260,8 @@ function append_with_client_object(obj::wxChoiceBase, item::AbstractString, clie
     return _result
 end
 
-function clear!(obj::wxChoiceBase)
-    KwxFFI.wxChoice_Clear(obj.ptr)
-    nothing
-end
-
-function Base.delete!(obj::wxChoiceBase, index::Integer)
-    KwxFFI.wxChoice_Delete(obj.ptr, Cint(index))
-    nothing
-end
-
 function find_string(obj::wxChoiceBase, str::AbstractString)
+    obj.ptr == C_NULL && error("find_string called on a released object")
     str_ws = wxString(str)
     _result = try
         Int(KwxFFI.wxChoice_FindString(obj.ptr, str_ws.ptr))
@@ -216,53 +271,19 @@ function find_string(obj::wxChoiceBase, str::AbstractString)
     return _result
 end
 
-function get_count(obj::wxChoiceBase)
-    return Int(KwxFFI.wxChoice_GetCount(obj.ptr))
-end
-
-function get_selection(obj::wxChoiceBase)
-    return Int(KwxFFI.wxChoice_GetSelection(obj.ptr))
-end
-
-function get_string(obj::wxChoiceBase, index::Integer)
-    return _wx_take_wxstring(KwxFFI.wxChoice_GetString(obj.ptr, Cint(index)))
-end
-
-function set_selection!(obj::wxChoiceBase, index::Integer)
-    KwxFFI.wxChoice_SetSelection(obj.ptr, Cint(index))
-    nothing
-end
-
-function set_string!(obj::wxChoiceBase, index::Integer, str::AbstractString)
-    str_ws = wxString(str)
-    try
-        KwxFFI.wxChoice_SetString(obj.ptr, Cint(index), str_ws.ptr)
-    finally
-        Base.delete!(str_ws)
-    end
-    nothing
-end
-
-function set_string_selection(obj::wxChoiceBase, str::AbstractString)
-    str_ws = wxString(str)
-    _result = try
-        KwxFFI.wxChoice_SetStringSelection(obj.ptr, str_ws.ptr) != 0
-    finally
-        Base.delete!(str_ws)
-    end
-    return _result
-end
-
 function set_columns!(obj::wxChoiceBase, n::Integer)
+    obj.ptr == C_NULL && error("set_columns! called on a released object")
     KwxFFI.wxChoice_SetColumns(obj.ptr, Cint(n))
     nothing
 end
 
 function get_columns(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("get_columns called on a released object")
     return Int(KwxFFI.wxChoice_GetColumns(obj.ptr))
 end
 
 function get_current_selection(obj::wxChoiceBase)
+    obj.ptr == C_NULL && error("get_current_selection called on a released object")
     return Int(KwxFFI.wxChoice_GetCurrentSelection(obj.ptr))
 end
 

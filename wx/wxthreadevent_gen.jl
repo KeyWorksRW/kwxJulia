@@ -3,25 +3,32 @@
 function wxThreadEvent(event_type::Integer, id::Integer)
     ptr = KwxFFI.wxThreadEvent_Create(Cint(event_type), Cint(id))
     ptr == C_NULL && error("Failed to create wxThreadEvent")
-    obj = wxThreadEvent(ptr)
+    obj = _wx_attach_finalizer(wxThreadEvent(ptr), true)
     return obj
 end
 
 function clone(obj::wxThreadEvent)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return wxEvent(KwxFFI.wxThreadEvent_Clone(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxThreadEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxThreadEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_string(obj::wxThreadEvent)
+    obj.ptr == C_NULL && error("get_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxThreadEvent_GetString(obj.ptr))
 end
 
 function set_string!(obj::wxThreadEvent, text::AbstractString)
+    obj.ptr == C_NULL && error("set_string! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxThreadEvent_SetString(obj.ptr, text_ws.ptr)
@@ -32,19 +39,23 @@ function set_string!(obj::wxThreadEvent, text::AbstractString)
 end
 
 function get_int(obj::wxThreadEvent)
+    obj.ptr == C_NULL && error("get_int called on a released object")
     return Int(KwxFFI.wxThreadEvent_GetInt(obj.ptr))
 end
 
 function set_int!(obj::wxThreadEvent, value::Integer)
+    obj.ptr == C_NULL && error("set_int! called on a released object")
     KwxFFI.wxThreadEvent_SetInt(obj.ptr, Cint(value))
     nothing
 end
 
 function get_extra_long(obj::wxThreadEvent)
+    obj.ptr == C_NULL && error("get_extra_long called on a released object")
     return Int(KwxFFI.wxThreadEvent_GetExtraLong(obj.ptr))
 end
 
 function set_extra_long!(obj::wxThreadEvent, value::Integer)
+    obj.ptr == C_NULL && error("set_extra_long! called on a released object")
     KwxFFI.wxThreadEvent_SetExtraLong(obj.ptr, Clong(value))
     nothing
 end

@@ -8,17 +8,22 @@ function wxHtmlPrintout(title::AbstractString)
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxHtmlPrintout")
-    obj = wxHtmlPrintout(ptr)
+    obj = _wx_attach_finalizer(wxHtmlPrintout(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHtmlPrintout)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHtmlPrintout_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_html_file!(obj::wxHtmlPrintout, htmlfile::AbstractString)
+    obj.ptr == C_NULL && error("set_html_file! called on a released object")
     htmlfile_ws = wxString(htmlfile)
     try
         KwxFFI.wxHtmlPrintout_SetHtmlFile(obj.ptr, htmlfile_ws.ptr)
@@ -29,6 +34,7 @@ function set_html_file!(obj::wxHtmlPrintout, htmlfile::AbstractString)
 end
 
 function set_html_text!(obj::wxHtmlPrintout, html::AbstractString, basepath::AbstractString, isdir::Bool)
+    obj.ptr == C_NULL && error("set_html_text! called on a released object")
     html_ws = wxString(html)
     basepath_ws = wxString(basepath)
     try
@@ -41,6 +47,7 @@ function set_html_text!(obj::wxHtmlPrintout, html::AbstractString, basepath::Abs
 end
 
 function set_header!(obj::wxHtmlPrintout, header::AbstractString, pg::Integer)
+    obj.ptr == C_NULL && error("set_header! called on a released object")
     header_ws = wxString(header)
     try
         KwxFFI.wxHtmlPrintout_SetHeader(obj.ptr, header_ws.ptr, Cint(pg))
@@ -51,6 +58,7 @@ function set_header!(obj::wxHtmlPrintout, header::AbstractString, pg::Integer)
 end
 
 function set_footer!(obj::wxHtmlPrintout, footer::AbstractString, pg::Integer)
+    obj.ptr == C_NULL && error("set_footer! called on a released object")
     footer_ws = wxString(footer)
     try
         KwxFFI.wxHtmlPrintout_SetFooter(obj.ptr, footer_ws.ptr, Cint(pg))
@@ -61,6 +69,7 @@ function set_footer!(obj::wxHtmlPrintout, footer::AbstractString, pg::Integer)
 end
 
 function set_fonts!(obj::wxHtmlPrintout, normal_face::AbstractString, fixed_face::AbstractString, sizes::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_fonts! called on a released object")
     normal_face_ws = wxString(normal_face)
     fixed_face_ws = wxString(fixed_face)
     try
@@ -73,6 +82,7 @@ function set_fonts!(obj::wxHtmlPrintout, normal_face::AbstractString, fixed_face
 end
 
 function set_standard_fonts!(obj::wxHtmlPrintout, size::Integer, normal_face::AbstractString, fixed_face::AbstractString)
+    obj.ptr == C_NULL && error("set_standard_fonts! called on a released object")
     normal_face_ws = wxString(normal_face)
     fixed_face_ws = wxString(fixed_face)
     try
@@ -85,6 +95,7 @@ function set_standard_fonts!(obj::wxHtmlPrintout, size::Integer, normal_face::Ab
 end
 
 function set_margins!(obj::wxHtmlPrintout, top::Float32, bottom::Float32, left::Float32, right::Float32, spaces::Float32)
+    obj.ptr == C_NULL && error("set_margins! called on a released object")
     KwxFFI.wxHtmlPrintout_SetMargins(obj.ptr, Cfloat(top), Cfloat(bottom), Cfloat(left), Cfloat(right), Cfloat(spaces))
     nothing
 end

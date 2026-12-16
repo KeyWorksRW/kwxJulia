@@ -10,30 +10,38 @@ function wxXmlNode(node_type::Integer, name::AbstractString, content::AbstractSt
         Base.delete!(content_ws)
     end
     ptr == C_NULL && error("Failed to create wxXmlNode")
-    obj = wxXmlNode(ptr)
+    obj = _wx_attach_finalizer(wxXmlNode(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxXmlNode_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_type(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("get_type called on a released object")
     return Int(KwxFFI.wxXmlNode_GetType(obj.ptr))
 end
 
 function set_type!(obj::wxXmlNode, node_type::Integer)
+    obj.ptr == C_NULL && error("set_type! called on a released object")
     KwxFFI.wxXmlNode_SetType(obj.ptr, Cint(node_type))
     nothing
 end
 
 function get_name(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxXmlNode_GetName(obj.ptr))
 end
 
 function set_name!(obj::wxXmlNode, name::AbstractString)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxXmlNode_SetName(obj.ptr, name_ws.ptr)
@@ -44,14 +52,17 @@ function set_name!(obj::wxXmlNode, name::AbstractString)
 end
 
 function get_content(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("get_content called on a released object")
     return _wx_take_wxstring(KwxFFI.wxXmlNode_GetContent(obj.ptr))
 end
 
 function get_node_content(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("get_node_content called on a released object")
     return _wx_take_wxstring(KwxFFI.wxXmlNode_GetNodeContent(obj.ptr))
 end
 
 function set_content!(obj::wxXmlNode, content::AbstractString)
+    obj.ptr == C_NULL && error("set_content! called on a released object")
     content_ws = wxString(content)
     try
         KwxFFI.wxXmlNode_SetContent(obj.ptr, content_ws.ptr)
@@ -62,6 +73,7 @@ function set_content!(obj::wxXmlNode, content::AbstractString)
 end
 
 function get_attribute(obj::wxXmlNode, attribute_name::AbstractString, value::AbstractString)
+    obj.ptr == C_NULL && error("get_attribute called on a released object")
     attribute_name_ws = wxString(attribute_name)
     value_ws = wxString(value)
     _result = try
@@ -74,6 +86,7 @@ function get_attribute(obj::wxXmlNode, attribute_name::AbstractString, value::Ab
 end
 
 function get_attribute_with_default(obj::wxXmlNode, attribute_name::AbstractString, default_value::AbstractString)
+    obj.ptr == C_NULL && error("get_attribute_with_default called on a released object")
     attribute_name_ws = wxString(attribute_name)
     default_value_ws = wxString(default_value)
     _result = try
@@ -86,6 +99,7 @@ function get_attribute_with_default(obj::wxXmlNode, attribute_name::AbstractStri
 end
 
 function has_attribute(obj::wxXmlNode, attribute_name::AbstractString)
+    obj.ptr == C_NULL && error("has_attribute called on a released object")
     attribute_name_ws = wxString(attribute_name)
     _result = try
         KwxFFI.wxXmlNode_HasAttribute(obj.ptr, attribute_name_ws.ptr) != 0
@@ -96,6 +110,7 @@ function has_attribute(obj::wxXmlNode, attribute_name::AbstractString)
 end
 
 function add_attribute!(obj::wxXmlNode, name::AbstractString, value::AbstractString)
+    obj.ptr == C_NULL && error("add_attribute! called on a released object")
     name_ws = wxString(name)
     value_ws = wxString(value)
     try
@@ -108,12 +123,14 @@ function add_attribute!(obj::wxXmlNode, name::AbstractString, value::AbstractStr
 end
 
 function add_attribute_object!(obj::wxXmlNode, attribute::Union{wxXmlAttribute, Nothing})
+    obj.ptr == C_NULL && error("add_attribute_object! called on a released object")
     attribute_ptr = isnothing(attribute) ? C_NULL : attribute.ptr
     KwxFFI.wxXmlNode_AddAttributeObject(obj.ptr, attribute_ptr)
     nothing
 end
 
 function delete_attribute(obj::wxXmlNode, attribute_name::AbstractString)
+    obj.ptr == C_NULL && error("delete_attribute called on a released object")
     attribute_name_ws = wxString(attribute_name)
     _result = try
         KwxFFI.wxXmlNode_DeleteAttribute(obj.ptr, attribute_name_ws.ptr) != 0
@@ -124,66 +141,84 @@ function delete_attribute(obj::wxXmlNode, attribute_name::AbstractString)
 end
 
 function get_attributes(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("get_attributes called on a released object")
     return _wx_wrap(wxXmlAttribute, KwxFFI.wxXmlNode_GetAttributes(obj.ptr))
 end
 
 function get_children(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("get_children called on a released object")
     return _wx_wrap(wxXmlNode, KwxFFI.wxXmlNode_GetChildren(obj.ptr))
 end
 
 function add_child!(obj::wxXmlNode, child::Union{wxXmlNode, Nothing})
+    obj.ptr == C_NULL && error("add_child! called on a released object")
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     KwxFFI.wxXmlNode_AddChild(obj.ptr, child_ptr)
     nothing
 end
 
 function insert_child(obj::wxXmlNode, child::Union{wxXmlNode, Nothing}, following_node::Union{wxXmlNode, Nothing})
+    obj.ptr == C_NULL && error("insert_child called on a released object")
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     following_node_ptr = isnothing(following_node) ? C_NULL : following_node.ptr
     return KwxFFI.wxXmlNode_InsertChild(obj.ptr, child_ptr, following_node_ptr) != 0
 end
 
 function insert_child_after(obj::wxXmlNode, child::Union{wxXmlNode, Nothing}, preceding_node::Union{wxXmlNode, Nothing})
+    obj.ptr == C_NULL && error("insert_child_after called on a released object")
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     preceding_node_ptr = isnothing(preceding_node) ? C_NULL : preceding_node.ptr
     return KwxFFI.wxXmlNode_InsertChildAfter(obj.ptr, child_ptr, preceding_node_ptr) != 0
 end
 
 function remove_child(obj::wxXmlNode, child::Union{wxXmlNode, Nothing})
+    obj.ptr == C_NULL && error("remove_child called on a released object")
     child_ptr = isnothing(child) ? C_NULL : child.ptr
     return KwxFFI.wxXmlNode_RemoveChild(obj.ptr, child_ptr) != 0
 end
 
 function get_next(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("get_next called on a released object")
     return _wx_wrap(wxXmlNode, KwxFFI.wxXmlNode_GetNext(obj.ptr))
 end
 
 function set_next!(obj::wxXmlNode, next_node::Union{wxXmlNode, Nothing})
+    obj.ptr == C_NULL && error("set_next! called on a released object")
     next_node_ptr = isnothing(next_node) ? C_NULL : next_node.ptr
     KwxFFI.wxXmlNode_SetNext(obj.ptr, next_node_ptr)
     nothing
 end
 
 function get_parent(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("get_parent called on a released object")
     return _wx_wrap(wxXmlNode, KwxFFI.wxXmlNode_GetParent(obj.ptr))
 end
 
 function set_parent!(obj::wxXmlNode, parent::Union{wxXmlNode, Nothing})
+    obj.ptr == C_NULL && error("set_parent! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxXmlNode_SetParent(obj.ptr, parent_ptr)
     nothing
 end
 
 function get_line_number(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("get_line_number called on a released object")
     return Int(KwxFFI.wxXmlNode_GetLineNumber(obj.ptr))
 end
 
 function get_no_conversion(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("get_no_conversion called on a released object")
     return KwxFFI.wxXmlNode_GetNoConversion(obj.ptr) != 0
 end
 
 function set_no_conversion!(obj::wxXmlNode, no_conversion::Bool)
+    obj.ptr == C_NULL && error("set_no_conversion! called on a released object")
     KwxFFI.wxXmlNode_SetNoConversion(obj.ptr, Cint(no_conversion))
     nothing
+end
+
+function is_whitespace_only(obj::wxXmlNode)
+    obj.ptr == C_NULL && error("is_whitespace_only called on a released object")
+    return KwxFFI.wxXmlNode_IsWhitespaceOnly(obj.ptr) != 0
 end
 

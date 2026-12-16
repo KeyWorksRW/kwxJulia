@@ -3,23 +3,63 @@
 function kwxHtmlTagHandler_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxHtmlTagHandler_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxHtmlTagHandler")
-    obj = kwxHtmlTagHandler(ptr)
+    obj = _wx_attach_finalizer(kwxHtmlTagHandler(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxHtmlTagHandler)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxHtmlTagHandler_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_get_supported_tags!(obj::kwxHtmlTagHandler, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_supported_tags! called on a released object")
     KwxFFI.kwxHtmlTagHandler_SetOnGetSupportedTags(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_handle_tag!(obj::kwxHtmlTagHandler, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_handle_tag! called on a released object")
     KwxFFI.kwxHtmlTagHandler_SetOnHandleTag(obj.ptr, pFunction)
     nothing
+end
+
+function set_hook_result!(obj::kwxHtmlTagHandler, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxHtmlTagHandler_SetHookResult(obj.ptr, result)
+    nothing
+end
+
+function set_supported_tags!(obj::kwxHtmlTagHandler, tags::AbstractString)
+    obj.ptr == C_NULL && error("set_supported_tags! called on a released object")
+    tags_ws = wxString(tags)
+    try
+        KwxFFI.kwxHtmlTagHandler_SetSupportedTags(obj.ptr, tags_ws.ptr)
+    finally
+        Base.delete!(tags_ws)
+    end
+    nothing
+end
+
+function set_on_handle_tag_with_data!(obj::kwxHtmlTagHandler, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_handle_tag_with_data! called on a released object")
+    KwxFFI.kwxHtmlTagHandler_SetOnHandleTagWithData(obj.ptr, pFunction, data)
+    nothing
+end
+
+function set_handle_tag_result!(obj::kwxHtmlTagHandler, result::Integer)
+    obj.ptr == C_NULL && error("set_handle_tag_result! called on a released object")
+    KwxFFI.kwxHtmlTagHandler_SetHandleTagResult(obj.ptr, Cint(result))
+    nothing
+end
+
+function get_parser(obj::kwxHtmlTagHandler)
+    obj.ptr == C_NULL && error("get_parser called on a released object")
+    return KwxFFI.kwxHtmlTagHandler_GetParser(obj.ptr)
 end
 

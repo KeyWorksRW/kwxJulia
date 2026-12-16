@@ -3,14 +3,14 @@
 function wxColour(rgb::Integer)
     ptr = KwxFFI.wxColour_CreateFromInt(Cint(rgb))
     ptr == C_NULL && error("Failed to create wxColour")
-    obj = wxColour(ptr)
+    obj = _wx_attach_finalizer(wxColour(ptr), true)
     return obj
 end
 
 function wxColour_CreateFromUnsignedInt(rgba::Integer)
     ptr = KwxFFI.wxColour_CreateFromUnsignedInt(Cuint(rgba))
     ptr == C_NULL && error("Failed to create wxColour")
-    obj = wxColour(ptr)
+    obj = _wx_attach_finalizer(wxColour(ptr), true)
     return obj
 end
 
@@ -22,44 +22,55 @@ function wxColour(name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxColour")
-    obj = wxColour(ptr)
+    obj = _wx_attach_finalizer(wxColour(ptr), true)
     return obj
 end
 
 function wxColour()
     ptr = KwxFFI.wxColour_CreateEmpty()
     ptr == C_NULL && error("Failed to create wxColour")
-    obj = wxColour(ptr)
+    obj = _wx_attach_finalizer(wxColour(ptr), true)
     return obj
 end
 
 function wxColour_CreateFromStock(id::Integer)
     ptr = KwxFFI.wxColour_CreateFromStock(Cint(id))
     ptr == C_NULL && error("Failed to create wxColour")
-    obj = wxColour(ptr)
+    obj = _wx_attach_finalizer(wxColour(ptr), true)
     return obj
 end
 
 function wxColour(red::Integer, green::Integer, blue::Integer, alpha::Integer)
     ptr = KwxFFI.wxColour_CreateRGB(Cuchar(red), Cuchar(green), Cuchar(blue), Cuchar(alpha))
     ptr == C_NULL && error("Failed to create wxColour")
-    obj = wxColour(ptr)
+    obj = _wx_attach_finalizer(wxColour(ptr), true)
+    return obj
+end
+
+function wxColour_CreateUTF8(colourName::AbstractString)
+    ptr = GC.@preserve colourName KwxFFI.wxColour_CreateUTF8(Base.unsafe_convert(Cstring, colourName))
+    ptr == C_NULL && error("Failed to create wxColour")
+    obj = _wx_attach_finalizer(wxColour(ptr), true)
     return obj
 end
 
 function get_int(obj::wxColour)
+    obj.ptr == C_NULL && error("get_int called on a released object")
     return Int(KwxFFI.wxColour_GetInt(obj.ptr))
 end
 
 function get_unsigned_int(obj::wxColour)
+    obj.ptr == C_NULL && error("get_unsigned_int called on a released object")
     return KwxFFI.wxColour_GetUnsignedInt(obj.ptr)
 end
 
 function alpha(obj::wxColour)
+    obj.ptr == C_NULL && error("alpha called on a released object")
     return KwxFFI.wxColour_Alpha(obj.ptr)
 end
 
 function get_as_string(obj::wxColour, flags::Integer)
+    obj.ptr == C_NULL && error("get_as_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxColour_GetAsString(obj.ptr, Clong(flags)))
 end
 
@@ -69,43 +80,58 @@ function wxColour_MakeDisabled(r::Ptr{Cvoid}, g::Ptr{Cvoid}, b::Ptr{Cvoid}, brig
 end
 
 function assign!(obj::wxColour, other::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     KwxFFI.wxColour_Assign(obj.ptr, other)
     nothing
 end
 
 function blue(obj::wxColour)
+    obj.ptr == C_NULL && error("blue called on a released object")
     return KwxFFI.wxColour_Blue(obj.ptr)
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxColour, other::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     KwxFFI.wxColour_Copy(obj.ptr, other)
     nothing
 end
 
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxColour)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxColour_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function green(obj::wxColour)
+    obj.ptr == C_NULL && error("green called on a released object")
     return KwxFFI.wxColour_Green(obj.ptr)
 end
 
 function is_ok(obj::wxColour)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxColour_IsOk(obj.ptr) != 0
 end
 
 function red(obj::wxColour)
+    obj.ptr == C_NULL && error("red called on a released object")
     return KwxFFI.wxColour_Red(obj.ptr)
 end
 
 function set!(obj::wxColour, red::Integer, green::Integer, blue::Integer, alpha::Integer)
+    obj.ptr == C_NULL && error("set! called on a released object")
     KwxFFI.wxColour_Set(obj.ptr, Cuchar(red), Cuchar(green), Cuchar(blue), Cuchar(alpha))
     nothing
 end
 
 function set_by_name!(obj::wxColour, name::AbstractString)
+    obj.ptr == C_NULL && error("set_by_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxColour_SetByName(obj.ptr, name_ws.ptr)
@@ -117,5 +143,80 @@ end
 
 function wxColour_ValidName(name::Ptr{Cvoid})
     return KwxFFI.wxColour_ValidName(name) != 0
+end
+
+function change_lightness(obj::wxColour, alpha::Integer)
+    obj.ptr == C_NULL && error("change_lightness called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxColour_ChangeLightness(obj.ptr, Cint(alpha)); owned = true)
+end
+
+function get_red(obj::wxColour)
+    obj.ptr == C_NULL && error("get_red called on a released object")
+    return KwxFFI.wxColour_GetRed(obj.ptr)
+end
+
+function get_green(obj::wxColour)
+    obj.ptr == C_NULL && error("get_green called on a released object")
+    return KwxFFI.wxColour_GetGreen(obj.ptr)
+end
+
+function get_blue(obj::wxColour)
+    obj.ptr == C_NULL && error("get_blue called on a released object")
+    return KwxFFI.wxColour_GetBlue(obj.ptr)
+end
+
+function get_alpha(obj::wxColour)
+    obj.ptr == C_NULL && error("get_alpha called on a released object")
+    return KwxFFI.wxColour_GetAlpha(obj.ptr)
+end
+
+function get_luminance(obj::wxColour)
+    obj.ptr == C_NULL && error("get_luminance called on a released object")
+    return Float64(KwxFFI.wxColour_GetLuminance(obj.ptr))
+end
+
+function get_rgb(obj::wxColour)
+    obj.ptr == C_NULL && error("get_rgb called on a released object")
+    return KwxFFI.wxColour_GetRGB(obj.ptr)
+end
+
+function get_rgba(obj::wxColour)
+    obj.ptr == C_NULL && error("get_rgba called on a released object")
+    return KwxFFI.wxColour_GetRGBA(obj.ptr)
+end
+
+function is_opaque(obj::wxColour)
+    obj.ptr == C_NULL && error("is_opaque called on a released object")
+    return KwxFFI.wxColour_IsOpaque(obj.ptr) != 0
+end
+
+function is_translucent(obj::wxColour)
+    obj.ptr == C_NULL && error("is_translucent called on a released object")
+    return KwxFFI.wxColour_IsTranslucent(obj.ptr) != 0
+end
+
+function is_transparent(obj::wxColour)
+    obj.ptr == C_NULL && error("is_transparent called on a released object")
+    return KwxFFI.wxColour_IsTransparent(obj.ptr) != 0
+end
+
+function is_solid(obj::wxColour)
+    obj.ptr == C_NULL && error("is_solid called on a released object")
+    return KwxFFI.wxColour_IsSolid(obj.ptr) != 0
+end
+
+function ok(obj::wxColour)
+    obj.ptr == C_NULL && error("ok called on a released object")
+    return KwxFFI.wxColour_Ok(obj.ptr) != 0
+end
+
+function make_disabled_in_place!(obj::wxColour, brightness::Integer)
+    obj.ptr == C_NULL && error("make_disabled_in_place! called on a released object")
+    KwxFFI.wxColour_MakeDisabledInPlace(obj.ptr, Cint(brightness))
+    nothing
+end
+
+function wxColour_AlphaBlend(foreground::Integer, background::Integer, alpha::Float64)
+    return KwxFFI.wxColour_AlphaBlend(Cint(foreground), Cint(background), Cdouble(alpha))
 end
 

@@ -4,7 +4,7 @@ function wxDragImage(image::Union{wxBitmapBase, Nothing}, x::Integer, y::Integer
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     ptr = KwxFFI.wxDragImage_Create(image_ptr, Cint(x), Cint(y))
     ptr == C_NULL && error("Failed to create wxDragImage")
-    obj = wxDragImage(ptr)
+    obj = _wx_attach_finalizer(wxDragImage(ptr), true)
     return obj
 end
 
@@ -13,46 +13,70 @@ function wxDragImage(image::Union{wxBitmapBase, Nothing}, cursor::Union{wxCursor
     cursor_ptr = isnothing(cursor) ? C_NULL : cursor.ptr
     ptr = KwxFFI.wxDragImage_CreateWithCursor(image_ptr, cursor_ptr)
     ptr == C_NULL && error("Failed to create wxDragImage")
-    obj = wxDragImage(ptr)
+    obj = _wx_attach_finalizer(wxDragImage(ptr), true)
     return obj
 end
 
 function begin_drag(obj::wxDragImage, x::Integer, y::Integer, window::Union{wxWindow, Nothing}, boundingWindow::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("begin_drag called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     boundingWindow_ptr = isnothing(boundingWindow) ? C_NULL : boundingWindow.ptr
     return KwxFFI.wxDragImage_BeginDrag(obj.ptr, Cint(x), Cint(y), window_ptr, boundingWindow_ptr) != 0
 end
 
 function begin_drag_full_screen(obj::wxDragImage, x_pos::Integer, y_pos::Integer, window::Union{wxWindow, Nothing}, fullScreen::Bool, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("begin_drag_full_screen called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
     return KwxFFI.wxDragImage_BeginDragFullScreen(obj.ptr, Cint(x_pos), Cint(y_pos), window_ptr, Cint(fullScreen), rect_ptr) != 0
 end
 
 function begin_drag_full_screen_default(obj::wxDragImage, x_pos::Integer, y_pos::Integer, window::Union{wxWindow, Nothing}, fullScreen::Bool)
+    obj.ptr == C_NULL && error("begin_drag_full_screen_default called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return KwxFFI.wxDragImage_BeginDragFullScreenDefault(obj.ptr, Cint(x_pos), Cint(y_pos), window_ptr, Cint(fullScreen)) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDragImage)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDragImage_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function end_drag(obj::wxDragImage)
+    obj.ptr == C_NULL && error("end_drag called on a released object")
     return KwxFFI.wxDragImage_EndDrag(obj.ptr) != 0
 end
 
 function hide(obj::wxDragImage)
+    obj.ptr == C_NULL && error("hide called on a released object")
     return KwxFFI.wxDragImage_Hide(obj.ptr) != 0
 end
 
 function move(obj::wxDragImage, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("move called on a released object")
     return KwxFFI.wxDragImage_Move(obj.ptr, Cint(x), Cint(y)) != 0
 end
 
+if isdefined(Base, :show)
 function Base.show(obj::wxDragImage)
+    obj.ptr == C_NULL && error("Base.show called on a released object")
     return KwxFFI.wxDragImage_Show(obj.ptr) != 0
+end
+
+end
+
+function get_cursor_himagelist(obj::wxDragImage)
+    obj.ptr == C_NULL && error("get_cursor_himagelist called on a released object")
+    return KwxFFI.wxDragImage_GetCursorHIMAGELIST(obj.ptr)
+end
+
+function get_himagelist(obj::wxDragImage)
+    obj.ptr == C_NULL && error("get_himagelist called on a released object")
+    return KwxFFI.wxDragImage_GetHIMAGELIST(obj.ptr)
 end
 

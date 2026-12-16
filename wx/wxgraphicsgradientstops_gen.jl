@@ -5,43 +5,53 @@ function wxGraphicsGradientStops(startColour::Union{wxColour, Nothing}, endColou
     endColour_ptr = isnothing(endColour) ? C_NULL : endColour.ptr
     ptr = KwxFFI.wxGraphicsGradientStops_Create(startColour_ptr, endColour_ptr)
     ptr == C_NULL && error("Failed to create wxGraphicsGradientStops")
-    obj = wxGraphicsGradientStops(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsGradientStops(ptr), true)
     return obj
 end
 
 function add!(obj::wxGraphicsGradientStops, colour::Union{wxColour, Nothing}, pos::Float32)
+    obj.ptr == C_NULL && error("add! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGraphicsGradientStops_Add(obj.ptr, colour_ptr, Cfloat(pos))
     nothing
 end
 
 function get_count(obj::wxGraphicsGradientStops)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return KwxFFI.wxGraphicsGradientStops_GetCount(obj.ptr)
 end
 
 function get_start_colour(obj::wxGraphicsGradientStops)
-    return _wx_wrap(wxColour, KwxFFI.wxGraphicsGradientStops_GetStartColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_start_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxGraphicsGradientStops_GetStartColour(obj.ptr); owned = true)
 end
 
 function set_start_colour!(obj::wxGraphicsGradientStops, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_start_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGraphicsGradientStops_SetStartColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function get_end_colour(obj::wxGraphicsGradientStops)
-    return _wx_wrap(wxColour, KwxFFI.wxGraphicsGradientStops_GetEndColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_end_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxGraphicsGradientStops_GetEndColour(obj.ptr); owned = true)
 end
 
 function set_end_colour!(obj::wxGraphicsGradientStops, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_end_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGraphicsGradientStops_SetEndColour(obj.ptr, colour_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGraphicsGradientStops)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGraphicsGradientStops_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

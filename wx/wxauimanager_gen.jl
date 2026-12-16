@@ -4,11 +4,12 @@ function wxAuiManager(managedWnd::Union{wxWindow, Nothing}, flags::Integer)
     managedWnd_ptr = isnothing(managedWnd) ? C_NULL : managedWnd.ptr
     ptr = KwxFFI.wxAuiManager_Create(managedWnd_ptr, Cint(flags))
     ptr == C_NULL && error("Failed to create wxAuiManager")
-    obj = wxAuiManager(ptr)
+    obj = _wx_attach_finalizer(wxAuiManager(ptr), true)
     return obj
 end
 
 function allow_docks_for_min_panes!(obj::wxAuiManager, directions::Integer)
+    obj.ptr == C_NULL && error("allow_docks_for_min_panes! called on a released object")
     KwxFFI.wxAuiManager_AllowDocksForMinPanes(obj.ptr, Cint(directions))
     nothing
 end
@@ -18,58 +19,73 @@ function wxAuiManager_AlwaysUsesLiveResize(window::Ptr{Cvoid})
 end
 
 function get_pane(obj::wxAuiManager, window::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_pane called on a released object")
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiManager_GetPane(obj.ptr, window))
 end
 
 function set_docks_for_min_panes_style!(obj::wxAuiManager, style::Integer)
+    obj.ptr == C_NULL && error("set_docks_for_min_panes_style! called on a released object")
     KwxFFI.wxAuiManager_SetDocksForMinPanesStyle(obj.ptr, Cuint(style))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAuiManager_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function detach_pane(obj::wxAuiManager, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("detach_pane called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return KwxFFI.wxAuiManager_DetachPane(obj.ptr, window_ptr) != 0
 end
 
 function get_all_panes(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("get_all_panes called on a released object")
     return _wx_wrap(wxAuiPaneInfoArray, KwxFFI.wxAuiManager_GetAllPanes(obj.ptr))
 end
 
 function get_art_provider(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
     return _wx_wrap(wxAuiDockArt, KwxFFI.wxAuiManager_GetArtProvider(obj.ptr))
 end
 
-function get_dock_size_constraint!(obj::wxAuiManager, arg::Integer)
-    KwxFFI.wxAuiManager_GetDockSizeConstraint(obj.ptr, Cint(arg))
+function get_dock_size_constraint!(obj::wxAuiManager, widthPct::Ref{Float64}, heightPct::Ref{Float64})
+    obj.ptr == C_NULL && error("get_dock_size_constraint! called on a released object")
+    GC.@preserve widthPct heightPct KwxFFI.wxAuiManager_GetDockSizeConstraint(obj.ptr, Base.unsafe_convert(Ptr{Cdouble}, widthPct), Base.unsafe_convert(Ptr{Cdouble}, heightPct))
     nothing
 end
 
 function get_flags(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxAuiManager_GetFlags(obj.ptr))
 end
 
 function get_managed_window(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("get_managed_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxAuiManager_GetManagedWindow(obj.ptr))
 end
 
 function hide_hint!(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("hide_hint! called on a released object")
     KwxFFI.wxAuiManager_HideHint(obj.ptr)
     nothing
 end
 
 function insert_pane(obj::wxAuiManager, window::Union{wxWindow, Nothing}, insertLocation::Union{wxAuiPaneInfo, Nothing}, insertLevel::Integer)
+    obj.ptr == C_NULL && error("insert_pane called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     insertLocation_ptr = isnothing(insertLocation) ? C_NULL : insertLocation.ptr
     return KwxFFI.wxAuiManager_InsertPane(obj.ptr, window_ptr, insertLocation_ptr, Cint(insertLevel)) != 0
 end
 
 function load_pane_info!(obj::wxAuiManager, panePart::AbstractString, pane::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("load_pane_info! called on a released object")
     panePart_ws = wxString(panePart)
     pane_ptr = isnothing(pane) ? C_NULL : pane.ptr
     try
@@ -81,6 +97,7 @@ function load_pane_info!(obj::wxAuiManager, panePart::AbstractString, pane::Unio
 end
 
 function load_perspective(obj::wxAuiManager, perspective::AbstractString, update::Bool)
+    obj.ptr == C_NULL && error("load_perspective called on a released object")
     perspective_ws = wxString(perspective)
     _result = try
         KwxFFI.wxAuiManager_LoadPerspective(obj.ptr, perspective_ws.ptr, Cint(update)) != 0
@@ -91,65 +108,77 @@ function load_perspective(obj::wxAuiManager, perspective::AbstractString, update
 end
 
 function save_pane_info(obj::wxAuiManager, pane::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("save_pane_info called on a released object")
     pane_ptr = isnothing(pane) ? C_NULL : pane.ptr
     return _wx_take_wxstring(KwxFFI.wxAuiManager_SavePaneInfo(obj.ptr, pane_ptr))
 end
 
 function save_perspective(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("save_perspective called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAuiManager_SavePerspective(obj.ptr))
 end
 
 function save_layout!(obj::wxAuiManager, serializer::Union{kwxAuiSerializer, Nothing})
+    obj.ptr == C_NULL && error("save_layout! called on a released object")
     serializer_ptr = isnothing(serializer) ? C_NULL : serializer.ptr
     KwxFFI.wxAuiManager_SaveLayout(obj.ptr, serializer_ptr)
     nothing
 end
 
 function load_layout!(obj::wxAuiManager, deserializer::Union{kwxAuiDeserializer, Nothing})
+    obj.ptr == C_NULL && error("load_layout! called on a released object")
     deserializer_ptr = isnothing(deserializer) ? C_NULL : deserializer.ptr
     KwxFFI.wxAuiManager_LoadLayout(obj.ptr, deserializer_ptr)
     nothing
 end
 
 function set_art_provider!(obj::wxAuiManager, artProvider::Union{wxAuiDockArt, Nothing})
+    obj.ptr == C_NULL && error("set_art_provider! called on a released object")
     artProvider_ptr = isnothing(artProvider) ? C_NULL : artProvider.ptr
     KwxFFI.wxAuiManager_SetArtProvider(obj.ptr, artProvider_ptr)
     nothing
 end
 
 function set_dock_size_constraint!(obj::wxAuiManager, widthpct::Float64, heightpct::Float64)
+    obj.ptr == C_NULL && error("set_dock_size_constraint! called on a released object")
     KwxFFI.wxAuiManager_SetDockSizeConstraint(obj.ptr, Cdouble(widthpct), Cdouble(heightpct))
     nothing
 end
 
 function set_flags!(obj::wxAuiManager, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxAuiManager_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function set_managed_window!(obj::wxAuiManager, managedWnd::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_managed_window! called on a released object")
     managedWnd_ptr = isnothing(managedWnd) ? C_NULL : managedWnd.ptr
     KwxFFI.wxAuiManager_SetManagedWindow(obj.ptr, managedWnd_ptr)
     nothing
 end
 
 function show_hint!(obj::wxAuiManager, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("show_hint! called on a released object")
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
     KwxFFI.wxAuiManager_ShowHint(obj.ptr, rect_ptr)
     nothing
 end
 
 function un_init!(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("un_init! called on a released object")
     KwxFFI.wxAuiManager_UnInit(obj.ptr)
     nothing
 end
 
 function update!(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("update! called on a released object")
     KwxFFI.wxAuiManager_Update(obj.ptr)
     nothing
 end
 
 function add_pane(obj::wxAuiManager, window::Union{wxWindow, Nothing}, direction::Integer, caption::AbstractString)
+    obj.ptr == C_NULL && error("add_pane called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     caption_ws = wxString(caption)
     _result = try
@@ -161,23 +190,27 @@ function add_pane(obj::wxAuiManager, window::Union{wxWindow, Nothing}, direction
 end
 
 function add_pane_by_pane_info(obj::wxAuiManager, window::Union{wxWindow, Nothing}, paneInfo::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("add_pane_by_pane_info called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     paneInfo_ptr = isnothing(paneInfo) ? C_NULL : paneInfo.ptr
     return KwxFFI.wxAuiManager_AddPaneByPaneInfo(obj.ptr, window_ptr, paneInfo_ptr) != 0
 end
 
 function add_pane_by_pane_info_and_drop_position(obj::wxAuiManager, window::Union{wxWindow, Nothing}, paneInfo::Union{wxAuiPaneInfo, Nothing}, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("add_pane_by_pane_info_and_drop_position called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     paneInfo_ptr = isnothing(paneInfo) ? C_NULL : paneInfo.ptr
     return KwxFFI.wxAuiManager_AddPaneByPaneInfoAndDropPosition(obj.ptr, window_ptr, paneInfo_ptr, Cint(x), Cint(y)) != 0
 end
 
 function get_pane_by_window(obj::wxAuiManager, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("get_pane_by_window called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiManager_GetPaneByWindow(obj.ptr, window_ptr))
 end
 
 function get_pane_by_name(obj::wxAuiManager, name::AbstractString)
+    obj.ptr == C_NULL && error("get_pane_by_name called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxAuiPaneInfo, KwxFFI.wxAuiManager_GetPaneByName(obj.ptr, name_ws.ptr))
@@ -193,73 +226,91 @@ function wxAuiManager_GetManager(window::Union{wxWindow, Nothing})
 end
 
 function can_dock_panel(obj::wxAuiManager, pane::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("can_dock_panel called on a released object")
     pane_ptr = isnothing(pane) ? C_NULL : pane.ptr
     return KwxFFI.wxAuiManager_CanDockPanel(obj.ptr, pane_ptr) != 0
 end
 
 function calculate_new_split_size(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("calculate_new_split_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxAuiManager_CalculateNewSplitSize(obj.ptr); owned = true)
 end
 
 function calculate_hint_rect(obj::wxAuiManager, paneWindow::Union{wxWindow, Nothing}, x::Integer, y::Integer, offsetX::Integer, offsetY::Integer)
+    obj.ptr == C_NULL && error("calculate_hint_rect called on a released object")
     paneWindow_ptr = isnothing(paneWindow) ? C_NULL : paneWindow.ptr
     return _wx_wrap(wxRect, KwxFFI.wxAuiManager_CalculateHintRect(obj.ptr, paneWindow_ptr, Cint(x), Cint(y), Cint(offsetX), Cint(offsetY)); owned = true)
 end
 
 function close_pane!(obj::wxAuiManager, paneInfo::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("close_pane! called on a released object")
     paneInfo_ptr = isnothing(paneInfo) ? C_NULL : paneInfo.ptr
     KwxFFI.wxAuiManager_ClosePane(obj.ptr, paneInfo_ptr)
     nothing
 end
 
 function draw_hint_rect!(obj::wxAuiManager, paneWindow::Union{wxWindow, Nothing}, x::Integer, y::Integer, offsetX::Integer, offsetY::Integer)
+    obj.ptr == C_NULL && error("draw_hint_rect! called on a released object")
     paneWindow_ptr = isnothing(paneWindow) ? C_NULL : paneWindow.ptr
     KwxFFI.wxAuiManager_DrawHintRect(obj.ptr, paneWindow_ptr, Cint(x), Cint(y), Cint(offsetX), Cint(offsetY))
     nothing
 end
 
 function has_live_resize(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("has_live_resize called on a released object")
     return KwxFFI.wxAuiManager_HasLiveResize(obj.ptr) != 0
 end
 
 function maximize_pane!(obj::wxAuiManager, paneInfo::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("maximize_pane! called on a released object")
     paneInfo_ptr = isnothing(paneInfo) ? C_NULL : paneInfo.ptr
     KwxFFI.wxAuiManager_MaximizePane(obj.ptr, paneInfo_ptr)
     nothing
 end
 
 function minimize_pane!(obj::wxAuiManager, paneInfo::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("minimize_pane! called on a released object")
     paneInfo_ptr = isnothing(paneInfo) ? C_NULL : paneInfo.ptr
     KwxFFI.wxAuiManager_MinimizePane(obj.ptr, paneInfo_ptr)
     nothing
 end
 
 function restore_maximized_pane!(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("restore_maximized_pane! called on a released object")
     KwxFFI.wxAuiManager_RestoreMaximizedPane(obj.ptr)
     nothing
 end
 
 function restore_pane!(obj::wxAuiManager, paneInfo::Union{wxAuiPaneInfo, Nothing})
+    obj.ptr == C_NULL && error("restore_pane! called on a released object")
     paneInfo_ptr = isnothing(paneInfo) ? C_NULL : paneInfo.ptr
     KwxFFI.wxAuiManager_RestorePane(obj.ptr, paneInfo_ptr)
     nothing
 end
 
 function split_pane(obj::wxAuiManager, window::Union{wxWindow, Nothing}, newWindow::Union{wxWindow, Nothing}, direction::Integer, dropX::Integer, dropY::Integer)
+    obj.ptr == C_NULL && error("split_pane called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     newWindow_ptr = isnothing(newWindow) ? C_NULL : newWindow.ptr
     return KwxFFI.wxAuiManager_SplitPane(obj.ptr, window_ptr, newWindow_ptr, Cint(direction), Cint(dropX), Cint(dropY)) != 0
 end
 
 function start_pane_drag!(obj::wxAuiManager, paneWindow::Union{wxWindow, Nothing}, offsetX::Integer, offsetY::Integer)
+    obj.ptr == C_NULL && error("start_pane_drag! called on a released object")
     paneWindow_ptr = isnothing(paneWindow) ? C_NULL : paneWindow.ptr
     KwxFFI.wxAuiManager_StartPaneDrag(obj.ptr, paneWindow_ptr, Cint(offsetX), Cint(offsetY))
     nothing
 end
 
 function update_hint!(obj::wxAuiManager, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("update_hint! called on a released object")
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
     KwxFFI.wxAuiManager_UpdateHint(obj.ptr, rect_ptr)
     nothing
+end
+
+function get_min_pane_size(obj::wxAuiManager)
+    obj.ptr == C_NULL && error("get_min_pane_size called on a released object")
+    return _wx_wrap(wxSize, KwxFFI.wxAuiManager_GetMinPaneSize(obj.ptr); owned = true)
 end
 

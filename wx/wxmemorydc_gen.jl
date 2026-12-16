@@ -3,7 +3,7 @@
 function wxMemoryDC()
     ptr = KwxFFI.wxMemoryDC_Create()
     ptr == C_NULL && error("Failed to create wxMemoryDC")
-    obj = wxMemoryDC(ptr)
+    obj = _wx_attach_finalizer(wxMemoryDC(ptr), true)
     return obj
 end
 
@@ -11,30 +11,36 @@ function wxMemoryDC(dc::Union{wxDCBase, Nothing})
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxMemoryDC_CreateCompatible(dc_ptr)
     ptr == C_NULL && error("Failed to create wxMemoryDC")
-    obj = wxMemoryDC(ptr)
+    obj = _wx_attach_finalizer(wxMemoryDC(ptr), true)
     return obj
 end
 
 function wxMemoryDC_CreateWithBitmap(bitmap::Ptr{Cvoid})
     ptr = KwxFFI.wxMemoryDC_CreateWithBitmap(bitmap)
     ptr == C_NULL && error("Failed to create wxMemoryDC")
-    obj = wxMemoryDC(ptr)
+    obj = _wx_attach_finalizer(wxMemoryDC(ptr), true)
     return obj
 end
 
 function select_object_as_source!(obj::wxMemoryDCBase, bmp::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("select_object_as_source! called on a released object")
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     KwxFFI.wxMemoryDC_SelectObjectAsSource(obj.ptr, bmp_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMemoryDCBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMemoryDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function select_object!(obj::wxMemoryDCBase, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("select_object! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxMemoryDC_SelectObject(obj.ptr, bitmap_ptr)
     nothing

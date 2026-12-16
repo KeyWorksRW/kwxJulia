@@ -3,7 +3,11 @@
 function wxPNGHandler()
     ptr = KwxFFI.wxPNGHandler_Create()
     ptr == C_NULL && error("Failed to create wxPNGHandler")
-    obj = wxPNGHandler(ptr)
+    obj = _wx_attach_finalizer(wxPNGHandler(ptr), true)
     return obj
+end
+
+function wxPNGHandler_GetLibraryVersionInfo()
+    return _wx_wrap(wxVersionInfo, KwxFFI.wxPNGHandler_GetLibraryVersionInfo(); owned = true)
 end
 

@@ -10,13 +10,31 @@ function wxFloatProperty(label::AbstractString, name::AbstractString, value::Flo
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxFloatProperty")
-    obj = wxFloatProperty(ptr)
+    obj = _wx_attach_finalizer(wxFloatProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFloatProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFloatProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+end
+
+function add_spin_step_value(obj::wxFloatProperty, step_scale::Integer)
+    obj.ptr == C_NULL && error("add_spin_step_value called on a released object")
+    return _wx_wrap(wxVariant, KwxFFI.wxFloatProperty_AddSpinStepValue(obj.ptr, Clong(step_scale)); owned = true)
+end
+
+function wxFloatProperty_GetClassValidator()
+    return _wx_wrap(wxValidator, KwxFFI.wxFloatProperty_GetClassValidator(); owned = true)
+end
+
+function use_spin_motion(obj::wxFloatProperty)
+    obj.ptr == C_NULL && error("use_spin_motion called on a released object")
+    return KwxFFI.wxFloatProperty_UseSpinMotion(obj.ptr) != 0
 end
 

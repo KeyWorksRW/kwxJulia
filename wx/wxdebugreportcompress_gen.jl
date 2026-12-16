@@ -3,17 +3,22 @@
 function wxDebugReportCompress()
     ptr = KwxFFI.wxDebugReportCompress_Create()
     ptr == C_NULL && error("Failed to create wxDebugReportCompress")
-    obj = wxDebugReportCompress(ptr)
+    obj = _wx_attach_finalizer(wxDebugReportCompress(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDebugReportCompressBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDebugReportCompress_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_compressed_file_directory!(obj::wxDebugReportCompressBase, dir::AbstractString)
+    obj.ptr == C_NULL && error("set_compressed_file_directory! called on a released object")
     dir_ws = wxString(dir)
     try
         KwxFFI.wxDebugReportCompress_SetCompressedFileDirectory(obj.ptr, dir_ws.ptr)
@@ -24,6 +29,7 @@ function set_compressed_file_directory!(obj::wxDebugReportCompressBase, dir::Abs
 end
 
 function set_compressed_file_base_name!(obj::wxDebugReportCompressBase, name::AbstractString)
+    obj.ptr == C_NULL && error("set_compressed_file_base_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxDebugReportCompress_SetCompressedFileBaseName(obj.ptr, name_ws.ptr)
@@ -34,6 +40,7 @@ function set_compressed_file_base_name!(obj::wxDebugReportCompressBase, name::Ab
 end
 
 function get_compressed_file_name(obj::wxDebugReportCompressBase)
+    obj.ptr == C_NULL && error("get_compressed_file_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDebugReportCompress_GetCompressedFileName(obj.ptr))
 end
 

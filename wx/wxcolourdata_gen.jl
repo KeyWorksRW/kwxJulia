@@ -3,51 +3,83 @@
 function wxColourData()
     ptr = KwxFFI.wxColourData_Create()
     ptr == C_NULL && error("Failed to create wxColourData")
-    obj = wxColourData(ptr)
+    obj = _wx_attach_finalizer(wxColourData(ptr), true)
     return obj
 end
 
 function set_choose_alpha!(obj::wxColourData, flag::Bool)
+    obj.ptr == C_NULL && error("set_choose_alpha! called on a released object")
     KwxFFI.wxColourData_SetChooseAlpha(obj.ptr, Cint(flag))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxColourData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxColourData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_choose_full(obj::wxColourData)
+    obj.ptr == C_NULL && error("get_choose_full called on a released object")
     return KwxFFI.wxColourData_GetChooseFull(obj.ptr) != 0
 end
 
 function get_colour!(obj::wxColourData, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxColourData_GetColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_custom_colour!(obj::wxColourData, index::Integer, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_custom_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxColourData_GetCustomColour(obj.ptr, Cint(index), ref_ptr)
     nothing
 end
 
 function set_choose_full!(obj::wxColourData, flag::Bool)
+    obj.ptr == C_NULL && error("set_choose_full! called on a released object")
     KwxFFI.wxColourData_SetChooseFull(obj.ptr, Cint(flag))
     nothing
 end
 
 function set_colour!(obj::wxColourData, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxColourData_SetColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_custom_colour!(obj::wxColourData, index::Integer, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_custom_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxColourData_SetCustomColour(obj.ptr, Cint(index), colour_ptr)
     nothing
+end
+
+function from_string(obj::wxColourData, str::AbstractString)
+    obj.ptr == C_NULL && error("from_string called on a released object")
+    str_ws = wxString(str)
+    _result = try
+        KwxFFI.wxColourData_FromString(obj.ptr, str_ws.ptr) != 0
+    finally
+        Base.delete!(str_ws)
+    end
+    return _result
+end
+
+function to_string(obj::wxColourData)
+    obj.ptr == C_NULL && error("to_string called on a released object")
+    return _wx_take_cstring(KwxFFI.wxColourData_ToString(obj.ptr))
+end
+
+function get_choose_alpha(obj::wxColourData)
+    obj.ptr == C_NULL && error("get_choose_alpha called on a released object")
+    return KwxFFI.wxColourData_GetChooseAlpha(obj.ptr) != 0
 end
 

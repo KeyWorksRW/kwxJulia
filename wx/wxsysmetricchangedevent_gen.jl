@@ -3,17 +3,22 @@
 function wxSysMetricChangedEvent()
     ptr = KwxFFI.wxSysMetricChangedEvent_Create()
     ptr == C_NULL && error("Failed to create wxSysMetricChangedEvent")
-    obj = wxSysMetricChangedEvent(ptr)
+    obj = _wx_attach_finalizer(wxSysMetricChangedEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSysMetricChangedEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSysMetricChangedEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_metric(obj::wxSysMetricChangedEvent)
+    obj.ptr == C_NULL && error("get_metric called on a released object")
     return Int(KwxFFI.wxSysMetricChangedEvent_GetMetric(obj.ptr))
 end
 

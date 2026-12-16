@@ -48,42 +48,46 @@ if(CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_CONFIGURATION_TYPES "Release" CACHE STRING "Available build types" FORCE)
 endif()
 
+# Use the published prebuilt kwxFFI + wxWidgets bundle instead of fetching and
+# compiling them from source. Set to OFF to build from source, or to the path
+# of an already-extracted bundle to skip the download. kwxFFI publishes no
+# macOS/Linux bundle, so the non-Windows default stays OFF.
+if(WIN32)
+    option(KWXFFI_USE_PREBUILT "Use the prebuilt kwxFFI + wxWidgets bundle" ON)
+else()
+    option(KWXFFI_USE_PREBUILT "Use the prebuilt kwxFFI + wxWidgets bundle" OFF)
+endif()
+
 # Only generate compile_commands.json for local development
 if ( NOT DEFINED ENV{CI} )
     # creates a compile_commands.json file in the build directory, suitable for clangd
     set( CMAKE_EXPORT_COMPILE_COMMANDS ON )
 endif()
 
-# ###################### ccache support #######################
-find_program( CCACHE_PROGRAM ccache )
-
-if( CCACHE_PROGRAM )
-    message( STATUS "Using ccache: ${CCACHE_PROGRAM}" )
-    set( CMAKE_C_COMPILER_LAUNCHER "${CCACHE_PROGRAM}" )
-    set( CMAKE_CXX_COMPILER_LAUNCHER "${CCACHE_PROGRAM}" )
-
-    message( NOTICE "ccache detected. Configure ccache globally for your development environment:" )
-    message( NOTICE "  Recommended for all platforms:" )
-    message( NOTICE "    ccache --set-config=compression=true" )
-    message( NOTICE "    ccache --set-config=max_size=<appropriate for your projects>" )
-    message( NOTICE "    ccache --set-config=sloppiness=pch_defines,time_macros,include_file_mtime,include_file_ctime" )
-
-    if( MSVC )
-        message( NOTICE "  Required for MSVC:" )
-
-        message( NOTICE "    ccache --set-config=pch_external_checksum=true" )
-        message( NOTICE "    ccache --set-config=depend_mode=true" )
-        message( NOTICE "    ccache --set-config=\"ignore_options=/Zi /Z7 /ZI /FS /Fd*\"" )
-    endif()
-
-    message( NOTICE "  Run 'ccache --show-config' to verify current settings" )
-    message( NOTICE "  Run 'ccache -s' to monitor cache usage" )
-endif()
-
 include( FetchContent )
 
 # Suppress verbose FetchContent git output (CMake 3.30+)
 set(FETCHCONTENT_QUIET ON)
+
+#-----------------------------------------------------------------------------
+# Download the prebuilt bundle for this toolchain lane when KWXFFI_USE_PREBUILT
+# is the boolean ON (the default) rather than a path to an extracted bundle.
+#-----------------------------------------------------------------------------
+if(KWXFFI_USE_PREBUILT MATCHES "^([Oo][Nn]|[Tt][Rr][Uu][Ee]|[Yy][Ee][Ss]|1)$")
+    if(MSVC OR CMAKE_CXX_SIMULATE_ID STREQUAL "MSVC")
+        set(kwxffi_prebuilt_lane win-msvc)
+    else()
+        set(kwxffi_prebuilt_lane win-clang)
+    endif()
+    message(STATUS "Downloading prebuilt kwxFFI bundle (${kwxffi_prebuilt_lane}) ...")
+    FetchContent_Declare(kwxffi_prebuilt
+        URL https://github.com/KeyWorksRW/kwxFFI/releases/download/kwxffi-${kwxffi_prebuilt_lane}-latest/kwxffi-${kwxffi_prebuilt_lane}-Release.tar.xz
+        DOWNLOAD_NO_PROGRESS TRUE
+    )
+    FetchContent_MakeAvailable(kwxffi_prebuilt)
+    set(KWXFFI_USE_PREBUILT "${kwxffi_prebuilt_SOURCE_DIR}" CACHE PATH
+        "Extracted prebuilt kwxFFI + wxWidgets tree" FORCE)
+endif()
 
 # Configure kwxFFI to build as a shared library (required for Julia @ccall)
 set(KWXFFI_BUILD_SHARED ON CACHE BOOL "Build kwxFFI as a shared library" FORCE)
@@ -105,17 +109,37 @@ message( NOTICE "Configuring kwxFFI..." )
 
 FetchContent_MakeAvailable( kwxFFI )
 
-# Override kwxFFI output directories to place DLLs in root bin/Release directory
-# Set per-config properties to prevent CMake from appending another /Release
-foreach(config IN ITEMS RELEASE DEBUG MINSIZEREL RELWITHDEBINFO)
-    set_target_properties( kwxFFI PROPERTIES
-        OUTPUT_NAME "kwxJuliaFFI"
-        PREFIX ""
-        ARCHIVE_OUTPUT_DIRECTORY_${config} "${CMAKE_BINARY_DIR}/import_libs"
-        LIBRARY_OUTPUT_DIRECTORY_${config} "${PROJECT_SOURCE_DIR}/bin/Release"
-        RUNTIME_OUTPUT_DIRECTORY_${config} "${PROJECT_SOURCE_DIR}/bin/Release"
-    )
-endforeach()
+if(NOT KWXFFI_USE_PREBUILT)
+    # Override kwxFFI output directories to place DLLs in root bin/Release directory
+    # Set per-config properties to prevent CMake from appending another /Release
+    foreach(config IN ITEMS RELEASE DEBUG MINSIZEREL RELWITHDEBINFO)
+        set_target_properties( kwxFFI PROPERTIES
+            OUTPUT_NAME "kwxJuliaFFI"
+            PREFIX ""
+            ARCHIVE_OUTPUT_DIRECTORY_${config} "${CMAKE_BINARY_DIR}/import_libs"
+            LIBRARY_OUTPUT_DIRECTORY_${config} "${PROJECT_SOURCE_DIR}/bin/Release"
+            RUNTIME_OUTPUT_DIRECTORY_${config} "${PROJECT_SOURCE_DIR}/bin/Release"
+        )
+    endforeach()
+else()
+    # kwxFFI is an imported target from the prebuilt bundle, so the output
+    # directory properties above are silent no-ops. Copy the DLL under the name
+    # Julia loads (kwxJuliaFFI) into bin/Release instead.
+    if(TARGET kwxFFI_shared)
+        add_custom_target(kwxJuliaFFI_dll ALL
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${PROJECT_SOURCE_DIR}/bin/Release"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "$<TARGET_FILE:kwxFFI_shared>"
+                "${PROJECT_SOURCE_DIR}/bin/Release/kwxJuliaFFI.dll"
+            DEPENDS kwxFFI_shared
+            VERBATIM
+        )
+    else()
+        message(FATAL_ERROR
+            "The prebuilt kwxFFI bundle does not provide the kwxFFI_shared target; "
+            "kwxJulia needs the shared library as kwxJuliaFFI.dll.")
+    endif()
+endif()
 
 message( NOTICE "kwxFFI has been fetched and configured." )
 message( STATUS "kwxFFI sources: " ${kwxFFI_SOURCE_DIR} )
@@ -136,6 +160,8 @@ add_custom_command(
             ${CMAKE_SOURCE_DIR}/wx/classes_gen.jl
             ${CMAKE_SOURCE_DIR}/wx/freefuncs_gen.jl
             ${CMAKE_SOURCE_DIR}/wx/KwxFFI_gen.jl
+            ${CMAKE_SOURCE_DIR}/wx/wx_app_gen.jl
+            ${CMAKE_SOURCE_DIR}/wx/wx_events_gen.jl
     # kwxgen no longer falls back to the config file for the input paths, so the
     # headers/defs/output must be explicit. Run from the source root so the
     # remaining config-file settings stay resolvable.
@@ -145,10 +171,18 @@ add_custom_command(
                 --lang    julia
                 --out     ${CMAKE_SOURCE_DIR}/wx
                 --libname kwxJuliaFFI
+    # The app layer lives in the same wx/ tree.  Its target comes from
+    # app_out_path in kwxgen.config.json (resolved relative to that file), so no
+    # --out is passed here; `generate` never writes app output and `generate-app`
+    # never writes the API tree.
+    COMMAND kwxgen generate-app
+                --headers ${kwxFFI_SOURCE_DIR}/include
+                --defs    ${KWXFFI_DEFS}
+                --lang    julia
     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
     DEPENDS kwxgen ${KWXFFI_HEADERS} ${KWXFFI_DEFS}
             ${CMAKE_SOURCE_DIR}/kwxgen.config.json
-    COMMENT "Generating Julia bindings via kwxgen"
+    COMMENT "Generating Julia bindings via kwxgen (API tree and app layer)"
     VERBATIM
 )
 
@@ -160,29 +194,21 @@ add_custom_target( generate_julia_bindings ALL
         ${CMAKE_SOURCE_DIR}/wx/classes_gen.jl
         ${CMAKE_SOURCE_DIR}/wx/freefuncs_gen.jl
         ${CMAKE_SOURCE_DIR}/wx/KwxFFI_gen.jl
+        ${CMAKE_SOURCE_DIR}/wx/wx_app_gen.jl
+        ${CMAKE_SOURCE_DIR}/wx/wx_events_gen.jl
 )
 
 # Define wxWidgets paths (kwxFFI fetches wxWidgets as a subdependency)
-# These match the FetchContent directory structure
-set( WX_SRC_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-src )
-set( WX_BUILD_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-build )
+if(KWXFFI_USE_PREBUILT)
+    set( WX_SRC_DIR ${wxWidgets_SOURCE_DIR} )
+    set( WX_BUILD_DIR ${wxWidgets_BUILD_DIR} )
+else()
+    # These match the FetchContent directory structure
+    set( WX_SRC_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-src )
+    set( WX_BUILD_DIR ${CMAKE_BINARY_DIR}/_deps/wxwidgets-build )
+    if(WIN32)
+        set( WX_LIB_DIR "${WX_BUILD_DIR}/lib/vc_x64_lib" )
+    endif()
+endif()
 message( STATUS "wxWidgets sources: " ${WX_SRC_DIR} )
 message( STATUS "wxWidgets build: " ${WX_BUILD_DIR} )
-
-# ###################### kwxApp - compiled into kwxFFI #######################
-# Add kwxApp.cpp directly to the kwxFFI target so it shares the same wxWidgets
-# runtime. Building it as a separate DLL causes dual-runtime issues because
-# wxWidgets is statically linked (wxBUILD_SHARED=OFF): each DLL gets its own
-# copy of wxTheApp, wxTopLevelWindows, event dispatch, etc., which means the
-# event loop in one DLL cannot see windows created through the other.
-#
-# kwxApp.cpp uses SHARED_LIBRARY (already defined on the kwxFFI target) to
-# gate __declspec(dllexport), so these functions become part of kwxffi.dll.
-
-target_sources( kwxFFI PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/cpp/kwxApp.cpp
-)
-
-# kwxApp.cpp needs wxWidgets headers (already on kwxFFI's include path)
-# and the kwxFFI include directory for wrapper.h (also already set).
-# No additional include_directories or link_libraries needed.

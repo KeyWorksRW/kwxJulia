@@ -3,59 +3,78 @@
 function wxGridSizer(rows::Integer, cols::Integer, vgap::Integer, hgap::Integer)
     ptr = KwxFFI.wxGridSizer_Create(Cint(rows), Cint(cols), Cint(vgap), Cint(hgap))
     ptr == C_NULL && error("Failed to create wxGridSizer")
-    obj = wxGridSizer(ptr)
+    obj = _wx_attach_finalizer(wxGridSizer(ptr), false)
+    return obj
+end
+
+function wxGridSizer_Create2(rows::Integer, cols::Integer, vgap::Integer, hgap::Integer)
+    ptr = KwxFFI.wxGridSizer_Create2(Cint(rows), Cint(cols), Cint(vgap), Cint(hgap))
+    ptr == C_NULL && error("Failed to create wxGridSizer")
+    obj = _wx_attach_finalizer(wxGridSizer(ptr), false)
     return obj
 end
 
 function get_effective_cols_count(obj::wxGridSizerBase)
+    obj.ptr == C_NULL && error("get_effective_cols_count called on a released object")
     return Int(KwxFFI.wxGridSizer_GetEffectiveColsCount(obj.ptr))
 end
 
 function get_effective_rows_count(obj::wxGridSizerBase)
+    obj.ptr == C_NULL && error("get_effective_rows_count called on a released object")
     return Int(KwxFFI.wxGridSizer_GetEffectiveRowsCount(obj.ptr))
 end
 
 function calc_min(obj::wxGridSizerBase)
+    obj.ptr == C_NULL && error("calc_min called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxGridSizer_CalcMin(obj.ptr); owned = true)
 end
 
 function get_cols(obj::wxGridSizerBase)
+    obj.ptr == C_NULL && error("get_cols called on a released object")
     return Int(KwxFFI.wxGridSizer_GetCols(obj.ptr))
 end
 
 function get_h_gap(obj::wxGridSizerBase)
+    obj.ptr == C_NULL && error("get_h_gap called on a released object")
     return Int(KwxFFI.wxGridSizer_GetHGap(obj.ptr))
 end
 
 function get_rows(obj::wxGridSizerBase)
+    obj.ptr == C_NULL && error("get_rows called on a released object")
     return Int(KwxFFI.wxGridSizer_GetRows(obj.ptr))
 end
 
 function get_v_gap(obj::wxGridSizerBase)
+    obj.ptr == C_NULL && error("get_v_gap called on a released object")
     return Int(KwxFFI.wxGridSizer_GetVGap(obj.ptr))
 end
 
 function recalc_sizes!(obj::wxGridSizerBase)
+    obj.ptr == C_NULL && error("recalc_sizes! called on a released object")
     KwxFFI.wxGridSizer_RecalcSizes(obj.ptr)
     nothing
 end
 
 function set_cols!(obj::wxGridSizerBase, cols::Integer)
+    obj.ptr == C_NULL && error("set_cols! called on a released object")
     KwxFFI.wxGridSizer_SetCols(obj.ptr, Cint(cols))
     nothing
 end
 
 function set_h_gap!(obj::wxGridSizerBase, gap::Integer)
+    obj.ptr == C_NULL && error("set_h_gap! called on a released object")
     KwxFFI.wxGridSizer_SetHGap(obj.ptr, Cint(gap))
     nothing
 end
 
 function set_rows!(obj::wxGridSizerBase, rows::Integer)
+    obj.ptr == C_NULL && error("set_rows! called on a released object")
     KwxFFI.wxGridSizer_SetRows(obj.ptr, Cint(rows))
     nothing
 end
 
 function set_v_gap!(obj::wxGridSizerBase, gap::Integer)
+    obj.ptr == C_NULL && error("set_v_gap! called on a released object")
     KwxFFI.wxGridSizer_SetVGap(obj.ptr, Cint(gap))
     nothing
 end

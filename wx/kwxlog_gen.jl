@@ -3,46 +3,57 @@
 function kwxLog(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
     ptr = KwxFFI.kwxLog_Create(pObject, pFunction)
     ptr == C_NULL && error("Failed to create kwxLog")
-    obj = kwxLog(ptr)
+    obj = _wx_attach_finalizer(kwxLog(ptr), true)
     return obj
 end
 
 function add_trace_mask!(obj::kwxLog, str::AbstractString)
+    obj.ptr == C_NULL && error("add_trace_mask! called on a released object")
     GC.@preserve str KwxFFI.kwxLog_AddTraceMask(obj.ptr, Base.unsafe_convert(Cstring, str))
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxLog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxLog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_do_log_record!(obj::kwxLog, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_log_record! called on a released object")
     KwxFFI.kwxLog_SetOnDoLogRecord(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_do_log_text_at_level!(obj::kwxLog, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_log_text_at_level! called on a released object")
     KwxFFI.kwxLog_SetOnDoLogTextAtLevel(obj.ptr, pFunction)
     nothing
 end
 
 function dont_create_on_demand!(obj::kwxLog)
+    obj.ptr == C_NULL && error("dont_create_on_demand! called on a released object")
     KwxFFI.kwxLog_DontCreateOnDemand(obj.ptr)
     nothing
 end
 
 function enable_logging(obj::kwxLog, doIt::Bool)
+    obj.ptr == C_NULL && error("enable_logging called on a released object")
     return KwxFFI.kwxLog_EnableLogging(obj.ptr, Cint(doIt)) != 0
 end
 
 function flush!(obj::kwxLog)
+    obj.ptr == C_NULL && error("flush! called on a released object")
     KwxFFI.kwxLog_Flush(obj.ptr)
     nothing
 end
 
 function flush_active!(obj::kwxLog)
+    obj.ptr == C_NULL && error("flush_active! called on a released object")
     KwxFFI.kwxLog_FlushActive(obj.ptr)
     nothing
 end
@@ -52,55 +63,67 @@ function kwxLog_GetActiveTarget()
 end
 
 function get_timestamp(obj::kwxLog)
+    obj.ptr == C_NULL && error("get_timestamp called on a released object")
     return KwxFFI.kwxLog_GetTimestamp(obj.ptr)
 end
 
 function get_verbose(obj::kwxLog)
+    obj.ptr == C_NULL && error("get_verbose called on a released object")
     return KwxFFI.kwxLog_GetVerbose(obj.ptr) != 0
 end
 
 function has_pending_messages(obj::kwxLog)
+    obj.ptr == C_NULL && error("has_pending_messages called on a released object")
     return KwxFFI.kwxLog_HasPendingMessages(obj.ptr) != 0
 end
 
 function is_allowed_trace_mask(obj::kwxLog, mask::AbstractString)
+    obj.ptr == C_NULL && error("is_allowed_trace_mask called on a released object")
     return GC.@preserve mask KwxFFI.kwxLog_IsAllowedTraceMask(obj.ptr, Base.unsafe_convert(Cstring, mask)) != 0
 end
 
 function is_enabled(obj::kwxLog)
+    obj.ptr == C_NULL && error("is_enabled called on a released object")
     return KwxFFI.kwxLog_IsEnabled(obj.ptr) != 0
 end
 
 function on_log!(obj::kwxLog, level::Integer, szString::Ptr{Cvoid}, timestamp::Integer)
+    obj.ptr == C_NULL && error("on_log! called on a released object")
     KwxFFI.kwxLog_OnLog(obj.ptr, Cint(level), szString, Cint(timestamp))
     nothing
 end
 
 function remove_trace_mask!(obj::kwxLog, str::AbstractString)
+    obj.ptr == C_NULL && error("remove_trace_mask! called on a released object")
     GC.@preserve str KwxFFI.kwxLog_RemoveTraceMask(obj.ptr, Base.unsafe_convert(Cstring, str))
     nothing
 end
 
 function resume!(obj::kwxLog)
+    obj.ptr == C_NULL && error("resume! called on a released object")
     KwxFFI.kwxLog_Resume(obj.ptr)
     nothing
 end
 
 function set_active_target(obj::kwxLog)
+    obj.ptr == C_NULL && error("set_active_target called on a released object")
     return KwxFFI.kwxLog_SetActiveTarget(obj.ptr)
 end
 
 function set_timestamp!(obj::kwxLog, timestamp::AbstractString)
+    obj.ptr == C_NULL && error("set_timestamp! called on a released object")
     GC.@preserve timestamp KwxFFI.kwxLog_SetTimestamp(obj.ptr, Base.unsafe_convert(Cstring, timestamp))
     nothing
 end
 
 function set_verbose!(obj::kwxLog, bVerbose::Bool)
+    obj.ptr == C_NULL && error("set_verbose! called on a released object")
     KwxFFI.kwxLog_SetVerbose(obj.ptr, Cint(bVerbose))
     nothing
 end
 
 function suspend!(obj::kwxLog)
+    obj.ptr == C_NULL && error("suspend! called on a released object")
     KwxFFI.kwxLog_Suspend(obj.ptr)
     nothing
 end

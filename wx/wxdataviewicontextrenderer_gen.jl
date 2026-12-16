@@ -3,14 +3,18 @@
 function wxDataViewIconTextRenderer()
     ptr = KwxFFI.wxDataViewIconTextRenderer_CreateDefault()
     ptr == C_NULL && error("Failed to create wxDataViewIconTextRenderer")
-    obj = wxDataViewIconTextRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewIconTextRenderer(ptr), true)
     return obj
 end
 
 function wxDataViewIconTextRenderer(variantType::AbstractString, mode::Integer, align::Integer)
     ptr = GC.@preserve variantType KwxFFI.wxDataViewIconTextRenderer_Create(Base.unsafe_convert(Cstring, variantType), Cint(mode), Cint(align))
     ptr == C_NULL && error("Failed to create wxDataViewIconTextRenderer")
-    obj = wxDataViewIconTextRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewIconTextRenderer(ptr), true)
     return obj
+end
+
+function wxDataViewIconTextRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewIconTextRenderer_GetDefaultType())
 end
 

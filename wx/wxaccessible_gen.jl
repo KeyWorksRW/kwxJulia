@@ -4,21 +4,27 @@ function wxAccessible(win::Union{wxWindow, Nothing}, pObject::Ptr{Cvoid})
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.wxAccessible_Create(win_ptr, pObject)
     ptr == C_NULL && error("Failed to create wxAccessible")
-    obj = wxAccessible(ptr)
+    obj = _wx_attach_finalizer(wxAccessible(ptr), true)
     return obj
 end
 
-function Base.delete!(obj::wxAccessible)
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxAccessibleBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAccessible_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function get_window(obj::wxAccessible)
+end
+
+function get_window(obj::wxAccessibleBase)
+    obj.ptr == C_NULL && error("get_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxAccessible_GetWindow(obj.ptr))
 end
 
-function set_window!(obj::wxAccessible, win::Union{wxWindow, Nothing})
+function set_window!(obj::wxAccessibleBase, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_window! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     KwxFFI.wxAccessible_SetWindow(obj.ptr, win_ptr)
     nothing
@@ -29,233 +35,295 @@ function wxAccessible_NotifyEvent(eventType::Integer, win::Union{wxWindow, Nothi
     return Int(KwxFFI.wxAccessible_NotifyEvent(Cint(eventType), win_ptr, Cint(objectType), Cint(objectId)))
 end
 
-function set_on_hit_test!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_hit_test!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_hit_test! called on a released object")
     KwxFFI.wxAccessible_SetOnHitTest(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_location!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_location!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_location! called on a released object")
     KwxFFI.wxAccessible_SetOnGetLocation(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_navigate!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_navigate!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_navigate! called on a released object")
     KwxFFI.wxAccessible_SetOnNavigate(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_name!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_name!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_name! called on a released object")
     KwxFFI.wxAccessible_SetOnGetName(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_child_count!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_child_count!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_child_count! called on a released object")
     KwxFFI.wxAccessible_SetOnGetChildCount(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_child!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_child!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_child! called on a released object")
     KwxFFI.wxAccessible_SetOnGetChild(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_parent!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_parent!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_parent! called on a released object")
     KwxFFI.wxAccessible_SetOnGetParent(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_do_default_action!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_do_default_action!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_default_action! called on a released object")
     KwxFFI.wxAccessible_SetOnDoDefaultAction(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_default_action!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_default_action!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_default_action! called on a released object")
     KwxFFI.wxAccessible_SetOnGetDefaultAction(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_description!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_description!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_description! called on a released object")
     KwxFFI.wxAccessible_SetOnGetDescription(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_help_text!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_help_text!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_help_text! called on a released object")
     KwxFFI.wxAccessible_SetOnGetHelpText(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_keyboard_shortcut!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_keyboard_shortcut!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_keyboard_shortcut! called on a released object")
     KwxFFI.wxAccessible_SetOnGetKeyboardShortcut(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_role!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_role!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_role! called on a released object")
     KwxFFI.wxAccessible_SetOnGetRole(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_state!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_state!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_state! called on a released object")
     KwxFFI.wxAccessible_SetOnGetState(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_value!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_value!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_value! called on a released object")
     KwxFFI.wxAccessible_SetOnGetValue(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_select!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_select!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_select! called on a released object")
     KwxFFI.wxAccessible_SetOnSelect(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_focus!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_focus!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_focus! called on a released object")
     KwxFFI.wxAccessible_SetOnGetFocus(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_get_selections!(obj::wxAccessible, pFunction::Ptr{Cvoid})
+function set_on_get_selections!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_selections! called on a released object")
     KwxFFI.wxAccessible_SetOnGetSelections(obj.ptr, pFunction)
     nothing
 end
 
-function set_on_hit_test_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_hit_test_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_hit_test_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnHitTestWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_location_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_location_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_location_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetLocationWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_navigate_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_navigate_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_navigate_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnNavigateWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_name_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_name_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_name_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetNameWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_child_count_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_child_count_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_child_count_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetChildCountWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_child_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_child_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_child_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetChildWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_parent_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_parent_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_parent_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetParentWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_do_default_action_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_do_default_action_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_default_action_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnDoDefaultActionWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_default_action_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_default_action_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_default_action_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetDefaultActionWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_description_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_description_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_description_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetDescriptionWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_help_text_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_help_text_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_help_text_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetHelpTextWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_keyboard_shortcut_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_keyboard_shortcut_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_keyboard_shortcut_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetKeyboardShortcutWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_role_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_role_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_role_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetRoleWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_state_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_state_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_state_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetStateWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_value_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_value_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_value_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetValueWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_select_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_select_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_select_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnSelectWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_focus_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_focus_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_focus_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetFocusWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_on_get_selections_with_data!(obj::wxAccessible, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+function set_on_get_selections_with_data!(obj::wxAccessibleBase, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_selections_with_data! called on a released object")
     KwxFFI.wxAccessible_SetOnGetSelectionsWithData(obj.ptr, pFunction, data)
     nothing
 end
 
-function set_hook_result!(obj::wxAccessible, result::Integer)
+function set_hook_result!(obj::wxAccessibleBase, result::Integer)
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
     KwxFFI.wxAccessible_SetHookResult(obj.ptr, Cint(result))
     nothing
 end
 
-function set_hit_test_result!(obj::wxAccessible, childId::Integer, childObject::Ptr{Cvoid})
+function set_hit_test_result!(obj::wxAccessibleBase, childId::Integer, childObject::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hit_test_result! called on a released object")
     KwxFFI.wxAccessible_SetHitTestResult(obj.ptr, Cint(childId), childObject)
     nothing
 end
 
-function set_get_location_result!(obj::wxAccessible, x::Integer, y::Integer, width::Integer, height::Integer)
+function set_get_location_result!(obj::wxAccessibleBase, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_get_location_result! called on a released object")
     KwxFFI.wxAccessible_SetGetLocationResult(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 
-function set_navigate_result!(obj::wxAccessible, toId::Integer, toObject::Ptr{Cvoid})
+function set_navigate_result!(obj::wxAccessibleBase, toId::Integer, toObject::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_navigate_result! called on a released object")
     KwxFFI.wxAccessible_SetNavigateResult(obj.ptr, Cint(toId), toObject)
     nothing
 end
 
-function set_get_child_count_result!(obj::wxAccessible, childCount::Integer)
+function set_get_child_count_result!(obj::wxAccessibleBase, childCount::Integer)
+    obj.ptr == C_NULL && error("set_get_child_count_result! called on a released object")
     KwxFFI.wxAccessible_SetGetChildCountResult(obj.ptr, Cint(childCount))
     nothing
 end
 
-function set_get_child_result!(obj::wxAccessible, child::Ptr{Cvoid})
+function set_get_child_result!(obj::wxAccessibleBase, child::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_get_child_result! called on a released object")
     KwxFFI.wxAccessible_SetGetChildResult(obj.ptr, child)
     nothing
 end
 
-function set_get_parent_result!(obj::wxAccessible, parent::Ptr{Cvoid})
+function set_get_parent_result!(obj::wxAccessibleBase, parent::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_get_parent_result! called on a released object")
     KwxFFI.wxAccessible_SetGetParentResult(obj.ptr, parent)
     nothing
 end
 
-function set_get_role_result!(obj::wxAccessible, role::Integer)
+function set_get_role_result!(obj::wxAccessibleBase, role::Integer)
+    obj.ptr == C_NULL && error("set_get_role_result! called on a released object")
     KwxFFI.wxAccessible_SetGetRoleResult(obj.ptr, Cint(role))
     nothing
 end
 
-function set_get_state_result!(obj::wxAccessible, state::Integer)
+function set_get_state_result!(obj::wxAccessibleBase, state::Integer)
+    obj.ptr == C_NULL && error("set_get_state_result! called on a released object")
     KwxFFI.wxAccessible_SetGetStateResult(obj.ptr, Cint(state))
     nothing
 end
 
-function set_get_focus_result!(obj::wxAccessible, childId::Integer, child::Ptr{Cvoid})
+function set_get_focus_result!(obj::wxAccessibleBase, childId::Integer, child::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_get_focus_result! called on a released object")
     KwxFFI.wxAccessible_SetGetFocusResult(obj.ptr, Cint(childId), child)
+    nothing
+end
+
+function get_name_override(obj::wxAccessibleBase)
+    obj.ptr == C_NULL && error("get_name_override called on a released object")
+    return _wx_take_cstring(KwxFFI.wxAccessible_GetNameOverride(obj.ptr))
+end
+
+function set_name_override!(obj::wxAccessibleBase, name::AbstractString)
+    obj.ptr == C_NULL && error("set_name_override! called on a released object")
+    name_ws = wxString(name)
+    try
+        KwxFFI.wxAccessible_SetNameOverride(obj.ptr, name_ws.ptr)
+    finally
+        Base.delete!(name_ws)
+    end
     nothing
 end
 

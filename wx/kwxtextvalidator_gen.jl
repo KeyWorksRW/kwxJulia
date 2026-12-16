@@ -3,7 +3,7 @@
 function kwxTextValidator(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid}, text::Ptr{Cvoid}, style::Integer)
     ptr = KwxFFI.kwxTextValidator_Create(pObject, pFunction, text, Cint(style))
     ptr == C_NULL && error("Failed to create kwxTextValidator")
-    obj = kwxTextValidator(ptr)
+    obj = _wx_attach_finalizer(kwxTextValidator(ptr), true)
     return obj
 end
 

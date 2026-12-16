@@ -11,12 +11,13 @@ function wxCommandLinkButton(parent::Union{wxWindow, Nothing}, id::Integer, main
         Base.delete!(note_ws)
     end
     ptr == C_NULL && error("Failed to create wxCommandLinkButton")
-    obj = wxCommandLinkButton(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxCommandLinkButton(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_main_label!(obj::wxCommandLinkButton, mainLabel::AbstractString)
+    obj.ptr == C_NULL && error("set_main_label! called on a released object")
     mainLabel_ws = wxString(mainLabel)
     try
         KwxFFI.wxCommandLinkButton_SetMainLabel(obj.ptr, mainLabel_ws.ptr)
@@ -27,6 +28,7 @@ function set_main_label!(obj::wxCommandLinkButton, mainLabel::AbstractString)
 end
 
 function set_note!(obj::wxCommandLinkButton, note::AbstractString)
+    obj.ptr == C_NULL && error("set_note! called on a released object")
     note_ws = wxString(note)
     try
         KwxFFI.wxCommandLinkButton_SetNote(obj.ptr, note_ws.ptr)
@@ -37,14 +39,17 @@ function set_note!(obj::wxCommandLinkButton, note::AbstractString)
 end
 
 function get_main_label(obj::wxCommandLinkButton)
+    obj.ptr == C_NULL && error("get_main_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxCommandLinkButton_GetMainLabel(obj.ptr))
 end
 
 function get_note(obj::wxCommandLinkButton)
+    obj.ptr == C_NULL && error("get_note called on a released object")
     return _wx_take_wxstring(KwxFFI.wxCommandLinkButton_GetNote(obj.ptr))
 end
 
 function set_main_label_and_note!(obj::wxCommandLinkButton, mainLabel::AbstractString, note::AbstractString)
+    obj.ptr == C_NULL && error("set_main_label_and_note! called on a released object")
     mainLabel_ws = wxString(mainLabel)
     note_ws = wxString(note)
     try

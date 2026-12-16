@@ -9,17 +9,22 @@ function wxRichTextField(fieldType::AbstractString, parent::Union{wxRichTextObje
         Base.delete!(fieldType_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextField")
-    obj = wxRichTextField(ptr)
+    obj = _wx_attach_finalizer(wxRichTextField(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextField)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextField_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_field_type!(obj::wxRichTextField, fieldType::AbstractString)
+    obj.ptr == C_NULL && error("set_field_type! called on a released object")
     fieldType_ws = wxString(fieldType)
     try
         KwxFFI.wxRichTextField_SetFieldType(obj.ptr, fieldType_ws.ptr)
@@ -30,17 +35,23 @@ function set_field_type!(obj::wxRichTextField, fieldType::AbstractString)
 end
 
 function get_field_type(obj::wxRichTextField)
+    obj.ptr == C_NULL && error("get_field_type called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextField_GetFieldType(obj.ptr))
 end
 
 function update_field(obj::wxRichTextField, buffer::Union{wxRichTextBuffer, Nothing})
+    obj.ptr == C_NULL && error("update_field called on a released object")
     buffer_ptr = isnothing(buffer) ? C_NULL : buffer.ptr
     return KwxFFI.wxRichTextField_UpdateField(obj.ptr, buffer_ptr) != 0
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxRichTextField, arg::Union{wxRichTextField, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     arg_ptr = isnothing(arg) ? C_NULL : arg.ptr
     KwxFFI.wxRichTextField_Copy(obj.ptr, arg_ptr)
     nothing
+end
+
 end
 

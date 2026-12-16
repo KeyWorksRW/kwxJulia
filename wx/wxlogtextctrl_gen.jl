@@ -4,17 +4,22 @@ function wxLogTextCtrl(text::Union{wxTextCtrl, Nothing})
     text_ptr = isnothing(text) ? C_NULL : text.ptr
     ptr = KwxFFI.wxLogTextCtrl_Create(text_ptr)
     ptr == C_NULL && error("Failed to create wxLogTextCtrl")
-    obj = wxLogTextCtrl(ptr)
+    obj = _wx_attach_finalizer(wxLogTextCtrl(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxLogTextCtrl)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxLogTextCtrl_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function disable_timestamp!(obj::wxLogTextCtrl)
+    obj.ptr == C_NULL && error("disable_timestamp! called on a released object")
     KwxFFI.wxLogTextCtrl_DisableTimestamp(obj.ptr)
     nothing
 end

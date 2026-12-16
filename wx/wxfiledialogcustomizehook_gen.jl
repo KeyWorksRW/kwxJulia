@@ -3,13 +3,29 @@
 function wxFileDialogCustomizeHook(pObject::Ptr{Cvoid}, add_custom_controls_func::Ptr{Cvoid}, update_custom_controls_func::Ptr{Cvoid}, transfer_data_func::Ptr{Cvoid})
     ptr = KwxFFI.wxFileDialogCustomizeHook_Create(pObject, add_custom_controls_func, update_custom_controls_func, transfer_data_func)
     ptr == C_NULL && error("Failed to create wxFileDialogCustomizeHook")
-    obj = wxFileDialogCustomizeHook(ptr)
+    obj = _wx_attach_finalizer(wxFileDialogCustomizeHook(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFileDialogCustomizeHook)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFileDialogCustomizeHook_Delete(obj.ptr)
     obj.ptr = C_NULL
+    nothing
+end
+
+end
+
+function transfer_data_from_custom_controls!(obj::wxFileDialogCustomizeHook)
+    obj.ptr == C_NULL && error("transfer_data_from_custom_controls! called on a released object")
+    KwxFFI.wxFileDialogCustomizeHook_TransferDataFromCustomControls(obj.ptr)
+    nothing
+end
+
+function update_custom_controls!(obj::wxFileDialogCustomizeHook)
+    obj.ptr == C_NULL && error("update_custom_controls! called on a released object")
+    KwxFFI.wxFileDialogCustomizeHook_UpdateCustomControls(obj.ptr)
     nothing
 end
 

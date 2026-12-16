@@ -4,17 +4,78 @@ function wxRibbonButtonBar(parent::Union{wxWindow, Nothing}, id::Integer, x::Int
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxRibbonButtonBar_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxRibbonButtonBar")
-    obj = wxRibbonButtonBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxRibbonButtonBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+function get_button_bitmap(obj::wxRibbonButtonBar, image_index::Integer, large::Bool)
+    obj.ptr == C_NULL && error("get_button_bitmap called on a released object")
+    return _wx_wrap(wxBitmap, KwxFFI.wxRibbonButtonBar_GetButtonBitmap(obj.ptr, Cint(image_index), Cint(large)); owned = true)
+end
+
+function get_button_enabled(obj::wxRibbonButtonBar, button_id::Integer)
+    obj.ptr == C_NULL && error("get_button_enabled called on a released object")
+    return KwxFFI.wxRibbonButtonBar_GetButtonEnabled(obj.ptr, Cint(button_id)) != 0
+end
+
+function get_item_dropdown_rect!(obj::wxRibbonButtonBar, button_id::Integer, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_item_dropdown_rect! called on a released object")
+    GC.@preserve x y width height KwxFFI.wxRibbonButtonBar_GetItemDropdownRect(obj.ptr, Cint(button_id), Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
+    nothing
+end
+
+function set_button_text_min_width_label!(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_button_text_min_width_label! called on a released object")
+    label_ws = wxString(label)
+    try
+        KwxFFI.wxRibbonButtonBar_SetButtonTextMinWidthLabel(obj.ptr, Cint(button_id), label_ws.ptr)
+    finally
+        Base.delete!(label_ws)
+    end
+    nothing
+end
+
+function has_focusable_items(obj::wxRibbonButtonBar)
+    obj.ptr == C_NULL && error("has_focusable_items called on a released object")
+    return KwxFFI.wxRibbonButtonBar_HasFocusableItems(obj.ptr) != 0
+end
+
+function focus_first_item(obj::wxRibbonButtonBar)
+    obj.ptr == C_NULL && error("focus_first_item called on a released object")
+    return KwxFFI.wxRibbonButtonBar_FocusFirstItem(obj.ptr) != 0
+end
+
+function focus_last_item(obj::wxRibbonButtonBar)
+    obj.ptr == C_NULL && error("focus_last_item called on a released object")
+    return KwxFFI.wxRibbonButtonBar_FocusLastItem(obj.ptr) != 0
+end
+
+function focus_next_item(obj::wxRibbonButtonBar, forward::Bool)
+    obj.ptr == C_NULL && error("focus_next_item called on a released object")
+    return KwxFFI.wxRibbonButtonBar_FocusNextItem(obj.ptr, Cint(forward)) != 0
+end
+
+function clear_focused_item!(obj::wxRibbonButtonBar)
+    obj.ptr == C_NULL && error("clear_focused_item! called on a released object")
+    KwxFFI.wxRibbonButtonBar_ClearFocusedItem(obj.ptr)
+    nothing
+end
+
+function activate_focused_item!(obj::wxRibbonButtonBar, dropdown::Bool)
+    obj.ptr == C_NULL && error("activate_focused_item! called on a released object")
+    KwxFFI.wxRibbonButtonBar_ActivateFocusedItem(obj.ptr, Cint(dropdown))
+    nothing
+end
+
 function set_button_text_min_width!(obj::wxRibbonButtonBar, button_id::Integer, min_width_medium::Integer, min_width_large::Integer)
+    obj.ptr == C_NULL && error("set_button_text_min_width! called on a released object")
     KwxFFI.wxRibbonButtonBar_SetButtonTextMinWidth(obj.ptr, Cint(button_id), Cint(min_width_medium), Cint(min_width_large))
     nothing
 end
 
 function set_dropdown_key_tip!(obj::wxRibbonButtonBar, button_id::Integer, keytip::AbstractString)
+    obj.ptr == C_NULL && error("set_dropdown_key_tip! called on a released object")
     keytip_ws = wxString(keytip)
     try
         KwxFFI.wxRibbonButtonBar_SetDropdownKeyTip(obj.ptr, Cint(button_id), keytip_ws.ptr)
@@ -25,6 +86,7 @@ function set_dropdown_key_tip!(obj::wxRibbonButtonBar, button_id::Integer, keyti
 end
 
 function set_key_tip!(obj::wxRibbonButtonBar, button_id::Integer, keytip::AbstractString)
+    obj.ptr == C_NULL && error("set_key_tip! called on a released object")
     keytip_ws = wxString(keytip)
     try
         KwxFFI.wxRibbonButtonBar_SetKeyTip(obj.ptr, Cint(button_id), keytip_ws.ptr)
@@ -35,11 +97,13 @@ function set_key_tip!(obj::wxRibbonButtonBar, button_id::Integer, keytip::Abstra
 end
 
 function toggle_button!(obj::wxRibbonButtonBar, button_id::Integer, checked::Bool)
+    obj.ptr == C_NULL && error("toggle_button! called on a released object")
     KwxFFI.wxRibbonButtonBar_ToggleButton(obj.ptr, Cint(button_id), Cint(checked))
     nothing
 end
 
 function add_button(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString, kind::Integer, bitmap_small::Union{wxBitmapBase, Nothing}, bitmap_disabled::Union{wxBitmapBase, Nothing}, bitmap_small_disabled::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("add_button called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
@@ -47,7 +111,7 @@ function add_button(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractS
     bitmap_disabled_ptr = isnothing(bitmap_disabled) ? C_NULL : bitmap_disabled.ptr
     bitmap_small_disabled_ptr = isnothing(bitmap_small_disabled) ? C_NULL : bitmap_small_disabled.ptr
     _result = try
-        KwxFFI.wxRibbonButtonBar_AddButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_small_ptr, bitmap_disabled_ptr, bitmap_small_disabled_ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_AddButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_small_ptr, bitmap_disabled_ptr, bitmap_small_disabled_ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -56,11 +120,12 @@ function add_button(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractS
 end
 
 function add_dropdown_button(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("add_dropdown_button called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_AddDropdownButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_AddDropdownButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -69,11 +134,12 @@ function add_dropdown_button(obj::wxRibbonButtonBar, button_id::Integer, label::
 end
 
 function add_hybrid_button(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("add_hybrid_button called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_AddHybridButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_AddHybridButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -82,11 +148,12 @@ function add_hybrid_button(obj::wxRibbonButtonBar, button_id::Integer, label::Ab
 end
 
 function add_toggle_button(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("add_toggle_button called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_AddToggleButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_AddToggleButton(obj.ptr, Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -95,6 +162,7 @@ function add_toggle_button(obj::wxRibbonButtonBar, button_id::Integer, label::Ab
 end
 
 function insert_button(obj::wxRibbonButtonBar, pos::Integer, button_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString, kind::Integer, bitmap_small::Union{wxBitmapBase, Nothing}, bitmap_disabled::Union{wxBitmapBase, Nothing}, bitmap_small_disabled::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("insert_button called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
@@ -102,7 +170,7 @@ function insert_button(obj::wxRibbonButtonBar, pos::Integer, button_id::Integer,
     bitmap_disabled_ptr = isnothing(bitmap_disabled) ? C_NULL : bitmap_disabled.ptr
     bitmap_small_disabled_ptr = isnothing(bitmap_small_disabled) ? C_NULL : bitmap_small_disabled.ptr
     _result = try
-        KwxFFI.wxRibbonButtonBar_InsertButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_small_ptr, bitmap_disabled_ptr, bitmap_small_disabled_ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_InsertButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr, Cint(kind), bitmap_small_ptr, bitmap_disabled_ptr, bitmap_small_disabled_ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -111,11 +179,12 @@ function insert_button(obj::wxRibbonButtonBar, pos::Integer, button_id::Integer,
 end
 
 function insert_dropdown_button(obj::wxRibbonButtonBar, pos::Integer, button_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("insert_dropdown_button called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_InsertDropdownButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_InsertDropdownButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -124,11 +193,12 @@ function insert_dropdown_button(obj::wxRibbonButtonBar, pos::Integer, button_id:
 end
 
 function insert_hybrid_button(obj::wxRibbonButtonBar, pos::Integer, button_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("insert_hybrid_button called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_InsertHybridButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_InsertHybridButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -137,11 +207,12 @@ function insert_hybrid_button(obj::wxRibbonButtonBar, pos::Integer, button_id::I
 end
 
 function insert_toggle_button(obj::wxRibbonButtonBar, pos::Integer, button_id::Integer, label::AbstractString, bitmap::Union{wxBitmapBase, Nothing}, help_string::AbstractString)
+    obj.ptr == C_NULL && error("insert_toggle_button called on a released object")
     label_ws = wxString(label)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     help_string_ws = wxString(help_string)
     _result = try
-        KwxFFI.wxRibbonButtonBar_InsertToggleButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr)
+        _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_InsertToggleButton(obj.ptr, Csize_t(pos), Cint(button_id), label_ws.ptr, bitmap_ptr, help_string_ws.ptr))
     finally
         Base.delete!(label_ws)
         Base.delete!(help_string_ws)
@@ -150,20 +221,24 @@ function insert_toggle_button(obj::wxRibbonButtonBar, pos::Integer, button_id::I
 end
 
 function clear_buttons!(obj::wxRibbonButtonBar)
+    obj.ptr == C_NULL && error("clear_buttons! called on a released object")
     KwxFFI.wxRibbonButtonBar_ClearButtons(obj.ptr)
     nothing
 end
 
 function delete_button(obj::wxRibbonButtonBar, button_id::Integer)
+    obj.ptr == C_NULL && error("delete_button called on a released object")
     return KwxFFI.wxRibbonButtonBar_DeleteButton(obj.ptr, Cint(button_id)) != 0
 end
 
 function enable_button!(obj::wxRibbonButtonBar, button_id::Integer, enable::Bool)
+    obj.ptr == C_NULL && error("enable_button! called on a released object")
     KwxFFI.wxRibbonButtonBar_EnableButton(obj.ptr, Cint(button_id), Cint(enable))
     nothing
 end
 
 function set_button_icon!(obj::wxRibbonButtonBar, button_id::Integer, bitmap::Union{wxBitmapBase, Nothing}, bitmap_small::Union{wxBitmapBase, Nothing}, bitmap_disabled::Union{wxBitmapBase, Nothing}, bitmap_small_disabled::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_button_icon! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     bitmap_small_ptr = isnothing(bitmap_small) ? C_NULL : bitmap_small.ptr
     bitmap_disabled_ptr = isnothing(bitmap_disabled) ? C_NULL : bitmap_disabled.ptr
@@ -173,6 +248,7 @@ function set_button_icon!(obj::wxRibbonButtonBar, button_id::Integer, bitmap::Un
 end
 
 function set_button_text!(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_button_text! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxRibbonButtonBar_SetButtonText(obj.ptr, Cint(button_id), label_ws.ptr)
@@ -183,11 +259,13 @@ function set_button_text!(obj::wxRibbonButtonBar, button_id::Integer, label::Abs
 end
 
 function set_button_text_min_width_int!(obj::wxRibbonButtonBar, button_id::Integer, min_width_medium::Integer, min_width_large::Integer)
+    obj.ptr == C_NULL && error("set_button_text_min_width_int! called on a released object")
     KwxFFI.wxRibbonButtonBar_SetButtonTextMinWidth_Int(obj.ptr, Cint(button_id), Cint(min_width_medium), Cint(min_width_large))
     nothing
 end
 
 function set_button_text_min_width_string!(obj::wxRibbonButtonBar, button_id::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_button_text_min_width_string! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxRibbonButtonBar_SetButtonTextMinWidth_String(obj.ptr, Cint(button_id), label_ws.ptr)
@@ -198,73 +276,92 @@ function set_button_text_min_width_string!(obj::wxRibbonButtonBar, button_id::In
 end
 
 function set_button_min_size_class!(obj::wxRibbonButtonBar, button_id::Integer, min_class::Integer)
+    obj.ptr == C_NULL && error("set_button_min_size_class! called on a released object")
     KwxFFI.wxRibbonButtonBar_SetButtonMinSizeClass(obj.ptr, Cint(button_id), Cint(min_class))
     nothing
 end
 
 function set_button_max_size_class!(obj::wxRibbonButtonBar, button_id::Integer, max_class::Integer)
+    obj.ptr == C_NULL && error("set_button_max_size_class! called on a released object")
     KwxFFI.wxRibbonButtonBar_SetButtonMaxSizeClass(obj.ptr, Cint(button_id), Cint(max_class))
     nothing
 end
 
 function get_button_count(obj::wxRibbonButtonBar)
+    obj.ptr == C_NULL && error("get_button_count called on a released object")
     return KwxFFI.wxRibbonButtonBar_GetButtonCount(obj.ptr)
 end
 
 function get_item(obj::wxRibbonButtonBar, index::Integer)
-    return KwxFFI.wxRibbonButtonBar_GetItem(obj.ptr, Csize_t(index))
+    obj.ptr == C_NULL && error("get_item called on a released object")
+    return _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_GetItem(obj.ptr, Csize_t(index)))
 end
 
 function get_item_by_id(obj::wxRibbonButtonBar, button_id::Integer)
-    return KwxFFI.wxRibbonButtonBar_GetItemById(obj.ptr, Cint(button_id))
+    obj.ptr == C_NULL && error("get_item_by_id called on a released object")
+    return _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_GetItemById(obj.ptr, Cint(button_id)))
 end
 
-function get_item_id(obj::wxRibbonButtonBar, button::Ptr{Cvoid})
-    return Int(KwxFFI.wxRibbonButtonBar_GetItemId(obj.ptr, button))
+function get_item_id(obj::wxRibbonButtonBar, button::Union{wxRibbonButtonBarButtonBase, Nothing})
+    obj.ptr == C_NULL && error("get_item_id called on a released object")
+    button_ptr = isnothing(button) ? C_NULL : button.ptr
+    return Int(KwxFFI.wxRibbonButtonBar_GetItemId(obj.ptr, button_ptr))
 end
 
 function get_item_rect!(obj::wxRibbonButtonBar, button_id::Integer, x::Ref{Int32}, y::Ref{Int32}, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_item_rect! called on a released object")
     GC.@preserve x y width height KwxFFI.wxRibbonButtonBar_GetItemRect(obj.ptr, Cint(button_id), Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function get_active_item(obj::wxRibbonButtonBar)
-    return KwxFFI.wxRibbonButtonBar_GetActiveItem(obj.ptr)
+    obj.ptr == C_NULL && error("get_active_item called on a released object")
+    return _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_GetActiveItem(obj.ptr))
 end
 
 function get_hovered_item(obj::wxRibbonButtonBar)
-    return KwxFFI.wxRibbonButtonBar_GetHoveredItem(obj.ptr)
+    obj.ptr == C_NULL && error("get_hovered_item called on a released object")
+    return _wx_wrap(wxRibbonButtonBarButtonBase, KwxFFI.wxRibbonButtonBar_GetHoveredItem(obj.ptr))
 end
 
-function set_item_client_data!(obj::wxRibbonButtonBar, item::Ptr{Cvoid}, data::Ptr{Cvoid})
-    KwxFFI.wxRibbonButtonBar_SetItemClientData(obj.ptr, item, data)
+function set_item_client_data!(obj::wxRibbonButtonBar, item::Union{wxRibbonButtonBarButtonBase, Nothing}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_item_client_data! called on a released object")
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    KwxFFI.wxRibbonButtonBar_SetItemClientData(obj.ptr, item_ptr, data)
     nothing
 end
 
-function get_item_client_data(obj::wxRibbonButtonBar, item::Ptr{Cvoid})
-    return KwxFFI.wxRibbonButtonBar_GetItemClientData(obj.ptr, item)
+function get_item_client_data(obj::wxRibbonButtonBar, item::Union{wxRibbonButtonBarButtonBase, Nothing})
+    obj.ptr == C_NULL && error("get_item_client_data called on a released object")
+    item_ptr = isnothing(item) ? C_NULL : item.ptr
+    return KwxFFI.wxRibbonButtonBar_GetItemClientData(obj.ptr, item_ptr)
 end
 
 function set_show_tool_tips_for_disabled!(obj::wxRibbonButtonBar, show::Bool)
+    obj.ptr == C_NULL && error("set_show_tool_tips_for_disabled! called on a released object")
     KwxFFI.wxRibbonButtonBar_SetShowToolTipsForDisabled(obj.ptr, Cint(show))
     nothing
 end
 
 function get_show_tool_tips_for_disabled(obj::wxRibbonButtonBar)
+    obj.ptr == C_NULL && error("get_show_tool_tips_for_disabled called on a released object")
     return KwxFFI.wxRibbonButtonBar_GetShowToolTipsForDisabled(obj.ptr) != 0
 end
 
 function realize(obj::wxRibbonButtonBar)
+    obj.ptr == C_NULL && error("realize called on a released object")
     return KwxFFI.wxRibbonButtonBar_Realize(obj.ptr) != 0
 end
 
-function set_art_provider!(obj::wxRibbonButtonBar, art::Union{wxRibbonArtProvider, Nothing})
+function set_art_provider!(obj::wxRibbonButtonBar, art::Union{wxRibbonArtProviderBase, Nothing})
+    obj.ptr == C_NULL && error("set_art_provider! called on a released object")
     art_ptr = isnothing(art) ? C_NULL : art.ptr
     KwxFFI.wxRibbonButtonBar_SetArtProvider(obj.ptr, art_ptr)
     nothing
 end
 
 function get_art_provider(obj::wxRibbonButtonBar)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
     return _wx_wrap(wxRibbonArtProvider, KwxFFI.wxRibbonButtonBar_GetArtProvider(obj.ptr))
 end
 

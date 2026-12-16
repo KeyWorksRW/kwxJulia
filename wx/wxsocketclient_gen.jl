@@ -3,32 +3,40 @@
 function wxSocketClient(flags::Integer)
     ptr = KwxFFI.wxSocketClient_Create(Cint(flags))
     ptr == C_NULL && error("Failed to create wxSocketClient")
-    obj = wxSocketClient(ptr)
+    obj = _wx_attach_finalizer(wxSocketClient(ptr), true)
     return obj
 end
 
 function connect(obj::wxSocketClientBase, address::Union{wxSockAddressBase, Nothing}, wait::Bool)
+    obj.ptr == C_NULL && error("connect called on a released object")
     address_ptr = isnothing(address) ? C_NULL : address.ptr
     return KwxFFI.wxSocketClient_Connect(obj.ptr, address_ptr, Cint(wait)) != 0
 end
 
 function connect_local(obj::wxSocketClientBase, address::Union{wxSockAddressBase, Nothing}, local_::Union{wxSockAddressBase, Nothing}, wait::Bool)
+    obj.ptr == C_NULL && error("connect_local called on a released object")
     address_ptr = isnothing(address) ? C_NULL : address.ptr
     local__ptr = isnothing(local_) ? C_NULL : local_.ptr
     return KwxFFI.wxSocketClient_ConnectLocal(obj.ptr, address_ptr, local__ptr, Cint(wait)) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSocketClientBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSocketClient_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function wait_on_connect(obj::wxSocketClientBase, seconds::Integer, millisecond::Integer)
+    obj.ptr == C_NULL && error("wait_on_connect called on a released object")
     return KwxFFI.wxSocketClient_WaitOnConnect(obj.ptr, Clong(seconds), Clong(millisecond)) != 0
 end
 
 function set_initial_socket_buffers!(obj::wxSocketClientBase, receive_size::Integer, send_size::Integer)
+    obj.ptr == C_NULL && error("set_initial_socket_buffers! called on a released object")
     KwxFFI.wxSocketClient_SetInitialSocketBuffers(obj.ptr, Cint(receive_size), Cint(send_size))
     nothing
 end

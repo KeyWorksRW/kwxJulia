@@ -11,28 +11,33 @@ function wxDirDialog(parent::Union{wxWindow, Nothing}, message::AbstractString, 
         Base.delete!(directory_ws)
     end
     ptr == C_NULL && error("Failed to create wxDirDialog")
-    obj = wxDirDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxDirDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_message(obj::wxDirDialog)
+    obj.ptr == C_NULL && error("get_message called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDirDialog_GetMessage(obj.ptr))
 end
 
 function get_path(obj::wxDirDialog)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxDirDialog_GetPath(obj.ptr))
 end
 
 function get_style(obj::wxDirDialog)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxDirDialog_GetStyle(obj.ptr))
 end
 
 function get_paths(obj::wxDirDialog, paths::Ptr{Cvoid}, capacity::Integer)
+    obj.ptr == C_NULL && error("get_paths called on a released object")
     return Int(KwxFFI.wxDirDialog_GetPaths(obj.ptr, paths, Cint(capacity)))
 end
 
 function set_message!(obj::wxDirDialog, msg::AbstractString)
+    obj.ptr == C_NULL && error("set_message! called on a released object")
     msg_ws = wxString(msg)
     try
         KwxFFI.wxDirDialog_SetMessage(obj.ptr, msg_ws.ptr)
@@ -43,6 +48,7 @@ function set_message!(obj::wxDirDialog, msg::AbstractString)
 end
 
 function set_path!(obj::wxDirDialog, pth::AbstractString)
+    obj.ptr == C_NULL && error("set_path! called on a released object")
     pth_ws = wxString(pth)
     try
         KwxFFI.wxDirDialog_SetPath(obj.ptr, pth_ws.ptr)
@@ -53,6 +59,7 @@ function set_path!(obj::wxDirDialog, pth::AbstractString)
 end
 
 function set_style!(obj::wxDirDialog, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxDirDialog_SetStyle(obj.ptr, Cint(style))
     nothing
 end

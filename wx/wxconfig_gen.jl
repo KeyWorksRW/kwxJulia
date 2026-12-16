@@ -14,7 +14,7 @@ function wxConfig(app_name::AbstractString, vendor_name::AbstractString, local_f
         Base.delete!(global_filename_ws)
     end
     ptr == C_NULL && error("Failed to create wxConfig")
-    obj = wxConfig(ptr)
+    obj = _wx_attach_finalizer(wxConfig(ptr), true)
     return obj
 end
 

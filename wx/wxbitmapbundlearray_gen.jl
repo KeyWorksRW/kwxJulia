@@ -3,21 +3,27 @@
 function wxBitmapBundleArray()
     ptr = KwxFFI.wxBitmapBundleArray_Create()
     ptr == C_NULL && error("Failed to create wxBitmapBundleArray")
-    obj = wxBitmapBundleArray(ptr)
+    obj = _wx_attach_finalizer(wxBitmapBundleArray(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBitmapBundleArray)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxBitmapBundleArray_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_count(obj::wxBitmapBundleArray)
+    obj.ptr == C_NULL && error("get_count called on a released object")
     return Int(KwxFFI.wxBitmapBundleArray_GetCount(obj.ptr))
 end
 
 function add!(obj::wxBitmapBundleArray, item::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("add! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxBitmapBundleArray_Add(obj.ptr, item_ptr)
     nothing

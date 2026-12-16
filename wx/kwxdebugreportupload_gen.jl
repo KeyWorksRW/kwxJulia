@@ -12,22 +12,28 @@ function kwxDebugReportUpload(pObject::Ptr{Cvoid}, url::AbstractString, input::A
         Base.delete!(action_ws)
     end
     ptr == C_NULL && error("Failed to create kwxDebugReportUpload")
-    obj = kwxDebugReportUpload(ptr)
+    obj = _wx_attach_finalizer(kwxDebugReportUpload(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxDebugReportUpload)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxDebugReportUpload_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_on_server_reply!(obj::kwxDebugReportUpload, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_on_server_reply! called on a released object")
     KwxFFI.kwxDebugReportUpload_SetOnOnServerReply(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_server_reply_result!(obj::kwxDebugReportUpload, result::Bool)
+    obj.ptr == C_NULL && error("set_on_server_reply_result! called on a released object")
     KwxFFI.kwxDebugReportUpload_SetOnServerReplyResult(obj.ptr, Cint(result))
     nothing
 end

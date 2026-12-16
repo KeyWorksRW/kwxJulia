@@ -5,47 +5,57 @@ function wxGenericStaticBitmap(parent::Union{wxWindow, Nothing}, id::Integer, bi
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxGenericStaticBitmap_Create(parent_ptr, Cint(id), bitmap_ptr, Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxGenericStaticBitmap")
-    obj = wxGenericStaticBitmap(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericStaticBitmap(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGenericStaticBitmap)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGenericStaticBitmap_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_bitmap!(obj::wxGenericStaticBitmap, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_bitmap! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGenericStaticBitmap_GetBitmap(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_icon!(obj::wxGenericStaticBitmap, ref::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("get_icon! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGenericStaticBitmap_GetIcon(obj.ptr, ref_ptr)
     nothing
 end
 
 function set_bitmap!(obj::wxGenericStaticBitmap, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxGenericStaticBitmap_SetBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function set_icon!(obj::wxGenericStaticBitmap, icon::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("set_icon! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxGenericStaticBitmap_SetIcon(obj.ptr, icon_ptr)
     nothing
 end
 
 function set_scale_mode!(obj::wxGenericStaticBitmap, scale_mode::Integer)
+    obj.ptr == C_NULL && error("set_scale_mode! called on a released object")
     KwxFFI.wxGenericStaticBitmap_SetScaleMode(obj.ptr, Cint(scale_mode))
     nothing
 end
 
 function get_scale_mode(obj::wxGenericStaticBitmap)
+    obj.ptr == C_NULL && error("get_scale_mode called on a released object")
     return Int(KwxFFI.wxGenericStaticBitmap_GetScaleMode(obj.ptr))
 end
 

@@ -3,137 +3,163 @@
 function wxAuiTabContainer()
     ptr = KwxFFI.wxAuiTabContainer_Create()
     ptr == C_NULL && error("Failed to create wxAuiTabContainer")
-    obj = wxAuiTabContainer(ptr)
+    obj = _wx_attach_finalizer(wxAuiTabContainer(ptr), true)
     return obj
 end
 
 function set_art_provider!(obj::wxAuiTabContainer, artId::Union{wxAuiTabArtBase, Nothing})
+    obj.ptr == C_NULL && error("set_art_provider! called on a released object")
     artId_ptr = isnothing(artId) ? C_NULL : artId.ptr
     KwxFFI.wxAuiTabContainer_SetArtProvider(obj.ptr, artId_ptr)
     nothing
 end
 
 function get_art_provider(obj::wxAuiTabContainer)
+    obj.ptr == C_NULL && error("get_art_provider called on a released object")
     return _wx_wrap(wxAuiTabArt, KwxFFI.wxAuiTabContainer_GetArtProvider(obj.ptr))
 end
 
 function set_flags!(obj::wxAuiTabContainer, flags::Integer)
+    obj.ptr == C_NULL && error("set_flags! called on a released object")
     KwxFFI.wxAuiTabContainer_SetFlags(obj.ptr, Cint(flags))
     nothing
 end
 
 function get_flags(obj::wxAuiTabContainer)
+    obj.ptr == C_NULL && error("get_flags called on a released object")
     return Int(KwxFFI.wxAuiTabContainer_GetFlags(obj.ptr))
 end
 
 function add_page(obj::wxAuiTabContainer, page::Union{wxWindow, Nothing}, info::Union{wxAuiNotebookPage, Nothing})
+    obj.ptr == C_NULL && error("add_page called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     info_ptr = isnothing(info) ? C_NULL : info.ptr
     return KwxFFI.wxAuiTabContainer_AddPage(obj.ptr, page_ptr, info_ptr) != 0
 end
 
 function insert_page(obj::wxAuiTabContainer, page::Union{wxWindow, Nothing}, info::Union{wxAuiNotebookPage, Nothing}, idx::Integer)
+    obj.ptr == C_NULL && error("insert_page called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     info_ptr = isnothing(info) ? C_NULL : info.ptr
     return KwxFFI.wxAuiTabContainer_InsertPage(obj.ptr, page_ptr, info_ptr, Csize_t(idx)) != 0
 end
 
 function move_page(obj::wxAuiTabContainer, page::Union{wxWindow, Nothing}, newIdx::Integer)
+    obj.ptr == C_NULL && error("move_page called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     return KwxFFI.wxAuiTabContainer_MovePage(obj.ptr, page_ptr, Csize_t(newIdx)) != 0
 end
 
 function remove_page(obj::wxAuiTabContainer, page::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("remove_page called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     return KwxFFI.wxAuiTabContainer_RemovePage(obj.ptr, page_ptr) != 0
 end
 
 function set_active_page_by_window(obj::wxAuiTabContainer, page::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_active_page_by_window called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     return KwxFFI.wxAuiTabContainer_SetActivePageByWindow(obj.ptr, page_ptr) != 0
 end
 
 function set_active_page(obj::wxAuiTabContainer, page::Integer)
+    obj.ptr == C_NULL && error("set_active_page called on a released object")
     return KwxFFI.wxAuiTabContainer_SetActivePage(obj.ptr, Csize_t(page)) != 0
 end
 
 function set_none_active!(obj::wxAuiTabContainer)
+    obj.ptr == C_NULL && error("set_none_active! called on a released object")
     KwxFFI.wxAuiTabContainer_SetNoneActive(obj.ptr)
     nothing
 end
 
 function get_active_page(obj::wxAuiTabContainer)
+    obj.ptr == C_NULL && error("get_active_page called on a released object")
     return Int(KwxFFI.wxAuiTabContainer_GetActivePage(obj.ptr))
 end
 
 function get_window_from_idx(obj::wxAuiTabContainer, idx::Integer)
+    obj.ptr == C_NULL && error("get_window_from_idx called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxAuiTabContainer_GetWindowFromIdx(obj.ptr, Csize_t(idx)))
 end
 
 function get_idx_from_window(obj::wxAuiTabContainer, page::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("get_idx_from_window called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     return Int(KwxFFI.wxAuiTabContainer_GetIdxFromWindow(obj.ptr, page_ptr))
 end
 
 function get_page_count(obj::wxAuiTabContainer)
+    obj.ptr == C_NULL && error("get_page_count called on a released object")
     return KwxFFI.wxAuiTabContainer_GetPageCount(obj.ptr)
 end
 
 function get_page(obj::wxAuiTabContainer, idx::Integer)
+    obj.ptr == C_NULL && error("get_page called on a released object")
     return _wx_wrap(wxAuiNotebookPage, KwxFFI.wxAuiTabContainer_GetPage(obj.ptr, Csize_t(idx)); owned = true)
 end
 
 function get_pages(obj::wxAuiTabContainer)
+    obj.ptr == C_NULL && error("get_pages called on a released object")
     return _wx_wrap(wxAuiNotebookPageArray, KwxFFI.wxAuiTabContainer_GetPages(obj.ptr); owned = true)
 end
 
 function set_normal_font!(obj::wxAuiTabContainer, normalFont::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_normal_font! called on a released object")
     normalFont_ptr = isnothing(normalFont) ? C_NULL : normalFont.ptr
     KwxFFI.wxAuiTabContainer_SetNormalFont(obj.ptr, normalFont_ptr)
     nothing
 end
 
 function set_selected_font!(obj::wxAuiTabContainer, selectedFont::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_selected_font! called on a released object")
     selectedFont_ptr = isnothing(selectedFont) ? C_NULL : selectedFont.ptr
     KwxFFI.wxAuiTabContainer_SetSelectedFont(obj.ptr, selectedFont_ptr)
     nothing
 end
 
 function set_measuring_font!(obj::wxAuiTabContainer, measuringFont::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_measuring_font! called on a released object")
     measuringFont_ptr = isnothing(measuringFont) ? C_NULL : measuringFont.ptr
     KwxFFI.wxAuiTabContainer_SetMeasuringFont(obj.ptr, measuringFont_ptr)
     nothing
 end
 
 function set_colour!(obj::wxAuiTabContainer, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxAuiTabContainer_SetColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_active_colour!(obj::wxAuiTabContainer, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_active_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxAuiTabContainer_SetActiveColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function do_show_hide!(obj::wxAuiTabContainer)
+    obj.ptr == C_NULL && error("do_show_hide! called on a released object")
     KwxFFI.wxAuiTabContainer_DoShowHide(obj.ptr)
     nothing
 end
 
 function set_rect!(obj::wxAuiTabContainer, rect::Union{wxRect, Nothing})
+    obj.ptr == C_NULL && error("set_rect! called on a released object")
     rect_ptr = isnothing(rect) ? C_NULL : rect.ptr
     KwxFFI.wxAuiTabContainer_SetRect(obj.ptr, rect_ptr)
     nothing
 end
 
 function remove_button!(obj::wxAuiTabContainer, id::Integer)
+    obj.ptr == C_NULL && error("remove_button! called on a released object")
     KwxFFI.wxAuiTabContainer_RemoveButton(obj.ptr, Cint(id))
     nothing
 end
 
 function add_button!(obj::wxAuiTabContainer, id::Integer, location::Integer, normalBitmap::Union{wxBitmapBase, Nothing}, disabledBitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("add_button! called on a released object")
     normalBitmap_ptr = isnothing(normalBitmap) ? C_NULL : normalBitmap.ptr
     disabledBitmap_ptr = isnothing(disabledBitmap) ? C_NULL : disabledBitmap.ptr
     KwxFFI.wxAuiTabContainer_AddButton(obj.ptr, Cint(id), Cint(location), normalBitmap_ptr, disabledBitmap_ptr)
@@ -141,21 +167,25 @@ function add_button!(obj::wxAuiTabContainer, id::Integer, location::Integer, nor
 end
 
 function get_tab_offset(obj::wxAuiTabContainer)
+    obj.ptr == C_NULL && error("get_tab_offset called on a released object")
     return KwxFFI.wxAuiTabContainer_GetTabOffset(obj.ptr)
 end
 
 function set_tab_offset!(obj::wxAuiTabContainer, offset::Integer)
+    obj.ptr == C_NULL && error("set_tab_offset! called on a released object")
     KwxFFI.wxAuiTabContainer_SetTabOffset(obj.ptr, Csize_t(offset))
     nothing
 end
 
 function is_tab_visible(obj::wxAuiTabContainer, tabPage::Integer, tabOffset::Integer, dc::Union{wxDCBase, Nothing}, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("is_tab_visible called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     return KwxFFI.wxAuiTabContainer_IsTabVisible(obj.ptr, Cint(tabPage), Cint(tabOffset), dc_ptr, window_ptr) != 0
 end
 
 function make_tab_visible!(obj::wxAuiTabContainer, tabPage::Integer, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("make_tab_visible! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     KwxFFI.wxAuiTabContainer_MakeTabVisible(obj.ptr, Cint(tabPage), win_ptr)
     nothing

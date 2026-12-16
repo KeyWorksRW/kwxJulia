@@ -3,21 +3,24 @@
 function wxLog()
     ptr = KwxFFI.wxLog_Create()
     ptr == C_NULL && error("Failed to create wxLog")
-    obj = wxLog(ptr)
+    obj = _wx_attach_finalizer(wxLog(ptr), true)
     return obj
 end
 
 function set_on_do_log_record!(obj::wxLogBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_log_record! called on a released object")
     KwxFFI.wxLog_SetOnDoLogRecord(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_do_log_text_at_level!(obj::wxLogBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_do_log_text_at_level! called on a released object")
     KwxFFI.wxLog_SetOnDoLogTextAtLevel(obj.ptr, pFunction)
     nothing
 end
 
 function log_text_at_level!(obj::wxLogBase, level::Integer, msg::AbstractString)
+    obj.ptr == C_NULL && error("log_text_at_level! called on a released object")
     msg_ws = wxString(msg)
     try
         KwxFFI.wxLog_LogTextAtLevel(obj.ptr, Cint(level), msg_ws.ptr)
@@ -31,27 +34,35 @@ function wxLog_SetThreadActiveTarget(logger::Ptr{Cvoid})
     return _wx_wrap(wxLog, KwxFFI.wxLog_SetThreadActiveTarget(logger))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxLogBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxLog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function on_log!(obj::wxLogBase, level::Integer, szString::Ptr{Cvoid}, timestamp::Integer)
+    obj.ptr == C_NULL && error("on_log! called on a released object")
     KwxFFI.wxLog_OnLog(obj.ptr, Cint(level), szString, Cint(timestamp))
     nothing
 end
 
 function flush!(obj::wxLogBase)
+    obj.ptr == C_NULL && error("flush! called on a released object")
     KwxFFI.wxLog_Flush(obj.ptr)
     nothing
 end
 
 function has_pending_messages(obj::wxLogBase)
+    obj.ptr == C_NULL && error("has_pending_messages called on a released object")
     return KwxFFI.wxLog_HasPendingMessages(obj.ptr) != 0
 end
 
 function flush_active!(obj::wxLogBase)
+    obj.ptr == C_NULL && error("flush_active! called on a released object")
     KwxFFI.wxLog_FlushActive(obj.ptr)
     nothing
 end
@@ -66,49 +77,59 @@ function wxLog_SetActiveTarget(pLogger::Union{wxLogBase, Nothing})
 end
 
 function suspend!(obj::wxLogBase)
+    obj.ptr == C_NULL && error("suspend! called on a released object")
     KwxFFI.wxLog_Suspend(obj.ptr)
     nothing
 end
 
 function resume!(obj::wxLogBase)
+    obj.ptr == C_NULL && error("resume! called on a released object")
     KwxFFI.wxLog_Resume(obj.ptr)
     nothing
 end
 
 function set_verbose!(obj::wxLogBase, bVerbose::Bool)
+    obj.ptr == C_NULL && error("set_verbose! called on a released object")
     KwxFFI.wxLog_SetVerbose(obj.ptr, Cint(bVerbose))
     nothing
 end
 
 function get_verbose(obj::wxLogBase)
+    obj.ptr == C_NULL && error("get_verbose called on a released object")
     return KwxFFI.wxLog_GetVerbose(obj.ptr) != 0
 end
 
 function dont_create_on_demand!(obj::wxLogBase)
+    obj.ptr == C_NULL && error("dont_create_on_demand! called on a released object")
     KwxFFI.wxLog_DontCreateOnDemand(obj.ptr)
     nothing
 end
 
 function add_trace_mask!(obj::wxLogBase, str::AbstractString)
+    obj.ptr == C_NULL && error("add_trace_mask! called on a released object")
     GC.@preserve str KwxFFI.wxLog_AddTraceMask(obj.ptr, Base.unsafe_convert(Cstring, str))
     nothing
 end
 
 function remove_trace_mask!(obj::wxLogBase, str::AbstractString)
+    obj.ptr == C_NULL && error("remove_trace_mask! called on a released object")
     GC.@preserve str KwxFFI.wxLog_RemoveTraceMask(obj.ptr, Base.unsafe_convert(Cstring, str))
     nothing
 end
 
 function set_timestamp!(obj::wxLogBase, timestamp::AbstractString)
+    obj.ptr == C_NULL && error("set_timestamp! called on a released object")
     GC.@preserve timestamp KwxFFI.wxLog_SetTimestamp(obj.ptr, Base.unsafe_convert(Cstring, timestamp))
     nothing
 end
 
 function get_timestamp(obj::wxLogBase)
+    obj.ptr == C_NULL && error("get_timestamp called on a released object")
     return KwxFFI.wxLog_GetTimestamp(obj.ptr)
 end
 
 function is_allowed_trace_mask(obj::wxLogBase, mask::AbstractString)
+    obj.ptr == C_NULL && error("is_allowed_trace_mask called on a released object")
     return GC.@preserve mask KwxFFI.wxLog_IsAllowedTraceMask(obj.ptr, Base.unsafe_convert(Cstring, mask)) != 0
 end
 
@@ -162,5 +183,71 @@ function wxLog_IsLevelEnabled(level::Integer, component::AbstractString)
         Base.delete!(component_ws)
     end
     return _result
+end
+
+function log_text!(obj::wxLogBase, msg::AbstractString)
+    obj.ptr == C_NULL && error("log_text! called on a released object")
+    msg_ws = wxString(msg)
+    try
+        KwxFFI.wxLog_LogText(obj.ptr, msg_ws.ptr)
+    finally
+        Base.delete!(msg_ws)
+    end
+    nothing
+end
+
+function wxLog_DoCreateOnDemand()
+    KwxFFI.wxLog_DoCreateOnDemand()
+    nothing
+end
+
+function wxLog_ClearTraceMasks()
+    KwxFFI.wxLog_ClearTraceMasks()
+    nothing
+end
+
+function wxLog_GetTraceMasks()
+    return _wx_wrap(wxArrayString, KwxFFI.wxLog_GetTraceMasks())
+end
+
+function wxLog_GetRepetitionCounting()
+    return KwxFFI.wxLog_GetRepetitionCounting() != 0
+end
+
+function wxLog_SetRepetitionCounting(repet_counting::Bool)
+    KwxFFI.wxLog_SetRepetitionCounting(Cint(repet_counting))
+    nothing
+end
+
+function wxLog_TimeStamp(str::AbstractString)
+    str_ws = wxString(str)
+    try
+        KwxFFI.wxLog_TimeStamp(str_ws.ptr)
+    finally
+        Base.delete!(str_ws)
+    end
+    nothing
+end
+
+function wxLog_TimeStampMS(str::AbstractString, msec::Int64)
+    str_ws = wxString(str)
+    try
+        KwxFFI.wxLog_TimeStampMS(str_ws.ptr, Clonglong(msec))
+    finally
+        Base.delete!(str_ws)
+    end
+    nothing
+end
+
+function log_record!(obj::wxLogBase, level::Integer, message::AbstractString, info::Union{wxLogRecordInfo, Nothing})
+    obj.ptr == C_NULL && error("log_record! called on a released object")
+    message_ws = wxString(message)
+    info_ptr = isnothing(info) ? C_NULL : info.ptr
+    try
+        KwxFFI.wxLog_LogRecord(obj.ptr, Cint(level), message_ws.ptr, info_ptr)
+    finally
+        Base.delete!(message_ws)
+    end
+    nothing
 end
 

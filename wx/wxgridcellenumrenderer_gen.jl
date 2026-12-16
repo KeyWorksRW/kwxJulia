@@ -8,11 +8,12 @@ function wxGridCellEnumRenderer(choices::AbstractString)
         Base.delete!(choices_ws)
     end
     ptr == C_NULL && error("Failed to create wxGridCellEnumRenderer")
-    obj = wxGridCellEnumRenderer(ptr)
+    obj = _wx_attach_finalizer(wxGridCellEnumRenderer(ptr), true)
     return obj
 end
 
 function set_parameters!(obj::wxGridCellEnumRenderer, params::AbstractString)
+    obj.ptr == C_NULL && error("set_parameters! called on a released object")
     params_ws = wxString(params)
     try
         KwxFFI.wxGridCellEnumRenderer_SetParameters(obj.ptr, params_ws.ptr)
@@ -22,9 +23,13 @@ function set_parameters!(obj::wxGridCellEnumRenderer, params::AbstractString)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGridCellEnumRenderer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGridCellEnumRenderer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

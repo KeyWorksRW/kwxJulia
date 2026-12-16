@@ -9,21 +9,27 @@ function wxHyperlinkEvent(generator::Union{wxObject, Nothing}, id::Integer, url:
         Base.delete!(url_ws)
     end
     ptr == C_NULL && error("Failed to create wxHyperlinkEvent")
-    obj = wxHyperlinkEvent(ptr)
+    obj = _wx_attach_finalizer(wxHyperlinkEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHyperlinkEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHyperlinkEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_url(obj::wxHyperlinkEvent)
+    obj.ptr == C_NULL && error("get_url called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHyperlinkEvent_GetURL(obj.ptr))
 end
 
 function set_url!(obj::wxHyperlinkEvent, url::AbstractString)
+    obj.ptr == C_NULL && error("set_url! called on a released object")
     url_ws = wxString(url)
     try
         KwxFFI.wxHyperlinkEvent_SetURL(obj.ptr, url_ws.ptr)

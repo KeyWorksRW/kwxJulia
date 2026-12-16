@@ -10,7 +10,7 @@ function wxWizard(parent::Union{wxWindow, Nothing}, id::Integer, text::AbstractS
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxWizard")
-    obj = wxWizard(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxWizard(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
@@ -18,7 +18,7 @@ end
 function wxWizard()
     ptr = KwxFFI.wxWizard_CreateDefault()
     ptr == C_NULL && error("Failed to create wxWizard")
-    obj = wxWizard(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxWizard(ptr, Any[], Any[]), false)
     return obj
 end
 
@@ -30,64 +30,77 @@ function wxWizard_Chain(first::Union{wxWizardPageSimpleBase, Nothing}, second::U
 end
 
 function set_bitmap_placement!(obj::wxWizard, placement::Integer)
+    obj.ptr == C_NULL && error("set_bitmap_placement! called on a released object")
     KwxFFI.wxWizard_SetBitmapPlacement(obj.ptr, Cint(placement))
     nothing
 end
 
 function show_page(obj::wxWizard, page::Ptr{Cvoid}, goingForward::Bool)
+    obj.ptr == C_NULL && error("show_page called on a released object")
     return KwxFFI.wxWizard_ShowPage(obj.ptr, page, Cint(goingForward)) != 0
 end
 
 function get_current_page(obj::wxWizard)
+    obj.ptr == C_NULL && error("get_current_page called on a released object")
     return _wx_wrap(wxWizardPage, KwxFFI.wxWizard_GetCurrentPage(obj.ptr))
 end
 
 function get_page_size(obj::wxWizard)
+    obj.ptr == C_NULL && error("get_page_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxWizard_GetPageSize(obj.ptr); owned = true)
 end
 
 function run_wizard(obj::wxWizard, firstPage::Union{wxWizardPageBase, Nothing})
+    obj.ptr == C_NULL && error("run_wizard called on a released object")
     firstPage_ptr = isnothing(firstPage) ? C_NULL : firstPage.ptr
     return Int(KwxFFI.wxWizard_RunWizard(obj.ptr, firstPage_ptr))
 end
 
 function set_page_size!(obj::wxWizard, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_page_size! called on a released object")
     KwxFFI.wxWizard_SetPageSize(obj.ptr, Cint(width), Cint(height))
     nothing
 end
 
 function get_page_area_sizer(obj::wxWizard)
+    obj.ptr == C_NULL && error("get_page_area_sizer called on a released object")
     return _wx_ref(wxSizer, KwxFFI.wxWizard_GetPageAreaSizer(obj.ptr))
 end
 
 function set_border!(obj::wxWizard, border::Integer)
+    obj.ptr == C_NULL && error("set_border! called on a released object")
     KwxFFI.wxWizard_SetBorder(obj.ptr, Cint(border))
     nothing
 end
 
 function fit_to_page!(obj::wxWizard, firstPage::Union{wxWizardPageBase, Nothing})
+    obj.ptr == C_NULL && error("fit_to_page! called on a released object")
     firstPage_ptr = isnothing(firstPage) ? C_NULL : firstPage.ptr
     KwxFFI.wxWizard_FitToPage(obj.ptr, firstPage_ptr)
     nothing
 end
 
 function has_next_page(obj::wxWizard, page::Union{wxWizardPageBase, Nothing})
+    obj.ptr == C_NULL && error("has_next_page called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     return KwxFFI.wxWizard_HasNextPage(obj.ptr, page_ptr) != 0
 end
 
 function has_prev_page(obj::wxWizard, page::Union{wxWizardPageBase, Nothing})
+    obj.ptr == C_NULL && error("has_prev_page called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     return KwxFFI.wxWizard_HasPrevPage(obj.ptr, page_ptr) != 0
 end
 
 function get_bitmap!(obj::wxWizard, ref::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("get_bitmap! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxWizard_GetBitmap(obj.ptr, ref_ptr)
     nothing
 end
 
 function create2(obj::wxWizard, parent::Union{wxWindow, Nothing}, id::Integer, text::AbstractString, bitmap::Union{wxBitmapBundle, Nothing}, x::Integer, y::Integer, style::Integer)
+    obj.ptr == C_NULL && error("create2 called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
@@ -100,37 +113,44 @@ function create2(obj::wxWizard, parent::Union{wxWindow, Nothing}, id::Integer, t
 end
 
 function set_bitmap!(obj::wxWizard, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxWizard_SetBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function get_bitmap_placement(obj::wxWizard)
+    obj.ptr == C_NULL && error("get_bitmap_placement called on a released object")
     return Int(KwxFFI.wxWizard_GetBitmapPlacement(obj.ptr))
 end
 
 function is_running(obj::wxWizard)
+    obj.ptr == C_NULL && error("is_running called on a released object")
     return KwxFFI.wxWizard_IsRunning(obj.ptr) != 0
 end
 
 function set_bitmap_background_colour!(obj::wxWizard, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxWizard_SetBitmapBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function get_bitmap_background_colour!(obj::wxWizard, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_bitmap_background_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxWizard_GetBitmapBackgroundColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function set_minimum_bitmap_width!(obj::wxWizard, width::Integer)
+    obj.ptr == C_NULL && error("set_minimum_bitmap_width! called on a released object")
     KwxFFI.wxWizard_SetMinimumBitmapWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function get_minimum_bitmap_width(obj::wxWizard)
+    obj.ptr == C_NULL && error("get_minimum_bitmap_width called on a released object")
     return Int(KwxFFI.wxWizard_GetMinimumBitmapWidth(obj.ptr))
 end
 

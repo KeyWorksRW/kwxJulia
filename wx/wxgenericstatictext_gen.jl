@@ -9,13 +9,19 @@ function wxGenericStaticText(parent::Union{wxWindow, Nothing}, id::Integer, text
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxGenericStaticText")
-    obj = wxGenericStaticText(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericStaticText(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function wrap!(obj::wxGenericStaticText, width::Integer)
+    obj.ptr == C_NULL && error("wrap! called on a released object")
     KwxFFI.wxGenericStaticText_Wrap(obj.ptr, Cint(width))
     nothing
+end
+
+function is_ellipsized(obj::wxGenericStaticText)
+    obj.ptr == C_NULL && error("is_ellipsized called on a released object")
+    return KwxFFI.wxGenericStaticText_IsEllipsized(obj.ptr) != 0
 end
 

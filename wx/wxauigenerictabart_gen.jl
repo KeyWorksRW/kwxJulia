@@ -3,23 +3,48 @@
 function wxAuiGenericTabArt()
     ptr = KwxFFI.wxAuiGenericTabArt_Create()
     ptr == C_NULL && error("Failed to create wxAuiGenericTabArt")
-    obj = wxAuiGenericTabArt(ptr)
+    obj = _wx_attach_finalizer(wxAuiGenericTabArt(ptr), true)
     return obj
 end
 
 function clone(obj::wxAuiGenericTabArt)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return _wx_wrap(wxAuiTabArt, KwxFFI.wxAuiGenericTabArt_Clone(obj.ptr))
 end
 
 function set_colour!(obj::wxAuiGenericTabArt, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxAuiGenericTabArt_SetColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_active_colour!(obj::wxAuiGenericTabArt, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_active_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxAuiGenericTabArt_SetActiveColour(obj.ptr, colour_ptr)
+    nothing
+end
+
+function get_normal_font(obj::wxAuiGenericTabArt)
+    obj.ptr == C_NULL && error("get_normal_font called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxAuiGenericTabArt_GetNormalFont(obj.ptr); owned = true)
+end
+
+function get_selected_font(obj::wxAuiGenericTabArt)
+    obj.ptr == C_NULL && error("get_selected_font called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxAuiGenericTabArt_GetSelectedFont(obj.ptr); owned = true)
+end
+
+function update_colours_from_system!(obj::wxAuiGenericTabArt)
+    obj.ptr == C_NULL && error("update_colours_from_system! called on a released object")
+    KwxFFI.wxAuiGenericTabArt_UpdateColoursFromSystem(obj.ptr)
+    nothing
+end
+
+function update_dpi!(obj::wxAuiGenericTabArt)
+    obj.ptr == C_NULL && error("update_dpi! called on a released object")
+    KwxFFI.wxAuiGenericTabArt_UpdateDpi(obj.ptr)
     nothing
 end
 

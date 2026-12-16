@@ -3,21 +3,27 @@
 function wxTreeItemData()
     ptr = KwxFFI.wxTreeItemData_Create()
     ptr == C_NULL && error("Failed to create wxTreeItemData")
-    obj = wxTreeItemData(ptr)
+    obj = _wx_attach_finalizer(wxTreeItemData(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTreeItemData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTreeItemData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_id(obj::wxTreeItemData)
-    return _wx_wrap(wxTreeItemId, KwxFFI.wxTreeItemData_GetId(obj.ptr))
+    obj.ptr == C_NULL && error("get_id called on a released object")
+    return _wx_wrap(wxTreeItemId, KwxFFI.wxTreeItemData_GetId(obj.ptr); owned = true)
 end
 
 function set_id!(obj::wxTreeItemData, id::Union{wxTreeItemId, Nothing})
+    obj.ptr == C_NULL && error("set_id! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxTreeItemData_SetId(obj.ptr, id_ptr)
     nothing

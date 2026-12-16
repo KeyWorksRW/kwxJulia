@@ -3,33 +3,39 @@
 function wxSashEvent(id::Integer, edge::Integer)
     ptr = KwxFFI.wxSashEvent_Create(Cint(id), Cint(edge))
     ptr == C_NULL && error("Failed to create wxSashEvent")
-    obj = wxSashEvent(ptr)
+    obj = _wx_attach_finalizer(wxSashEvent(ptr), true)
     return obj
 end
 
 function get_drag_rect(obj::wxSashEvent)
+    obj.ptr == C_NULL && error("get_drag_rect called on a released object")
     return _wx_wrap(wxRect, KwxFFI.wxSashEvent_GetDragRect(obj.ptr); owned = true)
 end
 
 function get_drag_status(obj::wxSashEvent)
+    obj.ptr == C_NULL && error("get_drag_status called on a released object")
     return Int(KwxFFI.wxSashEvent_GetDragStatus(obj.ptr))
 end
 
 function get_edge(obj::wxSashEvent)
+    obj.ptr == C_NULL && error("get_edge called on a released object")
     return Int(KwxFFI.wxSashEvent_GetEdge(obj.ptr))
 end
 
 function set_drag_rect!(obj::wxSashEvent, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("set_drag_rect! called on a released object")
     KwxFFI.wxSashEvent_SetDragRect(obj.ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 
 function set_drag_status!(obj::wxSashEvent, status::Integer)
+    obj.ptr == C_NULL && error("set_drag_status! called on a released object")
     KwxFFI.wxSashEvent_SetDragStatus(obj.ptr, Cint(status))
     nothing
 end
 
 function set_edge!(obj::wxSashEvent, edge::Integer)
+    obj.ptr == C_NULL && error("set_edge! called on a released object")
     KwxFFI.wxSashEvent_SetEdge(obj.ptr, Cint(edge))
     nothing
 end

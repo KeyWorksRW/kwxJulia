@@ -11,35 +11,43 @@ function wxClassInfo_FindClass(name::AbstractString)
 end
 
 function get_base_class_name1(obj::wxClassInfo)
+    obj.ptr == C_NULL && error("get_base_class_name1 called on a released object")
     return _wx_take_wxstring(KwxFFI.wxClassInfo_GetBaseClassName1(obj.ptr))
 end
 
 function get_base_class_name2(obj::wxClassInfo)
+    obj.ptr == C_NULL && error("get_base_class_name2 called on a released object")
     return _wx_take_wxstring(KwxFFI.wxClassInfo_GetBaseClassName2(obj.ptr))
 end
 
 function get_class_name_ex(obj::wxClassInfo)
+    obj.ptr == C_NULL && error("get_class_name_ex called on a released object")
     return _wx_take_wxstring(KwxFFI.wxClassInfo_GetClassNameEx(obj.ptr))
 end
 
 function get_size(obj::wxClassInfo)
+    obj.ptr == C_NULL && error("get_size called on a released object")
     return Int(KwxFFI.wxClassInfo_GetSize(obj.ptr))
 end
 
 function is_kind_of_ex(obj::wxClassInfo, classInfo::Union{wxClassInfo, Nothing})
+    obj.ptr == C_NULL && error("is_kind_of_ex called on a released object")
     classInfo_ptr = isnothing(classInfo) ? C_NULL : classInfo.ptr
     return KwxFFI.wxClassInfo_IsKindOfEx(obj.ptr, classInfo_ptr) != 0
 end
 
 function create_class_by_name(obj::wxClassInfo)
+    obj.ptr == C_NULL && error("create_class_by_name called on a released object")
     return KwxFFI.wxClassInfo_CreateClassByName(obj.ptr)
 end
 
 function get_class_name(obj::wxClassInfo)
+    obj.ptr == C_NULL && error("get_class_name called on a released object")
     return KwxFFI.wxClassInfo_GetClassName(obj.ptr)
 end
 
 function is_kind_of(obj::wxClassInfo, name::AbstractString)
+    obj.ptr == C_NULL && error("is_kind_of called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxClassInfo_IsKindOf(obj.ptr, name_ws.ptr) != 0

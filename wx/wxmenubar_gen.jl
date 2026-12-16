@@ -3,30 +3,46 @@
 function wxMenuBar(style::Integer)
     ptr = KwxFFI.wxMenuBar_Create(Cint(style))
     ptr == C_NULL && error("Failed to create wxMenuBar")
-    obj = wxMenuBar(ptr)
+    obj = _wx_attach_finalizer(wxMenuBar(ptr, Any[], Any[]), false)
     return obj
 end
 
 function get_frame(obj::wxMenuBar)
+    obj.ptr == C_NULL && error("get_frame called on a released object")
     return _wx_wrap(wxFrame, KwxFFI.wxMenuBar_GetFrame(obj.ptr))
 end
 
 function is_attached(obj::wxMenuBar)
+    obj.ptr == C_NULL && error("is_attached called on a released object")
     return KwxFFI.wxMenuBar_IsAttached(obj.ptr) != 0
 end
 
 function attach!(obj::wxMenuBar, frame::Union{wxFrameBase, Nothing})
+    obj.ptr == C_NULL && error("attach! called on a released object")
     frame_ptr = isnothing(frame) ? C_NULL : frame.ptr
     KwxFFI.wxMenuBar_Attach(obj.ptr, frame_ptr)
     nothing
 end
 
 function detach!(obj::wxMenuBar)
+    obj.ptr == C_NULL && error("detach! called on a released object")
     KwxFFI.wxMenuBar_Detach(obj.ptr)
     nothing
 end
 
+function get_h_menu(obj::wxMenuBar)
+    obj.ptr == C_NULL && error("get_h_menu called on a released object")
+    return KwxFFI.wxMenuBar_GetHMenu(obj.ptr)
+end
+
+function rebuild_accel_table!(obj::wxMenuBar)
+    obj.ptr == C_NULL && error("rebuild_accel_table! called on a released object")
+    KwxFFI.wxMenuBar_RebuildAccelTable(obj.ptr)
+    nothing
+end
+
 function append(obj::wxMenuBar, menu::Union{wxMenu, Nothing}, title::AbstractString)
+    obj.ptr == C_NULL && error("append called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     title_ws = wxString(title)
     _result = try
@@ -38,34 +54,41 @@ function append(obj::wxMenuBar, menu::Union{wxMenu, Nothing}, title::AbstractStr
 end
 
 function check!(obj::wxMenuBar, id::Integer, check::Bool)
+    obj.ptr == C_NULL && error("check! called on a released object")
     KwxFFI.wxMenuBar_Check(obj.ptr, Cint(id), Cint(check))
     nothing
 end
 
 function delete_pointer!(obj::wxMenuBar)
+    obj.ptr == C_NULL && error("delete_pointer! called on a released object")
     KwxFFI.wxMenuBar_DeletePointer(obj.ptr)
     nothing
 end
 
 function enable(obj::wxMenuBar, enable::Bool)
-    return Int(KwxFFI.wxMenuBar_Enable(obj.ptr, Cint(enable)))
+    obj.ptr == C_NULL && error("enable called on a released object")
+    return KwxFFI.wxMenuBar_Enable(obj.ptr, Cint(enable)) != 0
 end
 
 function enable_item!(obj::wxMenuBar, id::Integer, enable::Bool)
+    obj.ptr == C_NULL && error("enable_item! called on a released object")
     KwxFFI.wxMenuBar_EnableItem(obj.ptr, Cint(id), Cint(enable))
     nothing
 end
 
 function enable_top!(obj::wxMenuBar, pos::Integer, enable::Bool)
+    obj.ptr == C_NULL && error("enable_top! called on a released object")
     KwxFFI.wxMenuBar_EnableTop(obj.ptr, Cint(pos), Cint(enable))
     nothing
 end
 
 function find_item(obj::wxMenuBar, id::Integer)
+    obj.ptr == C_NULL && error("find_item called on a released object")
     return _wx_wrap(wxMenuItem, KwxFFI.wxMenuBar_FindItem(obj.ptr, Cint(id)))
 end
 
 function find_menu(obj::wxMenuBar, title::AbstractString)
+    obj.ptr == C_NULL && error("find_menu called on a released object")
     title_ws = wxString(title)
     _result = try
         Int(KwxFFI.wxMenuBar_FindMenu(obj.ptr, title_ws.ptr))
@@ -76,6 +99,7 @@ function find_menu(obj::wxMenuBar, title::AbstractString)
 end
 
 function find_menu_item(obj::wxMenuBar, menuString::AbstractString, itemString::AbstractString)
+    obj.ptr == C_NULL && error("find_menu_item called on a released object")
     menuString_ws = wxString(menuString)
     itemString_ws = wxString(itemString)
     _result = try
@@ -88,26 +112,32 @@ function find_menu_item(obj::wxMenuBar, menuString::AbstractString, itemString::
 end
 
 function get_help_string(obj::wxMenuBar, id::Integer)
+    obj.ptr == C_NULL && error("get_help_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenuBar_GetHelpString(obj.ptr, Cint(id)))
 end
 
 function get_label(obj::wxMenuBar, id::Integer)
+    obj.ptr == C_NULL && error("get_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenuBar_GetLabel(obj.ptr, Cint(id)))
 end
 
 function get_menu_label(obj::wxMenuBar, pos::Integer)
+    obj.ptr == C_NULL && error("get_menu_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenuBar_GetMenuLabel(obj.ptr, Cint(pos)))
 end
 
 function get_menu(obj::wxMenuBar, pos::Integer)
+    obj.ptr == C_NULL && error("get_menu called on a released object")
     return _wx_wrap(wxMenu, KwxFFI.wxMenuBar_GetMenu(obj.ptr, Cint(pos)))
 end
 
 function get_menu_count(obj::wxMenuBar)
+    obj.ptr == C_NULL && error("get_menu_count called on a released object")
     return Int(KwxFFI.wxMenuBar_GetMenuCount(obj.ptr))
 end
 
 function insert(obj::wxMenuBar, pos::Integer, menu::Union{wxMenu, Nothing}, title::AbstractString)
+    obj.ptr == C_NULL && error("insert called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     title_ws = wxString(title)
     _result = try
@@ -119,18 +149,23 @@ function insert(obj::wxMenuBar, pos::Integer, menu::Union{wxMenu, Nothing}, titl
 end
 
 function is_checked(obj::wxMenuBar, id::Integer)
+    obj.ptr == C_NULL && error("is_checked called on a released object")
     return KwxFFI.wxMenuBar_IsChecked(obj.ptr, Cint(id)) != 0
 end
 
 function is_enabled(obj::wxMenuBar, id::Integer)
+    obj.ptr == C_NULL && error("is_enabled called on a released object")
     return KwxFFI.wxMenuBar_IsEnabled(obj.ptr, Cint(id)) != 0
 end
 
 function remove(obj::wxMenuBar, pos::Integer)
+    obj.ptr == C_NULL && error("remove called on a released object")
     return _wx_wrap(wxMenu, KwxFFI.wxMenuBar_Remove(obj.ptr, Cint(pos)))
 end
 
+if isdefined(Base, :replace)
 function Base.replace(obj::wxMenuBar, pos::Integer, menu::Union{wxMenu, Nothing}, title::AbstractString)
+    obj.ptr == C_NULL && error("Base.replace called on a released object")
     menu_ptr = isnothing(menu) ? C_NULL : menu.ptr
     title_ws = wxString(title)
     _result = try
@@ -141,7 +176,10 @@ function Base.replace(obj::wxMenuBar, pos::Integer, menu::Union{wxMenu, Nothing}
     return _result
 end
 
+end
+
 function set_help_string!(obj::wxMenuBar, id::Integer, helpString::AbstractString)
+    obj.ptr == C_NULL && error("set_help_string! called on a released object")
     helpString_ws = wxString(helpString)
     try
         KwxFFI.wxMenuBar_SetHelpString(obj.ptr, Cint(id), helpString_ws.ptr)
@@ -152,6 +190,7 @@ function set_help_string!(obj::wxMenuBar, id::Integer, helpString::AbstractStrin
 end
 
 function set_item_label!(obj::wxMenuBar, id::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_item_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxMenuBar_SetItemLabel(obj.ptr, Cint(id), label_ws.ptr)
@@ -162,6 +201,7 @@ function set_item_label!(obj::wxMenuBar, id::Integer, label::AbstractString)
 end
 
 function set_label!(obj::wxMenuBar, str::AbstractString)
+    obj.ptr == C_NULL && error("set_label! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxMenuBar_SetLabel(obj.ptr, str_ws.ptr)
@@ -172,6 +212,7 @@ function set_label!(obj::wxMenuBar, str::AbstractString)
 end
 
 function set_menu_label!(obj::wxMenuBar, pos::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_menu_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxMenuBar_SetMenuLabel(obj.ptr, Cint(pos), label_ws.ptr)
@@ -182,14 +223,17 @@ function set_menu_label!(obj::wxMenuBar, pos::Integer, label::AbstractString)
 end
 
 function is_enabled_top(obj::wxMenuBar, pos::Integer)
+    obj.ptr == C_NULL && error("is_enabled_top called on a released object")
     return KwxFFI.wxMenuBar_IsEnabledTop(obj.ptr, Cint(pos)) != 0
 end
 
 function get_menu_label_text(obj::wxMenuBar, pos::Integer)
+    obj.ptr == C_NULL && error("get_menu_label_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenuBar_GetMenuLabelText(obj.ptr, Cint(pos)))
 end
 
 function update_menus!(obj::wxMenuBar)
+    obj.ptr == C_NULL && error("update_menus! called on a released object")
     KwxFFI.wxMenuBar_UpdateMenus(obj.ptr)
     nothing
 end

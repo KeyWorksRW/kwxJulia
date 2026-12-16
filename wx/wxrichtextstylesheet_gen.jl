@@ -3,7 +3,7 @@
 function wxRichTextStyleSheet()
     ptr = KwxFFI.wxRichTextStyleSheet_Create()
     ptr == C_NULL && error("Failed to create wxRichTextStyleSheet")
-    obj = wxRichTextStyleSheet(ptr)
+    obj = _wx_attach_finalizer(wxRichTextStyleSheet(ptr), true)
     return obj
 end
 
@@ -11,78 +11,98 @@ function wxRichTextStyleSheet(sheet::Union{wxRichTextStyleSheet, Nothing})
     sheet_ptr = isnothing(sheet) ? C_NULL : sheet.ptr
     ptr = KwxFFI.wxRichTextStyleSheet_CreateCopy(sheet_ptr)
     ptr == C_NULL && error("Failed to create wxRichTextStyleSheet")
-    obj = wxRichTextStyleSheet(ptr)
+    obj = _wx_attach_finalizer(wxRichTextStyleSheet(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextStyleSheet_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function init!(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("init! called on a released object")
     KwxFFI.wxRichTextStyleSheet_Init(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxRichTextStyleSheet, sheet::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     sheet_ptr = isnothing(sheet) ? C_NULL : sheet.ptr
     KwxFFI.wxRichTextStyleSheet_Copy(obj.ptr, sheet_ptr)
     nothing
 end
 
+end
+
 function add_character_style(obj::wxRichTextStyleSheet, def::Union{wxRichTextCharacterStyleDefinition, Nothing})
+    obj.ptr == C_NULL && error("add_character_style called on a released object")
     def_ptr = isnothing(def) ? C_NULL : def.ptr
     return KwxFFI.wxRichTextStyleSheet_AddCharacterStyle(obj.ptr, def_ptr) != 0
 end
 
 function add_paragraph_style(obj::wxRichTextStyleSheet, def::Union{wxRichTextParagraphStyleDefinitionBase, Nothing})
+    obj.ptr == C_NULL && error("add_paragraph_style called on a released object")
     def_ptr = isnothing(def) ? C_NULL : def.ptr
     return KwxFFI.wxRichTextStyleSheet_AddParagraphStyle(obj.ptr, def_ptr) != 0
 end
 
 function add_list_style(obj::wxRichTextStyleSheet, def::Union{wxRichTextListStyleDefinition, Nothing})
+    obj.ptr == C_NULL && error("add_list_style called on a released object")
     def_ptr = isnothing(def) ? C_NULL : def.ptr
     return KwxFFI.wxRichTextStyleSheet_AddListStyle(obj.ptr, def_ptr) != 0
 end
 
 function add_box_style(obj::wxRichTextStyleSheet, def::Union{wxRichTextBoxStyleDefinition, Nothing})
+    obj.ptr == C_NULL && error("add_box_style called on a released object")
     def_ptr = isnothing(def) ? C_NULL : def.ptr
     return KwxFFI.wxRichTextStyleSheet_AddBoxStyle(obj.ptr, def_ptr) != 0
 end
 
 function add_style(obj::wxRichTextStyleSheet, def::Union{wxRichTextStyleDefinitionBase, Nothing})
+    obj.ptr == C_NULL && error("add_style called on a released object")
     def_ptr = isnothing(def) ? C_NULL : def.ptr
     return KwxFFI.wxRichTextStyleSheet_AddStyle(obj.ptr, def_ptr) != 0
 end
 
 function remove_character_style(obj::wxRichTextStyleSheet, def::Union{wxRichTextStyleDefinitionBase, Nothing}, deleteStyle::Bool)
+    obj.ptr == C_NULL && error("remove_character_style called on a released object")
     def_ptr = isnothing(def) ? C_NULL : def.ptr
     return KwxFFI.wxRichTextStyleSheet_RemoveCharacterStyle(obj.ptr, def_ptr, Cint(deleteStyle)) != 0
 end
 
 function remove_paragraph_style(obj::wxRichTextStyleSheet, def::Union{wxRichTextStyleDefinitionBase, Nothing}, deleteStyle::Bool)
+    obj.ptr == C_NULL && error("remove_paragraph_style called on a released object")
     def_ptr = isnothing(def) ? C_NULL : def.ptr
     return KwxFFI.wxRichTextStyleSheet_RemoveParagraphStyle(obj.ptr, def_ptr, Cint(deleteStyle)) != 0
 end
 
 function remove_list_style(obj::wxRichTextStyleSheet, def::Union{wxRichTextStyleDefinitionBase, Nothing}, deleteStyle::Bool)
+    obj.ptr == C_NULL && error("remove_list_style called on a released object")
     def_ptr = isnothing(def) ? C_NULL : def.ptr
     return KwxFFI.wxRichTextStyleSheet_RemoveListStyle(obj.ptr, def_ptr, Cint(deleteStyle)) != 0
 end
 
 function remove_box_style(obj::wxRichTextStyleSheet, def::Union{wxRichTextStyleDefinitionBase, Nothing}, deleteStyle::Bool)
+    obj.ptr == C_NULL && error("remove_box_style called on a released object")
     def_ptr = isnothing(def) ? C_NULL : def.ptr
     return KwxFFI.wxRichTextStyleSheet_RemoveBoxStyle(obj.ptr, def_ptr, Cint(deleteStyle)) != 0
 end
 
 function remove_style(obj::wxRichTextStyleSheet, def::Union{wxRichTextStyleDefinitionBase, Nothing}, deleteStyle::Bool)
+    obj.ptr == C_NULL && error("remove_style called on a released object")
     def_ptr = isnothing(def) ? C_NULL : def.ptr
     return KwxFFI.wxRichTextStyleSheet_RemoveStyle(obj.ptr, def_ptr, Cint(deleteStyle)) != 0
 end
 
 function find_character_style(obj::wxRichTextStyleSheet, name::AbstractString, recurse::Bool)
+    obj.ptr == C_NULL && error("find_character_style called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxRichTextCharacterStyleDefinition, KwxFFI.wxRichTextStyleSheet_FindCharacterStyle(obj.ptr, name_ws.ptr, Cint(recurse)))
@@ -93,6 +113,7 @@ function find_character_style(obj::wxRichTextStyleSheet, name::AbstractString, r
 end
 
 function find_paragraph_style(obj::wxRichTextStyleSheet, name::AbstractString, recurse::Bool)
+    obj.ptr == C_NULL && error("find_paragraph_style called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxRichTextParagraphStyleDefinition, KwxFFI.wxRichTextStyleSheet_FindParagraphStyle(obj.ptr, name_ws.ptr, Cint(recurse)))
@@ -103,6 +124,7 @@ function find_paragraph_style(obj::wxRichTextStyleSheet, name::AbstractString, r
 end
 
 function find_list_style(obj::wxRichTextStyleSheet, name::AbstractString, recurse::Bool)
+    obj.ptr == C_NULL && error("find_list_style called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxRichTextListStyleDefinition, KwxFFI.wxRichTextStyleSheet_FindListStyle(obj.ptr, name_ws.ptr, Cint(recurse)))
@@ -113,6 +135,7 @@ function find_list_style(obj::wxRichTextStyleSheet, name::AbstractString, recurs
 end
 
 function find_box_style(obj::wxRichTextStyleSheet, name::AbstractString, recurse::Bool)
+    obj.ptr == C_NULL && error("find_box_style called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxRichTextBoxStyleDefinition, KwxFFI.wxRichTextStyleSheet_FindBoxStyle(obj.ptr, name_ws.ptr, Cint(recurse)))
@@ -123,6 +146,7 @@ function find_box_style(obj::wxRichTextStyleSheet, name::AbstractString, recurse
 end
 
 function find_style(obj::wxRichTextStyleSheet, name::AbstractString, recurse::Bool)
+    obj.ptr == C_NULL && error("find_style called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxRichTextStyleDefinition, KwxFFI.wxRichTextStyleSheet_FindStyle(obj.ptr, name_ws.ptr, Cint(recurse)))
@@ -133,78 +157,95 @@ function find_style(obj::wxRichTextStyleSheet, name::AbstractString, recurse::Bo
 end
 
 function get_character_style_count(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("get_character_style_count called on a released object")
     return KwxFFI.wxRichTextStyleSheet_GetCharacterStyleCount(obj.ptr)
 end
 
 function get_paragraph_style_count(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("get_paragraph_style_count called on a released object")
     return KwxFFI.wxRichTextStyleSheet_GetParagraphStyleCount(obj.ptr)
 end
 
 function get_list_style_count(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("get_list_style_count called on a released object")
     return KwxFFI.wxRichTextStyleSheet_GetListStyleCount(obj.ptr)
 end
 
 function get_box_style_count(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("get_box_style_count called on a released object")
     return KwxFFI.wxRichTextStyleSheet_GetBoxStyleCount(obj.ptr)
 end
 
 function get_character_style(obj::wxRichTextStyleSheet, index::Integer)
+    obj.ptr == C_NULL && error("get_character_style called on a released object")
     return _wx_wrap(wxRichTextCharacterStyleDefinition, KwxFFI.wxRichTextStyleSheet_GetCharacterStyle(obj.ptr, Csize_t(index)))
 end
 
 function get_paragraph_style(obj::wxRichTextStyleSheet, index::Integer)
+    obj.ptr == C_NULL && error("get_paragraph_style called on a released object")
     return _wx_wrap(wxRichTextParagraphStyleDefinition, KwxFFI.wxRichTextStyleSheet_GetParagraphStyle(obj.ptr, Csize_t(index)))
 end
 
 function get_list_style(obj::wxRichTextStyleSheet, index::Integer)
+    obj.ptr == C_NULL && error("get_list_style called on a released object")
     return _wx_wrap(wxRichTextListStyleDefinition, KwxFFI.wxRichTextStyleSheet_GetListStyle(obj.ptr, Csize_t(index)))
 end
 
 function get_box_style(obj::wxRichTextStyleSheet, index::Integer)
+    obj.ptr == C_NULL && error("get_box_style called on a released object")
     return _wx_wrap(wxRichTextBoxStyleDefinition, KwxFFI.wxRichTextStyleSheet_GetBoxStyle(obj.ptr, Csize_t(index)))
 end
 
 function delete_styles!(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("delete_styles! called on a released object")
     KwxFFI.wxRichTextStyleSheet_DeleteStyles(obj.ptr)
     nothing
 end
 
 function insert_sheet(obj::wxRichTextStyleSheet, before::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("insert_sheet called on a released object")
     before_ptr = isnothing(before) ? C_NULL : before.ptr
     return KwxFFI.wxRichTextStyleSheet_InsertSheet(obj.ptr, before_ptr) != 0
 end
 
 function append_sheet(obj::wxRichTextStyleSheet, after::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("append_sheet called on a released object")
     after_ptr = isnothing(after) ? C_NULL : after.ptr
     return KwxFFI.wxRichTextStyleSheet_AppendSheet(obj.ptr, after_ptr) != 0
 end
 
 function unlink!(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("unlink! called on a released object")
     KwxFFI.wxRichTextStyleSheet_Unlink(obj.ptr)
     nothing
 end
 
 function get_next_sheet(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("get_next_sheet called on a released object")
     return _wx_wrap(wxRichTextStyleSheet, KwxFFI.wxRichTextStyleSheet_GetNextSheet(obj.ptr))
 end
 
 function set_next_sheet!(obj::wxRichTextStyleSheet, sheet::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("set_next_sheet! called on a released object")
     sheet_ptr = isnothing(sheet) ? C_NULL : sheet.ptr
     KwxFFI.wxRichTextStyleSheet_SetNextSheet(obj.ptr, sheet_ptr)
     nothing
 end
 
 function get_previous_sheet(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("get_previous_sheet called on a released object")
     return _wx_wrap(wxRichTextStyleSheet, KwxFFI.wxRichTextStyleSheet_GetPreviousSheet(obj.ptr))
 end
 
 function set_previous_sheet!(obj::wxRichTextStyleSheet, sheet::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("set_previous_sheet! called on a released object")
     sheet_ptr = isnothing(sheet) ? C_NULL : sheet.ptr
     KwxFFI.wxRichTextStyleSheet_SetPreviousSheet(obj.ptr, sheet_ptr)
     nothing
 end
 
 function set_name!(obj::wxRichTextStyleSheet, name::AbstractString)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxRichTextStyleSheet_SetName(obj.ptr, name_ws.ptr)
@@ -215,10 +256,12 @@ function set_name!(obj::wxRichTextStyleSheet, name::AbstractString)
 end
 
 function get_name(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextStyleSheet_GetName(obj.ptr))
 end
 
 function set_description!(obj::wxRichTextStyleSheet, descr::AbstractString)
+    obj.ptr == C_NULL && error("set_description! called on a released object")
     descr_ws = wxString(descr)
     try
         KwxFFI.wxRichTextStyleSheet_SetDescription(obj.ptr, descr_ws.ptr)
@@ -229,14 +272,17 @@ function set_description!(obj::wxRichTextStyleSheet, descr::AbstractString)
 end
 
 function get_description(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("get_description called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextStyleSheet_GetDescription(obj.ptr))
 end
 
 function get_properties(obj::wxRichTextStyleSheet)
+    obj.ptr == C_NULL && error("get_properties called on a released object")
     return _wx_wrap(wxRichTextProperties, KwxFFI.wxRichTextStyleSheet_GetProperties(obj.ptr))
 end
 
 function set_properties!(obj::wxRichTextStyleSheet, props::Union{wxRichTextProperties, Nothing})
+    obj.ptr == C_NULL && error("set_properties! called on a released object")
     props_ptr = isnothing(props) ? C_NULL : props.ptr
     KwxFFI.wxRichTextStyleSheet_SetProperties(obj.ptr, props_ptr)
     nothing

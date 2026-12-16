@@ -3,7 +3,7 @@
 function wxTextFile()
     ptr = KwxFFI.wxTextFile_Create()
     ptr == C_NULL && error("Failed to create wxTextFile")
-    obj = wxTextFile(ptr)
+    obj = _wx_attach_finalizer(wxTextFile(ptr), true)
     return obj
 end
 
@@ -15,25 +15,32 @@ function wxTextFile(file_name::AbstractString)
         Base.delete!(file_name_ws)
     end
     ptr == C_NULL && error("Failed to create wxTextFile")
-    obj = wxTextFile(ptr)
+    obj = _wx_attach_finalizer(wxTextFile(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTextFile)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTextFile_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function exists(obj::wxTextFile)
+    obj.ptr == C_NULL && error("exists called on a released object")
     return KwxFFI.wxTextFile_Exists(obj.ptr) != 0
 end
 
 function create_on_disk(obj::wxTextFile)
+    obj.ptr == C_NULL && error("create_on_disk called on a released object")
     return KwxFFI.wxTextFile_CreateOnDisk(obj.ptr) != 0
 end
 
 function create_on_disk_named(obj::wxTextFile, file_name::AbstractString)
+    obj.ptr == C_NULL && error("create_on_disk_named called on a released object")
     file_name_ws = wxString(file_name)
     _result = try
         KwxFFI.wxTextFile_CreateOnDiskNamed(obj.ptr, file_name_ws.ptr) != 0
@@ -43,11 +50,16 @@ function create_on_disk_named(obj::wxTextFile, file_name::AbstractString)
     return _result
 end
 
+if isdefined(Base, :open)
 function Base.open(obj::wxTextFile)
+    obj.ptr == C_NULL && error("Base.open called on a released object")
     return KwxFFI.wxTextFile_Open(obj.ptr) != 0
 end
 
+end
+
 function open_named(obj::wxTextFile, file_name::AbstractString)
+    obj.ptr == C_NULL && error("open_named called on a released object")
     file_name_ws = wxString(file_name)
     _result = try
         KwxFFI.wxTextFile_OpenNamed(obj.ptr, file_name_ws.ptr) != 0
@@ -57,64 +69,85 @@ function open_named(obj::wxTextFile, file_name::AbstractString)
     return _result
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxTextFile)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxTextFile_Close(obj.ptr) != 0
 end
 
+end
+
 function is_opened(obj::wxTextFile)
+    obj.ptr == C_NULL && error("is_opened called on a released object")
     return KwxFFI.wxTextFile_IsOpened(obj.ptr) != 0
 end
 
 function get_line_count(obj::wxTextFile)
+    obj.ptr == C_NULL && error("get_line_count called on a released object")
     return Int(KwxFFI.wxTextFile_GetLineCount(obj.ptr))
 end
 
 function get_line(obj::wxTextFile, line_index::Integer)
+    obj.ptr == C_NULL && error("get_line called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextFile_GetLine(obj.ptr, Cint(line_index)))
 end
 
 function get_current_line(obj::wxTextFile)
+    obj.ptr == C_NULL && error("get_current_line called on a released object")
     return Int(KwxFFI.wxTextFile_GetCurrentLine(obj.ptr))
 end
 
 function go_to_line!(obj::wxTextFile, line_index::Integer)
+    obj.ptr == C_NULL && error("go_to_line! called on a released object")
     KwxFFI.wxTextFile_GoToLine(obj.ptr, Cint(line_index))
     nothing
 end
 
+if isdefined(Base, :eof)
 function Base.eof(obj::wxTextFile)
+    obj.ptr == C_NULL && error("Base.eof called on a released object")
     return KwxFFI.wxTextFile_Eof(obj.ptr) != 0
 end
 
+end
+
 function get_first_line(obj::wxTextFile)
+    obj.ptr == C_NULL && error("get_first_line called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextFile_GetFirstLine(obj.ptr))
 end
 
 function get_next_line(obj::wxTextFile)
+    obj.ptr == C_NULL && error("get_next_line called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextFile_GetNextLine(obj.ptr))
 end
 
 function get_prev_line(obj::wxTextFile)
+    obj.ptr == C_NULL && error("get_prev_line called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextFile_GetPrevLine(obj.ptr))
 end
 
 function get_last_line(obj::wxTextFile)
+    obj.ptr == C_NULL && error("get_last_line called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextFile_GetLastLine(obj.ptr))
 end
 
 function get_line_type(obj::wxTextFile, line_index::Integer)
+    obj.ptr == C_NULL && error("get_line_type called on a released object")
     return Int(KwxFFI.wxTextFile_GetLineType(obj.ptr, Cint(line_index)))
 end
 
 function guess_type(obj::wxTextFile)
+    obj.ptr == C_NULL && error("guess_type called on a released object")
     return Int(KwxFFI.wxTextFile_GuessType(obj.ptr))
 end
 
 function get_name(obj::wxTextFile)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextFile_GetName(obj.ptr))
 end
 
 function add_line!(obj::wxTextFile, line::AbstractString, line_type::Integer)
+    obj.ptr == C_NULL && error("add_line! called on a released object")
     line_ws = wxString(line)
     try
         KwxFFI.wxTextFile_AddLine(obj.ptr, line_ws.ptr, Cint(line_type))
@@ -125,6 +158,7 @@ function add_line!(obj::wxTextFile, line::AbstractString, line_type::Integer)
 end
 
 function insert_line!(obj::wxTextFile, line::AbstractString, line_index::Integer, line_type::Integer)
+    obj.ptr == C_NULL && error("insert_line! called on a released object")
     line_ws = wxString(line)
     try
         KwxFFI.wxTextFile_InsertLine(obj.ptr, line_ws.ptr, Cint(line_index), Cint(line_type))
@@ -135,20 +169,27 @@ function insert_line!(obj::wxTextFile, line::AbstractString, line_index::Integer
 end
 
 function remove_line!(obj::wxTextFile, line_index::Integer)
+    obj.ptr == C_NULL && error("remove_line! called on a released object")
     KwxFFI.wxTextFile_RemoveLine(obj.ptr, Cint(line_index))
     nothing
 end
 
 function clear!(obj::wxTextFile)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxTextFile_Clear(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :write)
 function Base.write(obj::wxTextFile)
+    obj.ptr == C_NULL && error("Base.write called on a released object")
     return KwxFFI.wxTextFile_Write(obj.ptr) != 0
 end
 
+end
+
 function write_as(obj::wxTextFile, line_type::Integer)
+    obj.ptr == C_NULL && error("write_as called on a released object")
     return KwxFFI.wxTextFile_WriteAs(obj.ptr, Cint(line_type)) != 0
 end
 

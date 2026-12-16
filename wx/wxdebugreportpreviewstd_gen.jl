@@ -3,18 +3,26 @@
 function wxDebugReportPreviewStd()
     ptr = KwxFFI.wxDebugReportPreviewStd_Create()
     ptr == C_NULL && error("Failed to create wxDebugReportPreviewStd")
-    obj = wxDebugReportPreviewStd(ptr)
+    obj = _wx_attach_finalizer(wxDebugReportPreviewStd(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDebugReportPreviewStd)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDebugReportPreviewStd_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :show)
 function Base.show(obj::wxDebugReportPreviewStd, report::Union{wxDebugReportBase, Nothing})
+    obj.ptr == C_NULL && error("Base.show called on a released object")
     report_ptr = isnothing(report) ? C_NULL : report.ptr
     return KwxFFI.wxDebugReportPreviewStd_Show(obj.ptr, report_ptr) != 0
+end
+
 end
 

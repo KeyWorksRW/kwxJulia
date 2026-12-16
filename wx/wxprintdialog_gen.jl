@@ -5,22 +5,25 @@ function wxPrintDialog(parent::Union{wxWindow, Nothing}, data::Union{wxPrintDial
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     ptr = KwxFFI.wxPrintDialog_Create(parent_ptr, data_ptr)
     ptr == C_NULL && error("Failed to create wxPrintDialog")
-    obj = wxPrintDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPrintDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_print_dc(obj::wxPrintDialog)
+    obj.ptr == C_NULL && error("get_print_dc called on a released object")
     return _wx_wrap(wxDC, KwxFFI.wxPrintDialog_GetPrintDC(obj.ptr))
 end
 
 function get_print_data!(obj::wxPrintDialog, ref::Union{wxPrintData, Nothing})
+    obj.ptr == C_NULL && error("get_print_data! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxPrintDialog_GetPrintData(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_print_dialog_data(obj::wxPrintDialog)
+    obj.ptr == C_NULL && error("get_print_dialog_data called on a released object")
     return _wx_wrap(wxPrintDialogData, KwxFFI.wxPrintDialog_GetPrintDialogData(obj.ptr))
 end
 

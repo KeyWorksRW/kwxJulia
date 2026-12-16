@@ -3,30 +3,38 @@
 function wxPGValidationInfo()
     ptr = KwxFFI.wxPGValidationInfo_Create()
     ptr == C_NULL && error("Failed to create wxPGValidationInfo")
-    obj = wxPGValidationInfo(ptr)
+    obj = _wx_attach_finalizer(wxPGValidationInfo(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPGValidationInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPGValidationInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_failure_behavior(obj::wxPGValidationInfo)
+    obj.ptr == C_NULL && error("get_failure_behavior called on a released object")
     return Int(KwxFFI.wxPGValidationInfo_GetFailureBehavior(obj.ptr))
 end
 
 function set_failure_behavior!(obj::wxPGValidationInfo, failure_behavior::Integer)
+    obj.ptr == C_NULL && error("set_failure_behavior! called on a released object")
     KwxFFI.wxPGValidationInfo_SetFailureBehavior(obj.ptr, Cint(failure_behavior))
     nothing
 end
 
 function get_failure_message(obj::wxPGValidationInfo)
+    obj.ptr == C_NULL && error("get_failure_message called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPGValidationInfo_GetFailureMessage(obj.ptr))
 end
 
 function set_failure_message!(obj::wxPGValidationInfo, message::AbstractString)
+    obj.ptr == C_NULL && error("set_failure_message! called on a released object")
     message_ws = wxString(message)
     try
         KwxFFI.wxPGValidationInfo_SetFailureMessage(obj.ptr, message_ws.ptr)
@@ -37,6 +45,7 @@ function set_failure_message!(obj::wxPGValidationInfo, message::AbstractString)
 end
 
 function get_value(obj::wxPGValidationInfo)
-    return _wx_wrap(wxVariant, KwxFFI.wxPGValidationInfo_GetValue(obj.ptr))
+    obj.ptr == C_NULL && error("get_value called on a released object")
+    return _wx_wrap(wxVariant, KwxFFI.wxPGValidationInfo_GetValue(obj.ptr); owned = true)
 end
 

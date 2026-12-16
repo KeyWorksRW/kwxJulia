@@ -11,24 +11,28 @@ function wxGenericDirDialog(parent::Union{wxWindow, Nothing}, message::AbstractS
         Base.delete!(directory_ws)
     end
     ptr == C_NULL && error("Failed to create wxGenericDirDialog")
-    obj = wxGenericDirDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericDirDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_message(obj::wxGenericDirDialog)
+    obj.ptr == C_NULL && error("get_message called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGenericDirDialog_GetMessage(obj.ptr))
 end
 
 function get_path(obj::wxGenericDirDialog)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxGenericDirDialog_GetPath(obj.ptr))
 end
 
 function get_paths(obj::wxGenericDirDialog, paths::Ptr{Cvoid}, capacity::Integer)
+    obj.ptr == C_NULL && error("get_paths called on a released object")
     return Int(KwxFFI.wxGenericDirDialog_GetPaths(obj.ptr, paths, Cint(capacity)))
 end
 
 function set_message!(obj::wxGenericDirDialog, msg::AbstractString)
+    obj.ptr == C_NULL && error("set_message! called on a released object")
     msg_ws = wxString(msg)
     try
         KwxFFI.wxGenericDirDialog_SetMessage(obj.ptr, msg_ws.ptr)
@@ -39,6 +43,7 @@ function set_message!(obj::wxGenericDirDialog, msg::AbstractString)
 end
 
 function set_path!(obj::wxGenericDirDialog, pth::AbstractString)
+    obj.ptr == C_NULL && error("set_path! called on a released object")
     pth_ws = wxString(pth)
     try
         KwxFFI.wxGenericDirDialog_SetPath(obj.ptr, pth_ws.ptr)
@@ -48,9 +53,18 @@ function set_path!(obj::wxGenericDirDialog, pth::AbstractString)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGenericDirDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGenericDirDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+end
+
+function get_input_ctrl(obj::wxGenericDirDialog)
+    obj.ptr == C_NULL && error("get_input_ctrl called on a released object")
+    return _wx_wrap(wxTextCtrl, KwxFFI.wxGenericDirDialog_GetInputCtrl(obj.ptr))
 end
 

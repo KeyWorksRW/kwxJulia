@@ -4,12 +4,13 @@ function wxNativeWindow(parent::Union{wxWindow, Nothing}, id::Integer, handle::P
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxNativeWindow_Create(parent_ptr, Cint(id), handle)
     ptr == C_NULL && error("Failed to create wxNativeWindow")
-    obj = wxNativeWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxNativeWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function disown!(obj::wxNativeWindowBase)
+    obj.ptr == C_NULL && error("disown! called on a released object")
     KwxFFI.wxNativeWindow_Disown(obj.ptr)
     nothing
 end

@@ -9,15 +9,317 @@ function wxStyledTextCtrl(parent::Union{wxWindow, Nothing}, id::Integer, text::A
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxStyledTextCtrl")
-    obj = wxStyledTextCtrl(ptr)
+    obj = _wx_attach_finalizer(wxStyledTextCtrl(ptr, Any[], Any[]), false)
+    isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function wxStyledTextCtrl_CreateDocument(pObject::Ptr{Cvoid})
     ptr = KwxFFI.wxStyledTextCtrl_CreateDocument(pObject)
     ptr == C_NULL && error("Failed to create wxStyledTextCtrl")
-    obj = wxStyledTextCtrl(ptr)
+    obj = _wx_attach_finalizer(wxStyledTextCtrl(ptr, Any[], Any[]), false)
     return obj
+end
+
+function convert_to_upper_case!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("convert_to_upper_case! called on a released object")
+    KwxFFI.wxTextEntry_ConvertToUpperCase(obj.ptr)
+    nothing
+end
+
+function forward_enable_text_changed_events!(obj::wxStyledTextCtrlBase, enable::Bool)
+    obj.ptr == C_NULL && error("forward_enable_text_changed_events! called on a released object")
+    KwxFFI.wxTextEntry_ForwardEnableTextChangedEvents(obj.ptr, Cint(enable))
+    nothing
+end
+
+function set_value!(obj::wxStyledTextCtrlBase, value::AbstractString)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
+    value_ws = wxString(value)
+    try
+        KwxFFI.wxTextEntry_SetValue(obj.ptr, value_ws.ptr)
+    finally
+        Base.delete!(value_ws)
+    end
+    nothing
+end
+
+function change_value!(obj::wxStyledTextCtrlBase, value::AbstractString)
+    obj.ptr == C_NULL && error("change_value! called on a released object")
+    value_ws = wxString(value)
+    try
+        KwxFFI.wxTextEntry_ChangeValue(obj.ptr, value_ws.ptr)
+    finally
+        Base.delete!(value_ws)
+    end
+    nothing
+end
+
+function get_value(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_value called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxTextEntry_GetValue(obj.ptr))
+end
+
+function get_range(obj::wxStyledTextCtrlBase, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("get_range called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxTextEntry_GetRange(obj.ptr, Clong(from), Clong(to)))
+end
+
+function is_empty(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
+    return KwxFFI.wxTextEntry_IsEmpty(obj.ptr) != 0
+end
+
+function write_text!(obj::wxStyledTextCtrlBase, text::AbstractString)
+    obj.ptr == C_NULL && error("write_text! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxTextEntry_WriteText(obj.ptr, text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function append_text!(obj::wxStyledTextCtrlBase, text::AbstractString)
+    obj.ptr == C_NULL && error("append_text! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxTextEntry_AppendText(obj.ptr, text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+if isdefined(Base, :replace!)
+function Base.replace!(obj::wxStyledTextCtrlBase, from::Integer, to::Integer, value::AbstractString)
+    obj.ptr == C_NULL && error("Base.replace! called on a released object")
+    value_ws = wxString(value)
+    try
+        KwxFFI.wxTextEntry_Replace(obj.ptr, Clong(from), Clong(to), value_ws.ptr)
+    finally
+        Base.delete!(value_ws)
+    end
+    nothing
+end
+
+end
+
+function remove!(obj::wxStyledTextCtrlBase, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("remove! called on a released object")
+    KwxFFI.wxTextEntry_Remove(obj.ptr, Clong(from), Clong(to))
+    nothing
+end
+
+function clear!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("clear! called on a released object")
+    KwxFFI.wxTextEntry_Clear(obj.ptr)
+    nothing
+end
+
+function remove_selection!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("remove_selection! called on a released object")
+    KwxFFI.wxTextEntry_RemoveSelection(obj.ptr)
+    nothing
+end
+
+if isdefined(Base, :copy!)
+function Base.copy!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
+    KwxFFI.wxTextEntry_Copy(obj.ptr)
+    nothing
+end
+
+end
+
+function cut!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("cut! called on a released object")
+    KwxFFI.wxTextEntry_Cut(obj.ptr)
+    nothing
+end
+
+function paste!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("paste! called on a released object")
+    KwxFFI.wxTextEntry_Paste(obj.ptr)
+    nothing
+end
+
+function can_copy(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("can_copy called on a released object")
+    return KwxFFI.wxTextEntry_CanCopy(obj.ptr) != 0
+end
+
+function can_cut(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("can_cut called on a released object")
+    return KwxFFI.wxTextEntry_CanCut(obj.ptr) != 0
+end
+
+function can_paste(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("can_paste called on a released object")
+    return KwxFFI.wxTextEntry_CanPaste(obj.ptr) != 0
+end
+
+function undo!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("undo! called on a released object")
+    KwxFFI.wxTextEntry_Undo(obj.ptr)
+    nothing
+end
+
+function redo!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("redo! called on a released object")
+    KwxFFI.wxTextEntry_Redo(obj.ptr)
+    nothing
+end
+
+function can_undo(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("can_undo called on a released object")
+    return KwxFFI.wxTextEntry_CanUndo(obj.ptr) != 0
+end
+
+function can_redo(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("can_redo called on a released object")
+    return KwxFFI.wxTextEntry_CanRedo(obj.ptr) != 0
+end
+
+function set_insertion_point!(obj::wxStyledTextCtrlBase, pos::Integer)
+    obj.ptr == C_NULL && error("set_insertion_point! called on a released object")
+    KwxFFI.wxTextEntry_SetInsertionPoint(obj.ptr, Clong(pos))
+    nothing
+end
+
+function set_insertion_point_end!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("set_insertion_point_end! called on a released object")
+    KwxFFI.wxTextEntry_SetInsertionPointEnd(obj.ptr)
+    nothing
+end
+
+function get_insertion_point(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_insertion_point called on a released object")
+    return Int(KwxFFI.wxTextEntry_GetInsertionPoint(obj.ptr))
+end
+
+function get_last_position(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_last_position called on a released object")
+    return Int(KwxFFI.wxTextEntry_GetLastPosition(obj.ptr))
+end
+
+function set_selection!(obj::wxStyledTextCtrlBase, from::Integer, to::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
+    KwxFFI.wxTextEntry_SetSelection(obj.ptr, Clong(from), Clong(to))
+    nothing
+end
+
+function select_all!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("select_all! called on a released object")
+    KwxFFI.wxTextEntry_SelectAll(obj.ptr)
+    nothing
+end
+
+function select_none!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("select_none! called on a released object")
+    KwxFFI.wxTextEntry_SelectNone(obj.ptr)
+    nothing
+end
+
+function get_selection!(obj::wxStyledTextCtrlBase, from::Ref{Clong}, to::Ref{Clong})
+    obj.ptr == C_NULL && error("get_selection! called on a released object")
+    GC.@preserve from to KwxFFI.wxTextEntry_GetSelection(obj.ptr, Base.unsafe_convert(Ptr{Clong}, from), Base.unsafe_convert(Ptr{Clong}, to))
+    nothing
+end
+
+function has_selection(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("has_selection called on a released object")
+    return KwxFFI.wxTextEntry_HasSelection(obj.ptr) != 0
+end
+
+function get_string_selection(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_string_selection called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxTextEntry_GetStringSelection(obj.ptr))
+end
+
+function is_editable(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("is_editable called on a released object")
+    return KwxFFI.wxTextEntry_IsEditable(obj.ptr) != 0
+end
+
+function set_editable!(obj::wxStyledTextCtrlBase, editable::Bool)
+    obj.ptr == C_NULL && error("set_editable! called on a released object")
+    KwxFFI.wxTextEntry_SetEditable(obj.ptr, Cint(editable))
+    nothing
+end
+
+function set_max_length!(obj::wxStyledTextCtrlBase, len::Integer)
+    obj.ptr == C_NULL && error("set_max_length! called on a released object")
+    KwxFFI.wxTextEntry_SetMaxLength(obj.ptr, Culong(len))
+    nothing
+end
+
+function force_upper!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("force_upper! called on a released object")
+    KwxFFI.wxTextEntry_ForceUpper(obj.ptr)
+    nothing
+end
+
+function set_hint(obj::wxStyledTextCtrlBase, hint::AbstractString)
+    obj.ptr == C_NULL && error("set_hint called on a released object")
+    hint_ws = wxString(hint)
+    _result = try
+        KwxFFI.wxTextEntry_SetHint(obj.ptr, hint_ws.ptr) != 0
+    finally
+        Base.delete!(hint_ws)
+    end
+    return _result
+end
+
+function get_hint(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_hint called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxTextEntry_GetHint(obj.ptr))
+end
+
+function set_margins(obj::wxStyledTextCtrlBase, left::Integer, top::Integer)
+    obj.ptr == C_NULL && error("set_margins called on a released object")
+    return KwxFFI.wxTextEntry_SetMargins(obj.ptr, Cint(left), Cint(top)) != 0
+end
+
+function get_margins!(obj::wxStyledTextCtrlBase, left::Ref{Int32}, top::Ref{Int32})
+    obj.ptr == C_NULL && error("get_margins! called on a released object")
+    GC.@preserve left top KwxFFI.wxTextEntry_GetMargins(obj.ptr, Base.unsafe_convert(Ptr{Int32}, left), Base.unsafe_convert(Ptr{Int32}, top))
+    nothing
+end
+
+function auto_complete(obj::wxStyledTextCtrlBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("auto_complete called on a released object")
+    return KwxFFI.wxTextEntry_AutoComplete(obj.ptr, Cint(count), items) != 0
+end
+
+function auto_complete_strings(obj::wxStyledTextCtrlBase, items::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("auto_complete_strings called on a released object")
+    items_ptr = isnothing(items) ? C_NULL : items.ptr
+    return KwxFFI.wxTextEntry_AutoCompleteStrings(obj.ptr, items_ptr) != 0
+end
+
+function auto_complete_file_names(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("auto_complete_file_names called on a released object")
+    return KwxFFI.wxTextEntry_AutoCompleteFileNames(obj.ptr) != 0
+end
+
+function auto_complete_directories(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("auto_complete_directories called on a released object")
+    return KwxFFI.wxTextEntry_AutoCompleteDirectories(obj.ptr) != 0
+end
+
+function auto_complete_completer(obj::wxStyledTextCtrlBase, completer::Union{wxTextCompleterSimpleBase, Nothing})
+    obj.ptr == C_NULL && error("auto_complete_completer called on a released object")
+    completer_ptr = isnothing(completer) ? C_NULL : completer.ptr
+    return KwxFFI.wxTextEntry_AutoCompleteCompleter(obj.ptr, completer_ptr) != 0
+end
+
+function set_completer!(obj::wxStyledTextCtrlBase, completer::Union{wxTextCompleterSimpleBase, Nothing})
+    obj.ptr == C_NULL && error("set_completer! called on a released object")
+    completer_ptr = isnothing(completer) ? C_NULL : completer.ptr
+    KwxFFI.wxTextEntry_SetCompleter(obj.ptr, completer_ptr)
+    nothing
 end
 
 function wxStyledTextCtrl_AddRefDocument(pObject::Ptr{Cvoid}, docPointer::Ptr{Cvoid})
@@ -25,21 +327,25 @@ function wxStyledTextCtrl_AddRefDocument(pObject::Ptr{Cvoid}, docPointer::Ptr{Cv
     nothing
 end
 
-function annotation_clear_all!(obj::wxStyledTextCtrl)
+function annotation_clear_all!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("annotation_clear_all! called on a released object")
     KwxFFI.wxStyledTextCtrl_AnnotationClearAll(obj.ptr)
     nothing
 end
 
-function annotation_get_text(obj::wxStyledTextCtrl, line::Integer)
+function annotation_get_text(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("annotation_get_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStyledTextCtrl_AnnotationGetText(obj.ptr, Cint(line)))
 end
 
-function annotation_set_style!(obj::wxStyledTextCtrl, line::Integer, style::Integer)
+function annotation_set_style!(obj::wxStyledTextCtrlBase, line::Integer, style::Integer)
+    obj.ptr == C_NULL && error("annotation_set_style! called on a released object")
     KwxFFI.wxStyledTextCtrl_AnnotationSetStyle(obj.ptr, Cint(line), Cint(style))
     nothing
 end
 
-function annotation_set_text!(obj::wxStyledTextCtrl, line::Integer, text::AbstractString)
+function annotation_set_text!(obj::wxStyledTextCtrlBase, line::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("annotation_set_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxStyledTextCtrl_AnnotationSetText(obj.ptr, Cint(line), text_ws.ptr)
@@ -49,75 +355,91 @@ function annotation_set_text!(obj::wxStyledTextCtrl, line::Integer, text::Abstra
     nothing
 end
 
-function annotation_set_visible!(obj::wxStyledTextCtrl, visible::Integer)
+function annotation_set_visible!(obj::wxStyledTextCtrlBase, visible::Integer)
+    obj.ptr == C_NULL && error("annotation_set_visible! called on a released object")
     KwxFFI.wxStyledTextCtrl_AnnotationSetVisible(obj.ptr, Cint(visible))
     nothing
 end
 
-function get_additional_selection_typing(obj::wxStyledTextCtrl)
+function get_additional_selection_typing(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_additional_selection_typing called on a released object")
     return KwxFFI.wxStyledTextCtrl_GetAdditionalSelectionTyping(obj.ptr) != 0
 end
 
-function get_indicator_current(obj::wxStyledTextCtrl)
+function get_indicator_current(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_indicator_current called on a released object")
     return Int(KwxFFI.wxStyledTextCtrl_GetIndicatorCurrent(obj.ptr))
 end
 
-function get_multi_paste(obj::wxStyledTextCtrl)
+function get_multi_paste(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_multi_paste called on a released object")
     return Int(KwxFFI.wxStyledTextCtrl_GetMultiPaste(obj.ptr))
 end
 
-function get_multiple_selection(obj::wxStyledTextCtrl)
+function get_multiple_selection(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_multiple_selection called on a released object")
     return KwxFFI.wxStyledTextCtrl_GetMultipleSelection(obj.ptr) != 0
 end
 
-function indicator_clear_range!(obj::wxStyledTextCtrl, start::Integer, lengthClear::Integer)
+function indicator_clear_range!(obj::wxStyledTextCtrlBase, start::Integer, lengthClear::Integer)
+    obj.ptr == C_NULL && error("indicator_clear_range! called on a released object")
     KwxFFI.wxStyledTextCtrl_IndicatorClearRange(obj.ptr, Cint(start), Cint(lengthClear))
     nothing
 end
 
-function indicator_fill_range!(obj::wxStyledTextCtrl, start::Integer, lengthFill::Integer)
+function indicator_fill_range!(obj::wxStyledTextCtrlBase, start::Integer, lengthFill::Integer)
+    obj.ptr == C_NULL && error("indicator_fill_range! called on a released object")
     KwxFFI.wxStyledTextCtrl_IndicatorFillRange(obj.ptr, Cint(start), Cint(lengthFill))
     nothing
 end
 
-function set_additional_selection_typing!(obj::wxStyledTextCtrl, additionalSelectionTyping::Bool)
+function set_additional_selection_typing!(obj::wxStyledTextCtrlBase, additionalSelectionTyping::Bool)
+    obj.ptr == C_NULL && error("set_additional_selection_typing! called on a released object")
     KwxFFI.wxStyledTextCtrl_SetAdditionalSelectionTyping(obj.ptr, Cint(additionalSelectionTyping))
     nothing
 end
 
-function set_multi_paste!(obj::wxStyledTextCtrl, multiPaste::Integer)
+function set_multi_paste!(obj::wxStyledTextCtrlBase, multiPaste::Integer)
+    obj.ptr == C_NULL && error("set_multi_paste! called on a released object")
     KwxFFI.wxStyledTextCtrl_SetMultiPaste(obj.ptr, Cint(multiPaste))
     nothing
 end
 
-function set_multiple_selection!(obj::wxStyledTextCtrl, multipleSelection::Bool)
+function set_multiple_selection!(obj::wxStyledTextCtrlBase, multipleSelection::Bool)
+    obj.ptr == C_NULL && error("set_multiple_selection! called on a released object")
     KwxFFI.wxStyledTextCtrl_SetMultipleSelection(obj.ptr, Cint(multipleSelection))
     nothing
 end
 
-function set_technology!(obj::wxStyledTextCtrl, technology::Integer)
+function set_technology!(obj::wxStyledTextCtrlBase, technology::Integer)
+    obj.ptr == C_NULL && error("set_technology! called on a released object")
     KwxFFI.wxStyledTextCtrl_SetTechnology(obj.ptr, Cint(technology))
     nothing
 end
 
-function set_wrap_visual_flags!(obj::wxStyledTextCtrl, wrapVisualFlags::Integer)
+function set_wrap_visual_flags!(obj::wxStyledTextCtrlBase, wrapVisualFlags::Integer)
+    obj.ptr == C_NULL && error("set_wrap_visual_flags! called on a released object")
     KwxFFI.wxStyledTextCtrl_SetWrapVisualFlags(obj.ptr, Cint(wrapVisualFlags))
     nothing
 end
 
-function style_get_background(obj::wxStyledTextCtrl, style::Integer)
-    return _wx_wrap(wxColour, KwxFFI.wxStyledTextCtrl_StyleGetBackground(obj.ptr, Cint(style)))
+function style_get_background(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_background called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxStyledTextCtrl_StyleGetBackground(obj.ptr, Cint(style)); owned = true)
 end
 
-function style_get_foreground(obj::wxStyledTextCtrl, style::Integer)
-    return _wx_wrap(wxColour, KwxFFI.wxStyledTextCtrl_StyleGetForeground(obj.ptr, Cint(style)))
+function style_get_foreground(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_foreground called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxStyledTextCtrl_StyleGetForeground(obj.ptr, Cint(style)); owned = true)
 end
 
-function style_get_size_fractional(obj::wxStyledTextCtrl, style::Integer)
+function style_get_size_fractional(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_size_fractional called on a released object")
     return Int(KwxFFI.wxStyledTextCtrl_StyleGetSizeFractional(obj.ptr, Cint(style)))
 end
 
-function style_set_size_fractional!(obj::wxStyledTextCtrl, style::Integer, sizeHundredthPoints::Integer)
+function style_set_size_fractional!(obj::wxStyledTextCtrlBase, style::Integer, sizeHundredthPoints::Integer)
+    obj.ptr == C_NULL && error("style_set_size_fractional! called on a released object")
     KwxFFI.wxStyledTextCtrl_StyleSetSizeFractional(obj.ptr, Cint(style), Cint(sizeHundredthPoints))
     nothing
 end
@@ -1773,5 +2095,2343 @@ end
 
 function wxStyledTextCtrl_WordStartPosition(pObject::Ptr{Cvoid}, pos::Integer, onlyWordCharacters::Bool)
     return Int(KwxFFI.wxStyledTextCtrl_WordStartPosition(pObject, Cint(pos), Cint(onlyWordCharacters)))
+end
+
+function add_selection!(obj::wxStyledTextCtrlBase, caret::Integer, anchor::Integer)
+    obj.ptr == C_NULL && error("add_selection! called on a released object")
+    KwxFFI.wxStyledTextCtrl_AddSelection(obj.ptr, Cint(caret), Cint(anchor))
+    nothing
+end
+
+function add_tab_stop!(obj::wxStyledTextCtrlBase, line::Integer, x::Integer)
+    obj.ptr == C_NULL && error("add_tab_stop! called on a released object")
+    KwxFFI.wxStyledTextCtrl_AddTabStop(obj.ptr, Cint(line), Cint(x))
+    nothing
+end
+
+function add_text_raw!(obj::wxStyledTextCtrlBase, text::AbstractString, length::Integer)
+    obj.ptr == C_NULL && error("add_text_raw! called on a released object")
+    GC.@preserve text KwxFFI.wxStyledTextCtrl_AddTextRaw(obj.ptr, Base.unsafe_convert(Cstring, text), Cint(length))
+    nothing
+end
+
+function add_undo_action!(obj::wxStyledTextCtrlBase, token::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("add_undo_action! called on a released object")
+    KwxFFI.wxStyledTextCtrl_AddUndoAction(obj.ptr, Cint(token), Cint(flags))
+    nothing
+end
+
+function allocate!(obj::wxStyledTextCtrlBase, bytes::Integer)
+    obj.ptr == C_NULL && error("allocate! called on a released object")
+    KwxFFI.wxStyledTextCtrl_Allocate(obj.ptr, Cint(bytes))
+    nothing
+end
+
+function allocate_extended_styles(obj::wxStyledTextCtrlBase, numberStyles::Integer)
+    obj.ptr == C_NULL && error("allocate_extended_styles called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AllocateExtendedStyles(obj.ptr, Cint(numberStyles)))
+end
+
+function allocate_sub_styles(obj::wxStyledTextCtrlBase, styleBase::Integer, numberStyles::Integer)
+    obj.ptr == C_NULL && error("allocate_sub_styles called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AllocateSubStyles(obj.ptr, Cint(styleBase), Cint(numberStyles)))
+end
+
+function annotation_clear_line!(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("annotation_clear_line! called on a released object")
+    KwxFFI.wxStyledTextCtrl_AnnotationClearLine(obj.ptr, Cint(line))
+    nothing
+end
+
+function annotation_get_lines(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("annotation_get_lines called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AnnotationGetLines(obj.ptr, Cint(line)))
+end
+
+function annotation_get_style(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("annotation_get_style called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AnnotationGetStyle(obj.ptr, Cint(line)))
+end
+
+function annotation_get_style_offset(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("annotation_get_style_offset called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AnnotationGetStyleOffset(obj.ptr))
+end
+
+function annotation_get_styles(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("annotation_get_styles called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_AnnotationGetStyles(obj.ptr, Cint(line)))
+end
+
+function annotation_get_visible(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("annotation_get_visible called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AnnotationGetVisible(obj.ptr))
+end
+
+function annotation_set_style_offset!(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("annotation_set_style_offset! called on a released object")
+    KwxFFI.wxStyledTextCtrl_AnnotationSetStyleOffset(obj.ptr, Cint(style))
+    nothing
+end
+
+function annotation_set_styles!(obj::wxStyledTextCtrlBase, line::Integer, styles::AbstractString)
+    obj.ptr == C_NULL && error("annotation_set_styles! called on a released object")
+    styles_ws = wxString(styles)
+    try
+        KwxFFI.wxStyledTextCtrl_AnnotationSetStyles(obj.ptr, Cint(line), styles_ws.ptr)
+    finally
+        Base.delete!(styles_ws)
+    end
+    nothing
+end
+
+function append_text_raw!(obj::wxStyledTextCtrlBase, text::AbstractString, length::Integer)
+    obj.ptr == C_NULL && error("append_text_raw! called on a released object")
+    GC.@preserve text KwxFFI.wxStyledTextCtrl_AppendTextRaw(obj.ptr, Base.unsafe_convert(Cstring, text), Cint(length))
+    nothing
+end
+
+function auto_comp_get_case_insensitive_behaviour(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("auto_comp_get_case_insensitive_behaviour called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AutoCompGetCaseInsensitiveBehaviour(obj.ptr))
+end
+
+function auto_comp_get_current(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("auto_comp_get_current called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AutoCompGetCurrent(obj.ptr))
+end
+
+function auto_comp_get_current_text(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("auto_comp_get_current_text called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_AutoCompGetCurrentText(obj.ptr))
+end
+
+function auto_comp_get_max_height(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("auto_comp_get_max_height called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AutoCompGetMaxHeight(obj.ptr))
+end
+
+function auto_comp_get_max_width(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("auto_comp_get_max_width called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AutoCompGetMaxWidth(obj.ptr))
+end
+
+function auto_comp_get_multi(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("auto_comp_get_multi called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AutoCompGetMulti(obj.ptr))
+end
+
+function auto_comp_get_order(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("auto_comp_get_order called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_AutoCompGetOrder(obj.ptr))
+end
+
+function auto_comp_set_case_insensitive_behaviour!(obj::wxStyledTextCtrlBase, behaviour::Integer)
+    obj.ptr == C_NULL && error("auto_comp_set_case_insensitive_behaviour! called on a released object")
+    KwxFFI.wxStyledTextCtrl_AutoCompSetCaseInsensitiveBehaviour(obj.ptr, Cint(behaviour))
+    nothing
+end
+
+function auto_comp_set_max_height!(obj::wxStyledTextCtrlBase, rowCount::Integer)
+    obj.ptr == C_NULL && error("auto_comp_set_max_height! called on a released object")
+    KwxFFI.wxStyledTextCtrl_AutoCompSetMaxHeight(obj.ptr, Cint(rowCount))
+    nothing
+end
+
+function auto_comp_set_max_width!(obj::wxStyledTextCtrlBase, characterCount::Integer)
+    obj.ptr == C_NULL && error("auto_comp_set_max_width! called on a released object")
+    KwxFFI.wxStyledTextCtrl_AutoCompSetMaxWidth(obj.ptr, Cint(characterCount))
+    nothing
+end
+
+function auto_comp_set_multi!(obj::wxStyledTextCtrlBase, multi::Integer)
+    obj.ptr == C_NULL && error("auto_comp_set_multi! called on a released object")
+    KwxFFI.wxStyledTextCtrl_AutoCompSetMulti(obj.ptr, Cint(multi))
+    nothing
+end
+
+function auto_comp_set_order!(obj::wxStyledTextCtrlBase, order::Integer)
+    obj.ptr == C_NULL && error("auto_comp_set_order! called on a released object")
+    KwxFFI.wxStyledTextCtrl_AutoCompSetOrder(obj.ptr, Cint(order))
+    nothing
+end
+
+function back_tab!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("back_tab! called on a released object")
+    KwxFFI.wxStyledTextCtrl_BackTab(obj.ptr)
+    nothing
+end
+
+function brace_bad_light_indicator!(obj::wxStyledTextCtrlBase, useSetting::Bool, indicator::Integer)
+    obj.ptr == C_NULL && error("brace_bad_light_indicator! called on a released object")
+    KwxFFI.wxStyledTextCtrl_BraceBadLightIndicator(obj.ptr, Cint(useSetting), Cint(indicator))
+    nothing
+end
+
+function brace_highlight_indicator!(obj::wxStyledTextCtrlBase, useSetting::Bool, indicator::Integer)
+    obj.ptr == C_NULL && error("brace_highlight_indicator! called on a released object")
+    KwxFFI.wxStyledTextCtrl_BraceHighlightIndicator(obj.ptr, Cint(useSetting), Cint(indicator))
+    nothing
+end
+
+function brace_match_next(obj::wxStyledTextCtrlBase, pos::Integer, startPos::Integer)
+    obj.ptr == C_NULL && error("brace_match_next called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_BraceMatchNext(obj.ptr, Cint(pos), Cint(startPos)))
+end
+
+function call_tip_set_pos_at_start!(obj::wxStyledTextCtrlBase, posStart::Integer)
+    obj.ptr == C_NULL && error("call_tip_set_pos_at_start! called on a released object")
+    KwxFFI.wxStyledTextCtrl_CallTipSetPosAtStart(obj.ptr, Cint(posStart))
+    nothing
+end
+
+function call_tip_set_position!(obj::wxStyledTextCtrlBase, above::Bool)
+    obj.ptr == C_NULL && error("call_tip_set_position! called on a released object")
+    KwxFFI.wxStyledTextCtrl_CallTipSetPosition(obj.ptr, Cint(above))
+    nothing
+end
+
+function call_tip_use_style!(obj::wxStyledTextCtrlBase, tabSize::Integer)
+    obj.ptr == C_NULL && error("call_tip_use_style! called on a released object")
+    KwxFFI.wxStyledTextCtrl_CallTipUseStyle(obj.ptr, Cint(tabSize))
+    nothing
+end
+
+function cancel!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("cancel! called on a released object")
+    KwxFFI.wxStyledTextCtrl_Cancel(obj.ptr)
+    nothing
+end
+
+function change_insertion!(obj::wxStyledTextCtrlBase, length::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("change_insertion! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxStyledTextCtrl_ChangeInsertion(obj.ptr, Cint(length), text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function change_lexer_state(obj::wxStyledTextCtrlBase, start::Integer, end_::Integer)
+    obj.ptr == C_NULL && error("change_lexer_state called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_ChangeLexerState(obj.ptr, Cint(start), Cint(end_)))
+end
+
+function char_left!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("char_left! called on a released object")
+    KwxFFI.wxStyledTextCtrl_CharLeft(obj.ptr)
+    nothing
+end
+
+function char_left_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("char_left_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_CharLeftExtend(obj.ptr)
+    nothing
+end
+
+function char_left_rect_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("char_left_rect_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_CharLeftRectExtend(obj.ptr)
+    nothing
+end
+
+function char_position_from_point(obj::wxStyledTextCtrlBase, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("char_position_from_point called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_CharPositionFromPoint(obj.ptr, Cint(x), Cint(y)))
+end
+
+function char_position_from_point_close(obj::wxStyledTextCtrlBase, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("char_position_from_point_close called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_CharPositionFromPointClose(obj.ptr, Cint(x), Cint(y)))
+end
+
+function char_right!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("char_right! called on a released object")
+    KwxFFI.wxStyledTextCtrl_CharRight(obj.ptr)
+    nothing
+end
+
+function char_right_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("char_right_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_CharRightExtend(obj.ptr)
+    nothing
+end
+
+function char_right_rect_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("char_right_rect_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_CharRightRectExtend(obj.ptr)
+    nothing
+end
+
+function clear_representation!(obj::wxStyledTextCtrlBase, encodedCharacter::AbstractString)
+    obj.ptr == C_NULL && error("clear_representation! called on a released object")
+    encodedCharacter_ws = wxString(encodedCharacter)
+    try
+        KwxFFI.wxStyledTextCtrl_ClearRepresentation(obj.ptr, encodedCharacter_ws.ptr)
+    finally
+        Base.delete!(encodedCharacter_ws)
+    end
+    nothing
+end
+
+function clear_selections!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("clear_selections! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ClearSelections(obj.ptr)
+    nothing
+end
+
+function clear_tab_stops!(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("clear_tab_stops! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ClearTabStops(obj.ptr, Cint(line))
+    nothing
+end
+
+function contracted_fold_next(obj::wxStyledTextCtrlBase, lineStart::Integer)
+    obj.ptr == C_NULL && error("contracted_fold_next called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_ContractedFoldNext(obj.ptr, Cint(lineStart)))
+end
+
+function copy_allow_line!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("copy_allow_line! called on a released object")
+    KwxFFI.wxStyledTextCtrl_CopyAllowLine(obj.ptr)
+    nothing
+end
+
+function count_characters(obj::wxStyledTextCtrlBase, start::Integer, end_::Integer)
+    obj.ptr == C_NULL && error("count_characters called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_CountCharacters(obj.ptr, Cint(start), Cint(end_)))
+end
+
+function count_code_units(obj::wxStyledTextCtrlBase, start::Integer, end_::Integer)
+    obj.ptr == C_NULL && error("count_code_units called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_CountCodeUnits(obj.ptr, Cint(start), Cint(end_)))
+end
+
+function del_word_left!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("del_word_left! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DelWordLeft(obj.ptr)
+    nothing
+end
+
+function del_word_right!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("del_word_right! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DelWordRight(obj.ptr)
+    nothing
+end
+
+function del_word_right_end!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("del_word_right_end! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DelWordRightEnd(obj.ptr)
+    nothing
+end
+
+function delete_back!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("delete_back! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DeleteBack(obj.ptr)
+    nothing
+end
+
+function delete_back_not_line!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("delete_back_not_line! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DeleteBackNotLine(obj.ptr)
+    nothing
+end
+
+function delete_range!(obj::wxStyledTextCtrlBase, start::Integer, lengthDelete::Integer)
+    obj.ptr == C_NULL && error("delete_range! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DeleteRange(obj.ptr, Cint(start), Cint(lengthDelete))
+    nothing
+end
+
+function describe_key_word_sets(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("describe_key_word_sets called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_DescribeKeyWordSets(obj.ptr))
+end
+
+function describe_property(obj::wxStyledTextCtrlBase, name::AbstractString)
+    obj.ptr == C_NULL && error("describe_property called on a released object")
+    name_ws = wxString(name)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxStyledTextCtrl_DescribeProperty(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function description_of_style(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("description_of_style called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_DescriptionOfStyle(obj.ptr, Cint(style)))
+end
+
+function distance_to_secondary_styles(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("distance_to_secondary_styles called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_DistanceToSecondaryStyles(obj.ptr))
+end
+
+function do_drag_leave!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("do_drag_leave! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DoDragLeave(obj.ptr)
+    nothing
+end
+
+function do_drop_text(obj::wxStyledTextCtrlBase, x::Integer, y::Integer, data::AbstractString)
+    obj.ptr == C_NULL && error("do_drop_text called on a released object")
+    data_ws = wxString(data)
+    _result = try
+        KwxFFI.wxStyledTextCtrl_DoDropText(obj.ptr, Clong(x), Clong(y), data_ws.ptr) != 0
+    finally
+        Base.delete!(data_ws)
+    end
+    return _result
+end
+
+function document_end!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("document_end! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DocumentEnd(obj.ptr)
+    nothing
+end
+
+function document_end_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("document_end_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DocumentEndExtend(obj.ptr)
+    nothing
+end
+
+function document_start!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("document_start! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DocumentStart(obj.ptr)
+    nothing
+end
+
+function document_start_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("document_start_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DocumentStartExtend(obj.ptr)
+    nothing
+end
+
+function drop_selection_n!(obj::wxStyledTextCtrlBase, selection::Integer)
+    obj.ptr == C_NULL && error("drop_selection_n! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DropSelectionN(obj.ptr, Cint(selection))
+    nothing
+end
+
+function eol_annotation_clear_all!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("eol_annotation_clear_all! called on a released object")
+    KwxFFI.wxStyledTextCtrl_EOLAnnotationClearAll(obj.ptr)
+    nothing
+end
+
+function eol_annotation_get_style(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("eol_annotation_get_style called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_EOLAnnotationGetStyle(obj.ptr, Cint(line)))
+end
+
+function eol_annotation_get_style_offset(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("eol_annotation_get_style_offset called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_EOLAnnotationGetStyleOffset(obj.ptr))
+end
+
+function eol_annotation_get_text(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("eol_annotation_get_text called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_EOLAnnotationGetText(obj.ptr, Cint(line)))
+end
+
+function eol_annotation_get_visible(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("eol_annotation_get_visible called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_EOLAnnotationGetVisible(obj.ptr))
+end
+
+function eol_annotation_set_style!(obj::wxStyledTextCtrlBase, line::Integer, style::Integer)
+    obj.ptr == C_NULL && error("eol_annotation_set_style! called on a released object")
+    KwxFFI.wxStyledTextCtrl_EOLAnnotationSetStyle(obj.ptr, Cint(line), Cint(style))
+    nothing
+end
+
+function eol_annotation_set_style_offset!(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("eol_annotation_set_style_offset! called on a released object")
+    KwxFFI.wxStyledTextCtrl_EOLAnnotationSetStyleOffset(obj.ptr, Cint(style))
+    nothing
+end
+
+function eol_annotation_set_text!(obj::wxStyledTextCtrlBase, line::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("eol_annotation_set_text! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxStyledTextCtrl_EOLAnnotationSetText(obj.ptr, Cint(line), text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function eol_annotation_set_visible!(obj::wxStyledTextCtrlBase, visible::Integer)
+    obj.ptr == C_NULL && error("eol_annotation_set_visible! called on a released object")
+    KwxFFI.wxStyledTextCtrl_EOLAnnotationSetVisible(obj.ptr, Cint(visible))
+    nothing
+end
+
+function edit_toggle_overtype!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("edit_toggle_overtype! called on a released object")
+    KwxFFI.wxStyledTextCtrl_EditToggleOvertype(obj.ptr)
+    nothing
+end
+
+function expand_children!(obj::wxStyledTextCtrlBase, line::Integer, level::Integer)
+    obj.ptr == C_NULL && error("expand_children! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ExpandChildren(obj.ptr, Cint(line), Cint(level))
+    nothing
+end
+
+function find_column(obj::wxStyledTextCtrlBase, line::Integer, column::Integer)
+    obj.ptr == C_NULL && error("find_column called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_FindColumn(obj.ptr, Cint(line), Cint(column)))
+end
+
+function fold_all!(obj::wxStyledTextCtrlBase, action::Integer)
+    obj.ptr == C_NULL && error("fold_all! called on a released object")
+    KwxFFI.wxStyledTextCtrl_FoldAll(obj.ptr, Cint(action))
+    nothing
+end
+
+function fold_children!(obj::wxStyledTextCtrlBase, line::Integer, action::Integer)
+    obj.ptr == C_NULL && error("fold_children! called on a released object")
+    KwxFFI.wxStyledTextCtrl_FoldChildren(obj.ptr, Cint(line), Cint(action))
+    nothing
+end
+
+function fold_display_text_get_style(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("fold_display_text_get_style called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_FoldDisplayTextGetStyle(obj.ptr))
+end
+
+function fold_display_text_set_style!(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("fold_display_text_set_style! called on a released object")
+    KwxFFI.wxStyledTextCtrl_FoldDisplayTextSetStyle(obj.ptr, Cint(style))
+    nothing
+end
+
+function fold_line!(obj::wxStyledTextCtrlBase, line::Integer, action::Integer)
+    obj.ptr == C_NULL && error("fold_line! called on a released object")
+    KwxFFI.wxStyledTextCtrl_FoldLine(obj.ptr, Cint(line), Cint(action))
+    nothing
+end
+
+function form_feed!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("form_feed! called on a released object")
+    KwxFFI.wxStyledTextCtrl_FormFeed(obj.ptr)
+    nothing
+end
+
+function free_sub_styles!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("free_sub_styles! called on a released object")
+    KwxFFI.wxStyledTextCtrl_FreeSubStyles(obj.ptr)
+    nothing
+end
+
+function get_accessibility(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_accessibility called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetAccessibility(obj.ptr))
+end
+
+function get_additional_caret_foreground(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_additional_caret_foreground called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxStyledTextCtrl_GetAdditionalCaretForeground(obj.ptr); owned = true)
+end
+
+function get_additional_carets_blink(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_additional_carets_blink called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetAdditionalCaretsBlink(obj.ptr) != 0
+end
+
+function get_additional_carets_visible(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_additional_carets_visible called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetAdditionalCaretsVisible(obj.ptr) != 0
+end
+
+function get_additional_sel_alpha(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_additional_sel_alpha called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetAdditionalSelAlpha(obj.ptr))
+end
+
+function get_all_lines_visible(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_all_lines_visible called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetAllLinesVisible(obj.ptr) != 0
+end
+
+function get_automatic_fold(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_automatic_fold called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetAutomaticFold(obj.ptr))
+end
+
+function get_caret_line_back_alpha(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_caret_line_back_alpha called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetCaretLineBackAlpha(obj.ptr))
+end
+
+function get_caret_line_frame(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_caret_line_frame called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetCaretLineFrame(obj.ptr))
+end
+
+function get_caret_line_visible_always(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_caret_line_visible_always called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetCaretLineVisibleAlways(obj.ptr) != 0
+end
+
+function get_caret_sticky(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_caret_sticky called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetCaretSticky(obj.ptr))
+end
+
+function get_caret_style(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_caret_style called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetCaretStyle(obj.ptr))
+end
+
+function get_character_category_optimization(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_character_category_optimization called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetCharacterCategoryOptimization(obj.ptr))
+end
+
+function get_character_pointer(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_character_pointer called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetCharacterPointer(obj.ptr))
+end
+
+function get_command_events(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_command_events called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetCommandEvents(obj.ptr) != 0
+end
+
+function get_cur_line(obj::wxStyledTextCtrlBase, OUTPUT::Ref{Int32})
+    obj.ptr == C_NULL && error("get_cur_line called on a released object")
+    return _wx_take_cstring(GC.@preserve OUTPUT KwxFFI.wxStyledTextCtrl_GetCurLine(obj.ptr, Base.unsafe_convert(Ptr{Cint}, OUTPUT)))
+end
+
+function get_default_fold_display_text(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_default_fold_display_text called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetDefaultFoldDisplayText(obj.ptr))
+end
+
+function get_display_line_count(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_display_line_count called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetDisplayLineCount(obj.ptr))
+end
+
+function get_document_options(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_document_options called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetDocumentOptions(obj.ptr))
+end
+
+function get_extra_ascent(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_extra_ascent called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetExtraAscent(obj.ptr))
+end
+
+function get_extra_descent(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_extra_descent called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetExtraDescent(obj.ptr))
+end
+
+function get_font_quality(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_font_quality called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetFontQuality(obj.ptr))
+end
+
+function get_gap_position(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_gap_position called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetGapPosition(obj.ptr))
+end
+
+function get_hotspot_active_background(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_hotspot_active_background called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxStyledTextCtrl_GetHotspotActiveBackground(obj.ptr); owned = true)
+end
+
+function get_hotspot_active_foreground(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_hotspot_active_foreground called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxStyledTextCtrl_GetHotspotActiveForeground(obj.ptr); owned = true)
+end
+
+function get_hotspot_active_underline(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_hotspot_active_underline called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetHotspotActiveUnderline(obj.ptr) != 0
+end
+
+function get_hotspot_single_line(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_hotspot_single_line called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetHotspotSingleLine(obj.ptr) != 0
+end
+
+function get_ime_interaction(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_ime_interaction called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetIMEInteraction(obj.ptr))
+end
+
+function get_identifier(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_identifier called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetIdentifier(obj.ptr))
+end
+
+function get_idle_styling(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_idle_styling called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetIdleStyling(obj.ptr))
+end
+
+function get_indicator_value(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_indicator_value called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetIndicatorValue(obj.ptr))
+end
+
+function get_lexer_language(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_lexer_language called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetLexerLanguage(obj.ptr))
+end
+
+function get_line_end_types_active(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_line_end_types_active called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetLineEndTypesActive(obj.ptr))
+end
+
+function get_line_end_types_allowed(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_line_end_types_allowed called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetLineEndTypesAllowed(obj.ptr))
+end
+
+function get_line_end_types_supported(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_line_end_types_supported called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetLineEndTypesSupported(obj.ptr))
+end
+
+function get_line_sel_end_position(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("get_line_sel_end_position called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetLineSelEndPosition(obj.ptr, Cint(line)))
+end
+
+function get_line_sel_start_position(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("get_line_sel_start_position called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetLineSelStartPosition(obj.ptr, Cint(line)))
+end
+
+function get_main_selection(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_main_selection called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetMainSelection(obj.ptr))
+end
+
+function get_margin_background(obj::wxStyledTextCtrlBase, margin::Integer)
+    obj.ptr == C_NULL && error("get_margin_background called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxStyledTextCtrl_GetMarginBackground(obj.ptr, Cint(margin)); owned = true)
+end
+
+function get_margin_count(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_margin_count called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetMarginCount(obj.ptr))
+end
+
+function get_margin_cursor(obj::wxStyledTextCtrlBase, margin::Integer)
+    obj.ptr == C_NULL && error("get_margin_cursor called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetMarginCursor(obj.ptr, Cint(margin)))
+end
+
+function get_margin_options(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_margin_options called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetMarginOptions(obj.ptr))
+end
+
+function get_marker_symbol_defined(obj::wxStyledTextCtrlBase, markerNumber::Integer)
+    obj.ptr == C_NULL && error("get_marker_symbol_defined called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetMarkerSymbolDefined(obj.ptr, Cint(markerNumber)))
+end
+
+function get_mouse_selection_rectangular_switch(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_mouse_selection_rectangular_switch called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetMouseSelectionRectangularSwitch(obj.ptr) != 0
+end
+
+function get_mouse_wheel_captures(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_mouse_wheel_captures called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetMouseWheelCaptures(obj.ptr) != 0
+end
+
+function get_move_extends_selection(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_move_extends_selection called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetMoveExtendsSelection(obj.ptr) != 0
+end
+
+function get_multi_edge_column(obj::wxStyledTextCtrlBase, which::Integer)
+    obj.ptr == C_NULL && error("get_multi_edge_column called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetMultiEdgeColumn(obj.ptr, Cint(which)))
+end
+
+function get_named_styles(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_named_styles called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetNamedStyles(obj.ptr))
+end
+
+function get_next_tab_stop(obj::wxStyledTextCtrlBase, line::Integer, x::Integer)
+    obj.ptr == C_NULL && error("get_next_tab_stop called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetNextTabStop(obj.ptr, Cint(line), Cint(x)))
+end
+
+function get_paste_convert_endings(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_paste_convert_endings called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetPasteConvertEndings(obj.ptr) != 0
+end
+
+function get_phases_draw(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_phases_draw called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetPhasesDraw(obj.ptr))
+end
+
+function get_position_cache_size(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_position_cache_size called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetPositionCacheSize(obj.ptr))
+end
+
+function get_primary_style_from_style(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("get_primary_style_from_style called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetPrimaryStyleFromStyle(obj.ptr, Cint(style)))
+end
+
+function get_property(obj::wxStyledTextCtrlBase, key::AbstractString)
+    obj.ptr == C_NULL && error("get_property called on a released object")
+    key_ws = wxString(key)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetProperty(obj.ptr, key_ws.ptr))
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function get_property_expanded(obj::wxStyledTextCtrlBase, key::AbstractString)
+    obj.ptr == C_NULL && error("get_property_expanded called on a released object")
+    key_ws = wxString(key)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetPropertyExpanded(obj.ptr, key_ws.ptr))
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function get_property_int(obj::wxStyledTextCtrlBase, key::AbstractString, defaultValue::Integer)
+    obj.ptr == C_NULL && error("get_property_int called on a released object")
+    key_ws = wxString(key)
+    _result = try
+        Int(KwxFFI.wxStyledTextCtrl_GetPropertyInt(obj.ptr, key_ws.ptr, Cint(defaultValue)))
+    finally
+        Base.delete!(key_ws)
+    end
+    return _result
+end
+
+function get_punctuation_chars(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_punctuation_chars called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetPunctuationChars(obj.ptr))
+end
+
+function get_range_pointer(obj::wxStyledTextCtrlBase, position::Integer, rangeLength::Integer)
+    obj.ptr == C_NULL && error("get_range_pointer called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetRangePointer(obj.ptr, Cint(position), Cint(rangeLength)))
+end
+
+function get_rectangular_selection_anchor(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_rectangular_selection_anchor called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetRectangularSelectionAnchor(obj.ptr))
+end
+
+function get_rectangular_selection_anchor_virtual_space(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_rectangular_selection_anchor_virtual_space called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetRectangularSelectionAnchorVirtualSpace(obj.ptr))
+end
+
+function get_rectangular_selection_caret(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_rectangular_selection_caret called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetRectangularSelectionCaret(obj.ptr))
+end
+
+function get_rectangular_selection_caret_virtual_space(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_rectangular_selection_caret_virtual_space called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetRectangularSelectionCaretVirtualSpace(obj.ptr))
+end
+
+function get_rectangular_selection_modifier(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_rectangular_selection_modifier called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetRectangularSelectionModifier(obj.ptr))
+end
+
+function get_representation(obj::wxStyledTextCtrlBase, encodedCharacter::AbstractString)
+    obj.ptr == C_NULL && error("get_representation called on a released object")
+    encodedCharacter_ws = wxString(encodedCharacter)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetRepresentation(obj.ptr, encodedCharacter_ws.ptr))
+    finally
+        Base.delete!(encodedCharacter_ws)
+    end
+    return _result
+end
+
+function get_scroll_width_tracking(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_scroll_width_tracking called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetScrollWidthTracking(obj.ptr) != 0
+end
+
+function get_sel_alpha(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_sel_alpha called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelAlpha(obj.ptr))
+end
+
+function get_sel_eol_filled(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_sel_eol_filled called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetSelEOLFilled(obj.ptr) != 0
+end
+
+function get_selection_empty(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_selection_empty called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetSelectionEmpty(obj.ptr) != 0
+end
+
+function get_selection_mode(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_selection_mode called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelectionMode(obj.ptr))
+end
+
+function get_selection_n_anchor(obj::wxStyledTextCtrlBase, selection::Integer)
+    obj.ptr == C_NULL && error("get_selection_n_anchor called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelectionNAnchor(obj.ptr, Cint(selection)))
+end
+
+function get_selection_n_anchor_virtual_space(obj::wxStyledTextCtrlBase, selection::Integer)
+    obj.ptr == C_NULL && error("get_selection_n_anchor_virtual_space called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelectionNAnchorVirtualSpace(obj.ptr, Cint(selection)))
+end
+
+function get_selection_n_caret(obj::wxStyledTextCtrlBase, selection::Integer)
+    obj.ptr == C_NULL && error("get_selection_n_caret called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelectionNCaret(obj.ptr, Cint(selection)))
+end
+
+function get_selection_n_caret_virtual_space(obj::wxStyledTextCtrlBase, selection::Integer)
+    obj.ptr == C_NULL && error("get_selection_n_caret_virtual_space called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelectionNCaretVirtualSpace(obj.ptr, Cint(selection)))
+end
+
+function get_selection_n_end(obj::wxStyledTextCtrlBase, selection::Integer)
+    obj.ptr == C_NULL && error("get_selection_n_end called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelectionNEnd(obj.ptr, Cint(selection)))
+end
+
+function get_selection_n_end_virtual_space(obj::wxStyledTextCtrlBase, selection::Integer)
+    obj.ptr == C_NULL && error("get_selection_n_end_virtual_space called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelectionNEndVirtualSpace(obj.ptr, Cint(selection)))
+end
+
+function get_selection_n_start(obj::wxStyledTextCtrlBase, selection::Integer)
+    obj.ptr == C_NULL && error("get_selection_n_start called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelectionNStart(obj.ptr, Cint(selection)))
+end
+
+function get_selection_n_start_virtual_space(obj::wxStyledTextCtrlBase, selection::Integer)
+    obj.ptr == C_NULL && error("get_selection_n_start_virtual_space called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelectionNStartVirtualSpace(obj.ptr, Cint(selection)))
+end
+
+function get_selections(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_selections called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSelections(obj.ptr))
+end
+
+function get_style_from_sub_style(obj::wxStyledTextCtrlBase, subStyle::Integer)
+    obj.ptr == C_NULL && error("get_style_from_sub_style called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetStyleFromSubStyle(obj.ptr, Cint(subStyle)))
+end
+
+function get_styled_text(obj::wxStyledTextCtrlBase, startPos::Integer, endPos::Integer)
+    obj.ptr == C_NULL && error("get_styled_text called on a released object")
+    return _wx_wrap(wxMemoryBuffer, KwxFFI.wxStyledTextCtrl_GetStyledText(obj.ptr, Cint(startPos), Cint(endPos)); owned = true)
+end
+
+function get_sub_style_bases(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_sub_style_bases called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetSubStyleBases(obj.ptr))
+end
+
+function get_sub_styles_length(obj::wxStyledTextCtrlBase, styleBase::Integer)
+    obj.ptr == C_NULL && error("get_sub_styles_length called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSubStylesLength(obj.ptr, Cint(styleBase)))
+end
+
+function get_sub_styles_start(obj::wxStyledTextCtrlBase, styleBase::Integer)
+    obj.ptr == C_NULL && error("get_sub_styles_start called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetSubStylesStart(obj.ptr, Cint(styleBase)))
+end
+
+function get_tab_draw_mode(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_tab_draw_mode called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetTabDrawMode(obj.ptr))
+end
+
+function get_tab_minimum_width(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_tab_minimum_width called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetTabMinimumWidth(obj.ptr))
+end
+
+function get_tag(obj::wxStyledTextCtrlBase, tagNumber::Integer)
+    obj.ptr == C_NULL && error("get_tag called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetTag(obj.ptr, Cint(tagNumber)))
+end
+
+function get_target_end_virtual_space(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_target_end_virtual_space called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetTargetEndVirtualSpace(obj.ptr))
+end
+
+function get_target_start_virtual_space(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_target_start_virtual_space called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetTargetStartVirtualSpace(obj.ptr))
+end
+
+function get_target_text(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_target_text called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetTargetText(obj.ptr))
+end
+
+function get_technology(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_technology called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetTechnology(obj.ptr))
+end
+
+function get_use_anti_aliasing(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_use_anti_aliasing called on a released object")
+    return KwxFFI.wxStyledTextCtrl_GetUseAntiAliasing(obj.ptr) != 0
+end
+
+function get_virtual_space_options(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_virtual_space_options called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetVirtualSpaceOptions(obj.ptr))
+end
+
+function get_whitespace_chars(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_whitespace_chars called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetWhitespaceChars(obj.ptr))
+end
+
+function get_whitespace_size(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_whitespace_size called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetWhitespaceSize(obj.ptr))
+end
+
+function get_word_chars(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_word_chars called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetWordChars(obj.ptr))
+end
+
+function get_wrap_indent_mode(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_wrap_indent_mode called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetWrapIndentMode(obj.ptr))
+end
+
+function get_wrap_start_indent(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_wrap_start_indent called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetWrapStartIndent(obj.ptr))
+end
+
+function get_wrap_visual_flags(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_wrap_visual_flags called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetWrapVisualFlags(obj.ptr))
+end
+
+function get_wrap_visual_flags_location(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_wrap_visual_flags_location called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetWrapVisualFlagsLocation(obj.ptr))
+end
+
+function home!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("home! called on a released object")
+    KwxFFI.wxStyledTextCtrl_Home(obj.ptr)
+    nothing
+end
+
+function home_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("home_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_HomeExtend(obj.ptr)
+    nothing
+end
+
+function home_rect_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("home_rect_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_HomeRectExtend(obj.ptr)
+    nothing
+end
+
+function home_wrap!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("home_wrap! called on a released object")
+    KwxFFI.wxStyledTextCtrl_HomeWrap(obj.ptr)
+    nothing
+end
+
+function home_wrap_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("home_wrap_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_HomeWrapExtend(obj.ptr)
+    nothing
+end
+
+function indicator_all_on_for(obj::wxStyledTextCtrlBase, pos::Integer)
+    obj.ptr == C_NULL && error("indicator_all_on_for called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_IndicatorAllOnFor(obj.ptr, Cint(pos)))
+end
+
+function indicator_end(obj::wxStyledTextCtrlBase, indicator::Integer, pos::Integer)
+    obj.ptr == C_NULL && error("indicator_end called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_IndicatorEnd(obj.ptr, Cint(indicator), Cint(pos)))
+end
+
+function indicator_get_alpha(obj::wxStyledTextCtrlBase, indicator::Integer)
+    obj.ptr == C_NULL && error("indicator_get_alpha called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_IndicatorGetAlpha(obj.ptr, Cint(indicator)))
+end
+
+function indicator_get_flags(obj::wxStyledTextCtrlBase, indicator::Integer)
+    obj.ptr == C_NULL && error("indicator_get_flags called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_IndicatorGetFlags(obj.ptr, Cint(indicator)))
+end
+
+function indicator_get_hover_foreground(obj::wxStyledTextCtrlBase, indicator::Integer)
+    obj.ptr == C_NULL && error("indicator_get_hover_foreground called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxStyledTextCtrl_IndicatorGetHoverForeground(obj.ptr, Cint(indicator)); owned = true)
+end
+
+function indicator_get_hover_style(obj::wxStyledTextCtrlBase, indicator::Integer)
+    obj.ptr == C_NULL && error("indicator_get_hover_style called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_IndicatorGetHoverStyle(obj.ptr, Cint(indicator)))
+end
+
+function indicator_get_outline_alpha(obj::wxStyledTextCtrlBase, indicator::Integer)
+    obj.ptr == C_NULL && error("indicator_get_outline_alpha called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_IndicatorGetOutlineAlpha(obj.ptr, Cint(indicator)))
+end
+
+function indicator_get_under(obj::wxStyledTextCtrlBase, indicator::Integer)
+    obj.ptr == C_NULL && error("indicator_get_under called on a released object")
+    return KwxFFI.wxStyledTextCtrl_IndicatorGetUnder(obj.ptr, Cint(indicator)) != 0
+end
+
+function indicator_set_alpha!(obj::wxStyledTextCtrlBase, indicator::Integer, alpha::Integer)
+    obj.ptr == C_NULL && error("indicator_set_alpha! called on a released object")
+    KwxFFI.wxStyledTextCtrl_IndicatorSetAlpha(obj.ptr, Cint(indicator), Cint(alpha))
+    nothing
+end
+
+function indicator_set_flags!(obj::wxStyledTextCtrlBase, indicator::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("indicator_set_flags! called on a released object")
+    KwxFFI.wxStyledTextCtrl_IndicatorSetFlags(obj.ptr, Cint(indicator), Cint(flags))
+    nothing
+end
+
+function indicator_set_hover_style!(obj::wxStyledTextCtrlBase, indicator::Integer, indicatorStyle::Integer)
+    obj.ptr == C_NULL && error("indicator_set_hover_style! called on a released object")
+    KwxFFI.wxStyledTextCtrl_IndicatorSetHoverStyle(obj.ptr, Cint(indicator), Cint(indicatorStyle))
+    nothing
+end
+
+function indicator_set_outline_alpha!(obj::wxStyledTextCtrlBase, indicator::Integer, alpha::Integer)
+    obj.ptr == C_NULL && error("indicator_set_outline_alpha! called on a released object")
+    KwxFFI.wxStyledTextCtrl_IndicatorSetOutlineAlpha(obj.ptr, Cint(indicator), Cint(alpha))
+    nothing
+end
+
+function indicator_set_under!(obj::wxStyledTextCtrlBase, indicator::Integer, under::Bool)
+    obj.ptr == C_NULL && error("indicator_set_under! called on a released object")
+    KwxFFI.wxStyledTextCtrl_IndicatorSetUnder(obj.ptr, Cint(indicator), Cint(under))
+    nothing
+end
+
+function indicator_start(obj::wxStyledTextCtrlBase, indicator::Integer, pos::Integer)
+    obj.ptr == C_NULL && error("indicator_start called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_IndicatorStart(obj.ptr, Cint(indicator), Cint(pos)))
+end
+
+function indicator_value_at(obj::wxStyledTextCtrlBase, indicator::Integer, pos::Integer)
+    obj.ptr == C_NULL && error("indicator_value_at called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_IndicatorValueAt(obj.ptr, Cint(indicator), Cint(pos)))
+end
+
+function insert_text_raw!(obj::wxStyledTextCtrlBase, pos::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("insert_text_raw! called on a released object")
+    GC.@preserve text KwxFFI.wxStyledTextCtrl_InsertTextRaw(obj.ptr, Cint(pos), Base.unsafe_convert(Cstring, text))
+    nothing
+end
+
+function is_range_word(obj::wxStyledTextCtrlBase, start::Integer, end_::Integer)
+    obj.ptr == C_NULL && error("is_range_word called on a released object")
+    return KwxFFI.wxStyledTextCtrl_IsRangeWord(obj.ptr, Cint(start), Cint(end_)) != 0
+end
+
+function line_cut!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_cut! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineCut(obj.ptr)
+    nothing
+end
+
+function line_delete!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_delete! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineDelete(obj.ptr)
+    nothing
+end
+
+function line_down_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_down_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineDownExtend(obj.ptr)
+    nothing
+end
+
+function line_down_rect_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_down_rect_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineDownRectExtend(obj.ptr)
+    nothing
+end
+
+function line_end!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_end! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineEnd(obj.ptr)
+    nothing
+end
+
+function line_end_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_end_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineEndExtend(obj.ptr)
+    nothing
+end
+
+function line_end_rect_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_end_rect_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineEndRectExtend(obj.ptr)
+    nothing
+end
+
+function line_end_wrap!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_end_wrap! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineEndWrap(obj.ptr)
+    nothing
+end
+
+function line_end_wrap_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_end_wrap_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineEndWrapExtend(obj.ptr)
+    nothing
+end
+
+function line_reverse!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_reverse! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineReverse(obj.ptr)
+    nothing
+end
+
+function line_scroll_down!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_scroll_down! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineScrollDown(obj.ptr)
+    nothing
+end
+
+function line_scroll_up!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_scroll_up! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineScrollUp(obj.ptr)
+    nothing
+end
+
+function line_transpose!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_transpose! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineTranspose(obj.ptr)
+    nothing
+end
+
+function line_up_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_up_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineUpExtend(obj.ptr)
+    nothing
+end
+
+function line_up_rect_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("line_up_rect_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LineUpRectExtend(obj.ptr)
+    nothing
+end
+
+function load_file_with_type(obj::wxStyledTextCtrlBase, filename::AbstractString, fileType::Integer)
+    obj.ptr == C_NULL && error("load_file_with_type called on a released object")
+    filename_ws = wxString(filename)
+    _result = try
+        KwxFFI.wxStyledTextCtrl_LoadFileWithType(obj.ptr, filename_ws.ptr, Cint(fileType)) != 0
+    finally
+        Base.delete!(filename_ws)
+    end
+    return _result
+end
+
+function load_lexer_library!(obj::wxStyledTextCtrlBase, path::AbstractString)
+    obj.ptr == C_NULL && error("load_lexer_library! called on a released object")
+    path_ws = wxString(path)
+    try
+        KwxFFI.wxStyledTextCtrl_LoadLexerLibrary(obj.ptr, path_ws.ptr)
+    finally
+        Base.delete!(path_ws)
+    end
+    nothing
+end
+
+function lower_case!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("lower_case! called on a released object")
+    KwxFFI.wxStyledTextCtrl_LowerCase(obj.ptr)
+    nothing
+end
+
+function margin_get_style(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("margin_get_style called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_MarginGetStyle(obj.ptr, Cint(line)))
+end
+
+function margin_get_style_offset(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("margin_get_style_offset called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_MarginGetStyleOffset(obj.ptr))
+end
+
+function margin_get_styles(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("margin_get_styles called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_MarginGetStyles(obj.ptr, Cint(line)))
+end
+
+function margin_get_text(obj::wxStyledTextCtrlBase, line::Integer)
+    obj.ptr == C_NULL && error("margin_get_text called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_MarginGetText(obj.ptr, Cint(line)))
+end
+
+function margin_set_style!(obj::wxStyledTextCtrlBase, line::Integer, style::Integer)
+    obj.ptr == C_NULL && error("margin_set_style! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MarginSetStyle(obj.ptr, Cint(line), Cint(style))
+    nothing
+end
+
+function margin_set_style_offset!(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("margin_set_style_offset! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MarginSetStyleOffset(obj.ptr, Cint(style))
+    nothing
+end
+
+function margin_set_styles!(obj::wxStyledTextCtrlBase, line::Integer, styles::AbstractString)
+    obj.ptr == C_NULL && error("margin_set_styles! called on a released object")
+    styles_ws = wxString(styles)
+    try
+        KwxFFI.wxStyledTextCtrl_MarginSetStyles(obj.ptr, Cint(line), styles_ws.ptr)
+    finally
+        Base.delete!(styles_ws)
+    end
+    nothing
+end
+
+function margin_set_text!(obj::wxStyledTextCtrlBase, line::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("margin_set_text! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxStyledTextCtrl_MarginSetText(obj.ptr, Cint(line), text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function margin_text_clear_all!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("margin_text_clear_all! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MarginTextClearAll(obj.ptr)
+    nothing
+end
+
+function marker_add_set!(obj::wxStyledTextCtrlBase, line::Integer, markerSet::Integer)
+    obj.ptr == C_NULL && error("marker_add_set! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MarkerAddSet(obj.ptr, Cint(line), Cint(markerSet))
+    nothing
+end
+
+function marker_define_rgba_image!(obj::wxStyledTextCtrlBase, markerNumber::Integer, pixels::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("marker_define_rgba_image! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MarkerDefineRGBAImage(obj.ptr, Cint(markerNumber), pixels)
+    nothing
+end
+
+function marker_enable_highlight!(obj::wxStyledTextCtrlBase, enabled::Bool)
+    obj.ptr == C_NULL && error("marker_enable_highlight! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MarkerEnableHighlight(obj.ptr, Cint(enabled))
+    nothing
+end
+
+function marker_handle_from_line(obj::wxStyledTextCtrlBase, line::Integer, which::Integer)
+    obj.ptr == C_NULL && error("marker_handle_from_line called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_MarkerHandleFromLine(obj.ptr, Cint(line), Cint(which)))
+end
+
+function marker_number_from_line(obj::wxStyledTextCtrlBase, line::Integer, which::Integer)
+    obj.ptr == C_NULL && error("marker_number_from_line called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_MarkerNumberFromLine(obj.ptr, Cint(line), Cint(which)))
+end
+
+function marker_set_alpha!(obj::wxStyledTextCtrlBase, markerNumber::Integer, alpha::Integer)
+    obj.ptr == C_NULL && error("marker_set_alpha! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MarkerSetAlpha(obj.ptr, Cint(markerNumber), Cint(alpha))
+    nothing
+end
+
+function move_selected_lines_down!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("move_selected_lines_down! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MoveSelectedLinesDown(obj.ptr)
+    nothing
+end
+
+function move_selected_lines_up!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("move_selected_lines_up! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MoveSelectedLinesUp(obj.ptr)
+    nothing
+end
+
+function multi_edge_clear_all!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("multi_edge_clear_all! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MultiEdgeClearAll(obj.ptr)
+    nothing
+end
+
+function multiple_select_add_each!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("multiple_select_add_each! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MultipleSelectAddEach(obj.ptr)
+    nothing
+end
+
+function multiple_select_add_next!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("multiple_select_add_next! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MultipleSelectAddNext(obj.ptr)
+    nothing
+end
+
+function name_of_style(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("name_of_style called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_NameOfStyle(obj.ptr, Cint(style)))
+end
+
+function new_line!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("new_line! called on a released object")
+    KwxFFI.wxStyledTextCtrl_NewLine(obj.ptr)
+    nothing
+end
+
+function page_down_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("page_down_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_PageDownExtend(obj.ptr)
+    nothing
+end
+
+function page_down_rect_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("page_down_rect_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_PageDownRectExtend(obj.ptr)
+    nothing
+end
+
+function page_up_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("page_up_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_PageUpExtend(obj.ptr)
+    nothing
+end
+
+function page_up_rect_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("page_up_rect_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_PageUpRectExtend(obj.ptr)
+    nothing
+end
+
+function para_down!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("para_down! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ParaDown(obj.ptr)
+    nothing
+end
+
+function para_down_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("para_down_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ParaDownExtend(obj.ptr)
+    nothing
+end
+
+function para_up!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("para_up! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ParaUp(obj.ptr)
+    nothing
+end
+
+function para_up_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("para_up_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ParaUpExtend(obj.ptr)
+    nothing
+end
+
+function position_relative(obj::wxStyledTextCtrlBase, pos::Integer, relative::Integer)
+    obj.ptr == C_NULL && error("position_relative called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_PositionRelative(obj.ptr, Cint(pos), Cint(relative)))
+end
+
+function position_relative_code_units(obj::wxStyledTextCtrlBase, pos::Integer, relative::Integer)
+    obj.ptr == C_NULL && error("position_relative_code_units called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_PositionRelativeCodeUnits(obj.ptr, Cint(pos), Cint(relative)))
+end
+
+function position_to_coords(obj::wxStyledTextCtrlBase, pos::Integer)
+    obj.ptr == C_NULL && error("position_to_coords called on a released object")
+    return _wx_wrap(wxPoint, KwxFFI.wxStyledTextCtrl_PositionToCoords(obj.ptr, Clong(pos)); owned = true)
+end
+
+function property_names(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("property_names called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_PropertyNames(obj.ptr))
+end
+
+function property_type(obj::wxStyledTextCtrlBase, name::AbstractString)
+    obj.ptr == C_NULL && error("property_type called on a released object")
+    name_ws = wxString(name)
+    _result = try
+        Int(KwxFFI.wxStyledTextCtrl_PropertyType(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function rgba_image_set_height!(obj::wxStyledTextCtrlBase, height::Integer)
+    obj.ptr == C_NULL && error("rgba_image_set_height! called on a released object")
+    KwxFFI.wxStyledTextCtrl_RGBAImageSetHeight(obj.ptr, Cint(height))
+    nothing
+end
+
+function rgba_image_set_scale!(obj::wxStyledTextCtrlBase, scalePercent::Integer)
+    obj.ptr == C_NULL && error("rgba_image_set_scale! called on a released object")
+    KwxFFI.wxStyledTextCtrl_RGBAImageSetScale(obj.ptr, Cint(scalePercent))
+    nothing
+end
+
+function rgba_image_set_width!(obj::wxStyledTextCtrlBase, width::Integer)
+    obj.ptr == C_NULL && error("rgba_image_set_width! called on a released object")
+    KwxFFI.wxStyledTextCtrl_RGBAImageSetWidth(obj.ptr, Cint(width))
+    nothing
+end
+
+function register_rgba_image!(obj::wxStyledTextCtrlBase, type_::Integer, pixels::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("register_rgba_image! called on a released object")
+    KwxFFI.wxStyledTextCtrl_RegisterRGBAImage(obj.ptr, Cint(type_), pixels)
+    nothing
+end
+
+function release_all_extended_styles!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("release_all_extended_styles! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ReleaseAllExtendedStyles(obj.ptr)
+    nothing
+end
+
+function replace_selection_raw!(obj::wxStyledTextCtrlBase, text::AbstractString)
+    obj.ptr == C_NULL && error("replace_selection_raw! called on a released object")
+    GC.@preserve text KwxFFI.wxStyledTextCtrl_ReplaceSelectionRaw(obj.ptr, Base.unsafe_convert(Cstring, text))
+    nothing
+end
+
+function replace_target_re_raw(obj::wxStyledTextCtrlBase, text::AbstractString, length::Integer)
+    obj.ptr == C_NULL && error("replace_target_re_raw called on a released object")
+    return Int(GC.@preserve text KwxFFI.wxStyledTextCtrl_ReplaceTargetRERaw(obj.ptr, Base.unsafe_convert(Cstring, text), Cint(length)))
+end
+
+function replace_target_raw(obj::wxStyledTextCtrlBase, text::AbstractString, length::Integer)
+    obj.ptr == C_NULL && error("replace_target_raw called on a released object")
+    return Int(GC.@preserve text KwxFFI.wxStyledTextCtrl_ReplaceTargetRaw(obj.ptr, Base.unsafe_convert(Cstring, text), Cint(length)))
+end
+
+function rotate_selection!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("rotate_selection! called on a released object")
+    KwxFFI.wxStyledTextCtrl_RotateSelection(obj.ptr)
+    nothing
+end
+
+function save_file_with_type(obj::wxStyledTextCtrlBase, filename::AbstractString, fileType::Integer)
+    obj.ptr == C_NULL && error("save_file_with_type called on a released object")
+    filename_ws = wxString(filename)
+    _result = try
+        KwxFFI.wxStyledTextCtrl_SaveFileWithType(obj.ptr, filename_ws.ptr, Cint(fileType)) != 0
+    finally
+        Base.delete!(filename_ws)
+    end
+    return _result
+end
+
+function scroll_range!(obj::wxStyledTextCtrlBase, secondary::Integer, primary::Integer)
+    obj.ptr == C_NULL && error("scroll_range! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ScrollRange(obj.ptr, Cint(secondary), Cint(primary))
+    nothing
+end
+
+function scroll_to_end!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("scroll_to_end! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ScrollToEnd(obj.ptr)
+    nothing
+end
+
+function scroll_to_start!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("scroll_to_start! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ScrollToStart(obj.ptr)
+    nothing
+end
+
+function selection_duplicate!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("selection_duplicate! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SelectionDuplicate(obj.ptr)
+    nothing
+end
+
+function set_accessibility!(obj::wxStyledTextCtrlBase, accessibility::Integer)
+    obj.ptr == C_NULL && error("set_accessibility! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetAccessibility(obj.ptr, Cint(accessibility))
+    nothing
+end
+
+function set_additional_carets_blink!(obj::wxStyledTextCtrlBase, additionalCaretsBlink::Bool)
+    obj.ptr == C_NULL && error("set_additional_carets_blink! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetAdditionalCaretsBlink(obj.ptr, Cint(additionalCaretsBlink))
+    nothing
+end
+
+function set_additional_carets_visible!(obj::wxStyledTextCtrlBase, additionalCaretsVisible::Bool)
+    obj.ptr == C_NULL && error("set_additional_carets_visible! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetAdditionalCaretsVisible(obj.ptr, Cint(additionalCaretsVisible))
+    nothing
+end
+
+function set_additional_sel_alpha!(obj::wxStyledTextCtrlBase, alpha::Integer)
+    obj.ptr == C_NULL && error("set_additional_sel_alpha! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetAdditionalSelAlpha(obj.ptr, Cint(alpha))
+    nothing
+end
+
+function set_automatic_fold!(obj::wxStyledTextCtrlBase, automaticFold::Integer)
+    obj.ptr == C_NULL && error("set_automatic_fold! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetAutomaticFold(obj.ptr, Cint(automaticFold))
+    nothing
+end
+
+function set_caret_line_back_alpha!(obj::wxStyledTextCtrlBase, alpha::Integer)
+    obj.ptr == C_NULL && error("set_caret_line_back_alpha! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetCaretLineBackAlpha(obj.ptr, Cint(alpha))
+    nothing
+end
+
+function set_caret_line_frame!(obj::wxStyledTextCtrlBase, width::Integer)
+    obj.ptr == C_NULL && error("set_caret_line_frame! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetCaretLineFrame(obj.ptr, Cint(width))
+    nothing
+end
+
+function set_caret_line_visible_always!(obj::wxStyledTextCtrlBase, alwaysVisible::Bool)
+    obj.ptr == C_NULL && error("set_caret_line_visible_always! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetCaretLineVisibleAlways(obj.ptr, Cint(alwaysVisible))
+    nothing
+end
+
+function set_caret_sticky!(obj::wxStyledTextCtrlBase, useCaretStickyBehaviour::Integer)
+    obj.ptr == C_NULL && error("set_caret_sticky! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetCaretSticky(obj.ptr, Cint(useCaretStickyBehaviour))
+    nothing
+end
+
+function set_caret_style!(obj::wxStyledTextCtrlBase, caretStyle::Integer)
+    obj.ptr == C_NULL && error("set_caret_style! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetCaretStyle(obj.ptr, Cint(caretStyle))
+    nothing
+end
+
+function set_character_category_optimization!(obj::wxStyledTextCtrlBase, countCharacters::Integer)
+    obj.ptr == C_NULL && error("set_character_category_optimization! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetCharacterCategoryOptimization(obj.ptr, Cint(countCharacters))
+    nothing
+end
+
+function set_chars_default!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("set_chars_default! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetCharsDefault(obj.ptr)
+    nothing
+end
+
+function set_command_events!(obj::wxStyledTextCtrlBase, commandEvents::Bool)
+    obj.ptr == C_NULL && error("set_command_events! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetCommandEvents(obj.ptr, Cint(commandEvents))
+    nothing
+end
+
+function set_custom_drawn!(obj::wxStyledTextCtrlBase, customDrawn::Bool)
+    obj.ptr == C_NULL && error("set_custom_drawn! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetCustomDrawn(obj.ptr, Cint(customDrawn))
+    nothing
+end
+
+function set_default_fold_display_text!(obj::wxStyledTextCtrlBase, text::AbstractString)
+    obj.ptr == C_NULL && error("set_default_fold_display_text! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxStyledTextCtrl_SetDefaultFoldDisplayText(obj.ptr, text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function set_empty_selection!(obj::wxStyledTextCtrlBase, caret::Integer)
+    obj.ptr == C_NULL && error("set_empty_selection! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetEmptySelection(obj.ptr, Cint(caret))
+    nothing
+end
+
+function set_extra_ascent!(obj::wxStyledTextCtrlBase, extraAscent::Integer)
+    obj.ptr == C_NULL && error("set_extra_ascent! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetExtraAscent(obj.ptr, Cint(extraAscent))
+    nothing
+end
+
+function set_extra_descent!(obj::wxStyledTextCtrlBase, extraDescent::Integer)
+    obj.ptr == C_NULL && error("set_extra_descent! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetExtraDescent(obj.ptr, Cint(extraDescent))
+    nothing
+end
+
+function set_first_visible_line!(obj::wxStyledTextCtrlBase, displayLine::Integer)
+    obj.ptr == C_NULL && error("set_first_visible_line! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetFirstVisibleLine(obj.ptr, Cint(displayLine))
+    nothing
+end
+
+function set_font_quality!(obj::wxStyledTextCtrlBase, fontQuality::Integer)
+    obj.ptr == C_NULL && error("set_font_quality! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetFontQuality(obj.ptr, Cint(fontQuality))
+    nothing
+end
+
+function set_hotspot_single_line!(obj::wxStyledTextCtrlBase, singleLine::Bool)
+    obj.ptr == C_NULL && error("set_hotspot_single_line! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetHotspotSingleLine(obj.ptr, Cint(singleLine))
+    nothing
+end
+
+function set_ime_interaction!(obj::wxStyledTextCtrlBase, imeInteraction::Integer)
+    obj.ptr == C_NULL && error("set_ime_interaction! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetIMEInteraction(obj.ptr, Cint(imeInteraction))
+    nothing
+end
+
+function set_identifier!(obj::wxStyledTextCtrlBase, identifier::Integer)
+    obj.ptr == C_NULL && error("set_identifier! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetIdentifier(obj.ptr, Cint(identifier))
+    nothing
+end
+
+function set_identifiers!(obj::wxStyledTextCtrlBase, style::Integer, identifiers::AbstractString)
+    obj.ptr == C_NULL && error("set_identifiers! called on a released object")
+    identifiers_ws = wxString(identifiers)
+    try
+        KwxFFI.wxStyledTextCtrl_SetIdentifiers(obj.ptr, Cint(style), identifiers_ws.ptr)
+    finally
+        Base.delete!(identifiers_ws)
+    end
+    nothing
+end
+
+function set_idle_styling!(obj::wxStyledTextCtrlBase, idleStyling::Integer)
+    obj.ptr == C_NULL && error("set_idle_styling! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetIdleStyling(obj.ptr, Cint(idleStyling))
+    nothing
+end
+
+function set_indicator_current!(obj::wxStyledTextCtrlBase, indicator::Integer)
+    obj.ptr == C_NULL && error("set_indicator_current! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetIndicatorCurrent(obj.ptr, Cint(indicator))
+    nothing
+end
+
+function set_indicator_value!(obj::wxStyledTextCtrlBase, value::Integer)
+    obj.ptr == C_NULL && error("set_indicator_value! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetIndicatorValue(obj.ptr, Cint(value))
+    nothing
+end
+
+function set_line_end_types_allowed!(obj::wxStyledTextCtrlBase, lineEndBitSet::Integer)
+    obj.ptr == C_NULL && error("set_line_end_types_allowed! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetLineEndTypesAllowed(obj.ptr, Cint(lineEndBitSet))
+    nothing
+end
+
+function set_main_selection!(obj::wxStyledTextCtrlBase, selection::Integer)
+    obj.ptr == C_NULL && error("set_main_selection! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetMainSelection(obj.ptr, Cint(selection))
+    nothing
+end
+
+function set_margin_count!(obj::wxStyledTextCtrlBase, margins::Integer)
+    obj.ptr == C_NULL && error("set_margin_count! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetMarginCount(obj.ptr, Cint(margins))
+    nothing
+end
+
+function set_margin_cursor!(obj::wxStyledTextCtrlBase, margin::Integer, cursor::Integer)
+    obj.ptr == C_NULL && error("set_margin_cursor! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetMarginCursor(obj.ptr, Cint(margin), Cint(cursor))
+    nothing
+end
+
+function set_margin_options!(obj::wxStyledTextCtrlBase, marginOptions::Integer)
+    obj.ptr == C_NULL && error("set_margin_options! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetMarginOptions(obj.ptr, Cint(marginOptions))
+    nothing
+end
+
+function set_modified!(obj::wxStyledTextCtrlBase, modified::Bool)
+    obj.ptr == C_NULL && error("set_modified! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetModified(obj.ptr, Cint(modified))
+    nothing
+end
+
+function set_mouse_selection_rectangular_switch!(obj::wxStyledTextCtrlBase, mouseSelectionRectangularSwitch::Bool)
+    obj.ptr == C_NULL && error("set_mouse_selection_rectangular_switch! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetMouseSelectionRectangularSwitch(obj.ptr, Cint(mouseSelectionRectangularSwitch))
+    nothing
+end
+
+function set_mouse_wheel_captures!(obj::wxStyledTextCtrlBase, captures::Bool)
+    obj.ptr == C_NULL && error("set_mouse_wheel_captures! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetMouseWheelCaptures(obj.ptr, Cint(captures))
+    nothing
+end
+
+function set_paste_convert_endings!(obj::wxStyledTextCtrlBase, convert::Bool)
+    obj.ptr == C_NULL && error("set_paste_convert_endings! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetPasteConvertEndings(obj.ptr, Cint(convert))
+    nothing
+end
+
+function set_phases_draw!(obj::wxStyledTextCtrlBase, phases::Integer)
+    obj.ptr == C_NULL && error("set_phases_draw! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetPhasesDraw(obj.ptr, Cint(phases))
+    nothing
+end
+
+function set_position_cache_size!(obj::wxStyledTextCtrlBase, size::Integer)
+    obj.ptr == C_NULL && error("set_position_cache_size! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetPositionCacheSize(obj.ptr, Cint(size))
+    nothing
+end
+
+function set_punctuation_chars!(obj::wxStyledTextCtrlBase, characters::AbstractString)
+    obj.ptr == C_NULL && error("set_punctuation_chars! called on a released object")
+    characters_ws = wxString(characters)
+    try
+        KwxFFI.wxStyledTextCtrl_SetPunctuationChars(obj.ptr, characters_ws.ptr)
+    finally
+        Base.delete!(characters_ws)
+    end
+    nothing
+end
+
+function set_rectangular_selection_anchor!(obj::wxStyledTextCtrlBase, anchor::Integer)
+    obj.ptr == C_NULL && error("set_rectangular_selection_anchor! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetRectangularSelectionAnchor(obj.ptr, Cint(anchor))
+    nothing
+end
+
+function set_rectangular_selection_anchor_virtual_space!(obj::wxStyledTextCtrlBase, space::Integer)
+    obj.ptr == C_NULL && error("set_rectangular_selection_anchor_virtual_space! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetRectangularSelectionAnchorVirtualSpace(obj.ptr, Cint(space))
+    nothing
+end
+
+function set_rectangular_selection_caret!(obj::wxStyledTextCtrlBase, caret::Integer)
+    obj.ptr == C_NULL && error("set_rectangular_selection_caret! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetRectangularSelectionCaret(obj.ptr, Cint(caret))
+    nothing
+end
+
+function set_rectangular_selection_caret_virtual_space!(obj::wxStyledTextCtrlBase, space::Integer)
+    obj.ptr == C_NULL && error("set_rectangular_selection_caret_virtual_space! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetRectangularSelectionCaretVirtualSpace(obj.ptr, Cint(space))
+    nothing
+end
+
+function set_rectangular_selection_modifier!(obj::wxStyledTextCtrlBase, modifier::Integer)
+    obj.ptr == C_NULL && error("set_rectangular_selection_modifier! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetRectangularSelectionModifier(obj.ptr, Cint(modifier))
+    nothing
+end
+
+function set_representation!(obj::wxStyledTextCtrlBase, encodedCharacter::AbstractString, representation::AbstractString)
+    obj.ptr == C_NULL && error("set_representation! called on a released object")
+    encodedCharacter_ws = wxString(encodedCharacter)
+    representation_ws = wxString(representation)
+    try
+        KwxFFI.wxStyledTextCtrl_SetRepresentation(obj.ptr, encodedCharacter_ws.ptr, representation_ws.ptr)
+    finally
+        Base.delete!(encodedCharacter_ws)
+        Base.delete!(representation_ws)
+    end
+    nothing
+end
+
+function set_scroll_width_tracking!(obj::wxStyledTextCtrlBase, tracking::Bool)
+    obj.ptr == C_NULL && error("set_scroll_width_tracking! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetScrollWidthTracking(obj.ptr, Cint(tracking))
+    nothing
+end
+
+function set_sel_alpha!(obj::wxStyledTextCtrlBase, alpha::Integer)
+    obj.ptr == C_NULL && error("set_sel_alpha! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetSelAlpha(obj.ptr, Cint(alpha))
+    nothing
+end
+
+function set_sel_eol_filled!(obj::wxStyledTextCtrlBase, filled::Bool)
+    obj.ptr == C_NULL && error("set_sel_eol_filled! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetSelEOLFilled(obj.ptr, Cint(filled))
+    nothing
+end
+
+function set_selection_mode!(obj::wxStyledTextCtrlBase, selectionMode::Integer)
+    obj.ptr == C_NULL && error("set_selection_mode! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetSelectionMode(obj.ptr, Cint(selectionMode))
+    nothing
+end
+
+function set_selection_n_anchor!(obj::wxStyledTextCtrlBase, selection::Integer, anchor::Integer)
+    obj.ptr == C_NULL && error("set_selection_n_anchor! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetSelectionNAnchor(obj.ptr, Cint(selection), Cint(anchor))
+    nothing
+end
+
+function set_selection_n_anchor_virtual_space!(obj::wxStyledTextCtrlBase, selection::Integer, space::Integer)
+    obj.ptr == C_NULL && error("set_selection_n_anchor_virtual_space! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetSelectionNAnchorVirtualSpace(obj.ptr, Cint(selection), Cint(space))
+    nothing
+end
+
+function set_selection_n_caret!(obj::wxStyledTextCtrlBase, selection::Integer, caret::Integer)
+    obj.ptr == C_NULL && error("set_selection_n_caret! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetSelectionNCaret(obj.ptr, Cint(selection), Cint(caret))
+    nothing
+end
+
+function set_selection_n_caret_virtual_space!(obj::wxStyledTextCtrlBase, selection::Integer, space::Integer)
+    obj.ptr == C_NULL && error("set_selection_n_caret_virtual_space! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetSelectionNCaretVirtualSpace(obj.ptr, Cint(selection), Cint(space))
+    nothing
+end
+
+function set_selection_n_end!(obj::wxStyledTextCtrlBase, selection::Integer, caret::Integer)
+    obj.ptr == C_NULL && error("set_selection_n_end! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetSelectionNEnd(obj.ptr, Cint(selection), Cint(caret))
+    nothing
+end
+
+function set_selection_n_start!(obj::wxStyledTextCtrlBase, selection::Integer, anchor::Integer)
+    obj.ptr == C_NULL && error("set_selection_n_start! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetSelectionNStart(obj.ptr, Cint(selection), Cint(anchor))
+    nothing
+end
+
+function set_tab_draw_mode!(obj::wxStyledTextCtrlBase, tabDrawMode::Integer)
+    obj.ptr == C_NULL && error("set_tab_draw_mode! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetTabDrawMode(obj.ptr, Cint(tabDrawMode))
+    nothing
+end
+
+function set_tab_minimum_width!(obj::wxStyledTextCtrlBase, pixels::Integer)
+    obj.ptr == C_NULL && error("set_tab_minimum_width! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetTabMinimumWidth(obj.ptr, Cint(pixels))
+    nothing
+end
+
+function set_target_end_virtual_space!(obj::wxStyledTextCtrlBase, space::Integer)
+    obj.ptr == C_NULL && error("set_target_end_virtual_space! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetTargetEndVirtualSpace(obj.ptr, Cint(space))
+    nothing
+end
+
+function set_target_range!(obj::wxStyledTextCtrlBase, start::Integer, end_::Integer)
+    obj.ptr == C_NULL && error("set_target_range! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetTargetRange(obj.ptr, Cint(start), Cint(end_))
+    nothing
+end
+
+function set_target_start_virtual_space!(obj::wxStyledTextCtrlBase, space::Integer)
+    obj.ptr == C_NULL && error("set_target_start_virtual_space! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetTargetStartVirtualSpace(obj.ptr, Cint(space))
+    nothing
+end
+
+function set_text_raw!(obj::wxStyledTextCtrlBase, text::AbstractString)
+    obj.ptr == C_NULL && error("set_text_raw! called on a released object")
+    GC.@preserve text KwxFFI.wxStyledTextCtrl_SetTextRaw(obj.ptr, Base.unsafe_convert(Cstring, text))
+    nothing
+end
+
+function set_use_anti_aliasing!(obj::wxStyledTextCtrlBase, useAA::Bool)
+    obj.ptr == C_NULL && error("set_use_anti_aliasing! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetUseAntiAliasing(obj.ptr, Cint(useAA))
+    nothing
+end
+
+function set_virtual_space_options!(obj::wxStyledTextCtrlBase, virtualSpaceOptions::Integer)
+    obj.ptr == C_NULL && error("set_virtual_space_options! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetVirtualSpaceOptions(obj.ptr, Cint(virtualSpaceOptions))
+    nothing
+end
+
+function set_whitespace_chars!(obj::wxStyledTextCtrlBase, characters::AbstractString)
+    obj.ptr == C_NULL && error("set_whitespace_chars! called on a released object")
+    characters_ws = wxString(characters)
+    try
+        KwxFFI.wxStyledTextCtrl_SetWhitespaceChars(obj.ptr, characters_ws.ptr)
+    finally
+        Base.delete!(characters_ws)
+    end
+    nothing
+end
+
+function set_whitespace_size!(obj::wxStyledTextCtrlBase, size::Integer)
+    obj.ptr == C_NULL && error("set_whitespace_size! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetWhitespaceSize(obj.ptr, Cint(size))
+    nothing
+end
+
+function set_wrap_indent_mode!(obj::wxStyledTextCtrlBase, wrapIndentMode::Integer)
+    obj.ptr == C_NULL && error("set_wrap_indent_mode! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetWrapIndentMode(obj.ptr, Cint(wrapIndentMode))
+    nothing
+end
+
+function set_wrap_start_indent!(obj::wxStyledTextCtrlBase, indent::Integer)
+    obj.ptr == C_NULL && error("set_wrap_start_indent! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetWrapStartIndent(obj.ptr, Cint(indent))
+    nothing
+end
+
+function set_wrap_visual_flags_location!(obj::wxStyledTextCtrlBase, wrapVisualFlagsLocation::Integer)
+    obj.ptr == C_NULL && error("set_wrap_visual_flags_location! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SetWrapVisualFlagsLocation(obj.ptr, Cint(wrapVisualFlagsLocation))
+    nothing
+end
+
+function stuttered_page_down!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("stuttered_page_down! called on a released object")
+    KwxFFI.wxStyledTextCtrl_StutteredPageDown(obj.ptr)
+    nothing
+end
+
+function stuttered_page_down_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("stuttered_page_down_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_StutteredPageDownExtend(obj.ptr)
+    nothing
+end
+
+function stuttered_page_up!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("stuttered_page_up! called on a released object")
+    KwxFFI.wxStyledTextCtrl_StutteredPageUp(obj.ptr)
+    nothing
+end
+
+function stuttered_page_up_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("stuttered_page_up_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_StutteredPageUpExtend(obj.ptr)
+    nothing
+end
+
+function style_get_bold(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_bold called on a released object")
+    return KwxFFI.wxStyledTextCtrl_StyleGetBold(obj.ptr, Cint(style)) != 0
+end
+
+function style_get_case(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_case called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_StyleGetCase(obj.ptr, Cint(style)))
+end
+
+function style_get_changeable(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_changeable called on a released object")
+    return KwxFFI.wxStyledTextCtrl_StyleGetChangeable(obj.ptr, Cint(style)) != 0
+end
+
+function style_get_character_set(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_character_set called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_StyleGetCharacterSet(obj.ptr, Cint(style)))
+end
+
+function style_get_eol_filled(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_eol_filled called on a released object")
+    return KwxFFI.wxStyledTextCtrl_StyleGetEOLFilled(obj.ptr, Cint(style)) != 0
+end
+
+function style_get_face_name(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_face_name called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_StyleGetFaceName(obj.ptr, Cint(style)))
+end
+
+function style_get_font(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_font called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxStyledTextCtrl_StyleGetFont(obj.ptr, Cint(style)); owned = true)
+end
+
+function style_get_hot_spot(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_hot_spot called on a released object")
+    return KwxFFI.wxStyledTextCtrl_StyleGetHotSpot(obj.ptr, Cint(style)) != 0
+end
+
+function style_get_italic(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_italic called on a released object")
+    return KwxFFI.wxStyledTextCtrl_StyleGetItalic(obj.ptr, Cint(style)) != 0
+end
+
+function style_get_size(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_size called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_StyleGetSize(obj.ptr, Cint(style)))
+end
+
+function style_get_underline(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_underline called on a released object")
+    return KwxFFI.wxStyledTextCtrl_StyleGetUnderline(obj.ptr, Cint(style)) != 0
+end
+
+function style_get_visible(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_visible called on a released object")
+    return KwxFFI.wxStyledTextCtrl_StyleGetVisible(obj.ptr, Cint(style)) != 0
+end
+
+function style_get_weight(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("style_get_weight called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_StyleGetWeight(obj.ptr, Cint(style)))
+end
+
+function style_set_weight!(obj::wxStyledTextCtrlBase, style::Integer, weight::Integer)
+    obj.ptr == C_NULL && error("style_set_weight! called on a released object")
+    KwxFFI.wxStyledTextCtrl_StyleSetWeight(obj.ptr, Cint(style), Cint(weight))
+    nothing
+end
+
+function swap_main_anchor_caret!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("swap_main_anchor_caret! called on a released object")
+    KwxFFI.wxStyledTextCtrl_SwapMainAnchorCaret(obj.ptr)
+    nothing
+end
+
+function tab!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("tab! called on a released object")
+    KwxFFI.wxStyledTextCtrl_Tab(obj.ptr)
+    nothing
+end
+
+function tags_of_style(obj::wxStyledTextCtrlBase, style::Integer)
+    obj.ptr == C_NULL && error("tags_of_style called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_TagsOfStyle(obj.ptr, Cint(style)))
+end
+
+function target_whole_document!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("target_whole_document! called on a released object")
+    KwxFFI.wxStyledTextCtrl_TargetWholeDocument(obj.ptr)
+    nothing
+end
+
+function toggle_caret_sticky!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("toggle_caret_sticky! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ToggleCaretSticky(obj.ptr)
+    nothing
+end
+
+function toggle_fold_show_text!(obj::wxStyledTextCtrlBase, line::Integer, text::AbstractString)
+    obj.ptr == C_NULL && error("toggle_fold_show_text! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxStyledTextCtrl_ToggleFoldShowText(obj.ptr, Cint(line), text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function upper_case!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("upper_case! called on a released object")
+    KwxFFI.wxStyledTextCtrl_UpperCase(obj.ptr)
+    nothing
+end
+
+function vc_home!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("vc_home! called on a released object")
+    KwxFFI.wxStyledTextCtrl_VCHome(obj.ptr)
+    nothing
+end
+
+function vc_home_display!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("vc_home_display! called on a released object")
+    KwxFFI.wxStyledTextCtrl_VCHomeDisplay(obj.ptr)
+    nothing
+end
+
+function vc_home_display_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("vc_home_display_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_VCHomeDisplayExtend(obj.ptr)
+    nothing
+end
+
+function vc_home_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("vc_home_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_VCHomeExtend(obj.ptr)
+    nothing
+end
+
+function vc_home_rect_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("vc_home_rect_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_VCHomeRectExtend(obj.ptr)
+    nothing
+end
+
+function vc_home_wrap!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("vc_home_wrap! called on a released object")
+    KwxFFI.wxStyledTextCtrl_VCHomeWrap(obj.ptr)
+    nothing
+end
+
+function vc_home_wrap_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("vc_home_wrap_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_VCHomeWrapExtend(obj.ptr)
+    nothing
+end
+
+function vertical_centre_caret!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("vertical_centre_caret! called on a released object")
+    KwxFFI.wxStyledTextCtrl_VerticalCentreCaret(obj.ptr)
+    nothing
+end
+
+function word_left!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("word_left! called on a released object")
+    KwxFFI.wxStyledTextCtrl_WordLeft(obj.ptr)
+    nothing
+end
+
+function word_left_end!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("word_left_end! called on a released object")
+    KwxFFI.wxStyledTextCtrl_WordLeftEnd(obj.ptr)
+    nothing
+end
+
+function word_left_end_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("word_left_end_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_WordLeftEndExtend(obj.ptr)
+    nothing
+end
+
+function word_left_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("word_left_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_WordLeftExtend(obj.ptr)
+    nothing
+end
+
+function word_right!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("word_right! called on a released object")
+    KwxFFI.wxStyledTextCtrl_WordRight(obj.ptr)
+    nothing
+end
+
+function word_right_end!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("word_right_end! called on a released object")
+    KwxFFI.wxStyledTextCtrl_WordRightEnd(obj.ptr)
+    nothing
+end
+
+function word_right_end_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("word_right_end_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_WordRightEndExtend(obj.ptr)
+    nothing
+end
+
+function word_right_extend!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("word_right_extend! called on a released object")
+    KwxFFI.wxStyledTextCtrl_WordRightExtend(obj.ptr)
+    nothing
+end
+
+function wrap_count(obj::wxStyledTextCtrlBase, docLine::Integer)
+    obj.ptr == C_NULL && error("wrap_count called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_WrapCount(obj.ptr, Cint(docLine)))
+end
+
+function zoom_in!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("zoom_in! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ZoomIn(obj.ptr)
+    nothing
+end
+
+function zoom_out!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("zoom_out! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ZoomOut(obj.ptr)
+    nothing
+end
+
+function wxStyledTextCtrl_GetLexerVersionInfo()
+    return _wx_wrap(wxVersionInfo, KwxFFI.wxStyledTextCtrl_GetLexerVersionInfo(); owned = true)
+end
+
+function wxStyledTextCtrl_GetLibraryVersionInfo()
+    return _wx_wrap(wxVersionInfo, KwxFFI.wxStyledTextCtrl_GetLibraryVersionInfo(); owned = true)
+end
+
+function discard_edits!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("discard_edits! called on a released object")
+    KwxFFI.wxStyledTextCtrl_DiscardEdits(obj.ptr)
+    nothing
+end
+
+function get_line_length(obj::wxStyledTextCtrlBase, lineNo::Integer)
+    obj.ptr == C_NULL && error("get_line_length called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetLineLength(obj.ptr, Clong(lineNo)))
+end
+
+function get_line_text(obj::wxStyledTextCtrlBase, lineNo::Integer)
+    obj.ptr == C_NULL && error("get_line_text called on a released object")
+    return _wx_take_cstring(KwxFFI.wxStyledTextCtrl_GetLineText(obj.ptr, Clong(lineNo)))
+end
+
+function get_number_of_lines(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("get_number_of_lines called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_GetNumberOfLines(obj.ptr))
+end
+
+function is_modified(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("is_modified called on a released object")
+    return KwxFFI.wxStyledTextCtrl_IsModified(obj.ptr) != 0
+end
+
+function mark_dirty!(obj::wxStyledTextCtrlBase)
+    obj.ptr == C_NULL && error("mark_dirty! called on a released object")
+    KwxFFI.wxStyledTextCtrl_MarkDirty(obj.ptr)
+    nothing
+end
+
+function position_to_xy(obj::wxStyledTextCtrlBase, pos::Integer, x::Ref{Clong}, y::Ref{Clong})
+    obj.ptr == C_NULL && error("position_to_xy called on a released object")
+    return GC.@preserve x y KwxFFI.wxStyledTextCtrl_PositionToXY(obj.ptr, Clong(pos), Base.unsafe_convert(Ptr{Clong}, x), Base.unsafe_convert(Ptr{Clong}, y)) != 0
+end
+
+function show_position!(obj::wxStyledTextCtrlBase, pos::Integer)
+    obj.ptr == C_NULL && error("show_position! called on a released object")
+    KwxFFI.wxStyledTextCtrl_ShowPosition(obj.ptr, Clong(pos))
+    nothing
+end
+
+function xy_to_position(obj::wxStyledTextCtrlBase, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("xy_to_position called on a released object")
+    return Int(KwxFFI.wxStyledTextCtrl_XYToPosition(obj.ptr, Clong(x), Clong(y)))
 end
 

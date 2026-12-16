@@ -3,27 +3,41 @@
 function wxMenu(title::AbstractString, style::Integer)
     title_ws = wxString(title)
     ptr = try
+        KwxFFI.wxMenu_New(title_ws.ptr, Cint(style))
+    finally
+        Base.delete!(title_ws)
+    end
+    ptr == C_NULL && error("Failed to create wxMenu")
+    obj = _wx_attach_finalizer(wxMenu(ptr), false)
+    return obj
+end
+
+function wxMenu_Create(title::AbstractString, style::Integer)
+    title_ws = wxString(title)
+    ptr = try
         KwxFFI.wxMenu_Create(title_ws.ptr, Clong(style))
     finally
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxMenu")
-    obj = wxMenu(ptr)
+    obj = _wx_attach_finalizer(wxMenu(ptr), false)
     return obj
 end
 
 function wxMenu()
     ptr = KwxFFI.wxMenu_CreateDefault()
     ptr == C_NULL && error("Failed to create wxMenu")
-    obj = wxMenu(ptr)
+    obj = _wx_attach_finalizer(wxMenu(ptr), false)
     return obj
 end
 
 function get_menu_bar(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_menu_bar called on a released object")
     return _wx_wrap(wxMenuBar, KwxFFI.wxMenu_GetMenuBar(obj.ptr))
 end
 
 function append_sub_menu(obj::wxMenu, submenu::Union{wxMenu, Nothing}, text::AbstractString, help::AbstractString)
+    obj.ptr == C_NULL && error("append_sub_menu called on a released object")
     submenu_ptr = isnothing(submenu) ? C_NULL : submenu.ptr
     text_ws = wxString(text)
     help_ws = wxString(help)
@@ -37,18 +51,22 @@ function append_sub_menu(obj::wxMenu, submenu::Union{wxMenu, Nothing}, text::Abs
 end
 
 function remove_item(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("remove_item called on a released object")
     return _wx_wrap(wxMenuItem, KwxFFI.wxMenu_RemoveItem(obj.ptr, Cint(id)))
 end
 
 function get_label(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("get_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenu_GetLabel(obj.ptr, Cint(id)))
 end
 
 function get_window(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxMenu_GetWindow(obj.ptr))
 end
 
 function detach!(obj::wxMenu)
+    obj.ptr == C_NULL && error("detach! called on a released object")
     KwxFFI.wxMenu_Detach(obj.ptr)
     nothing
 end
@@ -58,7 +76,55 @@ function wxMenu_LockAccels(locked::Bool)
     nothing
 end
 
+function find_accel(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("find_accel called on a released object")
+    return Int(KwxFFI.wxMenu_FindAccel(obj.ptr, Cint(id)))
+end
+
+function get_accel_count(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_accel_count called on a released object")
+    return Int(KwxFFI.wxMenu_GetAccelCount(obj.ptr))
+end
+
+function get_client_object(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_client_object called on a released object")
+    return _wx_wrap(wxClientData, KwxFFI.wxMenu_GetClientObject(obj.ptr))
+end
+
+function get_h_menu(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_h_menu called on a released object")
+    return KwxFFI.wxMenu_GetHMenu(obj.ptr)
+end
+
+function get_max_accel_width(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_max_accel_width called on a released object")
+    return Int(KwxFFI.wxMenu_GetMaxAccelWidth(obj.ptr))
+end
+
+function has_accels(obj::wxMenu)
+    obj.ptr == C_NULL && error("has_accels called on a released object")
+    return KwxFFI.wxMenu_HasAccels(obj.ptr) != 0
+end
+
+function is_unlinked(obj::wxMenu)
+    obj.ptr == C_NULL && error("is_unlinked called on a released object")
+    return KwxFFI.wxMenu_IsUnlinked(obj.ptr) != 0
+end
+
+function reset_max_accel_width!(obj::wxMenu)
+    obj.ptr == C_NULL && error("reset_max_accel_width! called on a released object")
+    KwxFFI.wxMenu_ResetMaxAccelWidth(obj.ptr)
+    nothing
+end
+
+function send_event(obj::wxMenu, itemid::Integer, checked::Integer)
+    obj.ptr == C_NULL && error("send_event called on a released object")
+    return KwxFFI.wxMenu_SendEvent(obj.ptr, Cint(itemid), Cint(checked)) != 0
+end
+
+if isdefined(Base, :append!)
 function Base.append!(obj::wxMenu, id::Integer, text::AbstractString, help::AbstractString, isCheckable::Bool)
+    obj.ptr == C_NULL && error("Base.append! called on a released object")
     text_ws = wxString(text)
     help_ws = wxString(help)
     try
@@ -70,27 +136,34 @@ function Base.append!(obj::wxMenu, id::Integer, text::AbstractString, help::Abst
     nothing
 end
 
+end
+
 function append_by_id!(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("append_by_id! called on a released object")
     KwxFFI.wxMenu_AppendById(obj.ptr, Cint(id))
     nothing
 end
 
 function destroy(obj::wxMenu, itemid::Integer)
+    obj.ptr == C_NULL && error("destroy called on a released object")
     return KwxFFI.wxMenu_Destroy(obj.ptr, Cint(itemid)) != 0
 end
 
 function append_item!(obj::wxMenu, item::Union{wxMenuItem, Nothing})
+    obj.ptr == C_NULL && error("append_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxMenu_AppendItem(obj.ptr, item_ptr)
     nothing
 end
 
 function append_separator!(obj::wxMenu)
+    obj.ptr == C_NULL && error("append_separator! called on a released object")
     KwxFFI.wxMenu_AppendSeparator(obj.ptr)
     nothing
 end
 
 function append_sub!(obj::wxMenu, id::Integer, text::AbstractString, submenu::Union{wxMenu, Nothing}, help::AbstractString)
+    obj.ptr == C_NULL && error("append_sub! called on a released object")
     text_ws = wxString(text)
     submenu_ptr = isnothing(submenu) ? C_NULL : submenu.ptr
     help_ws = wxString(help)
@@ -104,52 +177,62 @@ function append_sub!(obj::wxMenu, id::Integer, text::AbstractString, submenu::Un
 end
 
 function break_!(obj::wxMenu)
+    obj.ptr == C_NULL && error("break_! called on a released object")
     KwxFFI.wxMenu_Break(obj.ptr)
     nothing
 end
 
 function check!(obj::wxMenu, id::Integer, check::Bool)
+    obj.ptr == C_NULL && error("check! called on a released object")
     KwxFFI.wxMenu_Check(obj.ptr, Cint(id), Cint(check))
     nothing
 end
 
 function delete_by_id!(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("delete_by_id! called on a released object")
     KwxFFI.wxMenu_DeleteById(obj.ptr, Cint(id))
     nothing
 end
 
 function delete_by_item!(obj::wxMenu, item::Union{wxMenuItem, Nothing})
+    obj.ptr == C_NULL && error("delete_by_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxMenu_DeleteByItem(obj.ptr, item_ptr)
     nothing
 end
 
 function delete_pointer!(obj::wxMenu)
+    obj.ptr == C_NULL && error("delete_pointer! called on a released object")
     KwxFFI.wxMenu_DeletePointer(obj.ptr)
     nothing
 end
 
 function destroy_by_id!(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("destroy_by_id! called on a released object")
     KwxFFI.wxMenu_DestroyById(obj.ptr, Cint(id))
     nothing
 end
 
 function destroy_by_item!(obj::wxMenu, item::Union{wxMenuItem, Nothing})
+    obj.ptr == C_NULL && error("destroy_by_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxMenu_DestroyByItem(obj.ptr, item_ptr)
     nothing
 end
 
 function enable!(obj::wxMenu, id::Integer, enable::Bool)
+    obj.ptr == C_NULL && error("enable! called on a released object")
     KwxFFI.wxMenu_Enable(obj.ptr, Cint(id), Cint(enable))
     nothing
 end
 
 function find_item(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("find_item called on a released object")
     return _wx_wrap(wxMenuItem, KwxFFI.wxMenu_FindItem(obj.ptr, Cint(id)))
 end
 
 function find_item_by_label(obj::wxMenu, itemString::AbstractString)
+    obj.ptr == C_NULL && error("find_item_by_label called on a released object")
     itemString_ws = wxString(itemString)
     _result = try
         Int(KwxFFI.wxMenu_FindItemByLabel(obj.ptr, itemString_ws.ptr))
@@ -160,42 +243,54 @@ function find_item_by_label(obj::wxMenu, itemString::AbstractString)
 end
 
 function get_client_data(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
     return _wx_wrap(wxClientData, KwxFFI.wxMenu_GetClientData(obj.ptr))
 end
 
 function get_help_string(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("get_help_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenu_GetHelpString(obj.ptr, Cint(id)))
 end
 
 function get_invoking_window(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_invoking_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxMenu_GetInvokingWindow(obj.ptr))
 end
 
 function get_label_text(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("get_label_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenu_GetLabelText(obj.ptr, Cint(id)))
 end
 
 function get_menu_item_count(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_menu_item_count called on a released object")
     return KwxFFI.wxMenu_GetMenuItemCount(obj.ptr)
 end
 
-function get_menu_items(obj::wxMenu, list::Ptr{Cvoid})
-    return Int(KwxFFI.wxMenu_GetMenuItems(obj.ptr, list))
+function get_menu_items(obj::wxMenu, list::Union{wxList, Nothing})
+    obj.ptr == C_NULL && error("get_menu_items called on a released object")
+    list_ptr = isnothing(list) ? C_NULL : list.ptr
+    return Int(KwxFFI.wxMenu_GetMenuItems(obj.ptr, list_ptr))
 end
 
 function get_parent(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_parent called on a released object")
     return _wx_wrap(wxMenu, KwxFFI.wxMenu_GetParent(obj.ptr))
 end
 
 function get_style(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxMenu_GetStyle(obj.ptr))
 end
 
 function get_title(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_title called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMenu_GetTitle(obj.ptr))
 end
 
+if isdefined(Base, :insert!)
 function Base.insert!(obj::wxMenu, pos::Integer, id::Integer, text::AbstractString, help::AbstractString, isCheckable::Bool)
+    obj.ptr == C_NULL && error("Base.insert! called on a released object")
     text_ws = wxString(text)
     help_ws = wxString(help)
     try
@@ -207,13 +302,17 @@ function Base.insert!(obj::wxMenu, pos::Integer, id::Integer, text::AbstractStri
     nothing
 end
 
+end
+
 function insert_item!(obj::wxMenu, pos::Integer, item::Union{wxMenuItem, Nothing})
+    obj.ptr == C_NULL && error("insert_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxMenu_InsertItem(obj.ptr, Csize_t(pos), item_ptr)
     nothing
 end
 
 function insert_sub!(obj::wxMenu, pos::Integer, id::Integer, text::AbstractString, submenu::Union{wxMenu, Nothing}, help::AbstractString)
+    obj.ptr == C_NULL && error("insert_sub! called on a released object")
     text_ws = wxString(text)
     submenu_ptr = isnothing(submenu) ? C_NULL : submenu.ptr
     help_ws = wxString(help)
@@ -227,18 +326,23 @@ function insert_sub!(obj::wxMenu, pos::Integer, id::Integer, text::AbstractStrin
 end
 
 function is_attached(obj::wxMenu)
+    obj.ptr == C_NULL && error("is_attached called on a released object")
     return KwxFFI.wxMenu_IsAttached(obj.ptr) != 0
 end
 
 function is_checked(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("is_checked called on a released object")
     return KwxFFI.wxMenu_IsChecked(obj.ptr, Cint(id)) != 0
 end
 
 function is_enabled(obj::wxMenu, id::Integer)
+    obj.ptr == C_NULL && error("is_enabled called on a released object")
     return KwxFFI.wxMenu_IsEnabled(obj.ptr, Cint(id)) != 0
 end
 
+if isdefined(Base, :prepend!)
 function Base.prepend!(obj::wxMenu, id::Integer, text::AbstractString, help::AbstractString, isCheckable::Bool)
+    obj.ptr == C_NULL && error("Base.prepend! called on a released object")
     text_ws = wxString(text)
     help_ws = wxString(help)
     try
@@ -250,13 +354,17 @@ function Base.prepend!(obj::wxMenu, id::Integer, text::AbstractString, help::Abs
     nothing
 end
 
+end
+
 function prepend_item!(obj::wxMenu, item::Union{wxMenuItem, Nothing})
+    obj.ptr == C_NULL && error("prepend_item! called on a released object")
     item_ptr = isnothing(item) ? C_NULL : item.ptr
     KwxFFI.wxMenu_PrependItem(obj.ptr, item_ptr)
     nothing
 end
 
 function prepend_sub!(obj::wxMenu, id::Integer, text::AbstractString, submenu::Union{wxMenu, Nothing}, help::AbstractString)
+    obj.ptr == C_NULL && error("prepend_sub! called on a released object")
     text_ws = wxString(text)
     submenu_ptr = isnothing(submenu) ? C_NULL : submenu.ptr
     help_ws = wxString(help)
@@ -269,30 +377,28 @@ function prepend_sub!(obj::wxMenu, id::Integer, text::AbstractString, submenu::U
     nothing
 end
 
-function remove_by_id!(obj::wxMenu, id::Integer, item::Union{wxMenuItem, Nothing})
-    item_ptr = isnothing(item) ? C_NULL : item.ptr
-    KwxFFI.wxMenu_RemoveById(obj.ptr, Cint(id), item_ptr)
-    nothing
-end
-
 function remove_by_item!(obj::wxMenu, item::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("remove_by_item! called on a released object")
     KwxFFI.wxMenu_RemoveByItem(obj.ptr, item)
     nothing
 end
 
 function set_client_data!(obj::wxMenu, clientData::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_client_data! called on a released object")
     clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
     KwxFFI.wxMenu_SetClientData(obj.ptr, clientData_ptr)
     nothing
 end
 
 function set_event_handler!(obj::wxMenu, handler::Union{wxEvtHandler, Nothing})
+    obj.ptr == C_NULL && error("set_event_handler! called on a released object")
     handler_ptr = isnothing(handler) ? C_NULL : handler.ptr
     KwxFFI.wxMenu_SetEventHandler(obj.ptr, handler_ptr)
     nothing
 end
 
 function set_help_string!(obj::wxMenu, id::Integer, helpString::AbstractString)
+    obj.ptr == C_NULL && error("set_help_string! called on a released object")
     helpString_ws = wxString(helpString)
     try
         KwxFFI.wxMenu_SetHelpString(obj.ptr, Cint(id), helpString_ws.ptr)
@@ -303,12 +409,14 @@ function set_help_string!(obj::wxMenu, id::Integer, helpString::AbstractString)
 end
 
 function set_invoking_window!(obj::wxMenu, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_invoking_window! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     KwxFFI.wxMenu_SetInvokingWindow(obj.ptr, win_ptr)
     nothing
 end
 
 function set_label!(obj::wxMenu, id::Integer, label::AbstractString)
+    obj.ptr == C_NULL && error("set_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxMenu_SetLabel(obj.ptr, Cint(id), label_ws.ptr)
@@ -319,12 +427,14 @@ function set_label!(obj::wxMenu, id::Integer, label::AbstractString)
 end
 
 function set_parent!(obj::wxMenu, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_parent! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxMenu_SetParent(obj.ptr, parent_ptr)
     nothing
 end
 
 function set_title!(obj::wxMenu, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
     title_ws = wxString(title)
     try
         KwxFFI.wxMenu_SetTitle(obj.ptr, title_ws.ptr)
@@ -335,11 +445,13 @@ function set_title!(obj::wxMenu, title::AbstractString)
 end
 
 function update_ui!(obj::wxMenu, source::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("update_ui! called on a released object")
     KwxFFI.wxMenu_UpdateUI(obj.ptr, source)
     nothing
 end
 
 function append_check_item!(obj::wxMenu, id::Integer, text::AbstractString, help::AbstractString)
+    obj.ptr == C_NULL && error("append_check_item! called on a released object")
     text_ws = wxString(text)
     help_ws = wxString(help)
     try
@@ -352,6 +464,7 @@ function append_check_item!(obj::wxMenu, id::Integer, text::AbstractString, help
 end
 
 function append_radio_item!(obj::wxMenu, id::Integer, text::AbstractString, help::AbstractString)
+    obj.ptr == C_NULL && error("append_radio_item! called on a released object")
     text_ws = wxString(text)
     help_ws = wxString(help)
     try
@@ -364,11 +477,13 @@ function append_radio_item!(obj::wxMenu, id::Integer, text::AbstractString, help
 end
 
 function insert_separator!(obj::wxMenu, pos::Integer)
+    obj.ptr == C_NULL && error("insert_separator! called on a released object")
     KwxFFI.wxMenu_InsertSeparator(obj.ptr, Csize_t(pos))
     nothing
 end
 
 function insert_check_item!(obj::wxMenu, pos::Integer, id::Integer, text::AbstractString, help::AbstractString)
+    obj.ptr == C_NULL && error("insert_check_item! called on a released object")
     text_ws = wxString(text)
     help_ws = wxString(help)
     try
@@ -381,6 +496,7 @@ function insert_check_item!(obj::wxMenu, pos::Integer, id::Integer, text::Abstra
 end
 
 function insert_radio_item!(obj::wxMenu, pos::Integer, id::Integer, text::AbstractString, help::AbstractString)
+    obj.ptr == C_NULL && error("insert_radio_item! called on a released object")
     text_ws = wxString(text)
     help_ws = wxString(help)
     try
@@ -393,11 +509,13 @@ function insert_radio_item!(obj::wxMenu, pos::Integer, id::Integer, text::Abstra
 end
 
 function prepend_separator!(obj::wxMenu)
+    obj.ptr == C_NULL && error("prepend_separator! called on a released object")
     KwxFFI.wxMenu_PrependSeparator(obj.ptr)
     nothing
 end
 
 function prepend_check_item!(obj::wxMenu, id::Integer, text::AbstractString, help::AbstractString)
+    obj.ptr == C_NULL && error("prepend_check_item! called on a released object")
     text_ws = wxString(text)
     help_ws = wxString(help)
     try
@@ -410,6 +528,7 @@ function prepend_check_item!(obj::wxMenu, id::Integer, text::AbstractString, hel
 end
 
 function prepend_radio_item!(obj::wxMenu, id::Integer, text::AbstractString, help::AbstractString)
+    obj.ptr == C_NULL && error("prepend_radio_item! called on a released object")
     text_ws = wxString(text)
     help_ws = wxString(help)
     try
@@ -422,10 +541,12 @@ function prepend_radio_item!(obj::wxMenu, id::Integer, text::AbstractString, hel
 end
 
 function find_item_by_position(obj::wxMenu, pos::Integer)
+    obj.ptr == C_NULL && error("find_item_by_position called on a released object")
     return _wx_wrap(wxMenuItem, KwxFFI.wxMenu_FindItemByPosition(obj.ptr, Csize_t(pos)))
 end
 
 function get_event_handler(obj::wxMenu)
+    obj.ptr == C_NULL && error("get_event_handler called on a released object")
     return _wx_ref(wxEvtHandler, KwxFFI.wxMenu_GetEventHandler(obj.ptr))
 end
 

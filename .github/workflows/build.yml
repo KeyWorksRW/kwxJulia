@@ -5,7 +5,8 @@ name: Build
 # tree is required.
 #
 # The C/C++ side is built Release (the Julia FFI requires the release runtime)
-# with the same msys64 clang64 clang the local lane uses.
+# with the same msys64 clang64 clang the local lane uses. The kwxFFI +
+# wxWidgets prebuilt bundle is always used instead of compiling them from source.
 
 on:
   pull_request:
@@ -64,9 +65,32 @@ jobs:
         with:
           version: '1.13.3'
 
+      - name: Download prebuilt kwxFFI bundle
+        working-directory: kwxJulia
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bundleDir = "${{ runner.temp }}/kwxffi-prebuilt/bundle"
+          New-Item -ItemType Directory -Force -Path $bundleDir | Out-Null
+          gh release download kwxffi-win-clang-latest --repo KeyWorksRW/kwxFFI --pattern 'kwxffi-win-clang-Release.tar.xz' --dir "${{ runner.temp }}/kwxffi-prebuilt" --clobber
+          if ($LASTEXITCODE -ne 0) { throw "gh release download failed (exit $LASTEXITCODE)." }
+          $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
+          & $tar -x -f "${{ runner.temp }}/kwxffi-prebuilt/kwxffi-win-clang-Release.tar.xz" -C $bundleDir
+          if ($LASTEXITCODE -ne 0) { throw "tar.exe extraction failed (exit $LASTEXITCODE)." }
+
       - name: Configure
         working-directory: kwxJulia
-        run: cmake --preset ninja-clang
+        shell: pwsh
+        env:
+          KWXFFI_PREBUILT_BUNDLE: ${{ runner.temp }}/kwxffi-prebuilt/bundle
+        run: |
+          if (-not (Test-Path "$env:KWXFFI_PREBUILT_BUNDLE/kwx-prebuilt-targets.cmake")) {
+            throw "Prebuilt bundle was not extracted to $env:KWXFFI_PREBUILT_BUNDLE."
+          }
+          & cmake --preset ninja-clang "-DKWXFFI_USE_PREBUILT=$env:KWXFFI_PREBUILT_BUNDLE"
+          if ($LASTEXITCODE -ne 0) { throw "cmake configure failed (exit $LASTEXITCODE)." }
 
       - name: Build library and bindings (Release)
         working-directory: kwxJulia

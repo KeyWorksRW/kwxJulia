@@ -8,35 +8,43 @@ function wxPreferencesEditor(title::AbstractString)
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxPreferencesEditor")
-    obj = wxPreferencesEditor(ptr)
+    obj = _wx_attach_finalizer(wxPreferencesEditor(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPreferencesEditor)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPreferencesEditor_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_page!(obj::wxPreferencesEditor, page::Union{wxPreferencesPageBase, Nothing})
+    obj.ptr == C_NULL && error("add_page! called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     KwxFFI.wxPreferencesEditor_AddPage(obj.ptr, page_ptr)
     nothing
 end
 
 function add_stock_page!(obj::wxPreferencesEditor, page::Union{wxStockPreferencesPage, Nothing})
+    obj.ptr == C_NULL && error("add_stock_page! called on a released object")
     page_ptr = isnothing(page) ? C_NULL : page.ptr
     KwxFFI.wxPreferencesEditor_AddStockPage(obj.ptr, page_ptr)
     nothing
 end
 
 function show!(obj::wxPreferencesEditor, parent::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("show! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     KwxFFI.wxPreferencesEditor_Show(obj.ptr, parent_ptr)
     nothing
 end
 
 function dismiss!(obj::wxPreferencesEditor)
+    obj.ptr == C_NULL && error("dismiss! called on a released object")
     KwxFFI.wxPreferencesEditor_Dismiss(obj.ptr)
     nothing
 end

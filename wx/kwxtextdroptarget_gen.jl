@@ -3,101 +3,123 @@
 function kwxTextDropTarget(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
     ptr = KwxFFI.kwxTextDropTarget_Create(pObject, pFunction)
     ptr == C_NULL && error("Failed to create kwxTextDropTarget")
-    obj = kwxTextDropTarget(ptr)
+    obj = _wx_attach_finalizer(kwxTextDropTarget(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxTextDropTarget)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxTextDropTarget_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_data!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_data! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnData(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_drag_over!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_drag_over! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnDragOver(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_drop!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_drop! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnDrop(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_enter!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_enter! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnEnter(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_leave!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_leave! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnLeave(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_data_with_data!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_data_with_data! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnDataWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_drop_with_data!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_drop_with_data! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnDropWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_enter_with_data!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_enter_with_data! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnEnterWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_drag_over_with_data!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_drag_over_with_data! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnDragOverWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_leave_with_data!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_leave_with_data! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnLeaveWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_data_result!(obj::kwxTextDropTarget, result::Integer)
+    obj.ptr == C_NULL && error("set_data_result! called on a released object")
     KwxFFI.kwxTextDropTarget_SetDataResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_drop_result!(obj::kwxTextDropTarget, result::Integer)
+    obj.ptr == C_NULL && error("set_drop_result! called on a released object")
     KwxFFI.kwxTextDropTarget_SetDropResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_enter_result!(obj::kwxTextDropTarget, result::Integer)
+    obj.ptr == C_NULL && error("set_enter_result! called on a released object")
     KwxFFI.kwxTextDropTarget_SetEnterResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_drag_over_result!(obj::kwxTextDropTarget, result::Integer)
+    obj.ptr == C_NULL && error("set_drag_over_result! called on a released object")
     KwxFFI.kwxTextDropTarget_SetDragOverResult(obj.ptr, Cint(result))
     nothing
 end
 
 function get_drop_result(obj::kwxTextDropTarget)
+    obj.ptr == C_NULL && error("get_drop_result called on a released object")
     return Int(KwxFFI.kwxTextDropTarget_GetDropResult(obj.ptr))
 end
 
 function set_on_drop_text_with_data!(obj::kwxTextDropTarget, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_drop_text_with_data! called on a released object")
     KwxFFI.kwxTextDropTarget_SetOnDropTextWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_drop_text_result!(obj::kwxTextDropTarget, result::Integer)
+    obj.ptr == C_NULL && error("set_drop_text_result! called on a released object")
     KwxFFI.kwxTextDropTarget_SetDropTextResult(obj.ptr, Cint(result))
     nothing
 end
 
 function get_drop_text(obj::kwxTextDropTarget)
+    obj.ptr == C_NULL && error("get_drop_text called on a released object")
     return _wx_take_wxstring(KwxFFI.kwxTextDropTarget_GetDropText(obj.ptr))
 end
 

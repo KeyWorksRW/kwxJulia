@@ -4,47 +4,69 @@ function wxTimer(parent::Union{wxWindow, Nothing}, id::Integer)
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxTimer_Create(parent_ptr, Cint(id))
     ptr == C_NULL && error("Failed to create wxTimer")
-    obj = wxTimer(ptr)
+    obj = _wx_attach_finalizer(wxTimer(ptr), true)
     return obj
 end
 
+function get_id(obj::wxTimerBaseBase)
+    obj.ptr == C_NULL && error("get_id called on a released object")
+    return Int(KwxFFI.wxTimer_GetId(obj.ptr))
+end
+
+function get_owner(obj::wxTimerBaseBase)
+    obj.ptr == C_NULL && error("get_owner called on a released object")
+    return _wx_ref(wxEvtHandler, KwxFFI.wxTimer_GetOwner(obj.ptr))
+end
+
 function set_owner!(obj::wxTimerBaseBase, owner::Ptr{Cvoid}, timerid::Integer)
+    obj.ptr == C_NULL && error("set_owner! called on a released object")
     KwxFFI.wxTimer_SetOwner(obj.ptr, owner, Cint(timerid))
     nothing
 end
 
 function start_once(obj::wxTimerBaseBase, milliseconds::Integer)
+    obj.ptr == C_NULL && error("start_once called on a released object")
     return KwxFFI.wxTimer_StartOnce(obj.ptr, Cint(milliseconds)) != 0
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTimerBaseBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTimer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_interval(obj::wxTimerBaseBase)
+    obj.ptr == C_NULL && error("get_interval called on a released object")
     return Int(KwxFFI.wxTimer_GetInterval(obj.ptr))
 end
 
 function is_one_shot(obj::wxTimerBaseBase)
+    obj.ptr == C_NULL && error("is_one_shot called on a released object")
     return KwxFFI.wxTimer_IsOneShot(obj.ptr) != 0
 end
 
 function is_running(obj::wxTimerBaseBase)
+    obj.ptr == C_NULL && error("is_running called on a released object")
     return KwxFFI.wxTimer_IsRunning(obj.ptr) != 0
 end
 
 function start(obj::wxTimerBaseBase, interval::Integer, oneShot::Bool)
+    obj.ptr == C_NULL && error("start called on a released object")
     return KwxFFI.wxTimer_Start(obj.ptr, Cint(interval), Cint(oneShot)) != 0
 end
 
 function stop!(obj::wxTimerBaseBase)
+    obj.ptr == C_NULL && error("stop! called on a released object")
     KwxFFI.wxTimer_Stop(obj.ptr)
     nothing
 end
 
 function set_on_notify!(obj::wxTimerBaseBase, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_notify! called on a released object")
     KwxFFI.wxTimer_SetOnNotify(obj.ptr, pFunction)
     nothing
 end

@@ -8,21 +8,27 @@ function wxTipProvider(filename::AbstractString, current_tip::Integer)
         Base.delete!(filename_ws)
     end
     ptr == C_NULL && error("Failed to create wxTipProvider")
-    obj = wxTipProvider(ptr)
+    obj = _wx_attach_finalizer(wxTipProvider(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTipProvider)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTipProvider_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_tip(obj::wxTipProvider)
+    obj.ptr == C_NULL && error("get_tip called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTipProvider_GetTip(obj.ptr))
 end
 
 function get_current_tip(obj::wxTipProvider)
+    obj.ptr == C_NULL && error("get_current_tip called on a released object")
     return Int(KwxFFI.wxTipProvider_GetCurrentTip(obj.ptr))
 end
 

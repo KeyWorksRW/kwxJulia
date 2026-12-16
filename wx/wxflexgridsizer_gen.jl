@@ -3,69 +3,83 @@
 function wxFlexGridSizer(rows::Integer, cols::Integer, vgap::Integer, hgap::Integer)
     ptr = KwxFFI.wxFlexGridSizer_Create(Cint(rows), Cint(cols), Cint(vgap), Cint(hgap))
     ptr == C_NULL && error("Failed to create wxFlexGridSizer")
-    obj = wxFlexGridSizer(ptr)
+    obj = _wx_attach_finalizer(wxFlexGridSizer(ptr), false)
     return obj
 end
 
-function is_row_growable(obj::wxFlexGridSizer, idx::Integer)
+function is_row_growable(obj::wxFlexGridSizerBase, idx::Integer)
+    obj.ptr == C_NULL && error("is_row_growable called on a released object")
     return KwxFFI.wxFlexGridSizer_IsRowGrowable(obj.ptr, Csize_t(idx)) != 0
 end
 
-function is_col_growable(obj::wxFlexGridSizer, idx::Integer)
+function is_col_growable(obj::wxFlexGridSizerBase, idx::Integer)
+    obj.ptr == C_NULL && error("is_col_growable called on a released object")
     return KwxFFI.wxFlexGridSizer_IsColGrowable(obj.ptr, Csize_t(idx)) != 0
 end
 
-function set_flexible_direction!(obj::wxFlexGridSizer, direction::Integer)
+function set_flexible_direction!(obj::wxFlexGridSizerBase, direction::Integer)
+    obj.ptr == C_NULL && error("set_flexible_direction! called on a released object")
     KwxFFI.wxFlexGridSizer_SetFlexibleDirection(obj.ptr, Cint(direction))
     nothing
 end
 
-function get_flexible_direction(obj::wxFlexGridSizer)
+function get_flexible_direction(obj::wxFlexGridSizerBase)
+    obj.ptr == C_NULL && error("get_flexible_direction called on a released object")
     return Int(KwxFFI.wxFlexGridSizer_GetFlexibleDirection(obj.ptr))
 end
 
-function set_non_flexible_grow_mode!(obj::wxFlexGridSizer, mode::Integer)
+function set_non_flexible_grow_mode!(obj::wxFlexGridSizerBase, mode::Integer)
+    obj.ptr == C_NULL && error("set_non_flexible_grow_mode! called on a released object")
     KwxFFI.wxFlexGridSizer_SetNonFlexibleGrowMode(obj.ptr, Cint(mode))
     nothing
 end
 
-function get_non_flexible_grow_mode(obj::wxFlexGridSizer)
+function get_non_flexible_grow_mode(obj::wxFlexGridSizerBase)
+    obj.ptr == C_NULL && error("get_non_flexible_grow_mode called on a released object")
     return Int(KwxFFI.wxFlexGridSizer_GetNonFlexibleGrowMode(obj.ptr))
 end
 
-function get_row_heights(obj::wxFlexGridSizer, heights::Ptr{Cvoid})
+function get_row_heights(obj::wxFlexGridSizerBase, heights::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_row_heights called on a released object")
     return Int(KwxFFI.wxFlexGridSizer_GetRowHeights(obj.ptr, heights))
 end
 
-function get_col_widths(obj::wxFlexGridSizer, widths::Ptr{Cvoid})
+function get_col_widths(obj::wxFlexGridSizerBase, widths::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_col_widths called on a released object")
     return Int(KwxFFI.wxFlexGridSizer_GetColWidths(obj.ptr, widths))
 end
 
-function add_growable_col!(obj::wxFlexGridSizer, idx::Integer, proportion::Integer)
+function add_growable_col!(obj::wxFlexGridSizerBase, idx::Integer, proportion::Integer)
+    obj.ptr == C_NULL && error("add_growable_col! called on a released object")
     KwxFFI.wxFlexGridSizer_AddGrowableCol(obj.ptr, Csize_t(idx), Cint(proportion))
     nothing
 end
 
-function add_growable_row!(obj::wxFlexGridSizer, idx::Integer, proportion::Integer)
+function add_growable_row!(obj::wxFlexGridSizerBase, idx::Integer, proportion::Integer)
+    obj.ptr == C_NULL && error("add_growable_row! called on a released object")
     KwxFFI.wxFlexGridSizer_AddGrowableRow(obj.ptr, Csize_t(idx), Cint(proportion))
     nothing
 end
 
-function calc_min(obj::wxFlexGridSizer)
+function calc_min(obj::wxFlexGridSizerBase)
+    obj.ptr == C_NULL && error("calc_min called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxFlexGridSizer_CalcMin(obj.ptr); owned = true)
 end
 
-function recalc_sizes!(obj::wxFlexGridSizer)
+function recalc_sizes!(obj::wxFlexGridSizerBase)
+    obj.ptr == C_NULL && error("recalc_sizes! called on a released object")
     KwxFFI.wxFlexGridSizer_RecalcSizes(obj.ptr)
     nothing
 end
 
-function remove_growable_col!(obj::wxFlexGridSizer, idx::Integer)
+function remove_growable_col!(obj::wxFlexGridSizerBase, idx::Integer)
+    obj.ptr == C_NULL && error("remove_growable_col! called on a released object")
     KwxFFI.wxFlexGridSizer_RemoveGrowableCol(obj.ptr, Csize_t(idx))
     nothing
 end
 
-function remove_growable_row!(obj::wxFlexGridSizer, idx::Integer)
+function remove_growable_row!(obj::wxFlexGridSizerBase, idx::Integer)
+    obj.ptr == C_NULL && error("remove_growable_row! called on a released object")
     KwxFFI.wxFlexGridSizer_RemoveGrowableRow(obj.ptr, Csize_t(idx))
     nothing
 end

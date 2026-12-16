@@ -11,22 +11,78 @@ function wxMessageDialog(parent::Union{wxWindow, Nothing}, message::AbstractStri
         Base.delete!(caption_ws)
     end
     ptr == C_NULL && error("Failed to create wxMessageDialog")
-    obj = wxMessageDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxMessageDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
-function Base.delete!(obj::wxMessageDialogBase)
+function get_cancel_label(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_cancel_label called on a released object")
+    return _wx_take_cstring(KwxFFI.wxMessageDialog_GetCancelLabel(obj.ptr))
+end
+
+function get_caption(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_caption called on a released object")
+    return _wx_take_cstring(KwxFFI.wxMessageDialog_GetCaption(obj.ptr))
+end
+
+function get_help_label(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_help_label called on a released object")
+    return _wx_take_cstring(KwxFFI.wxMessageDialog_GetHelpLabel(obj.ptr))
+end
+
+function get_message_dialog_style(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_message_dialog_style called on a released object")
+    return Int(KwxFFI.wxMessageDialog_GetMessageDialogStyle(obj.ptr))
+end
+
+function get_no_label(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_no_label called on a released object")
+    return _wx_take_cstring(KwxFFI.wxMessageDialog_GetNoLabel(obj.ptr))
+end
+
+function get_ok_label(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_ok_label called on a released object")
+    return _wx_take_cstring(KwxFFI.wxMessageDialog_GetOKLabel(obj.ptr))
+end
+
+function get_yes_label(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_yes_label called on a released object")
+    return _wx_take_cstring(KwxFFI.wxMessageDialog_GetYesLabel(obj.ptr))
+end
+
+function has_custom_labels(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("has_custom_labels called on a released object")
+    return KwxFFI.wxMessageDialog_HasCustomLabels(obj.ptr) != 0
+end
+
+function set_message_dialog_style!(obj::wxMessageDialogBaseBase, style::Integer)
+    obj.ptr == C_NULL && error("set_message_dialog_style! called on a released object")
+    KwxFFI.wxMessageDialog_SetMessageDialogStyle(obj.ptr, Clong(style))
+    nothing
+end
+
+function wxMessageDialog_GetMessageFont()
+    return _wx_wrap(wxFont, KwxFFI.wxMessageDialog_GetMessageFont(); owned = true)
+end
+
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMessageDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function show_modal(obj::wxMessageDialogBase)
+end
+
+function show_modal(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("show_modal called on a released object")
     return Int(KwxFFI.wxMessageDialog_ShowModal(obj.ptr))
 end
 
-function set_message!(obj::wxMessageDialogBase, message::AbstractString)
+function set_message!(obj::wxMessageDialogBaseBase, message::AbstractString)
+    obj.ptr == C_NULL && error("set_message! called on a released object")
     message_ws = wxString(message)
     try
         KwxFFI.wxMessageDialog_SetMessage(obj.ptr, message_ws.ptr)
@@ -36,11 +92,13 @@ function set_message!(obj::wxMessageDialogBase, message::AbstractString)
     nothing
 end
 
-function get_message(obj::wxMessageDialogBase)
+function get_message(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_message called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMessageDialog_GetMessage(obj.ptr))
 end
 
-function set_extended_message!(obj::wxMessageDialogBase, message::AbstractString)
+function set_extended_message!(obj::wxMessageDialogBaseBase, message::AbstractString)
+    obj.ptr == C_NULL && error("set_extended_message! called on a released object")
     message_ws = wxString(message)
     try
         KwxFFI.wxMessageDialog_SetExtendedMessage(obj.ptr, message_ws.ptr)
@@ -50,11 +108,13 @@ function set_extended_message!(obj::wxMessageDialogBase, message::AbstractString
     nothing
 end
 
-function get_extended_message(obj::wxMessageDialogBase)
+function get_extended_message(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_extended_message called on a released object")
     return _wx_take_wxstring(KwxFFI.wxMessageDialog_GetExtendedMessage(obj.ptr))
 end
 
-function set_ok_label(obj::wxMessageDialogBase, label::AbstractString)
+function set_ok_label(obj::wxMessageDialogBaseBase, label::AbstractString)
+    obj.ptr == C_NULL && error("set_ok_label called on a released object")
     label_ws = wxString(label)
     _result = try
         KwxFFI.wxMessageDialog_SetOKLabel(obj.ptr, label_ws.ptr) != 0
@@ -64,7 +124,8 @@ function set_ok_label(obj::wxMessageDialogBase, label::AbstractString)
     return _result
 end
 
-function set_ok_cancel_labels(obj::wxMessageDialogBase, ok::AbstractString, cancel::AbstractString)
+function set_ok_cancel_labels(obj::wxMessageDialogBaseBase, ok::AbstractString, cancel::AbstractString)
+    obj.ptr == C_NULL && error("set_ok_cancel_labels called on a released object")
     ok_ws = wxString(ok)
     cancel_ws = wxString(cancel)
     _result = try
@@ -76,7 +137,8 @@ function set_ok_cancel_labels(obj::wxMessageDialogBase, ok::AbstractString, canc
     return _result
 end
 
-function set_yes_no_labels(obj::wxMessageDialogBase, yes::AbstractString, no::AbstractString)
+function set_yes_no_labels(obj::wxMessageDialogBaseBase, yes::AbstractString, no::AbstractString)
+    obj.ptr == C_NULL && error("set_yes_no_labels called on a released object")
     yes_ws = wxString(yes)
     no_ws = wxString(no)
     _result = try
@@ -88,7 +150,8 @@ function set_yes_no_labels(obj::wxMessageDialogBase, yes::AbstractString, no::Ab
     return _result
 end
 
-function set_yes_no_cancel_labels(obj::wxMessageDialogBase, yes::AbstractString, no::AbstractString, cancel::AbstractString)
+function set_yes_no_cancel_labels(obj::wxMessageDialogBaseBase, yes::AbstractString, no::AbstractString, cancel::AbstractString)
+    obj.ptr == C_NULL && error("set_yes_no_cancel_labels called on a released object")
     yes_ws = wxString(yes)
     no_ws = wxString(no)
     cancel_ws = wxString(cancel)
@@ -102,7 +165,8 @@ function set_yes_no_cancel_labels(obj::wxMessageDialogBase, yes::AbstractString,
     return _result
 end
 
-function set_help_label(obj::wxMessageDialogBase, label::AbstractString)
+function set_help_label(obj::wxMessageDialogBaseBase, label::AbstractString)
+    obj.ptr == C_NULL && error("set_help_label called on a released object")
     label_ws = wxString(label)
     _result = try
         KwxFFI.wxMessageDialog_SetHelpLabel(obj.ptr, label_ws.ptr) != 0
@@ -110,5 +174,51 @@ function set_help_label(obj::wxMessageDialogBase, label::AbstractString)
         Base.delete!(label_ws)
     end
     return _result
+end
+
+function set_ok_label_id(obj::wxMessageDialogBaseBase, labelId::Integer)
+    obj.ptr == C_NULL && error("set_ok_label_id called on a released object")
+    return KwxFFI.wxMessageDialog_SetOKLabelId(obj.ptr, Cint(labelId)) != 0
+end
+
+function set_ok_cancel_labels_id(obj::wxMessageDialogBaseBase, okId::Integer, cancelId::Integer)
+    obj.ptr == C_NULL && error("set_ok_cancel_labels_id called on a released object")
+    return KwxFFI.wxMessageDialog_SetOKCancelLabelsId(obj.ptr, Cint(okId), Cint(cancelId)) != 0
+end
+
+function set_yes_no_labels_id(obj::wxMessageDialogBaseBase, yesId::Integer, noId::Integer)
+    obj.ptr == C_NULL && error("set_yes_no_labels_id called on a released object")
+    return KwxFFI.wxMessageDialog_SetYesNoLabelsId(obj.ptr, Cint(yesId), Cint(noId)) != 0
+end
+
+function set_yes_no_cancel_labels_id(obj::wxMessageDialogBaseBase, yesId::Integer, noId::Integer, cancelId::Integer)
+    obj.ptr == C_NULL && error("set_yes_no_cancel_labels_id called on a released object")
+    return KwxFFI.wxMessageDialog_SetYesNoCancelLabelsId(obj.ptr, Cint(yesId), Cint(noId), Cint(cancelId)) != 0
+end
+
+function set_help_label_id(obj::wxMessageDialogBaseBase, labelId::Integer)
+    obj.ptr == C_NULL && error("set_help_label_id called on a released object")
+    return KwxFFI.wxMessageDialog_SetHelpLabelId(obj.ptr, Cint(labelId)) != 0
+end
+
+function set_title!(obj::wxMessageDialogBaseBase, title::AbstractString)
+    obj.ptr == C_NULL && error("set_title! called on a released object")
+    title_ws = wxString(title)
+    try
+        KwxFFI.wxMessageDialogBase_SetTitle(obj.ptr, title_ws.ptr)
+    finally
+        Base.delete!(title_ws)
+    end
+    nothing
+end
+
+function get_title(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_title called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxMessageDialogBase_GetTitle(obj.ptr))
+end
+
+function get_effective_icon(obj::wxMessageDialogBaseBase)
+    obj.ptr == C_NULL && error("get_effective_icon called on a released object")
+    return Int(KwxFFI.wxMessageDialogBase_GetEffectiveIcon(obj.ptr))
 end
 

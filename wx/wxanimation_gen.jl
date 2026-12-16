@@ -3,7 +3,7 @@
 function wxAnimation()
     ptr = KwxFFI.wxAnimation_Create()
     ptr == C_NULL && error("Failed to create wxAnimation")
-    obj = wxAnimation(ptr)
+    obj = _wx_attach_finalizer(wxAnimation(ptr), true)
     return obj
 end
 
@@ -15,40 +15,50 @@ function wxAnimation(filename::AbstractString, type_::Integer)
         Base.delete!(filename_ws)
     end
     ptr == C_NULL && error("Failed to create wxAnimation")
-    obj = wxAnimation(ptr)
+    obj = _wx_attach_finalizer(wxAnimation(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAnimation)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAnimation_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_delay(obj::wxAnimation, frame::Integer)
+    obj.ptr == C_NULL && error("get_delay called on a released object")
     return Int(KwxFFI.wxAnimation_GetDelay(obj.ptr, Cint(frame)))
 end
 
 function get_frame_count(obj::wxAnimation)
+    obj.ptr == C_NULL && error("get_frame_count called on a released object")
     return Int(KwxFFI.wxAnimation_GetFrameCount(obj.ptr))
 end
 
 function get_frame!(obj::wxAnimation, frame::Integer, image::Union{wxImage, Nothing})
+    obj.ptr == C_NULL && error("get_frame! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     KwxFFI.wxAnimation_GetFrame(obj.ptr, Cint(frame), image_ptr)
     nothing
 end
 
 function get_size!(obj::wxAnimation, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_size! called on a released object")
     GC.@preserve width height KwxFFI.wxAnimation_GetSize(obj.ptr, Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function is_ok(obj::wxAnimation)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxAnimation_IsOk(obj.ptr) != 0
 end
 
 function load_file(obj::wxAnimation, filename::AbstractString, type_::Integer)
+    obj.ptr == C_NULL && error("load_file called on a released object")
     filename_ws = wxString(filename)
     _result = try
         KwxFFI.wxAnimation_LoadFile(obj.ptr, filename_ws.ptr, Cint(type_)) != 0
@@ -59,7 +69,18 @@ function load_file(obj::wxAnimation, filename::AbstractString, type_::Integer)
 end
 
 function load(obj::wxAnimation, stream::Union{wxInputStreamBase, Nothing}, type_::Integer)
+    obj.ptr == C_NULL && error("load called on a released object")
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     return KwxFFI.wxAnimation_Load(obj.ptr, stream_ptr, Cint(type_)) != 0
+end
+
+function wxAnimation_CleanUpHandlers()
+    KwxFFI.wxAnimation_CleanUpHandlers()
+    nothing
+end
+
+function wxAnimation_InitStandardHandlers()
+    KwxFFI.wxAnimation_InitStandardHandlers()
+    nothing
 end
 

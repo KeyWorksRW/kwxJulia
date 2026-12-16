@@ -9,7 +9,7 @@ function wxMiniFrame(parent::Union{wxWindow, Nothing}, id::Integer, text::Abstra
         Base.delete!(text_ws)
     end
     ptr == C_NULL && error("Failed to create wxMiniFrame")
-    obj = wxMiniFrame(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxMiniFrame(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end

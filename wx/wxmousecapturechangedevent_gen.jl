@@ -4,17 +4,22 @@ function wxMouseCaptureChangedEvent(winid::Integer, gainedCapture::Union{wxWindo
     gainedCapture_ptr = isnothing(gainedCapture) ? C_NULL : gainedCapture.ptr
     ptr = KwxFFI.wxMouseCaptureChangedEvent_Create(Cint(winid), gainedCapture_ptr)
     ptr == C_NULL && error("Failed to create wxMouseCaptureChangedEvent")
-    obj = wxMouseCaptureChangedEvent(ptr)
+    obj = _wx_attach_finalizer(wxMouseCaptureChangedEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMouseCaptureChangedEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMouseCaptureChangedEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_captured_window(obj::wxMouseCaptureChangedEvent)
+    obj.ptr == C_NULL && error("get_captured_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxMouseCaptureChangedEvent_GetCapturedWindow(obj.ptr))
 end
 

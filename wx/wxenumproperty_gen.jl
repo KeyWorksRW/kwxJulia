@@ -10,7 +10,7 @@ function wxEnumProperty(label::AbstractString, name::AbstractString, label_count
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxEnumProperty")
-    obj = wxEnumProperty(ptr)
+    obj = _wx_attach_finalizer(wxEnumProperty(ptr), true)
     return obj
 end
 
@@ -25,13 +25,27 @@ function wxEnumProperty(label::AbstractString, name::AbstractString, choices::Un
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxEnumProperty")
-    obj = wxEnumProperty(ptr)
+    obj = _wx_attach_finalizer(wxEnumProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxEnumPropertyBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxEnumProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+end
+
+function get_index_for_value(obj::wxEnumPropertyBase, value::Integer)
+    obj.ptr == C_NULL && error("get_index_for_value called on a released object")
+    return Int(KwxFFI.wxEnumProperty_GetIndexForValue(obj.ptr, Cint(value)))
+end
+
+function get_item_count(obj::wxEnumPropertyBase)
+    obj.ptr == C_NULL && error("get_item_count called on a released object")
+    return KwxFFI.wxEnumProperty_GetItemCount(obj.ptr)
 end
 

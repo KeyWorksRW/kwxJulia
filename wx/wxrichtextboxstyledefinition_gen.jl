@@ -8,18 +8,26 @@ function wxRichTextBoxStyleDefinition(name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextBoxStyleDefinition")
-    obj = wxRichTextBoxStyleDefinition(ptr)
+    obj = _wx_attach_finalizer(wxRichTextBoxStyleDefinition(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextBoxStyleDefinition)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextBoxStyleDefinition_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxRichTextBoxStyleDefinition, def::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     KwxFFI.wxRichTextBoxStyleDefinition_Copy(obj.ptr, def)
     nothing
+end
+
 end
 

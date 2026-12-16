@@ -3,11 +3,12 @@
 function wxTextValidator(style::Integer, val::Ptr{Cvoid})
     ptr = KwxFFI.wxTextValidator_Create(Cint(style), val)
     ptr == C_NULL && error("Failed to create wxTextValidator")
-    obj = wxTextValidator(ptr)
+    obj = _wx_attach_finalizer(wxTextValidator(ptr), true)
     return obj
 end
 
 function add_char_includes!(obj::wxTextValidatorBase, chars::AbstractString)
+    obj.ptr == C_NULL && error("add_char_includes! called on a released object")
     chars_ws = wxString(chars)
     try
         KwxFFI.wxTextValidator_AddCharIncludes(obj.ptr, chars_ws.ptr)
@@ -18,14 +19,17 @@ function add_char_includes!(obj::wxTextValidatorBase, chars::AbstractString)
 end
 
 function get_char_excludes(obj::wxTextValidatorBase)
+    obj.ptr == C_NULL && error("get_char_excludes called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextValidator_GetCharExcludes(obj.ptr))
 end
 
 function get_char_includes(obj::wxTextValidatorBase)
+    obj.ptr == C_NULL && error("get_char_includes called on a released object")
     return _wx_take_wxstring(KwxFFI.wxTextValidator_GetCharIncludes(obj.ptr))
 end
 
 function set_char_excludes!(obj::wxTextValidatorBase, chars::AbstractString)
+    obj.ptr == C_NULL && error("set_char_excludes! called on a released object")
     chars_ws = wxString(chars)
     try
         KwxFFI.wxTextValidator_SetCharExcludes(obj.ptr, chars_ws.ptr)
@@ -36,6 +40,7 @@ function set_char_excludes!(obj::wxTextValidatorBase, chars::AbstractString)
 end
 
 function set_char_includes!(obj::wxTextValidatorBase, chars::AbstractString)
+    obj.ptr == C_NULL && error("set_char_includes! called on a released object")
     chars_ws = wxString(chars)
     try
         KwxFFI.wxTextValidator_SetCharIncludes(obj.ptr, chars_ws.ptr)
@@ -46,47 +51,106 @@ function set_char_includes!(obj::wxTextValidatorBase, chars::AbstractString)
 end
 
 function get_excludes(obj::wxTextValidatorBase, count::Ref{Int32})
+    obj.ptr == C_NULL && error("get_excludes called on a released object")
     return GC.@preserve count KwxFFI.wxTextValidator_GetExcludes(obj.ptr, Base.unsafe_convert(Ptr{Cint}, count))
 end
 
 function get_includes(obj::wxTextValidatorBase, count::Ref{Int32})
+    obj.ptr == C_NULL && error("get_includes called on a released object")
     return GC.@preserve count KwxFFI.wxTextValidator_GetIncludes(obj.ptr, Base.unsafe_convert(Ptr{Cint}, count))
 end
 
 function set_excludes!(obj::wxTextValidatorBase, list::Ptr{Cvoid}, count::Integer)
+    obj.ptr == C_NULL && error("set_excludes! called on a released object")
     KwxFFI.wxTextValidator_SetExcludes(obj.ptr, list, Cint(count))
     nothing
 end
 
 function set_includes!(obj::wxTextValidatorBase, list::Ptr{Cvoid}, count::Integer)
+    obj.ptr == C_NULL && error("set_includes! called on a released object")
     KwxFFI.wxTextValidator_SetIncludes(obj.ptr, list, Cint(count))
     nothing
 end
 
 function clone(obj::wxTextValidatorBase)
+    obj.ptr == C_NULL && error("clone called on a released object")
     return _wx_wrap(wxValidator, KwxFFI.wxTextValidator_Clone(obj.ptr))
 end
 
 function transfer_to_window(obj::wxTextValidatorBase)
+    obj.ptr == C_NULL && error("transfer_to_window called on a released object")
     return KwxFFI.wxTextValidator_TransferToWindow(obj.ptr) != 0
 end
 
 function transfer_from_window(obj::wxTextValidatorBase)
+    obj.ptr == C_NULL && error("transfer_from_window called on a released object")
     return KwxFFI.wxTextValidator_TransferFromWindow(obj.ptr) != 0
 end
 
 function get_style(obj::wxTextValidatorBase)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxTextValidator_GetStyle(obj.ptr))
 end
 
 function on_char!(obj::wxTextValidatorBase, event::Union{wxEvent, Nothing})
+    obj.ptr == C_NULL && error("on_char! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxTextValidator_OnChar(obj.ptr, event_ptr)
     nothing
 end
 
 function set_style!(obj::wxTextValidatorBase, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxTextValidator_SetStyle(obj.ptr, Cint(style))
     nothing
+end
+
+function add_char_excludes!(obj::wxTextValidatorBase, chars::AbstractString)
+    obj.ptr == C_NULL && error("add_char_excludes! called on a released object")
+    chars_ws = wxString(chars)
+    try
+        KwxFFI.wxTextValidator_AddCharExcludes(obj.ptr, chars_ws.ptr)
+    finally
+        Base.delete!(chars_ws)
+    end
+    nothing
+end
+
+function add_exclude!(obj::wxTextValidatorBase, exclude::AbstractString)
+    obj.ptr == C_NULL && error("add_exclude! called on a released object")
+    exclude_ws = wxString(exclude)
+    try
+        KwxFFI.wxTextValidator_AddExclude(obj.ptr, exclude_ws.ptr)
+    finally
+        Base.delete!(exclude_ws)
+    end
+    nothing
+end
+
+function add_include!(obj::wxTextValidatorBase, include::AbstractString)
+    obj.ptr == C_NULL && error("add_include! called on a released object")
+    include_ws = wxString(include)
+    try
+        KwxFFI.wxTextValidator_AddInclude(obj.ptr, include_ws.ptr)
+    finally
+        Base.delete!(include_ws)
+    end
+    nothing
+end
+
+function get_text_entry(obj::wxTextValidatorBase)
+    obj.ptr == C_NULL && error("get_text_entry called on a released object")
+    return _wx_wrap(wxTextEntry, KwxFFI.wxTextValidator_GetTextEntry(obj.ptr))
+end
+
+function is_valid(obj::wxTextValidatorBase, str::AbstractString)
+    obj.ptr == C_NULL && error("is_valid called on a released object")
+    str_ws = wxString(str)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxTextValidator_IsValid(obj.ptr, str_ws.ptr))
+    finally
+        Base.delete!(str_ws)
+    end
+    return _result
 end
 

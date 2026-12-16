@@ -5,20 +5,31 @@ function wxGenericFontDialog(parent::Union{wxWindow, Nothing}, data::Union{wxFon
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     ptr = KwxFFI.wxGenericFontDialog_Create(parent_ptr, data_ptr)
     ptr == C_NULL && error("Failed to create wxGenericFontDialog")
-    obj = wxGenericFontDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericFontDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_font_data!(obj::wxGenericFontDialog, ref::Union{wxFontData, Nothing})
+    obj.ptr == C_NULL && error("get_font_data! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxGenericFontDialog_GetFontData(obj.ptr, ref_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGenericFontDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGenericFontDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
+    nothing
+end
+
+end
+
+function initialize_font!(obj::wxGenericFontDialog)
+    obj.ptr == C_NULL && error("initialize_font! called on a released object")
+    KwxFFI.wxGenericFontDialog_InitializeFont(obj.ptr)
     nothing
 end
 

@@ -3,59 +3,79 @@
 function wxClipboard()
     ptr = KwxFFI.wxClipboard_Create()
     ptr == C_NULL && error("Failed to create wxClipboard")
-    obj = wxClipboard(ptr)
+    obj = _wx_attach_finalizer(wxClipboard(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxClipboard)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxClipboard_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add_data(obj::wxClipboard, data::Union{wxDataObjectBase, Nothing})
+    obj.ptr == C_NULL && error("add_data called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     return KwxFFI.wxClipboard_AddData(obj.ptr, data_ptr) != 0
 end
 
 function clear!(obj::wxClipboard)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxClipboard_Clear(obj.ptr)
     nothing
 end
 
 function close!(obj::wxClipboard)
+    obj.ptr == C_NULL && error("close! called on a released object")
     KwxFFI.wxClipboard_Close(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :flush)
 function Base.flush(obj::wxClipboard)
+    obj.ptr == C_NULL && error("Base.flush called on a released object")
     return KwxFFI.wxClipboard_Flush(obj.ptr) != 0
 end
 
+end
+
 function get_data(obj::wxClipboard, data::Union{wxDataObjectBase, Nothing})
+    obj.ptr == C_NULL && error("get_data called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     return KwxFFI.wxClipboard_GetData(obj.ptr, data_ptr) != 0
 end
 
 function is_opened(obj::wxClipboard)
+    obj.ptr == C_NULL && error("is_opened called on a released object")
     return KwxFFI.wxClipboard_IsOpened(obj.ptr) != 0
 end
 
 function is_supported(obj::wxClipboard, format::Union{wxDataFormat, Nothing})
+    obj.ptr == C_NULL && error("is_supported called on a released object")
     format_ptr = isnothing(format) ? C_NULL : format.ptr
     return KwxFFI.wxClipboard_IsSupported(obj.ptr, format_ptr) != 0
 end
 
+if isdefined(Base, :open)
 function Base.open(obj::wxClipboard)
+    obj.ptr == C_NULL && error("Base.open called on a released object")
     return KwxFFI.wxClipboard_Open(obj.ptr) != 0
 end
 
+end
+
 function set_data(obj::wxClipboard, data::Union{wxDataObjectBase, Nothing})
+    obj.ptr == C_NULL && error("set_data called on a released object")
     data_ptr = isnothing(data) ? C_NULL : data.ptr
     return KwxFFI.wxClipboard_SetData(obj.ptr, data_ptr) != 0
 end
 
 function use_primary_selection!(obj::wxClipboard, primary::Bool)
+    obj.ptr == C_NULL && error("use_primary_selection! called on a released object")
     KwxFFI.wxClipboard_UsePrimarySelection(obj.ptr, Cint(primary))
     nothing
 end

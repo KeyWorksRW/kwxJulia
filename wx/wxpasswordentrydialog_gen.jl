@@ -13,7 +13,7 @@ function wxPasswordEntryDialog(parent::Union{wxWindow, Nothing}, message::Abstra
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxPasswordEntryDialog")
-    obj = wxPasswordEntryDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPasswordEntryDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end

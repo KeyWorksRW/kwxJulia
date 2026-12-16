@@ -11,13 +11,24 @@ function wxFontProperty(label::AbstractString, name::AbstractString, value::Unio
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxFontProperty")
-    obj = wxFontProperty(ptr)
+    obj = _wx_attach_finalizer(wxFontProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFontProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFontProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+end
+
+function child_changed(obj::wxFontProperty, thisValue::Union{wxVariant, Nothing}, childIndex::Integer, childValue::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("child_changed called on a released object")
+    thisValue_ptr = isnothing(thisValue) ? C_NULL : thisValue.ptr
+    childValue_ptr = isnothing(childValue) ? C_NULL : childValue.ptr
+    return _wx_wrap(wxVariant, KwxFFI.wxFontProperty_ChildChanged(obj.ptr, thisValue_ptr, Cint(childIndex), childValue_ptr); owned = true)
 end
 

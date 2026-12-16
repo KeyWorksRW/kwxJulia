@@ -8,25 +8,39 @@ function wxSound(fileName::AbstractString, isResource::Bool)
         Base.delete!(fileName_ws)
     end
     ptr == C_NULL && error("Failed to create wxSound")
-    obj = wxSound(ptr)
+    obj = _wx_attach_finalizer(wxSound(ptr), true)
     return obj
 end
 
+function wxSound(size::Integer, data::Ptr{Cvoid})
+    ptr = KwxFFI.wxSound_CreateFromData(Csize_t(size), data)
+    ptr == C_NULL && error("Failed to create wxSound")
+    obj = _wx_attach_finalizer(wxSound(ptr), true)
+    return obj
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSound)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSound_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_ok(obj::wxSound)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxSound_IsOk(obj.ptr) != 0
 end
 
 function play(obj::wxSound, flag::Integer)
+    obj.ptr == C_NULL && error("play called on a released object")
     return KwxFFI.wxSound_Play(obj.ptr, Cuint(flag)) != 0
 end
 
 function stop!(obj::wxSound)
+    obj.ptr == C_NULL && error("stop! called on a released object")
     KwxFFI.wxSound_Stop(obj.ptr)
     nothing
 end

@@ -10,7 +10,7 @@ function kwxRichTextFieldTypeStandard(pObject::Ptr{Cvoid}, name::AbstractString,
         Base.delete!(label_ws)
     end
     ptr == C_NULL && error("Failed to create kwxRichTextFieldTypeStandard")
-    obj = kwxRichTextFieldTypeStandard(ptr)
+    obj = _wx_attach_finalizer(kwxRichTextFieldTypeStandard(ptr), true)
     return obj
 end
 
@@ -23,32 +23,40 @@ function kwxRichTextFieldTypeStandard(pObject::Ptr{Cvoid}, name::AbstractString,
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create kwxRichTextFieldTypeStandard")
-    obj = kwxRichTextFieldTypeStandard(ptr)
+    obj = _wx_attach_finalizer(kwxRichTextFieldTypeStandard(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxRichTextFieldTypeStandard)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_can_edit_properties!(obj::kwxRichTextFieldTypeStandard, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_can_edit_properties! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetOnCanEditProperties(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_edit_properties!(obj::kwxRichTextFieldTypeStandard, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_edit_properties! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetOnEditProperties(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_properties_menu_label!(obj::kwxRichTextFieldTypeStandard, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_properties_menu_label! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetOnGetPropertiesMenuLabel(obj.ptr, pFunction)
     nothing
 end
 
 function set_properties_menu_label_result!(obj::kwxRichTextFieldTypeStandard, label::AbstractString)
+    obj.ptr == C_NULL && error("set_properties_menu_label_result! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.kwxRichTextFieldTypeStandard_SetPropertiesMenuLabelResult(obj.ptr, label_ws.ptr)
@@ -59,56 +67,67 @@ function set_properties_menu_label_result!(obj::kwxRichTextFieldTypeStandard, la
 end
 
 function set_can_edit_properties_result!(obj::kwxRichTextFieldTypeStandard, result::Bool)
+    obj.ptr == C_NULL && error("set_can_edit_properties_result! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetCanEditPropertiesResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_edit_properties_result!(obj::kwxRichTextFieldTypeStandard, result::Bool)
+    obj.ptr == C_NULL && error("set_edit_properties_result! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetEditPropertiesResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_update_field_result!(obj::kwxRichTextFieldTypeStandard, result::Bool)
+    obj.ptr == C_NULL && error("set_update_field_result! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetUpdateFieldResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_is_top_level_result!(obj::kwxRichTextFieldTypeStandard, result::Bool)
+    obj.ptr == C_NULL && error("set_is_top_level_result! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetIsTopLevelResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_on_update_field!(obj::kwxRichTextFieldTypeStandard, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_update_field! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetOnUpdateField(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_is_top_level!(obj::kwxRichTextFieldTypeStandard, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_top_level! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetOnIsTopLevel(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_can_edit_properties_with_data!(obj::kwxRichTextFieldTypeStandard, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_can_edit_properties_with_data! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetOnCanEditPropertiesWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_edit_properties_with_data!(obj::kwxRichTextFieldTypeStandard, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_edit_properties_with_data! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetOnEditPropertiesWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_properties_menu_label_with_data!(obj::kwxRichTextFieldTypeStandard, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_properties_menu_label_with_data! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetOnGetPropertiesMenuLabelWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_update_field_with_data!(obj::kwxRichTextFieldTypeStandard, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_update_field_with_data! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetOnUpdateFieldWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_is_top_level_with_data!(obj::kwxRichTextFieldTypeStandard, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_top_level_with_data! called on a released object")
     KwxFFI.kwxRichTextFieldTypeStandard_SetOnIsTopLevelWithData(obj.ptr, pFunction, data)
     nothing
 end

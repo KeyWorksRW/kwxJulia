@@ -9,12 +9,13 @@ function wxHtmlWindow(parent::Union{wxWindow, Nothing}, id::Integer, x::Integer,
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxHtmlWindow")
-    obj = wxHtmlWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxHtmlWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function append_to_page(obj::wxHtmlWindow, source::AbstractString)
+    obj.ptr == C_NULL && error("append_to_page called on a released object")
     source_ws = wxString(source)
     _result = try
         KwxFFI.wxHtmlWindow_AppendToPage(obj.ptr, source_ws.ptr) != 0
@@ -25,47 +26,58 @@ function append_to_page(obj::wxHtmlWindow, source::AbstractString)
 end
 
 function get_internal_representation(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("get_internal_representation called on a released object")
     return _wx_wrap(wxHtmlContainerCell, KwxFFI.wxHtmlWindow_GetInternalRepresentation(obj.ptr))
 end
 
 function get_opened_anchor(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("get_opened_anchor called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlWindow_GetOpenedAnchor(obj.ptr))
 end
 
 function get_opened_page(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("get_opened_page called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlWindow_GetOpenedPage(obj.ptr))
 end
 
 function get_opened_page_title(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("get_opened_page_title called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlWindow_GetOpenedPageTitle(obj.ptr))
 end
 
 function get_related_frame(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("get_related_frame called on a released object")
     return _wx_wrap(wxFrame, KwxFFI.wxHtmlWindow_GetRelatedFrame(obj.ptr))
 end
 
 function history_back(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("history_back called on a released object")
     return KwxFFI.wxHtmlWindow_HistoryBack(obj.ptr) != 0
 end
 
 function history_can_back(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("history_can_back called on a released object")
     return KwxFFI.wxHtmlWindow_HistoryCanBack(obj.ptr) != 0
 end
 
 function history_can_forward(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("history_can_forward called on a released object")
     return KwxFFI.wxHtmlWindow_HistoryCanForward(obj.ptr) != 0
 end
 
 function history_clear!(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("history_clear! called on a released object")
     KwxFFI.wxHtmlWindow_HistoryClear(obj.ptr)
     nothing
 end
 
 function history_forward(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("history_forward called on a released object")
     return KwxFFI.wxHtmlWindow_HistoryForward(obj.ptr) != 0
 end
 
 function load_page(obj::wxHtmlWindow, location::AbstractString)
+    obj.ptr == C_NULL && error("load_page called on a released object")
     location_ws = wxString(location)
     _result = try
         KwxFFI.wxHtmlWindow_LoadPage(obj.ptr, location_ws.ptr) != 0
@@ -76,6 +88,7 @@ function load_page(obj::wxHtmlWindow, location::AbstractString)
 end
 
 function read_customization!(obj::wxHtmlWindow, cfg::Union{wxConfigBaseBase, Nothing}, path::AbstractString)
+    obj.ptr == C_NULL && error("read_customization! called on a released object")
     cfg_ptr = isnothing(cfg) ? C_NULL : cfg.ptr
     path_ws = wxString(path)
     try
@@ -87,11 +100,13 @@ function read_customization!(obj::wxHtmlWindow, cfg::Union{wxConfigBaseBase, Not
 end
 
 function set_borders!(obj::wxHtmlWindow, borders::Integer)
+    obj.ptr == C_NULL && error("set_borders! called on a released object")
     KwxFFI.wxHtmlWindow_SetBorders(obj.ptr, Cint(borders))
     nothing
 end
 
 function set_fonts!(obj::wxHtmlWindow, normal_face::AbstractString, fixed_face::AbstractString, sizes::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_fonts! called on a released object")
     normal_face_ws = wxString(normal_face)
     fixed_face_ws = wxString(fixed_face)
     try
@@ -104,6 +119,7 @@ function set_fonts!(obj::wxHtmlWindow, normal_face::AbstractString, fixed_face::
 end
 
 function set_page(obj::wxHtmlWindow, source::AbstractString)
+    obj.ptr == C_NULL && error("set_page called on a released object")
     source_ws = wxString(source)
     _result = try
         Int(KwxFFI.wxHtmlWindow_SetPage(obj.ptr, source_ws.ptr))
@@ -114,6 +130,7 @@ function set_page(obj::wxHtmlWindow, source::AbstractString)
 end
 
 function set_related_frame!(obj::wxHtmlWindow, frame::Union{wxFrameBase, Nothing}, format::AbstractString)
+    obj.ptr == C_NULL && error("set_related_frame! called on a released object")
     frame_ptr = isnothing(frame) ? C_NULL : frame.ptr
     format_ws = wxString(format)
     try
@@ -125,11 +142,13 @@ function set_related_frame!(obj::wxHtmlWindow, frame::Union{wxFrameBase, Nothing
 end
 
 function set_related_status_bar!(obj::wxHtmlWindow, bar::Integer)
+    obj.ptr == C_NULL && error("set_related_status_bar! called on a released object")
     KwxFFI.wxHtmlWindow_SetRelatedStatusBar(obj.ptr, Cint(bar))
     nothing
 end
 
 function write_customization!(obj::wxHtmlWindow, cfg::Union{wxConfigBaseBase, Nothing}, path::AbstractString)
+    obj.ptr == C_NULL && error("write_customization! called on a released object")
     cfg_ptr = isnothing(cfg) ? C_NULL : cfg.ptr
     path_ws = wxString(path)
     try
@@ -141,46 +160,61 @@ function write_customization!(obj::wxHtmlWindow, cfg::Union{wxConfigBaseBase, No
 end
 
 function get_parser(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("get_parser called on a released object")
     return KwxFFI.wxHtmlWindow_GetParser(obj.ptr)
 end
 
+function add_tag_handler!(obj::wxHtmlWindow, handler::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("add_tag_handler! called on a released object")
+    KwxFFI.wxHtmlWindow_AddTagHandler(obj.ptr, handler)
+    nothing
+end
+
 function load_file(obj::wxHtmlWindow, filename::Union{wxFileName, Nothing})
+    obj.ptr == C_NULL && error("load_file called on a released object")
     filename_ptr = isnothing(filename) ? C_NULL : filename.ptr
     return KwxFFI.wxHtmlWindow_LoadFile(obj.ptr, filename_ptr) != 0
 end
 
 function select_all!(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("select_all! called on a released object")
     KwxFFI.wxHtmlWindow_SelectAll(obj.ptr)
     nothing
 end
 
 function select_line!(obj::wxHtmlWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("select_line! called on a released object")
     KwxFFI.wxHtmlWindow_SelectLine(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function select_word!(obj::wxHtmlWindow, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("select_word! called on a released object")
     KwxFFI.wxHtmlWindow_SelectWord(obj.ptr, Cint(x), Cint(y))
     nothing
 end
 
 function selection_to_text(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("selection_to_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlWindow_SelectionToText(obj.ptr))
 end
 
 function set_background_image!(obj::wxHtmlWindow, bmpBg::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_background_image! called on a released object")
     bmpBg_ptr = isnothing(bmpBg) ? C_NULL : bmpBg.ptr
     KwxFFI.wxHtmlWindow_SetBackgroundImage(obj.ptr, bmpBg_ptr)
     nothing
 end
 
 function set_html_background_image!(obj::wxHtmlWindow, bmpBg::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_html_background_image! called on a released object")
     bmpBg_ptr = isnothing(bmpBg) ? C_NULL : bmpBg.ptr
     KwxFFI.wxHtmlWindow_SetHTMLBackgroundImage(obj.ptr, bmpBg_ptr)
     nothing
 end
 
 function set_standard_fonts!(obj::wxHtmlWindow, size::Integer, normal_face::AbstractString, fixed_face::AbstractString)
+    obj.ptr == C_NULL && error("set_standard_fonts! called on a released object")
     normal_face_ws = wxString(normal_face)
     fixed_face_ws = wxString(fixed_face)
     try
@@ -193,6 +227,46 @@ function set_standard_fonts!(obj::wxHtmlWindow, size::Integer, normal_face::Abst
 end
 
 function to_text(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("to_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlWindow_ToText(obj.ptr))
+end
+
+function get_html_window(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("get_html_window called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxHtmlWindow_GetHTMLWindow(obj.ptr))
+end
+
+function get_html_background_colour(obj::wxHtmlWindow)
+    obj.ptr == C_NULL && error("get_html_background_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxHtmlWindow_GetHTMLBackgroundColour(obj.ptr); owned = true)
+end
+
+function set_html_status_text!(obj::wxHtmlWindow, text::AbstractString)
+    obj.ptr == C_NULL && error("set_html_status_text! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxHtmlWindow_SetHTMLStatusText(obj.ptr, text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function set_html_window_title!(obj::wxHtmlWindow, title::AbstractString)
+    obj.ptr == C_NULL && error("set_html_window_title! called on a released object")
+    title_ws = wxString(title)
+    try
+        KwxFFI.wxHtmlWindow_SetHTMLWindowTitle(obj.ptr, title_ws.ptr)
+    finally
+        Base.delete!(title_ws)
+    end
+    nothing
+end
+
+function add_processor!(obj::wxHtmlWindow, processor::Union{wxHtmlProcessor, Nothing})
+    obj.ptr == C_NULL && error("add_processor! called on a released object")
+    processor_ptr = isnothing(processor) ? C_NULL : processor.ptr
+    KwxFFI.wxHtmlWindow_AddProcessor(obj.ptr, processor_ptr)
+    nothing
 end
 

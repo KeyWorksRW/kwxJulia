@@ -3,43 +3,53 @@
 function kwxPreferencesPage_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxPreferencesPage_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxPreferencesPage")
-    obj = kwxPreferencesPage(ptr)
+    obj = _wx_attach_finalizer(kwxPreferencesPage(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxPreferencesPage)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxPreferencesPage_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_get_name!(obj::kwxPreferencesPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_name! called on a released object")
     KwxFFI.kwxPreferencesPage_SetOnGetName(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_name_result!(obj::kwxPreferencesPage, name::AbstractString)
+    obj.ptr == C_NULL && error("set_on_get_name_result! called on a released object")
     GC.@preserve name KwxFFI.kwxPreferencesPage_SetOnGetNameResult(obj.ptr, Base.unsafe_convert(Cstring, name))
     nothing
 end
 
 function set_on_create_window!(obj::kwxPreferencesPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_create_window! called on a released object")
     KwxFFI.kwxPreferencesPage_SetOnCreateWindow(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_create_window_result!(obj::kwxPreferencesPage, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_on_create_window_result! called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     KwxFFI.kwxPreferencesPage_SetOnCreateWindowResult(obj.ptr, window_ptr)
     nothing
 end
 
 function set_on_get_icon!(obj::kwxPreferencesPage, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_icon! called on a released object")
     KwxFFI.kwxPreferencesPage_SetOnGetIcon(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_icon_result!(obj::kwxPreferencesPage, bundle::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_on_get_icon_result! called on a released object")
     bundle_ptr = isnothing(bundle) ? C_NULL : bundle.ptr
     KwxFFI.kwxPreferencesPage_SetOnGetIconResult(obj.ptr, bundle_ptr)
     nothing

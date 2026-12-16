@@ -3,7 +3,7 @@
 function wxAnimationBundle()
     ptr = KwxFFI.wxAnimationBundle_Create()
     ptr == C_NULL && error("Failed to create wxAnimationBundle")
-    obj = wxAnimationBundle(ptr)
+    obj = _wx_attach_finalizer(wxAnimationBundle(ptr), true)
     return obj
 end
 
@@ -11,7 +11,7 @@ function wxAnimationBundle(anim::Union{wxAnimation, Nothing})
     anim_ptr = isnothing(anim) ? C_NULL : anim.ptr
     ptr = KwxFFI.wxAnimationBundle_CreateFromAnimation(anim_ptr)
     ptr == C_NULL && error("Failed to create wxAnimationBundle")
-    obj = wxAnimationBundle(ptr)
+    obj = _wx_attach_finalizer(wxAnimationBundle(ptr), true)
     return obj
 end
 
@@ -23,23 +23,29 @@ function wxAnimationBundle(filename::AbstractString, type_::Integer)
         Base.delete!(filename_ws)
     end
     ptr == C_NULL && error("Failed to create wxAnimationBundle")
-    obj = wxAnimationBundle(ptr)
+    obj = _wx_attach_finalizer(wxAnimationBundle(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAnimationBundle)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAnimationBundle_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function add!(obj::wxAnimationBundle, anim::Union{wxAnimation, Nothing})
+    obj.ptr == C_NULL && error("add! called on a released object")
     anim_ptr = isnothing(anim) ? C_NULL : anim.ptr
     KwxFFI.wxAnimationBundle_Add(obj.ptr, anim_ptr)
     nothing
 end
 
 function add_file!(obj::wxAnimationBundle, filename::AbstractString, type_::Integer)
+    obj.ptr == C_NULL && error("add_file! called on a released object")
     filename_ws = wxString(filename)
     try
         KwxFFI.wxAnimationBundle_AddFile(obj.ptr, filename_ws.ptr, Cint(type_))
@@ -50,6 +56,7 @@ function add_file!(obj::wxAnimationBundle, filename::AbstractString, type_::Inte
 end
 
 function is_ok(obj::wxAnimationBundle)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxAnimationBundle_IsOk(obj.ptr) != 0
 end
 

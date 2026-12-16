@@ -3,90 +3,116 @@
 function kwxGridTable(pObject::Ptr{Cvoid}, fnGetNumberRows::Ptr{Cvoid}, fnGetNumberCols::Ptr{Cvoid}, fnGetValue::Ptr{Cvoid}, fnSetValue::Ptr{Cvoid}, fnIsEmptyCell::Ptr{Cvoid}, fnClear::Ptr{Cvoid}, fnInsertRows::Ptr{Cvoid}, fnAppendRows::Ptr{Cvoid}, fnDeleteRows::Ptr{Cvoid}, fnInsertCols::Ptr{Cvoid}, fnAppendCols::Ptr{Cvoid}, fnDeleteCols::Ptr{Cvoid}, fnSetRowLabelValue::Ptr{Cvoid}, fnSetColLabelValue::Ptr{Cvoid}, fnGetRowLabelValue::Ptr{Cvoid}, fnGetColLabelValue::Ptr{Cvoid})
     ptr = KwxFFI.kwxGridTable_Create(pObject, fnGetNumberRows, fnGetNumberCols, fnGetValue, fnSetValue, fnIsEmptyCell, fnClear, fnInsertRows, fnAppendRows, fnDeleteRows, fnInsertCols, fnAppendCols, fnDeleteCols, fnSetRowLabelValue, fnSetColLabelValue, fnGetRowLabelValue, fnGetColLabelValue)
     ptr == C_NULL && error("Failed to create kwxGridTable")
-    obj = kwxGridTable(ptr)
+    obj = _wx_attach_finalizer(kwxGridTable(ptr), false)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxGridTable)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxGridTable_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_view(obj::kwxGridTable)
+    obj.ptr == C_NULL && error("get_view called on a released object")
     return _wx_wrap(wxGrid, KwxFFI.kwxGridTable_GetView(obj.ptr))
 end
 
 function send_table_message(obj::kwxGridTable, id::Integer, val1::Integer, val2::Integer)
+    obj.ptr == C_NULL && error("send_table_message called on a released object")
     return KwxFFI.kwxGridTable_SendTableMessage(obj.ptr, Cint(id), Cint(val1), Cint(val2))
 end
 
+function set_hook_result!(obj::kwxGridTable, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxGridTable_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function set_on_get_type_name!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_type_name! called on a released object")
     KwxFFI.kwxGridTable_SetOnGetTypeName(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_can_get_value_as!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_can_get_value_as! called on a released object")
     KwxFFI.kwxGridTable_SetOnCanGetValueAs(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_can_set_value_as!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_can_set_value_as! called on a released object")
     KwxFFI.kwxGridTable_SetOnCanSetValueAs(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_value_as_long!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_value_as_long! called on a released object")
     KwxFFI.kwxGridTable_SetOnGetValueAsLong(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_value_as_bool!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_value_as_bool! called on a released object")
     KwxFFI.kwxGridTable_SetOnGetValueAsBool(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_set_value_as_long!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_set_value_as_long! called on a released object")
     KwxFFI.kwxGridTable_SetOnSetValueAsLong(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_set_value_as_bool!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_set_value_as_bool! called on a released object")
     KwxFFI.kwxGridTable_SetOnSetValueAsBool(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_number_rows!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_number_rows! called on a released object")
     KwxFFI.kwxGridTable_SetOnGetNumberRows(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_number_cols!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_number_cols! called on a released object")
     KwxFFI.kwxGridTable_SetOnGetNumberCols(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_value!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_value! called on a released object")
     KwxFFI.kwxGridTable_SetOnGetValue(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_set_value!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_set_value! called on a released object")
     KwxFFI.kwxGridTable_SetOnSetValue(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_is_empty_cell!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_empty_cell! called on a released object")
     KwxFFI.kwxGridTable_SetOnIsEmptyCell(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_get_col_label_value!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_col_label_value! called on a released object")
     KwxFFI.kwxGridTable_SetOnGetColLabelValue(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_set_col_label_value!(obj::kwxGridTable, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_set_col_label_value! called on a released object")
     KwxFFI.kwxGridTable_SetOnSetColLabelValue(obj.ptr, pFunction)
     nothing
 end

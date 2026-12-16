@@ -4,45 +4,72 @@ function wxHeaderCtrlSimple(parent::Union{wxWindow, Nothing}, id::Integer, x::In
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxHeaderCtrlSimple_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxHeaderCtrlSimple")
-    obj = wxHeaderCtrlSimple(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxHeaderCtrlSimple(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function append_column!(obj::wxHeaderCtrlSimple, col::Union{wxHeaderColumnSimple, Nothing})
+    obj.ptr == C_NULL && error("append_column! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxHeaderCtrlSimple_AppendColumn(obj.ptr, col_ptr)
     nothing
 end
 
 function delete_column!(obj::wxHeaderCtrlSimple, idx::Integer)
+    obj.ptr == C_NULL && error("delete_column! called on a released object")
     KwxFFI.wxHeaderCtrlSimple_DeleteColumn(obj.ptr, Cuint(idx))
     nothing
 end
 
 function hide_column!(obj::wxHeaderCtrlSimple, idx::Integer)
+    obj.ptr == C_NULL && error("hide_column! called on a released object")
     KwxFFI.wxHeaderCtrlSimple_HideColumn(obj.ptr, Cuint(idx))
     nothing
 end
 
 function insert_column!(obj::wxHeaderCtrlSimple, col::Union{wxHeaderColumnSimple, Nothing}, idx::Integer)
+    obj.ptr == C_NULL && error("insert_column! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxHeaderCtrlSimple_InsertColumn(obj.ptr, col_ptr, Cuint(idx))
     nothing
 end
 
 function remove_sort_indicator!(obj::wxHeaderCtrlSimple)
+    obj.ptr == C_NULL && error("remove_sort_indicator! called on a released object")
     KwxFFI.wxHeaderCtrlSimple_RemoveSortIndicator(obj.ptr)
     nothing
 end
 
+function add_column!(obj::wxHeaderCtrlSimple, col::Union{wxHeaderColumnSimple, Nothing})
+    obj.ptr == C_NULL && error("add_column! called on a released object")
+    col_ptr = isnothing(col) ? C_NULL : col.ptr
+    KwxFFI.wxHeaderCtrlSimple_AddColumn(obj.ptr, col_ptr)
+    nothing
+end
+
+function set_column!(obj::wxHeaderCtrlSimple, idx::Integer, col::Union{wxHeaderColumnSimple, Nothing})
+    obj.ptr == C_NULL && error("set_column! called on a released object")
+    col_ptr = isnothing(col) ? C_NULL : col.ptr
+    KwxFFI.wxHeaderCtrlSimple_SetColumn(obj.ptr, Cuint(idx), col_ptr)
+    nothing
+end
+
 function show_column!(obj::wxHeaderCtrlSimple, idx::Integer, show::Bool)
+    obj.ptr == C_NULL && error("show_column! called on a released object")
     KwxFFI.wxHeaderCtrlSimple_ShowColumn(obj.ptr, Cuint(idx), Cint(show))
     nothing
 end
 
 function show_sort_indicator!(obj::wxHeaderCtrlSimple, idx::Integer, ascending::Bool)
+    obj.ptr == C_NULL && error("show_sort_indicator! called on a released object")
     KwxFFI.wxHeaderCtrlSimple_ShowSortIndicator(obj.ptr, Cuint(idx), Cint(ascending))
+    nothing
+end
+
+function delete_all_columns!(obj::wxHeaderCtrlSimple)
+    obj.ptr == C_NULL && error("delete_all_columns! called on a released object")
+    KwxFFI.wxHeaderCtrlSimple_DeleteAllColumns(obj.ptr)
     nothing
 end
 

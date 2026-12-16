@@ -3,11 +3,12 @@
 function wxFontMapper()
     ptr = KwxFFI.wxFontMapper_Create()
     ptr == C_NULL && error("Failed to create wxFontMapper")
-    obj = wxFontMapper(ptr)
+    obj = _wx_attach_finalizer(wxFontMapper(ptr), true)
     return obj
 end
 
 function charset_to_encoding(obj::wxFontMapper, charset::AbstractString, interactive::Bool)
+    obj.ptr == C_NULL && error("charset_to_encoding called on a released object")
     charset_ws = wxString(charset)
     _result = try
         Int(KwxFFI.wxFontMapper_CharsetToEncoding(obj.ptr, charset_ws.ptr, Cint(interactive)))
@@ -38,6 +39,7 @@ function wxFontMapper_GetSupportedEncodingsCount()
 end
 
 function get_alt_for_encoding(obj::wxFontMapper, encoding::Integer, alt_encoding::Ptr{Cvoid}, buffer::AbstractString)
+    obj.ptr == C_NULL && error("get_alt_for_encoding called on a released object")
     buffer_ws = wxString(buffer)
     _result = try
         KwxFFI.wxFontMapper_GetAltForEncoding(obj.ptr, Cint(encoding), alt_encoding, buffer_ws.ptr) != 0
@@ -47,7 +49,19 @@ function get_alt_for_encoding(obj::wxFontMapper, encoding::Integer, alt_encoding
     return _result
 end
 
+function get_alt_for_encoding_interactive(obj::wxFontMapper, encoding::Integer, alt_encoding::Ref{Int32}, facename::AbstractString, interactive::Bool)
+    obj.ptr == C_NULL && error("get_alt_for_encoding_interactive called on a released object")
+    facename_ws = wxString(facename)
+    _result = try
+        GC.@preserve alt_encoding KwxFFI.wxFontMapper_GetAltForEncodingInteractive(obj.ptr, Cint(encoding), Base.unsafe_convert(Ptr{Cint}, alt_encoding), facename_ws.ptr, Cint(interactive)) != 0
+    finally
+        Base.delete!(facename_ws)
+    end
+    return _result
+end
+
 function is_encoding_available(obj::wxFontMapper, encoding::Integer, buffer::AbstractString)
+    obj.ptr == C_NULL && error("is_encoding_available called on a released object")
     buffer_ws = wxString(buffer)
     _result = try
         KwxFFI.wxFontMapper_IsEncodingAvailable(obj.ptr, Cint(encoding), buffer_ws.ptr) != 0
@@ -55,5 +69,51 @@ function is_encoding_available(obj::wxFontMapper, encoding::Integer, buffer::Abs
         Base.delete!(buffer_ws)
     end
     return _result
+end
+
+function set_config_path!(obj::wxFontMapper, prefix::AbstractString)
+    obj.ptr == C_NULL && error("set_config_path! called on a released object")
+    prefix_ws = wxString(prefix)
+    try
+        KwxFFI.wxFontMapper_SetConfigPath(obj.ptr, prefix_ws.ptr)
+    finally
+        Base.delete!(prefix_ws)
+    end
+    nothing
+end
+
+function set_dialog_title!(obj::wxFontMapper, title::AbstractString)
+    obj.ptr == C_NULL && error("set_dialog_title! called on a released object")
+    title_ws = wxString(title)
+    try
+        KwxFFI.wxFontMapper_SetDialogTitle(obj.ptr, title_ws.ptr)
+    finally
+        Base.delete!(title_ws)
+    end
+    nothing
+end
+
+function wxFontMapper_GetDefaultConfigPath()
+    return _wx_take_cstring(KwxFFI.wxFontMapper_GetDefaultConfigPath())
+end
+
+function wxFontMapper_GetEncodingFromName(name::AbstractString)
+    name_ws = wxString(name)
+    _result = try
+        Int(KwxFFI.wxFontMapper_GetEncodingFromName(name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function wxFontMapper_Reset()
+    KwxFFI.wxFontMapper_Reset()
+    nothing
+end
+
+function is_dummy(obj::wxFontMapper)
+    obj.ptr == C_NULL && error("is_dummy called on a released object")
+    return KwxFFI.wxFontMapper_IsDummy(obj.ptr) != 0
 end
 

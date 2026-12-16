@@ -10,11 +10,11 @@ function wxArrayStringProperty(label::AbstractString, name::AbstractString, coun
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxArrayStringProperty")
-    obj = wxArrayStringProperty(ptr)
+    obj = _wx_attach_finalizer(wxArrayStringProperty(ptr), true)
     return obj
 end
 
-function wxArrayStringProperty(label::AbstractString, name::AbstractString, value::Union{wxArrayString, Nothing})
+function wxArrayStringProperty(label::AbstractString, name::AbstractString, value::Union{wxArrayStringBase, Nothing})
     label_ws = wxString(label)
     name_ws = wxString(name)
     value_ptr = isnothing(value) ? C_NULL : value.ptr
@@ -25,13 +25,17 @@ function wxArrayStringProperty(label::AbstractString, name::AbstractString, valu
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxArrayStringProperty")
-    obj = wxArrayStringProperty(ptr)
+    obj = _wx_attach_finalizer(wxArrayStringProperty(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxArrayStringProperty)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxArrayStringProperty_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

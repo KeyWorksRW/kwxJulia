@@ -3,7 +3,7 @@
 function wxURI()
     ptr = KwxFFI.wxURI_Create()
     ptr == C_NULL && error("Failed to create wxURI")
-    obj = wxURI(ptr)
+    obj = _wx_attach_finalizer(wxURI(ptr), true)
     return obj
 end
 
@@ -15,17 +15,23 @@ function wxURI(uri_text::AbstractString)
         Base.delete!(uri_text_ws)
     end
     ptr == C_NULL && error("Failed to create wxURI")
-    obj = wxURI(ptr)
+    obj = _wx_attach_finalizer(wxURI(ptr), true)
     return obj
 end
 
-function Base.delete!(obj::wxURI)
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxURIBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxURI_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
-function Base.parse(obj::wxURI, uri_text::AbstractString)
+end
+
+if isdefined(Base, :parse)
+function Base.parse(obj::wxURIBase, uri_text::AbstractString)
+    obj.ptr == C_NULL && error("Base.parse called on a released object")
     uri_text_ws = wxString(uri_text)
     _result = try
         KwxFFI.wxURI_Parse(obj.ptr, uri_text_ws.ptr) != 0
@@ -35,79 +41,100 @@ function Base.parse(obj::wxURI, uri_text::AbstractString)
     return _result
 end
 
-function is_empty(obj::wxURI)
+end
+
+function is_empty(obj::wxURIBase)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
     return KwxFFI.wxURI_IsEmpty(obj.ptr) != 0
 end
 
-function has_scheme(obj::wxURI)
+function has_scheme(obj::wxURIBase)
+    obj.ptr == C_NULL && error("has_scheme called on a released object")
     return KwxFFI.wxURI_HasScheme(obj.ptr) != 0
 end
 
-function has_user_info(obj::wxURI)
+function has_user_info(obj::wxURIBase)
+    obj.ptr == C_NULL && error("has_user_info called on a released object")
     return KwxFFI.wxURI_HasUserInfo(obj.ptr) != 0
 end
 
-function has_server(obj::wxURI)
+function has_server(obj::wxURIBase)
+    obj.ptr == C_NULL && error("has_server called on a released object")
     return KwxFFI.wxURI_HasServer(obj.ptr) != 0
 end
 
-function has_port(obj::wxURI)
+function has_port(obj::wxURIBase)
+    obj.ptr == C_NULL && error("has_port called on a released object")
     return KwxFFI.wxURI_HasPort(obj.ptr) != 0
 end
 
-function has_path(obj::wxURI)
+function has_path(obj::wxURIBase)
+    obj.ptr == C_NULL && error("has_path called on a released object")
     return KwxFFI.wxURI_HasPath(obj.ptr) != 0
 end
 
-function has_query(obj::wxURI)
+function has_query(obj::wxURIBase)
+    obj.ptr == C_NULL && error("has_query called on a released object")
     return KwxFFI.wxURI_HasQuery(obj.ptr) != 0
 end
 
-function has_fragment(obj::wxURI)
+function has_fragment(obj::wxURIBase)
+    obj.ptr == C_NULL && error("has_fragment called on a released object")
     return KwxFFI.wxURI_HasFragment(obj.ptr) != 0
 end
 
-function get_scheme(obj::wxURI)
+function get_scheme(obj::wxURIBase)
+    obj.ptr == C_NULL && error("get_scheme called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_GetScheme(obj.ptr))
 end
 
-function get_path(obj::wxURI)
+function get_path(obj::wxURIBase)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_GetPath(obj.ptr))
 end
 
-function get_query(obj::wxURI)
+function get_query(obj::wxURIBase)
+    obj.ptr == C_NULL && error("get_query called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_GetQuery(obj.ptr))
 end
 
-function get_fragment(obj::wxURI)
+function get_fragment(obj::wxURIBase)
+    obj.ptr == C_NULL && error("get_fragment called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_GetFragment(obj.ptr))
 end
 
-function get_port(obj::wxURI)
+function get_port(obj::wxURIBase)
+    obj.ptr == C_NULL && error("get_port called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_GetPort(obj.ptr))
 end
 
-function get_user_info(obj::wxURI)
+function get_user_info(obj::wxURIBase)
+    obj.ptr == C_NULL && error("get_user_info called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_GetUserInfo(obj.ptr))
 end
 
-function get_server(obj::wxURI)
+function get_server(obj::wxURIBase)
+    obj.ptr == C_NULL && error("get_server called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_GetServer(obj.ptr))
 end
 
-function get_user(obj::wxURI)
+function get_user(obj::wxURIBase)
+    obj.ptr == C_NULL && error("get_user called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_GetUser(obj.ptr))
 end
 
-function get_password(obj::wxURI)
+function get_password(obj::wxURIBase)
+    obj.ptr == C_NULL && error("get_password called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_GetPassword(obj.ptr))
 end
 
-function get_host_type(obj::wxURI)
+function get_host_type(obj::wxURIBase)
+    obj.ptr == C_NULL && error("get_host_type called on a released object")
     return Int(KwxFFI.wxURI_GetHostType(obj.ptr))
 end
 
-function set_user_and_password!(obj::wxURI, user::AbstractString, password::AbstractString)
+function set_user_and_password!(obj::wxURIBase, user::AbstractString, password::AbstractString)
+    obj.ptr == C_NULL && error("set_user_and_password! called on a released object")
     user_ws = wxString(user)
     password_ws = wxString(password)
     try
@@ -119,11 +146,13 @@ function set_user_and_password!(obj::wxURI, user::AbstractString, password::Abst
     nothing
 end
 
-function build_uri(obj::wxURI)
+function build_uri(obj::wxURIBase)
+    obj.ptr == C_NULL && error("build_uri called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_BuildURI(obj.ptr))
 end
 
-function build_unescaped_uri(obj::wxURI)
+function build_unescaped_uri(obj::wxURIBase)
+    obj.ptr == C_NULL && error("build_unescaped_uri called on a released object")
     return _wx_take_wxstring(KwxFFI.wxURI_BuildUnescapedURI(obj.ptr))
 end
 
@@ -137,17 +166,20 @@ function wxURI_Unescape(escaped_uri::AbstractString)
     return _result
 end
 
-function resolve!(obj::wxURI, base::Union{wxURI, Nothing}, flags::Integer)
+function resolve!(obj::wxURIBase, base::Union{wxURIBase, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("resolve! called on a released object")
     base_ptr = isnothing(base) ? C_NULL : base.ptr
     KwxFFI.wxURI_Resolve(obj.ptr, base_ptr, Cint(flags))
     nothing
 end
 
-function is_reference(obj::wxURI)
+function is_reference(obj::wxURIBase)
+    obj.ptr == C_NULL && error("is_reference called on a released object")
     return KwxFFI.wxURI_IsReference(obj.ptr) != 0
 end
 
-function is_relative(obj::wxURI)
+function is_relative(obj::wxURIBase)
+    obj.ptr == C_NULL && error("is_relative called on a released object")
     return KwxFFI.wxURI_IsRelative(obj.ptr) != 0
 end
 

@@ -3,90 +3,120 @@
 function wxFontData()
     ptr = KwxFFI.wxFontData_Create()
     ptr == C_NULL && error("Failed to create wxFontData")
-    obj = wxFontData(ptr)
+    obj = _wx_attach_finalizer(wxFontData(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFontData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFontData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function enable_effects!(obj::wxFontData, flag::Bool)
+    obj.ptr == C_NULL && error("enable_effects! called on a released object")
     KwxFFI.wxFontData_EnableEffects(obj.ptr, Cint(flag))
     nothing
 end
 
 function get_allow_symbols(obj::wxFontData)
+    obj.ptr == C_NULL && error("get_allow_symbols called on a released object")
     return KwxFFI.wxFontData_GetAllowSymbols(obj.ptr) != 0
 end
 
 function get_chosen_font!(obj::wxFontData, ref::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_chosen_font! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxFontData_GetChosenFont(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_colour!(obj::wxFontData, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxFontData_GetColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_enable_effects(obj::wxFontData)
+    obj.ptr == C_NULL && error("get_enable_effects called on a released object")
     return KwxFFI.wxFontData_GetEnableEffects(obj.ptr) != 0
 end
 
 function get_encoding(obj::wxFontData)
+    obj.ptr == C_NULL && error("get_encoding called on a released object")
     return Int(KwxFFI.wxFontData_GetEncoding(obj.ptr))
 end
 
 function get_initial_font!(obj::wxFontData, ref::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_initial_font! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxFontData_GetInitialFont(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_show_help(obj::wxFontData)
+    obj.ptr == C_NULL && error("get_show_help called on a released object")
     return Int(KwxFFI.wxFontData_GetShowHelp(obj.ptr))
 end
 
 function set_allow_symbols!(obj::wxFontData, flag::Bool)
+    obj.ptr == C_NULL && error("set_allow_symbols! called on a released object")
     KwxFFI.wxFontData_SetAllowSymbols(obj.ptr, Cint(flag))
     nothing
 end
 
 function set_chosen_font!(obj::wxFontData, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_chosen_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxFontData_SetChosenFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_colour!(obj::wxFontData, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxFontData_SetColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_encoding!(obj::wxFontData, encoding::Integer)
+    obj.ptr == C_NULL && error("set_encoding! called on a released object")
     KwxFFI.wxFontData_SetEncoding(obj.ptr, Cint(encoding))
     nothing
 end
 
 function set_initial_font!(obj::wxFontData, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_initial_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxFontData_SetInitialFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_range!(obj::wxFontData, minRange::Integer, maxRange::Integer)
+    obj.ptr == C_NULL && error("set_range! called on a released object")
     KwxFFI.wxFontData_SetRange(obj.ptr, Cint(minRange), Cint(maxRange))
     nothing
 end
 
 function set_show_help!(obj::wxFontData, flag::Bool)
+    obj.ptr == C_NULL && error("set_show_help! called on a released object")
     KwxFFI.wxFontData_SetShowHelp(obj.ptr, Cint(flag))
+    nothing
+end
+
+function get_restrict_selection(obj::wxFontData)
+    obj.ptr == C_NULL && error("get_restrict_selection called on a released object")
+    return KwxFFI.wxFontData_GetRestrictSelection(obj.ptr) != 0
+end
+
+function restrict_selection!(obj::wxFontData, flags::Integer)
+    obj.ptr == C_NULL && error("restrict_selection! called on a released object")
+    KwxFFI.wxFontData_RestrictSelection(obj.ptr, Cint(flags))
     nothing
 end
 

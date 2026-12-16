@@ -11,12 +11,13 @@ function wxGenericProgressDialog(title::AbstractString, message::AbstractString,
         Base.delete!(message_ws)
     end
     ptr == C_NULL && error("Failed to create wxGenericProgressDialog")
-    obj = wxGenericProgressDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxGenericProgressDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function update(obj::wxGenericProgressDialog, value::Integer, message::AbstractString, skip::Ref{Int32})
+    obj.ptr == C_NULL && error("update called on a released object")
     message_ws = wxString(message)
     _result = try
         GC.@preserve skip KwxFFI.wxGenericProgressDialog_Update(obj.ptr, Cint(value), message_ws.ptr, Base.unsafe_convert(Ptr{Cint}, skip)) != 0
@@ -27,6 +28,7 @@ function update(obj::wxGenericProgressDialog, value::Integer, message::AbstractS
 end
 
 function pulse(obj::wxGenericProgressDialog, message::AbstractString, skip::Ref{Int32})
+    obj.ptr == C_NULL && error("pulse called on a released object")
     message_ws = wxString(message)
     _result = try
         GC.@preserve skip KwxFFI.wxGenericProgressDialog_Pulse(obj.ptr, message_ws.ptr, Base.unsafe_convert(Ptr{Cint}, skip)) != 0
@@ -37,13 +39,49 @@ function pulse(obj::wxGenericProgressDialog, message::AbstractString, skip::Ref{
 end
 
 function resume!(obj::wxGenericProgressDialog)
+    obj.ptr == C_NULL && error("resume! called on a released object")
     KwxFFI.wxGenericProgressDialog_Resume(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGenericProgressDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGenericProgressDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
+end
+
+function get_message(obj::wxGenericProgressDialog)
+    obj.ptr == C_NULL && error("get_message called on a released object")
+    return _wx_take_cstring(KwxFFI.wxGenericProgressDialog_GetMessage(obj.ptr))
+end
+
+function get_range(obj::wxGenericProgressDialog)
+    obj.ptr == C_NULL && error("get_range called on a released object")
+    return Int(KwxFFI.wxGenericProgressDialog_GetRange(obj.ptr))
+end
+
+function get_value(obj::wxGenericProgressDialog)
+    obj.ptr == C_NULL && error("get_value called on a released object")
+    return Int(KwxFFI.wxGenericProgressDialog_GetValue(obj.ptr))
+end
+
+function set_range!(obj::wxGenericProgressDialog, maximum::Integer)
+    obj.ptr == C_NULL && error("set_range! called on a released object")
+    KwxFFI.wxGenericProgressDialog_SetRange(obj.ptr, Cint(maximum))
+    nothing
+end
+
+function was_cancelled(obj::wxGenericProgressDialog)
+    obj.ptr == C_NULL && error("was_cancelled called on a released object")
+    return KwxFFI.wxGenericProgressDialog_WasCancelled(obj.ptr) != 0
+end
+
+function was_skipped(obj::wxGenericProgressDialog)
+    obj.ptr == C_NULL && error("was_skipped called on a released object")
+    return KwxFFI.wxGenericProgressDialog_WasSkipped(obj.ptr) != 0
 end
 

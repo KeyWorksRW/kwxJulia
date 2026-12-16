@@ -3,153 +3,192 @@
 function wxDataViewIndexListModel(pObject::Ptr{Cvoid}, initialSize::Integer)
     ptr = KwxFFI.wxDataViewIndexListModel_Create(pObject, Cuint(initialSize))
     ptr == C_NULL && error("Failed to create wxDataViewIndexListModel")
-    obj = wxDataViewIndexListModel(ptr)
+    obj = _wx_attach_finalizer(wxDataViewIndexListModel(ptr), true)
     return obj
 end
 
 function set_on_get_value_by_row_with_data!(obj::wxDataViewIndexListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_value_by_row_with_data! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetOnGetValueByRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_set_value_by_row_with_data!(obj::wxDataViewIndexListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_set_value_by_row_with_data! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetOnSetValueByRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_row_with_data!(obj::wxDataViewIndexListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_row_with_data! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetOnGetRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_count_with_data!(obj::wxDataViewIndexListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_count_with_data! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetOnGetCountWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_get_attr_by_row_with_data!(obj::wxDataViewIndexListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_get_attr_by_row_with_data! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetOnGetAttrByRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_is_enabled_by_row_with_data!(obj::wxDataViewIndexListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_is_enabled_by_row_with_data! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetOnIsEnabledByRowWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_compare_with_data!(obj::wxDataViewIndexListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_compare_with_data! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetOnCompareWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function set_on_has_default_compare_with_data!(obj::wxDataViewIndexListModel, pFunction::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_has_default_compare_with_data! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetOnHasDefaultCompareWithData(obj.ptr, pFunction, data)
     nothing
 end
 
 function get_pending_column(obj::wxDataViewIndexListModel)
+    obj.ptr == C_NULL && error("get_pending_column called on a released object")
     return KwxFFI.wxDataViewIndexListModel_GetPendingColumn(obj.ptr)
 end
 
 function get_pending_row(obj::wxDataViewIndexListModel)
+    obj.ptr == C_NULL && error("get_pending_row called on a released object")
     return KwxFFI.wxDataViewIndexListModel_GetPendingRow(obj.ptr)
 end
 
 function get_pending_ascending(obj::wxDataViewIndexListModel)
+    obj.ptr == C_NULL && error("get_pending_ascending called on a released object")
     return KwxFFI.wxDataViewIndexListModel_GetPendingAscending(obj.ptr) != 0
 end
 
 function set_get_value_by_row_result!(obj::wxDataViewIndexListModel, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("set_get_value_by_row_result! called on a released object")
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxDataViewIndexListModel_SetGetValueByRowResult(obj.ptr, value_ptr)
     nothing
 end
 
 function set_set_value_by_row_result!(obj::wxDataViewIndexListModel, result::Bool)
+    obj.ptr == C_NULL && error("set_set_value_by_row_result! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetSetValueByRowResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_row_result!(obj::wxDataViewIndexListModel, row::Integer)
+    obj.ptr == C_NULL && error("set_get_row_result! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetGetRowResult(obj.ptr, Cuint(row))
     nothing
 end
 
 function set_get_count_result!(obj::wxDataViewIndexListModel, count::Integer)
+    obj.ptr == C_NULL && error("set_get_count_result! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetGetCountResult(obj.ptr, Cuint(count))
     nothing
 end
 
 function set_get_attr_by_row_result!(obj::wxDataViewIndexListModel, result::Bool)
+    obj.ptr == C_NULL && error("set_get_attr_by_row_result! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetGetAttrByRowResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_get_attr_by_row_attr!(obj::wxDataViewIndexListModel, attr::Union{wxDataViewItemAttr, Nothing})
+    obj.ptr == C_NULL && error("set_get_attr_by_row_attr! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxDataViewIndexListModel_SetGetAttrByRowAttr(obj.ptr, attr_ptr)
     nothing
 end
 
 function set_is_enabled_by_row_result!(obj::wxDataViewIndexListModel, result::Bool)
+    obj.ptr == C_NULL && error("set_is_enabled_by_row_result! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetIsEnabledByRowResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_compare_result!(obj::wxDataViewIndexListModel, result::Integer)
+    obj.ptr == C_NULL && error("set_compare_result! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetCompareResult(obj.ptr, Cint(result))
     nothing
 end
 
 function set_has_default_compare_result!(obj::wxDataViewIndexListModel, result::Bool)
+    obj.ptr == C_NULL && error("set_has_default_compare_result! called on a released object")
     KwxFFI.wxDataViewIndexListModel_SetHasDefaultCompareResult(obj.ptr, Cint(result))
     nothing
 end
 
 function row_prepended!(obj::wxDataViewIndexListModel)
+    obj.ptr == C_NULL && error("row_prepended! called on a released object")
     KwxFFI.wxDataViewIndexListModel_RowPrepended(obj.ptr)
     nothing
 end
 
 function row_inserted!(obj::wxDataViewIndexListModel, before::Integer)
+    obj.ptr == C_NULL && error("row_inserted! called on a released object")
     KwxFFI.wxDataViewIndexListModel_RowInserted(obj.ptr, Cuint(before))
     nothing
 end
 
 function row_appended!(obj::wxDataViewIndexListModel)
+    obj.ptr == C_NULL && error("row_appended! called on a released object")
     KwxFFI.wxDataViewIndexListModel_RowAppended(obj.ptr)
     nothing
 end
 
 function row_deleted!(obj::wxDataViewIndexListModel, row::Integer)
+    obj.ptr == C_NULL && error("row_deleted! called on a released object")
     KwxFFI.wxDataViewIndexListModel_RowDeleted(obj.ptr, Cuint(row))
     nothing
 end
 
 function rows_deleted!(obj::wxDataViewIndexListModel, rows::Union{wxArrayInt, Nothing})
+    obj.ptr == C_NULL && error("rows_deleted! called on a released object")
     rows_ptr = isnothing(rows) ? C_NULL : rows.ptr
     KwxFFI.wxDataViewIndexListModel_RowsDeleted(obj.ptr, rows_ptr)
     nothing
 end
 
 function row_changed!(obj::wxDataViewIndexListModel, row::Integer)
+    obj.ptr == C_NULL && error("row_changed! called on a released object")
     KwxFFI.wxDataViewIndexListModel_RowChanged(obj.ptr, Cuint(row))
     nothing
 end
 
 function row_value_changed!(obj::wxDataViewIndexListModel, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("row_value_changed! called on a released object")
     KwxFFI.wxDataViewIndexListModel_RowValueChanged(obj.ptr, Cuint(row), Cuint(col))
     nothing
 end
 
 function reset!(obj::wxDataViewIndexListModel, newSize::Integer)
+    obj.ptr == C_NULL && error("reset! called on a released object")
     KwxFFI.wxDataViewIndexListModel_Reset(obj.ptr, Cuint(newSize))
     nothing
 end
 
 function get_item!(obj::wxDataViewIndexListModel, row::Integer, result::Union{wxDataViewItem, Nothing})
+    obj.ptr == C_NULL && error("get_item! called on a released object")
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     KwxFFI.wxDataViewIndexListModel_GetItem(obj.ptr, Cuint(row), result_ptr)
     nothing
+end
+
+function get_count(obj::wxDataViewIndexListModel)
+    obj.ptr == C_NULL && error("get_count called on a released object")
+    return KwxFFI.wxDataViewIndexListModel_GetCount(obj.ptr)
+end
+
+function is_enabled_by_row(obj::wxDataViewIndexListModel, row::Integer, col::Integer)
+    obj.ptr == C_NULL && error("is_enabled_by_row called on a released object")
+    return KwxFFI.wxDataViewIndexListModel_IsEnabledByRow(obj.ptr, Cuint(row), Cuint(col)) != 0
 end
 

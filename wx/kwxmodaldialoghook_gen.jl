@@ -3,27 +3,40 @@
 function kwxModalDialogHook_Create(pObject::Ptr{Cvoid})
     ptr = KwxFFI.kwxModalDialogHook_Create(pObject)
     ptr == C_NULL && error("Failed to create kwxModalDialogHook")
-    obj = kwxModalDialogHook(ptr)
+    obj = _wx_attach_finalizer(kwxModalDialogHook(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::kwxModalDialogHook)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.kwxModalDialogHook_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_on_enter!(obj::kwxModalDialogHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_enter! called on a released object")
     KwxFFI.kwxModalDialogHook_SetOnEnter(obj.ptr, pFunction)
     nothing
 end
 
 function set_on_exit!(obj::kwxModalDialogHook, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_on_exit! called on a released object")
     KwxFFI.kwxModalDialogHook_SetOnExit(obj.ptr, pFunction)
     nothing
 end
 
+function set_hook_result!(obj::kwxModalDialogHook, result::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_hook_result! called on a released object")
+    KwxFFI.kwxModalDialogHook_SetHookResult(obj.ptr, result)
+    nothing
+end
+
 function capture_enter_dialog!(obj::kwxModalDialogHook, capture::Bool)
+    obj.ptr == C_NULL && error("capture_enter_dialog! called on a released object")
     KwxFFI.kwxModalDialogHook_CaptureEnterDialog(obj.ptr, Cint(capture))
     nothing
 end

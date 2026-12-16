@@ -3,26 +3,33 @@
 function wxRichTextImageBlock()
     ptr = KwxFFI.wxRichTextImageBlock_Create()
     ptr == C_NULL && error("Failed to create wxRichTextImageBlock")
-    obj = wxRichTextImageBlock(ptr)
+    obj = _wx_attach_finalizer(wxRichTextImageBlock(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextImageBlock)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextImageBlock_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function clear!(obj::wxRichTextImageBlock)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxRichTextImageBlock_Clear(obj.ptr)
     nothing
 end
 
 function is_ok(obj::wxRichTextImageBlock)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxRichTextImageBlock_IsOk(obj.ptr) != 0
 end
 
 function get_data_size(obj::wxRichTextImageBlock)
+    obj.ptr == C_NULL && error("get_data_size called on a released object")
     return KwxFFI.wxRichTextImageBlock_GetDataSize(obj.ptr)
 end
 

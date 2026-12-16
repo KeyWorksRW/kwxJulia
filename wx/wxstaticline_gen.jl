@@ -4,16 +4,18 @@ function wxStaticLine(parent::Union{wxWindow, Nothing}, id::Integer, left::Integ
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxStaticLine_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxStaticLine")
-    obj = wxStaticLine(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxStaticLine(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_default_size(obj::wxStaticLine)
+    obj.ptr == C_NULL && error("get_default_size called on a released object")
     return Int(KwxFFI.wxStaticLine_GetDefaultSize(obj.ptr))
 end
 
 function is_vertical(obj::wxStaticLine)
+    obj.ptr == C_NULL && error("is_vertical called on a released object")
     return KwxFFI.wxStaticLine_IsVertical(obj.ptr) != 0
 end
 

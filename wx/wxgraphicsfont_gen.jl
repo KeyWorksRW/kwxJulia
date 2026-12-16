@@ -3,13 +3,17 @@
 function wxGraphicsFont()
     ptr = KwxFFI.wxGraphicsFont_Create()
     ptr == C_NULL && error("Failed to create wxGraphicsFont")
-    obj = wxGraphicsFont(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsFont(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGraphicsFont)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGraphicsFont_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

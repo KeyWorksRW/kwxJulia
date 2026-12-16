@@ -4,13 +4,17 @@ function wxWindowDC(win::Union{wxWindow, Nothing})
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.wxWindowDC_Create(win_ptr)
     ptr == C_NULL && error("Failed to create wxWindowDC")
-    obj = wxWindowDC(ptr)
+    obj = _wx_attach_finalizer(wxWindowDC(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxWindowDCBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxWindowDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

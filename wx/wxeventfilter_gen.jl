@@ -3,14 +3,18 @@
 function wxEventFilter(pObject::Ptr{Cvoid}, pFunction::Ptr{Cvoid})
     ptr = KwxFFI.wxEventFilter_Create(pObject, pFunction)
     ptr == C_NULL && error("Failed to create wxEventFilter")
-    obj = wxEventFilter(ptr)
+    obj = _wx_attach_finalizer(wxEventFilter(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxEventFilter)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxEventFilter_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 
 function wxEventFilter_SetResult(result::Integer)

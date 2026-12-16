@@ -3,35 +3,41 @@
 function kwxTreeCtrlComboPopup()
     ptr = KwxFFI.kwxTreeCtrlComboPopup_Create()
     ptr == C_NULL && error("Failed to create kwxTreeCtrlComboPopup")
-    obj = kwxTreeCtrlComboPopup(ptr)
+    obj = _wx_attach_finalizer(kwxTreeCtrlComboPopup(ptr), true)
     return obj
 end
 
 function init!(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("init! called on a released object")
     KwxFFI.wxComboPopup_Init(obj.ptr)
     nothing
 end
 
 function destroy_popup!(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("destroy_popup! called on a released object")
     KwxFFI.wxComboPopup_DestroyPopup(obj.ptr)
     nothing
 end
 
 function get_control(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("get_control called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxComboPopup_GetControl(obj.ptr))
 end
 
 function on_popup!(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("on_popup! called on a released object")
     KwxFFI.wxComboPopup_OnPopup(obj.ptr)
     nothing
 end
 
 function on_dismiss!(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("on_dismiss! called on a released object")
     KwxFFI.wxComboPopup_OnDismiss(obj.ptr)
     nothing
 end
 
 function set_string_value!(obj::kwxTreeCtrlComboPopup, value::AbstractString)
+    obj.ptr == C_NULL && error("set_string_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxComboPopup_SetStringValue(obj.ptr, value_ws.ptr)
@@ -42,10 +48,12 @@ function set_string_value!(obj::kwxTreeCtrlComboPopup, value::AbstractString)
 end
 
 function get_string_value(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("get_string_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxComboPopup_GetStringValue(obj.ptr))
 end
 
 function find_item(obj::kwxTreeCtrlComboPopup, item::AbstractString, trueItem::AbstractString)
+    obj.ptr == C_NULL && error("find_item called on a released object")
     item_ws = wxString(item)
     trueItem_ws = wxString(trueItem)
     _result = try
@@ -58,51 +66,61 @@ function find_item(obj::kwxTreeCtrlComboPopup, item::AbstractString, trueItem::A
 end
 
 function paint_combo_control!(obj::kwxTreeCtrlComboPopup, dc::Union{wxDCBase, Nothing}, x::Integer, y::Integer, width::Integer, height::Integer)
+    obj.ptr == C_NULL && error("paint_combo_control! called on a released object")
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     KwxFFI.wxComboPopup_PaintComboControl(obj.ptr, dc_ptr, Cint(x), Cint(y), Cint(width), Cint(height))
     nothing
 end
 
-function on_combo_key_event!(obj::kwxTreeCtrlComboPopup, event::Union{wxKeyEvent, Nothing})
+function on_combo_key_event!(obj::kwxTreeCtrlComboPopup, event::Union{wxKeyEventBase, Nothing})
+    obj.ptr == C_NULL && error("on_combo_key_event! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxComboPopup_OnComboKeyEvent(obj.ptr, event_ptr)
     nothing
 end
 
-function on_combo_char_event!(obj::kwxTreeCtrlComboPopup, event::Union{wxKeyEvent, Nothing})
+function on_combo_char_event!(obj::kwxTreeCtrlComboPopup, event::Union{wxKeyEventBase, Nothing})
+    obj.ptr == C_NULL && error("on_combo_char_event! called on a released object")
     event_ptr = isnothing(event) ? C_NULL : event.ptr
     KwxFFI.wxComboPopup_OnComboCharEvent(obj.ptr, event_ptr)
     nothing
 end
 
 function on_combo_double_click!(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("on_combo_double_click! called on a released object")
     KwxFFI.wxComboPopup_OnComboDoubleClick(obj.ptr)
     nothing
 end
 
 function get_adjusted_size!(obj::kwxTreeCtrlComboPopup, minWidth::Integer, prefHeight::Integer, maxHeight::Integer, width::Ref{Int32}, height::Ref{Int32})
+    obj.ptr == C_NULL && error("get_adjusted_size! called on a released object")
     GC.@preserve width height KwxFFI.wxComboPopup_GetAdjustedSize(obj.ptr, Cint(minWidth), Cint(prefHeight), Cint(maxHeight), Base.unsafe_convert(Ptr{Int32}, width), Base.unsafe_convert(Ptr{Int32}, height))
     nothing
 end
 
 function lazy_create(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("lazy_create called on a released object")
     return KwxFFI.wxComboPopup_LazyCreate(obj.ptr) != 0
 end
 
 function dismiss!(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("dismiss! called on a released object")
     KwxFFI.wxComboPopup_Dismiss(obj.ptr)
     nothing
 end
 
 function is_created(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("is_created called on a released object")
     return KwxFFI.wxComboPopup_IsCreated(obj.ptr) != 0
 end
 
 function get_combo_ctrl(obj::kwxTreeCtrlComboPopup)
+    obj.ptr == C_NULL && error("get_combo_ctrl called on a released object")
     return _wx_wrap(wxComboCtrl, KwxFFI.wxComboPopup_GetComboCtrl(obj.ptr))
 end
 
 function add_root!(obj::kwxTreeCtrlComboPopup, text::AbstractString, result::Union{wxTreeItemId, Nothing})
+    obj.ptr == C_NULL && error("add_root! called on a released object")
     text_ws = wxString(text)
     result_ptr = isnothing(result) ? C_NULL : result.ptr
     try
@@ -114,6 +132,7 @@ function add_root!(obj::kwxTreeCtrlComboPopup, text::AbstractString, result::Uni
 end
 
 function append_item!(obj::kwxTreeCtrlComboPopup, parent::Union{wxTreeItemId, Nothing}, text::AbstractString, result::Union{wxTreeItemId, Nothing})
+    obj.ptr == C_NULL && error("append_item! called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     text_ws = wxString(text)
     result_ptr = isnothing(result) ? C_NULL : result.ptr

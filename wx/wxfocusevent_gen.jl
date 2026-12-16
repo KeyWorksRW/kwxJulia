@@ -3,21 +3,27 @@
 function wxFocusEvent(type_::Integer, winid::Integer)
     ptr = KwxFFI.wxFocusEvent_Create(Cint(type_), Cint(winid))
     ptr == C_NULL && error("Failed to create wxFocusEvent")
-    obj = wxFocusEvent(ptr)
+    obj = _wx_attach_finalizer(wxFocusEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFocusEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFocusEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_window(obj::wxFocusEvent)
+    obj.ptr == C_NULL && error("get_window called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxFocusEvent_GetWindow(obj.ptr))
 end
 
 function set_window!(obj::wxFocusEvent, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_window! called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     KwxFFI.wxFocusEvent_SetWindow(obj.ptr, win_ptr)
     nothing

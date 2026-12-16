@@ -10,7 +10,7 @@ function wxRichTextFieldTypeStandard(name::AbstractString, label::AbstractString
         Base.delete!(label_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextFieldTypeStandard")
-    obj = wxRichTextFieldTypeStandard(ptr)
+    obj = _wx_attach_finalizer(wxRichTextFieldTypeStandard(ptr), true)
     return obj
 end
 
@@ -23,29 +23,38 @@ function wxRichTextFieldTypeStandard(name::AbstractString, bitmap::Union{wxBitma
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextFieldTypeStandard")
-    obj = wxRichTextFieldTypeStandard(ptr)
+    obj = _wx_attach_finalizer(wxRichTextFieldTypeStandard(ptr), true)
     return obj
 end
 
 function wxRichTextFieldTypeStandard()
     ptr = KwxFFI.wxRichTextFieldTypeStandard_CreateDefault()
     ptr == C_NULL && error("Failed to create wxRichTextFieldTypeStandard")
-    obj = wxRichTextFieldTypeStandard(ptr)
+    obj = _wx_attach_finalizer(wxRichTextFieldTypeStandard(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextFieldTypeStandardBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextFieldTypeStandard_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxRichTextFieldTypeStandardBase, field::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     KwxFFI.wxRichTextFieldTypeStandard_Copy(obj.ptr, field)
     nothing
 end
 
+end
+
 function set_label!(obj::wxRichTextFieldTypeStandardBase, label::AbstractString)
+    obj.ptr == C_NULL && error("set_label! called on a released object")
     label_ws = wxString(label)
     try
         KwxFFI.wxRichTextFieldTypeStandard_SetLabel(obj.ptr, label_ws.ptr)
@@ -56,107 +65,128 @@ function set_label!(obj::wxRichTextFieldTypeStandardBase, label::AbstractString)
 end
 
 function get_label(obj::wxRichTextFieldTypeStandardBase)
+    obj.ptr == C_NULL && error("get_label called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextFieldTypeStandard_GetLabel(obj.ptr))
 end
 
 function set_bitmap!(obj::wxRichTextFieldTypeStandardBase, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("set_bitmap! called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxRichTextFieldTypeStandard_SetBitmap(obj.ptr, bitmap_ptr)
     nothing
 end
 
 function get_bitmap(obj::wxRichTextFieldTypeStandardBase)
+    obj.ptr == C_NULL && error("get_bitmap called on a released object")
     return _wx_wrap(wxBitmap, KwxFFI.wxRichTextFieldTypeStandard_GetBitmap(obj.ptr))
 end
 
 function get_display_style(obj::wxRichTextFieldTypeStandardBase)
+    obj.ptr == C_NULL && error("get_display_style called on a released object")
     return Int(KwxFFI.wxRichTextFieldTypeStandard_GetDisplayStyle(obj.ptr))
 end
 
 function set_display_style!(obj::wxRichTextFieldTypeStandardBase, displayStyle::Integer)
+    obj.ptr == C_NULL && error("set_display_style! called on a released object")
     KwxFFI.wxRichTextFieldTypeStandard_SetDisplayStyle(obj.ptr, Cint(displayStyle))
     nothing
 end
 
 function get_font(obj::wxRichTextFieldTypeStandardBase)
+    obj.ptr == C_NULL && error("get_font called on a released object")
     return _wx_wrap(wxFont, KwxFFI.wxRichTextFieldTypeStandard_GetFont(obj.ptr))
 end
 
 function set_font!(obj::wxRichTextFieldTypeStandardBase, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxRichTextFieldTypeStandard_SetFont(obj.ptr, font_ptr)
     nothing
 end
 
 function get_text_colour!(obj::wxRichTextFieldTypeStandardBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichTextFieldTypeStandard_GetTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_text_colour!(obj::wxRichTextFieldTypeStandardBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichTextFieldTypeStandard_SetTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function get_border_colour!(obj::wxRichTextFieldTypeStandardBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_border_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichTextFieldTypeStandard_GetBorderColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_border_colour!(obj::wxRichTextFieldTypeStandardBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_border_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichTextFieldTypeStandard_SetBorderColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function get_background_colour!(obj::wxRichTextFieldTypeStandardBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichTextFieldTypeStandard_GetBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_background_colour!(obj::wxRichTextFieldTypeStandardBase, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxRichTextFieldTypeStandard_SetBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_vertical_padding!(obj::wxRichTextFieldTypeStandardBase, padding::Integer)
+    obj.ptr == C_NULL && error("set_vertical_padding! called on a released object")
     KwxFFI.wxRichTextFieldTypeStandard_SetVerticalPadding(obj.ptr, Cint(padding))
     nothing
 end
 
 function get_vertical_padding(obj::wxRichTextFieldTypeStandardBase)
+    obj.ptr == C_NULL && error("get_vertical_padding called on a released object")
     return Int(KwxFFI.wxRichTextFieldTypeStandard_GetVerticalPadding(obj.ptr))
 end
 
 function set_horizontal_padding!(obj::wxRichTextFieldTypeStandardBase, padding::Integer)
+    obj.ptr == C_NULL && error("set_horizontal_padding! called on a released object")
     KwxFFI.wxRichTextFieldTypeStandard_SetHorizontalPadding(obj.ptr, Cint(padding))
     nothing
 end
 
 function get_horizontal_padding(obj::wxRichTextFieldTypeStandardBase)
+    obj.ptr == C_NULL && error("get_horizontal_padding called on a released object")
     return Int(KwxFFI.wxRichTextFieldTypeStandard_GetHorizontalPadding(obj.ptr))
 end
 
 function set_horizontal_margin!(obj::wxRichTextFieldTypeStandardBase, margin::Integer)
+    obj.ptr == C_NULL && error("set_horizontal_margin! called on a released object")
     KwxFFI.wxRichTextFieldTypeStandard_SetHorizontalMargin(obj.ptr, Cint(margin))
     nothing
 end
 
 function get_horizontal_margin(obj::wxRichTextFieldTypeStandardBase)
+    obj.ptr == C_NULL && error("get_horizontal_margin called on a released object")
     return Int(KwxFFI.wxRichTextFieldTypeStandard_GetHorizontalMargin(obj.ptr))
 end
 
 function set_vertical_margin!(obj::wxRichTextFieldTypeStandardBase, margin::Integer)
+    obj.ptr == C_NULL && error("set_vertical_margin! called on a released object")
     KwxFFI.wxRichTextFieldTypeStandard_SetVerticalMargin(obj.ptr, Cint(margin))
     nothing
 end
 
 function get_vertical_margin(obj::wxRichTextFieldTypeStandardBase)
+    obj.ptr == C_NULL && error("get_vertical_margin called on a released object")
     return Int(KwxFFI.wxRichTextFieldTypeStandard_GetVerticalMargin(obj.ptr))
 end
 

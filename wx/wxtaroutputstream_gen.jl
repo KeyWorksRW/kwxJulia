@@ -4,17 +4,22 @@ function wxTarOutputStream(stream::Union{wxOutputStreamBase, Nothing}, format::I
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     ptr = KwxFFI.wxTarOutputStream_Create(stream_ptr, Cint(format))
     ptr == C_NULL && error("Failed to create wxTarOutputStream")
-    obj = wxTarOutputStream(ptr)
+    obj = _wx_attach_finalizer(wxTarOutputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTarOutputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTarOutputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function put_next_entry(obj::wxTarOutputStream, entry_name::AbstractString, size::Int64)
+    obj.ptr == C_NULL && error("put_next_entry called on a released object")
     entry_name_ws = wxString(entry_name)
     _result = try
         KwxFFI.wxTarOutputStream_PutNextEntry(obj.ptr, entry_name_ws.ptr, Clonglong(size)) != 0
@@ -25,6 +30,7 @@ function put_next_entry(obj::wxTarOutputStream, entry_name::AbstractString, size
 end
 
 function put_next_entry_date(obj::wxTarOutputStream, entry_name::AbstractString, dt::Union{wxDateTime, Nothing}, size::Int64)
+    obj.ptr == C_NULL && error("put_next_entry_date called on a released object")
     entry_name_ws = wxString(entry_name)
     dt_ptr = isnothing(dt) ? C_NULL : dt.ptr
     _result = try
@@ -36,6 +42,7 @@ function put_next_entry_date(obj::wxTarOutputStream, entry_name::AbstractString,
 end
 
 function put_next_dir_entry(obj::wxTarOutputStream, entry_name::AbstractString)
+    obj.ptr == C_NULL && error("put_next_dir_entry called on a released object")
     entry_name_ws = wxString(entry_name)
     _result = try
         KwxFFI.wxTarOutputStream_PutNextDirEntry(obj.ptr, entry_name_ws.ptr) != 0
@@ -46,6 +53,7 @@ function put_next_dir_entry(obj::wxTarOutputStream, entry_name::AbstractString)
 end
 
 function put_next_dir_entry_date(obj::wxTarOutputStream, entry_name::AbstractString, dt::Union{wxDateTime, Nothing})
+    obj.ptr == C_NULL && error("put_next_dir_entry_date called on a released object")
     entry_name_ws = wxString(entry_name)
     dt_ptr = isnothing(dt) ? C_NULL : dt.ptr
     _result = try
@@ -57,46 +65,59 @@ function put_next_dir_entry_date(obj::wxTarOutputStream, entry_name::AbstractStr
 end
 
 function put_entry(obj::wxTarOutputStream, entry::Union{wxTarEntry, Nothing})
+    obj.ptr == C_NULL && error("put_entry called on a released object")
     entry_ptr = isnothing(entry) ? C_NULL : entry.ptr
     return KwxFFI.wxTarOutputStream_PutEntry(obj.ptr, entry_ptr) != 0
 end
 
 function copy_entry(obj::wxTarOutputStream, entry::Ptr{Cvoid}, input_stream::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("copy_entry called on a released object")
     return KwxFFI.wxTarOutputStream_CopyEntry(obj.ptr, entry, input_stream) != 0
 end
 
 function copy_archive_meta_data(obj::wxTarOutputStream, input_stream::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("copy_archive_meta_data called on a released object")
     return KwxFFI.wxTarOutputStream_CopyArchiveMetaData(obj.ptr, input_stream) != 0
 end
 
 function write!(obj::wxTarOutputStream, buffer::Ptr{Cvoid}, size::Integer)
+    obj.ptr == C_NULL && error("write! called on a released object")
     KwxFFI.wxTarOutputStream_Write(obj.ptr, buffer, Cint(size))
     nothing
 end
 
 function sync!(obj::wxTarOutputStream)
+    obj.ptr == C_NULL && error("sync! called on a released object")
     KwxFFI.wxTarOutputStream_Sync(obj.ptr)
     nothing
 end
 
 function close_entry(obj::wxTarOutputStream)
+    obj.ptr == C_NULL && error("close_entry called on a released object")
     return KwxFFI.wxTarOutputStream_CloseEntry(obj.ptr) != 0
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxTarOutputStream)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxTarOutputStream_Close(obj.ptr) != 0
 end
 
+end
+
 function is_seekable(obj::wxTarOutputStream)
+    obj.ptr == C_NULL && error("is_seekable called on a released object")
     return KwxFFI.wxTarOutputStream_IsSeekable(obj.ptr) != 0
 end
 
 function set_blocking_factor!(obj::wxTarOutputStream, factor::Integer)
+    obj.ptr == C_NULL && error("set_blocking_factor! called on a released object")
     KwxFFI.wxTarOutputStream_SetBlockingFactor(obj.ptr, Cint(factor))
     nothing
 end
 
 function get_blocking_factor(obj::wxTarOutputStream)
+    obj.ptr == C_NULL && error("get_blocking_factor called on a released object")
     return Int(KwxFFI.wxTarOutputStream_GetBlockingFactor(obj.ptr))
 end
 

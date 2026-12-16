@@ -4,18 +4,24 @@ function wxHtmlHelpWindow(parent::Union{wxWindow, Nothing}, id::Integer, x::Inte
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxHtmlHelpWindow_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style), Cint(helpStyle))
     ptr == C_NULL && error("Failed to create wxHtmlHelpWindow")
-    obj = wxHtmlHelpWindow(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxHtmlHelpWindow(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHtmlHelpWindow_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :display)
 function Base.display(obj::wxHtmlHelpWindow, x::AbstractString)
+    obj.ptr == C_NULL && error("Base.display called on a released object")
     x_ws = wxString(x)
     _result = try
         KwxFFI.wxHtmlHelpWindow_Display(obj.ptr, x_ws.ptr) != 0
@@ -25,19 +31,25 @@ function Base.display(obj::wxHtmlHelpWindow, x::AbstractString)
     return _result
 end
 
+end
+
 function display_number(obj::wxHtmlHelpWindow, id::Integer)
+    obj.ptr == C_NULL && error("display_number called on a released object")
     return KwxFFI.wxHtmlHelpWindow_DisplayNumber(obj.ptr, Cint(id)) != 0
 end
 
 function display_contents(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("display_contents called on a released object")
     return KwxFFI.wxHtmlHelpWindow_DisplayContents(obj.ptr) != 0
 end
 
 function display_index(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("display_index called on a released object")
     return KwxFFI.wxHtmlHelpWindow_DisplayIndex(obj.ptr) != 0
 end
 
 function keyword_search(obj::wxHtmlHelpWindow, keyword::AbstractString, mode::Integer)
+    obj.ptr == C_NULL && error("keyword_search called on a released object")
     keyword_ws = wxString(keyword)
     _result = try
         KwxFFI.wxHtmlHelpWindow_KeywordSearch(obj.ptr, keyword_ws.ptr, Cint(mode)) != 0
@@ -48,6 +60,7 @@ function keyword_search(obj::wxHtmlHelpWindow, keyword::AbstractString, mode::In
 end
 
 function read_customization!(obj::wxHtmlHelpWindow, cfg::Union{wxConfigBaseBase, Nothing}, path::AbstractString)
+    obj.ptr == C_NULL && error("read_customization! called on a released object")
     cfg_ptr = isnothing(cfg) ? C_NULL : cfg.ptr
     path_ws = wxString(path)
     try
@@ -59,6 +72,7 @@ function read_customization!(obj::wxHtmlHelpWindow, cfg::Union{wxConfigBaseBase,
 end
 
 function write_customization!(obj::wxHtmlHelpWindow, cfg::Union{wxConfigBaseBase, Nothing}, path::AbstractString)
+    obj.ptr == C_NULL && error("write_customization! called on a released object")
     cfg_ptr = isnothing(cfg) ? C_NULL : cfg.ptr
     path_ws = wxString(path)
     try
@@ -70,6 +84,7 @@ function write_customization!(obj::wxHtmlHelpWindow, cfg::Union{wxConfigBaseBase
 end
 
 function use_config!(obj::wxHtmlHelpWindow, config::Union{wxConfigBaseBase, Nothing}, rootPath::AbstractString)
+    obj.ptr == C_NULL && error("use_config! called on a released object")
     config_ptr = isnothing(config) ? C_NULL : config.ptr
     rootPath_ws = wxString(rootPath)
     try
@@ -81,41 +96,50 @@ function use_config!(obj::wxHtmlHelpWindow, config::Union{wxConfigBaseBase, Noth
 end
 
 function notify_page_changed!(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("notify_page_changed! called on a released object")
     KwxFFI.wxHtmlHelpWindow_NotifyPageChanged(obj.ptr)
     nothing
 end
 
 function refresh_lists!(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("refresh_lists! called on a released object")
     KwxFFI.wxHtmlHelpWindow_RefreshLists(obj.ptr)
     nothing
 end
 
 function get_data(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("get_data called on a released object")
     return KwxFFI.wxHtmlHelpWindow_GetData(obj.ptr)
 end
 
 function get_controller(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("get_controller called on a released object")
     return KwxFFI.wxHtmlHelpWindow_GetController(obj.ptr)
 end
 
 function set_controller!(obj::wxHtmlHelpWindow, controller::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_controller! called on a released object")
     KwxFFI.wxHtmlHelpWindow_SetController(obj.ptr, controller)
     nothing
 end
 
 function get_html_window(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("get_html_window called on a released object")
     return KwxFFI.wxHtmlHelpWindow_GetHtmlWindow(obj.ptr)
 end
 
 function get_splitter_window(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("get_splitter_window called on a released object")
     return KwxFFI.wxHtmlHelpWindow_GetSplitterWindow(obj.ptr)
 end
 
 function get_tool_bar(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("get_tool_bar called on a released object")
     return KwxFFI.wxHtmlHelpWindow_GetToolBar(obj.ptr)
 end
 
 function get_tree_ctrl(obj::wxHtmlHelpWindow)
+    obj.ptr == C_NULL && error("get_tree_ctrl called on a released object")
     return KwxFFI.wxHtmlHelpWindow_GetTreeCtrl(obj.ptr)
 end
 

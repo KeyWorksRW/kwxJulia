@@ -3,11 +3,12 @@
 function wxAboutDialogInfo()
     ptr = KwxFFI.wxAboutDialogInfo_Create()
     ptr == C_NULL && error("Failed to create wxAboutDialogInfo")
-    obj = wxAboutDialogInfo(ptr)
+    obj = _wx_attach_finalizer(wxAboutDialogInfo(ptr), true)
     return obj
 end
 
 function add_artist!(obj::wxAboutDialogInfo, artist::AbstractString)
+    obj.ptr == C_NULL && error("add_artist! called on a released object")
     artist_ws = wxString(artist)
     try
         KwxFFI.wxAboutDialogInfo_AddArtist(obj.ptr, artist_ws.ptr)
@@ -17,13 +18,15 @@ function add_artist!(obj::wxAboutDialogInfo, artist::AbstractString)
     nothing
 end
 
-function set_doc_writers!(obj::wxAboutDialogInfo, docwriters::Union{wxArrayString, Nothing})
+function set_doc_writers!(obj::wxAboutDialogInfo, docwriters::Union{wxArrayStringBase, Nothing})
+    obj.ptr == C_NULL && error("set_doc_writers! called on a released object")
     docwriters_ptr = isnothing(docwriters) ? C_NULL : docwriters.ptr
     KwxFFI.wxAboutDialogInfo_SetDocWriters(obj.ptr, docwriters_ptr)
     nothing
 end
 
 function add_developer!(obj::wxAboutDialogInfo, developer::AbstractString)
+    obj.ptr == C_NULL && error("add_developer! called on a released object")
     developer_ws = wxString(developer)
     try
         KwxFFI.wxAboutDialogInfo_AddDeveloper(obj.ptr, developer_ws.ptr)
@@ -34,6 +37,7 @@ function add_developer!(obj::wxAboutDialogInfo, developer::AbstractString)
 end
 
 function add_doc_writer!(obj::wxAboutDialogInfo, docwriter::AbstractString)
+    obj.ptr == C_NULL && error("add_doc_writer! called on a released object")
     docwriter_ws = wxString(docwriter)
     try
         KwxFFI.wxAboutDialogInfo_AddDocWriter(obj.ptr, docwriter_ws.ptr)
@@ -44,6 +48,7 @@ function add_doc_writer!(obj::wxAboutDialogInfo, docwriter::AbstractString)
 end
 
 function add_translator!(obj::wxAboutDialogInfo, translator::AbstractString)
+    obj.ptr == C_NULL && error("add_translator! called on a released object")
     translator_ws = wxString(translator)
     try
         KwxFFI.wxAboutDialogInfo_AddTranslator(obj.ptr, translator_ws.ptr)
@@ -53,73 +58,93 @@ function add_translator!(obj::wxAboutDialogInfo, translator::AbstractString)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAboutDialogInfo_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_copyright(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_copyright called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAboutDialogInfo_GetCopyright(obj.ptr))
 end
 
 function get_description(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_description called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAboutDialogInfo_GetDescription(obj.ptr))
 end
 
 function get_licence(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_licence called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAboutDialogInfo_GetLicence(obj.ptr))
 end
 
 function get_long_version(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_long_version called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAboutDialogInfo_GetLongVersion(obj.ptr))
 end
 
 function get_name(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAboutDialogInfo_GetName(obj.ptr))
 end
 
 function get_version(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_version called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAboutDialogInfo_GetVersion(obj.ptr))
 end
 
 function get_web_site_description(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_web_site_description called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAboutDialogInfo_GetWebSiteDescription(obj.ptr))
 end
 
 function get_web_site_url(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_web_site_url called on a released object")
     return _wx_take_wxstring(KwxFFI.wxAboutDialogInfo_GetWebSiteURL(obj.ptr))
 end
 
 function has_artists(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("has_artists called on a released object")
     return KwxFFI.wxAboutDialogInfo_HasArtists(obj.ptr) != 0
 end
 
 function has_developers(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("has_developers called on a released object")
     return KwxFFI.wxAboutDialogInfo_HasDevelopers(obj.ptr) != 0
 end
 
 function has_doc_writers(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("has_doc_writers called on a released object")
     return KwxFFI.wxAboutDialogInfo_HasDocWriters(obj.ptr) != 0
 end
 
 function has_icon(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("has_icon called on a released object")
     return KwxFFI.wxAboutDialogInfo_HasIcon(obj.ptr) != 0
 end
 
 function has_licence(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("has_licence called on a released object")
     return KwxFFI.wxAboutDialogInfo_HasLicence(obj.ptr) != 0
 end
 
 function has_translators(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("has_translators called on a released object")
     return KwxFFI.wxAboutDialogInfo_HasTranslators(obj.ptr) != 0
 end
 
 function has_web_site(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("has_web_site called on a released object")
     return KwxFFI.wxAboutDialogInfo_HasWebSite(obj.ptr) != 0
 end
 
 function set_copyright!(obj::wxAboutDialogInfo, copyright::AbstractString)
+    obj.ptr == C_NULL && error("set_copyright! called on a released object")
     copyright_ws = wxString(copyright)
     try
         KwxFFI.wxAboutDialogInfo_SetCopyright(obj.ptr, copyright_ws.ptr)
@@ -130,6 +155,7 @@ function set_copyright!(obj::wxAboutDialogInfo, copyright::AbstractString)
 end
 
 function set_description!(obj::wxAboutDialogInfo, desc::AbstractString)
+    obj.ptr == C_NULL && error("set_description! called on a released object")
     desc_ws = wxString(desc)
     try
         KwxFFI.wxAboutDialogInfo_SetDescription(obj.ptr, desc_ws.ptr)
@@ -140,12 +166,14 @@ function set_description!(obj::wxAboutDialogInfo, desc::AbstractString)
 end
 
 function set_icon!(obj::wxAboutDialogInfo, icon::Union{wxIcon, Nothing})
+    obj.ptr == C_NULL && error("set_icon! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxAboutDialogInfo_SetIcon(obj.ptr, icon_ptr)
     nothing
 end
 
 function set_licence!(obj::wxAboutDialogInfo, licence::AbstractString)
+    obj.ptr == C_NULL && error("set_licence! called on a released object")
     licence_ws = wxString(licence)
     try
         KwxFFI.wxAboutDialogInfo_SetLicence(obj.ptr, licence_ws.ptr)
@@ -156,6 +184,7 @@ function set_licence!(obj::wxAboutDialogInfo, licence::AbstractString)
 end
 
 function set_license!(obj::wxAboutDialogInfo, licence::AbstractString)
+    obj.ptr == C_NULL && error("set_license! called on a released object")
     licence_ws = wxString(licence)
     try
         KwxFFI.wxAboutDialogInfo_SetLicense(obj.ptr, licence_ws.ptr)
@@ -166,6 +195,7 @@ function set_license!(obj::wxAboutDialogInfo, licence::AbstractString)
 end
 
 function set_name!(obj::wxAboutDialogInfo, name::AbstractString)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxAboutDialogInfo_SetName(obj.ptr, name_ws.ptr)
@@ -176,6 +206,7 @@ function set_name!(obj::wxAboutDialogInfo, name::AbstractString)
 end
 
 function set_version!(obj::wxAboutDialogInfo, version::AbstractString, longVersion::AbstractString)
+    obj.ptr == C_NULL && error("set_version! called on a released object")
     version_ws = wxString(version)
     longVersion_ws = wxString(longVersion)
     try
@@ -188,6 +219,7 @@ function set_version!(obj::wxAboutDialogInfo, version::AbstractString, longVersi
 end
 
 function set_web_site!(obj::wxAboutDialogInfo, url::AbstractString, desc::AbstractString)
+    obj.ptr == C_NULL && error("set_web_site! called on a released object")
     url_ws = wxString(url)
     desc_ws = wxString(desc)
     try
@@ -197,5 +229,55 @@ function set_web_site!(obj::wxAboutDialogInfo, url::AbstractString, desc::Abstra
         Base.delete!(desc_ws)
     end
     nothing
+end
+
+function get_artists(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_artists called on a released object")
+    return _wx_wrap(wxArrayString, KwxFFI.wxAboutDialogInfo_GetArtists(obj.ptr))
+end
+
+function get_copyright_to_display(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_copyright_to_display called on a released object")
+    return _wx_take_cstring(KwxFFI.wxAboutDialogInfo_GetCopyrightToDisplay(obj.ptr))
+end
+
+function get_description_and_credits(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_description_and_credits called on a released object")
+    return _wx_take_cstring(KwxFFI.wxAboutDialogInfo_GetDescriptionAndCredits(obj.ptr))
+end
+
+function get_developers(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_developers called on a released object")
+    return _wx_wrap(wxArrayString, KwxFFI.wxAboutDialogInfo_GetDevelopers(obj.ptr))
+end
+
+function get_doc_writers(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_doc_writers called on a released object")
+    return _wx_wrap(wxArrayString, KwxFFI.wxAboutDialogInfo_GetDocWriters(obj.ptr))
+end
+
+function get_translators(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("get_translators called on a released object")
+    return _wx_wrap(wxArrayString, KwxFFI.wxAboutDialogInfo_GetTranslators(obj.ptr))
+end
+
+function has_copyright(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("has_copyright called on a released object")
+    return KwxFFI.wxAboutDialogInfo_HasCopyright(obj.ptr) != 0
+end
+
+function has_description(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("has_description called on a released object")
+    return KwxFFI.wxAboutDialogInfo_HasDescription(obj.ptr) != 0
+end
+
+function has_version(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("has_version called on a released object")
+    return KwxFFI.wxAboutDialogInfo_HasVersion(obj.ptr) != 0
+end
+
+function is_simple(obj::wxAboutDialogInfo)
+    obj.ptr == C_NULL && error("is_simple called on a released object")
+    return KwxFFI.wxAboutDialogInfo_IsSimple(obj.ptr) != 0
 end
 

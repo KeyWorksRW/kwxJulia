@@ -4,31 +4,39 @@ function wxRichTextParagraphLayoutBox(parent::Union{wxRichTextObjectBase, Nothin
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxRichTextParagraphLayoutBox_Create(parent_ptr)
     ptr == C_NULL && error("Failed to create wxRichTextParagraphLayoutBox")
-    obj = wxRichTextParagraphLayoutBox(ptr)
+    obj = _wx_attach_finalizer(wxRichTextParagraphLayoutBox(ptr), true)
     return obj
 end
 
 function get_leaf_object_at_position(obj::wxRichTextParagraphLayoutBoxBase, position::Integer)
+    obj.ptr == C_NULL && error("get_leaf_object_at_position called on a released object")
     return _wx_wrap(wxRichTextObject, KwxFFI.wxRichTextParagraphLayoutBox_GetLeafObjectAtPosition(obj.ptr, Clong(position)))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextParagraphLayoutBox_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function clear!(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxRichTextParagraphLayoutBox_Clear(obj.ptr)
     nothing
 end
 
 function reset!(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("reset! called on a released object")
     KwxFFI.wxRichTextParagraphLayoutBox_Reset(obj.ptr)
     nothing
 end
 
 function add_paragraph!(obj::wxRichTextParagraphLayoutBoxBase, text::AbstractString, paraStyle::Union{wxRichTextAttr, Nothing}, start::Ref{Clong}, end_::Ref{Clong})
+    obj.ptr == C_NULL && error("add_paragraph! called on a released object")
     text_ws = wxString(text)
     paraStyle_ptr = isnothing(paraStyle) ? C_NULL : paraStyle.ptr
     try
@@ -40,6 +48,7 @@ function add_paragraph!(obj::wxRichTextParagraphLayoutBoxBase, text::AbstractStr
 end
 
 function add_paragraphs!(obj::wxRichTextParagraphLayoutBoxBase, text::AbstractString, paraStyle::Union{wxRichTextAttr, Nothing}, start::Ref{Clong}, end_::Ref{Clong})
+    obj.ptr == C_NULL && error("add_paragraphs! called on a released object")
     text_ws = wxString(text)
     paraStyle_ptr = isnothing(paraStyle) ? C_NULL : paraStyle.ptr
     try
@@ -51,6 +60,7 @@ function add_paragraphs!(obj::wxRichTextParagraphLayoutBoxBase, text::AbstractSt
 end
 
 function add_image!(obj::wxRichTextParagraphLayoutBoxBase, image::Union{wxImage, Nothing}, paraStyle::Union{wxRichTextAttr, Nothing}, start::Ref{Clong}, end_::Ref{Clong})
+    obj.ptr == C_NULL && error("add_image! called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
     paraStyle_ptr = isnothing(paraStyle) ? C_NULL : paraStyle.ptr
     GC.@preserve start end_ KwxFFI.wxRichTextParagraphLayoutBox_AddImage(obj.ptr, image_ptr, paraStyle_ptr, Base.unsafe_convert(Ptr{Clong}, start), Base.unsafe_convert(Ptr{Clong}, end_))
@@ -58,100 +68,176 @@ function add_image!(obj::wxRichTextParagraphLayoutBoxBase, image::Union{wxImage,
 end
 
 function get_text(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("get_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextParagraphLayoutBox_GetText(obj.ptr))
 end
 
 function delete_range(obj::wxRichTextParagraphLayoutBoxBase, start::Integer, end_::Integer)
+    obj.ptr == C_NULL && error("delete_range called on a released object")
     return KwxFFI.wxRichTextParagraphLayoutBox_DeleteRange(obj.ptr, Clong(start), Clong(end_)) != 0
 end
 
 function set_style(obj::wxRichTextParagraphLayoutBoxBase, start::Integer, end_::Integer, style::Union{wxRichTextAttr, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("set_style called on a released object")
     style_ptr = isnothing(style) ? C_NULL : style.ptr
     return KwxFFI.wxRichTextParagraphLayoutBox_SetStyle(obj.ptr, Clong(start), Clong(end_), style_ptr, Cint(flags)) != 0
 end
 
 function get_style(obj::wxRichTextParagraphLayoutBoxBase, position::Integer, style::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("get_style called on a released object")
     style_ptr = isnothing(style) ? C_NULL : style.ptr
     return KwxFFI.wxRichTextParagraphLayoutBox_GetStyle(obj.ptr, Clong(position), style_ptr) != 0
 end
 
 function get_uncombined_style(obj::wxRichTextParagraphLayoutBoxBase, position::Integer, style::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("get_uncombined_style called on a released object")
     style_ptr = isnothing(style) ? C_NULL : style.ptr
     return KwxFFI.wxRichTextParagraphLayoutBox_GetUncombinedStyle(obj.ptr, Clong(position), style_ptr) != 0
 end
 
 function get_paragraph_count(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("get_paragraph_count called on a released object")
     return Int(KwxFFI.wxRichTextParagraphLayoutBox_GetParagraphCount(obj.ptr))
 end
 
 function get_paragraph_text(obj::wxRichTextParagraphLayoutBoxBase, paragraphNumber::Integer)
+    obj.ptr == C_NULL && error("get_paragraph_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxRichTextParagraphLayoutBox_GetParagraphText(obj.ptr, Clong(paragraphNumber)))
 end
 
 function get_paragraph_length(obj::wxRichTextParagraphLayoutBoxBase, paragraphNumber::Integer)
+    obj.ptr == C_NULL && error("get_paragraph_length called on a released object")
     return Int(KwxFFI.wxRichTextParagraphLayoutBox_GetParagraphLength(obj.ptr, Clong(paragraphNumber)))
 end
 
 function xy_to_position(obj::wxRichTextParagraphLayoutBoxBase, x::Integer, y::Integer)
+    obj.ptr == C_NULL && error("xy_to_position called on a released object")
     return Int(KwxFFI.wxRichTextParagraphLayoutBox_XYToPosition(obj.ptr, Clong(x), Clong(y)))
 end
 
 function position_to_xy(obj::wxRichTextParagraphLayoutBoxBase, position::Integer, x::Ref{Clong}, y::Ref{Clong})
+    obj.ptr == C_NULL && error("position_to_xy called on a released object")
     return GC.@preserve x y KwxFFI.wxRichTextParagraphLayoutBox_PositionToXY(obj.ptr, Clong(position), Base.unsafe_convert(Ptr{Clong}, x), Base.unsafe_convert(Ptr{Clong}, y)) != 0
 end
 
 function set_default_style(obj::wxRichTextParagraphLayoutBoxBase, style::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("set_default_style called on a released object")
     style_ptr = isnothing(style) ? C_NULL : style.ptr
     return KwxFFI.wxRichTextParagraphLayoutBox_SetDefaultStyle(obj.ptr, style_ptr) != 0
 end
 
 function get_default_style!(obj::wxRichTextParagraphLayoutBoxBase, style::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("get_default_style! called on a released object")
     style_ptr = isnothing(style) ? C_NULL : style.ptr
     KwxFFI.wxRichTextParagraphLayoutBox_GetDefaultStyle(obj.ptr, style_ptr)
     nothing
 end
 
 function set_basic_style!(obj::wxRichTextParagraphLayoutBoxBase, style::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("set_basic_style! called on a released object")
     style_ptr = isnothing(style) ? C_NULL : style.ptr
     KwxFFI.wxRichTextParagraphLayoutBox_SetBasicStyle(obj.ptr, style_ptr)
     nothing
 end
 
 function get_basic_style!(obj::wxRichTextParagraphLayoutBoxBase, style::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("get_basic_style! called on a released object")
     style_ptr = isnothing(style) ? C_NULL : style.ptr
     KwxFFI.wxRichTextParagraphLayoutBox_GetBasicStyle(obj.ptr, style_ptr)
     nothing
 end
 
 function get_style_sheet(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("get_style_sheet called on a released object")
     return _wx_wrap(wxRichTextStyleSheet, KwxFFI.wxRichTextParagraphLayoutBox_GetStyleSheet(obj.ptr))
 end
 
 function set_rich_text_ctrl!(obj::wxRichTextParagraphLayoutBoxBase, ctrl::Union{wxRichTextCtrlBase, Nothing})
+    obj.ptr == C_NULL && error("set_rich_text_ctrl! called on a released object")
     ctrl_ptr = isnothing(ctrl) ? C_NULL : ctrl.ptr
     KwxFFI.wxRichTextParagraphLayoutBox_SetRichTextCtrl(obj.ptr, ctrl_ptr)
     nothing
 end
 
 function get_rich_text_ctrl(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("get_rich_text_ctrl called on a released object")
     return _wx_wrap(wxRichTextCtrl, KwxFFI.wxRichTextParagraphLayoutBox_GetRichTextCtrl(obj.ptr))
 end
 
 function set_partial_paragraph!(obj::wxRichTextParagraphLayoutBoxBase, partialParagraph::Bool)
+    obj.ptr == C_NULL && error("set_partial_paragraph! called on a released object")
     KwxFFI.wxRichTextParagraphLayoutBox_SetPartialParagraph(obj.ptr, Cint(partialParagraph))
     nothing
 end
 
 function get_partial_paragraph(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("get_partial_paragraph called on a released object")
     return KwxFFI.wxRichTextParagraphLayoutBox_GetPartialParagraph(obj.ptr) != 0
 end
 
 function update_ranges!(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("update_ranges! called on a released object")
     KwxFFI.wxRichTextParagraphLayoutBox_UpdateRanges(obj.ptr)
     nothing
 end
 
 function get_buffer(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("get_buffer called on a released object")
     return _wx_wrap(wxRichTextBuffer, KwxFFI.wxRichTextParagraphLayoutBox_GetBuffer(obj.ptr))
+end
+
+function get_floating_object_count(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("get_floating_object_count called on a released object")
+    return Int(KwxFFI.wxRichTextParagraphLayoutBox_GetFloatingObjectCount(obj.ptr))
+end
+
+function get_invalid_range(obj::wxRichTextParagraphLayoutBoxBase, wholeParagraphs::Bool)
+    obj.ptr == C_NULL && error("get_invalid_range called on a released object")
+    return _wx_wrap(wxRichTextRange, KwxFFI.wxRichTextParagraphLayoutBox_GetInvalidRange(obj.ptr, Cint(wholeParagraphs)); owned = true)
+end
+
+function is_dirty(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("is_dirty called on a released object")
+    return KwxFFI.wxRichTextParagraphLayoutBox_IsDirty(obj.ptr) != 0
+end
+
+function get_line_at_position(obj::wxRichTextParagraphLayoutBoxBase, pos::Integer, caretPosition::Bool)
+    obj.ptr == C_NULL && error("get_line_at_position called on a released object")
+    return KwxFFI.wxRichTextParagraphLayoutBox_GetLineAtPosition(obj.ptr, Clong(pos), Cint(caretPosition))
+end
+
+function get_line_at_y_position(obj::wxRichTextParagraphLayoutBoxBase, y::Integer)
+    obj.ptr == C_NULL && error("get_line_at_y_position called on a released object")
+    return KwxFFI.wxRichTextParagraphLayoutBox_GetLineAtYPosition(obj.ptr, Cint(y))
+end
+
+function get_line_count(obj::wxRichTextParagraphLayoutBoxBase)
+    obj.ptr == C_NULL && error("get_line_count called on a released object")
+    return Int(KwxFFI.wxRichTextParagraphLayoutBox_GetLineCount(obj.ptr))
+end
+
+function get_line_for_visible_line_number(obj::wxRichTextParagraphLayoutBoxBase, lineNumber::Integer)
+    obj.ptr == C_NULL && error("get_line_for_visible_line_number called on a released object")
+    return KwxFFI.wxRichTextParagraphLayoutBox_GetLineForVisibleLineNumber(obj.ptr, Clong(lineNumber))
+end
+
+function get_line_size_at_position(obj::wxRichTextParagraphLayoutBoxBase, pos::Integer, caretPosition::Bool)
+    obj.ptr == C_NULL && error("get_line_size_at_position called on a released object")
+    return _wx_wrap(wxSize, KwxFFI.wxRichTextParagraphLayoutBox_GetLineSizeAtPosition(obj.ptr, Clong(pos), Cint(caretPosition)); owned = true)
+end
+
+function get_paragraph_at_line(obj::wxRichTextParagraphLayoutBoxBase, paragraphNumber::Integer)
+    obj.ptr == C_NULL && error("get_paragraph_at_line called on a released object")
+    return _wx_wrap(wxRichTextParagraph, KwxFFI.wxRichTextParagraphLayoutBox_GetParagraphAtLine(obj.ptr, Clong(paragraphNumber)))
+end
+
+function get_paragraph_at_position(obj::wxRichTextParagraphLayoutBoxBase, pos::Integer, caretPosition::Bool)
+    obj.ptr == C_NULL && error("get_paragraph_at_position called on a released object")
+    return _wx_wrap(wxRichTextParagraph, KwxFFI.wxRichTextParagraphLayoutBox_GetParagraphAtPosition(obj.ptr, Clong(pos), Cint(caretPosition)))
+end
+
+function get_visible_line_number(obj::wxRichTextParagraphLayoutBoxBase, pos::Integer, caretPosition::Bool, startOfLine::Bool)
+    obj.ptr == C_NULL && error("get_visible_line_number called on a released object")
+    return Int(KwxFFI.wxRichTextParagraphLayoutBox_GetVisibleLineNumber(obj.ptr, Clong(pos), Cint(caretPosition), Cint(startOfLine)))
 end
 

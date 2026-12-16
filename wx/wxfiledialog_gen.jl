@@ -15,16 +15,18 @@ function wxFileDialog(parent::Union{wxWindow, Nothing}, message::AbstractString,
         Base.delete!(weekday_ws)
     end
     ptr == C_NULL && error("Failed to create wxFileDialog")
-    obj = wxFileDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxFileDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_extra_control_creator(obj::wxFileDialog, pFunction::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_extra_control_creator called on a released object")
     return KwxFFI.wxFileDialog_SetExtraControlCreator(obj.ptr, pFunction) != 0
 end
 
 function add_shortcut(obj::wxFileDialog, directory::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("add_shortcut called on a released object")
     directory_ws = wxString(directory)
     _result = try
         KwxFFI.wxFileDialog_AddShortcut(obj.ptr, directory_ws.ptr, Cint(flags)) != 0
@@ -35,51 +37,63 @@ function add_shortcut(obj::wxFileDialog, directory::AbstractString, flags::Integ
 end
 
 function get_currently_selected_filter_index(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("get_currently_selected_filter_index called on a released object")
     return Int(KwxFFI.wxFileDialog_GetCurrentlySelectedFilterIndex(obj.ptr))
 end
 
 function set_customize_hook(obj::wxFileDialog, customizeHook::Union{wxFileDialogCustomizeHook, Nothing})
+    obj.ptr == C_NULL && error("set_customize_hook called on a released object")
     customizeHook_ptr = isnothing(customizeHook) ? C_NULL : customizeHook.ptr
     return KwxFFI.wxFileDialog_SetCustomizeHook(obj.ptr, customizeHook_ptr) != 0
 end
 
 function get_directory(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("get_directory called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileDialog_GetDirectory(obj.ptr))
 end
 
 function get_filename(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("get_filename called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileDialog_GetFilename(obj.ptr))
 end
 
 function get_filenames(obj::wxFileDialog, paths::Ptr{Cvoid}, capacity::Integer)
+    obj.ptr == C_NULL && error("get_filenames called on a released object")
     return Int(KwxFFI.wxFileDialog_GetFilenames(obj.ptr, paths, Cint(capacity)))
 end
 
 function get_filter_index(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("get_filter_index called on a released object")
     return Int(KwxFFI.wxFileDialog_GetFilterIndex(obj.ptr))
 end
 
 function get_message(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("get_message called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileDialog_GetMessage(obj.ptr))
 end
 
 function get_path(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("get_path called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileDialog_GetPath(obj.ptr))
 end
 
 function get_paths(obj::wxFileDialog, paths::Ptr{Cvoid}, capacity::Integer)
+    obj.ptr == C_NULL && error("get_paths called on a released object")
     return Int(KwxFFI.wxFileDialog_GetPaths(obj.ptr, paths, Cint(capacity)))
 end
 
 function get_style(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("get_style called on a released object")
     return Int(KwxFFI.wxFileDialog_GetStyle(obj.ptr))
 end
 
 function get_wildcard(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("get_wildcard called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileDialog_GetWildcard(obj.ptr))
 end
 
 function set_directory!(obj::wxFileDialog, dir::AbstractString)
+    obj.ptr == C_NULL && error("set_directory! called on a released object")
     dir_ws = wxString(dir)
     try
         KwxFFI.wxFileDialog_SetDirectory(obj.ptr, dir_ws.ptr)
@@ -90,6 +104,7 @@ function set_directory!(obj::wxFileDialog, dir::AbstractString)
 end
 
 function set_filename!(obj::wxFileDialog, name::AbstractString)
+    obj.ptr == C_NULL && error("set_filename! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxFileDialog_SetFilename(obj.ptr, name_ws.ptr)
@@ -100,11 +115,13 @@ function set_filename!(obj::wxFileDialog, name::AbstractString)
 end
 
 function set_filter_index!(obj::wxFileDialog, filterIndex::Integer)
+    obj.ptr == C_NULL && error("set_filter_index! called on a released object")
     KwxFFI.wxFileDialog_SetFilterIndex(obj.ptr, Cint(filterIndex))
     nothing
 end
 
 function set_message!(obj::wxFileDialog, message::AbstractString)
+    obj.ptr == C_NULL && error("set_message! called on a released object")
     message_ws = wxString(message)
     try
         KwxFFI.wxFileDialog_SetMessage(obj.ptr, message_ws.ptr)
@@ -115,6 +132,7 @@ function set_message!(obj::wxFileDialog, message::AbstractString)
 end
 
 function set_path!(obj::wxFileDialog, path::AbstractString)
+    obj.ptr == C_NULL && error("set_path! called on a released object")
     path_ws = wxString(path)
     try
         KwxFFI.wxFileDialog_SetPath(obj.ptr, path_ws.ptr)
@@ -125,11 +143,13 @@ function set_path!(obj::wxFileDialog, path::AbstractString)
 end
 
 function set_style!(obj::wxFileDialog, style::Integer)
+    obj.ptr == C_NULL && error("set_style! called on a released object")
     KwxFFI.wxFileDialog_SetStyle(obj.ptr, Cint(style))
     nothing
 end
 
 function set_wildcard!(obj::wxFileDialog, wildCard::AbstractString)
+    obj.ptr == C_NULL && error("set_wildcard! called on a released object")
     wildCard_ws = wxString(wildCard)
     try
         KwxFFI.wxFileDialog_SetWildcard(obj.ptr, wildCard_ws.ptr)
@@ -140,10 +160,59 @@ function set_wildcard!(obj::wxFileDialog, wildCard::AbstractString)
 end
 
 function get_currently_selected_filename(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("get_currently_selected_filename called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFileDialog_GetCurrentlySelectedFilename(obj.ptr))
 end
 
 function get_extra_control(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("get_extra_control called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxFileDialog_GetExtraControl(obj.ptr))
+end
+
+function has_fd_flag(obj::wxFileDialog, flag::Integer)
+    obj.ptr == C_NULL && error("has_fd_flag called on a released object")
+    return KwxFFI.wxFileDialog_HasFdFlag(obj.ptr, Cint(flag)) != 0
+end
+
+function set_filter_index_from_ext!(obj::wxFileDialog, ext::AbstractString)
+    obj.ptr == C_NULL && error("set_filter_index_from_ext! called on a released object")
+    ext_ws = wxString(ext)
+    try
+        KwxFFI.wxFileDialog_SetFilterIndexFromExt(obj.ptr, ext_ws.ptr)
+    finally
+        Base.delete!(ext_ws)
+    end
+    nothing
+end
+
+function wxFileDialog_AppendExtension(filePath::AbstractString, extensionList::AbstractString)
+    filePath_ws = wxString(filePath)
+    extensionList_ws = wxString(extensionList)
+    _result = try
+        _wx_take_cstring(KwxFFI.wxFileDialog_AppendExtension(filePath_ws.ptr, extensionList_ws.ptr))
+    finally
+        Base.delete!(filePath_ws)
+        Base.delete!(extensionList_ws)
+    end
+    return _result
+end
+
+function supports_extra_control(obj::wxFileDialog)
+    obj.ptr == C_NULL && error("supports_extra_control called on a released object")
+    return KwxFFI.wxFileDialog_SupportsExtraControl(obj.ptr) != 0
+end
+
+function get_paths!(obj::wxFileDialog, paths::wxArrayStringBase)
+    obj.ptr == C_NULL && error("get_paths! called on a released object")
+    paths_ptr = isnothing(paths) ? C_NULL : paths.ptr
+    KwxFFI.wxFileDialogBase_GetPaths(obj.ptr, paths_ptr)
+    nothing
+end
+
+function get_filenames!(obj::wxFileDialog, files::wxArrayStringBase)
+    obj.ptr == C_NULL && error("get_filenames! called on a released object")
+    files_ptr = isnothing(files) ? C_NULL : files.ptr
+    KwxFFI.wxFileDialogBase_GetFilenames(obj.ptr, files_ptr)
+    nothing
 end
 

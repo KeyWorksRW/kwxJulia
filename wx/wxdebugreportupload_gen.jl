@@ -14,7 +14,7 @@ function wxDebugReportUpload(url::AbstractString, input::AbstractString, action:
         Base.delete!(curl_ws)
     end
     ptr == C_NULL && error("Failed to create wxDebugReportUpload")
-    obj = wxDebugReportUpload(ptr)
+    obj = _wx_attach_finalizer(wxDebugReportUpload(ptr), true)
     return obj
 end
 
@@ -30,13 +30,17 @@ function wxDebugReportUpload(url::AbstractString, input::AbstractString, action:
         Base.delete!(action_ws)
     end
     ptr == C_NULL && error("Failed to create wxDebugReportUpload")
-    obj = wxDebugReportUpload(ptr)
+    obj = _wx_attach_finalizer(wxDebugReportUpload(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxDebugReportUploadBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxDebugReportUpload_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

@@ -4,12 +4,13 @@ function wxPropertyGrid(parent::Union{wxWindow, Nothing}, id::Integer, left::Int
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxPropertyGrid_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxPropertyGrid")
-    obj = wxPropertyGrid(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxPropertyGrid(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_property_by_name(obj::wxPropertyGrid, name::AbstractString)
+    obj.ptr == C_NULL && error("get_property_by_name called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyByName(obj.ptr, name_ws.ptr))
@@ -20,6 +21,7 @@ function get_property_by_name(obj::wxPropertyGrid, name::AbstractString)
 end
 
 function get_property(obj::wxPropertyGrid, name::AbstractString)
+    obj.ptr == C_NULL && error("get_property called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxPropertyGridInterface_GetProperty(obj.ptr, name_ws.ptr)
@@ -30,6 +32,7 @@ function get_property(obj::wxPropertyGrid, name::AbstractString)
 end
 
 function set_property_attribute_all!(obj::wxPropertyGrid, attrName::AbstractString, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("set_property_attribute_all! called on a released object")
     attrName_ws = wxString(attrName)
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     try
@@ -41,6 +44,7 @@ function set_property_attribute_all!(obj::wxPropertyGrid, attrName::AbstractStri
 end
 
 function get_property_by_name2(obj::wxPropertyGrid, name::AbstractString, subname::AbstractString)
+    obj.ptr == C_NULL && error("get_property_by_name2 called on a released object")
     name_ws = wxString(name)
     subname_ws = wxString(subname)
     _result = try
@@ -53,6 +57,7 @@ function get_property_by_name2(obj::wxPropertyGrid, name::AbstractString, subnam
 end
 
 function get_property_by_label(obj::wxPropertyGrid, label::AbstractString)
+    obj.ptr == C_NULL && error("get_property_by_label called on a released object")
     label_ws = wxString(label)
     _result = try
         _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyByLabel(obj.ptr, label_ws.ptr))
@@ -63,197 +68,236 @@ function get_property_by_label(obj::wxPropertyGrid, label::AbstractString)
 end
 
 function get_property_name(obj::wxPropertyGrid, property::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_name called on a released object")
     property_ptr = isnothing(property) ? C_NULL : property.ptr
     return _wx_take_wxstring(KwxFFI.wxPropertyGridInterface_GetPropertyName(obj.ptr, property_ptr))
 end
 
 function get_property_label(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_label called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return _wx_take_wxstring(KwxFFI.wxPropertyGridInterface_GetPropertyLabel(obj.ptr, id_ptr))
 end
 
 function get_property_help_string(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_help_string called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return _wx_take_wxstring(KwxFFI.wxPropertyGridInterface_GetPropertyHelpString(obj.ptr, id_ptr))
 end
 
 function get_property_parent(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_parent called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyParent(obj.ptr, id_ptr))
 end
 
 function get_property_category(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_category called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return _wx_wrap(wxPropertyCategory, KwxFFI.wxPropertyGridInterface_GetPropertyCategory(obj.ptr, id_ptr))
 end
 
 function get_property_editor(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_editor called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return _wx_wrap(wxPGEditor, KwxFFI.wxPropertyGridInterface_GetPropertyEditor(obj.ptr, id_ptr))
 end
 
 function get_property_image(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_image called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return _wx_wrap(wxBitmap, KwxFFI.wxPropertyGridInterface_GetPropertyImage(obj.ptr, id_ptr))
 end
 
 function get_first_child(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_first_child called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetFirstChild(obj.ptr, id_ptr))
 end
 
 function get_first(obj::wxPropertyGrid, flags::Integer)
+    obj.ptr == C_NULL && error("get_first called on a released object")
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetFirst(obj.ptr, Cint(flags)))
 end
 
 function get_selection(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetSelection(obj.ptr))
 end
 
 function get_state(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_state called on a released object")
     return _wx_wrap(wxPropertyGridPageState, KwxFFI.wxPropertyGridInterface_GetState(obj.ptr))
 end
 
 function append(obj::wxPropertyGrid, property::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("append called on a released object")
     property_ptr = isnothing(property) ? C_NULL : property.ptr
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_Append(obj.ptr, property_ptr))
 end
 
 function append_in(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, property::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("append_in called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     property_ptr = isnothing(property) ? C_NULL : property.ptr
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_AppendIn(obj.ptr, id_ptr, property_ptr))
 end
 
 function insert(obj::wxPropertyGrid, prior_this::Union{wxPGPropertyBase, Nothing}, property::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("insert called on a released object")
     prior_this_ptr = isnothing(prior_this) ? C_NULL : prior_this.ptr
     property_ptr = isnothing(property) ? C_NULL : property.ptr
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_Insert(obj.ptr, prior_this_ptr, property_ptr))
 end
 
 function insert2(obj::wxPropertyGrid, parent::Union{wxPGPropertyBase, Nothing}, index::Integer, property::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("insert2 called on a released object")
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     property_ptr = isnothing(property) ? C_NULL : property.ptr
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_Insert2(obj.ptr, parent_ptr, Cint(index), property_ptr))
 end
 
 function replace_property(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, property::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("replace_property called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     property_ptr = isnothing(property) ? C_NULL : property.ptr
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_ReplaceProperty(obj.ptr, id_ptr, property_ptr))
 end
 
 function remove_property(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("remove_property called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_RemoveProperty(obj.ptr, id_ptr))
 end
 
 function delete_property!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("delete_property! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_DeleteProperty(obj.ptr, id_ptr)
     nothing
 end
 
 function clear!(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("clear! called on a released object")
     KwxFFI.wxPropertyGridInterface_Clear(obj.ptr)
     nothing
 end
 
 function clear_selection(obj::wxPropertyGrid, validation::Bool)
+    obj.ptr == C_NULL && error("clear_selection called on a released object")
     return KwxFFI.wxPropertyGridInterface_ClearSelection(obj.ptr, Cint(validation)) != 0
 end
 
 function clear_modified_status!(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("clear_modified_status! called on a released object")
     KwxFFI.wxPropertyGridInterface_ClearModifiedStatus(obj.ptr)
     nothing
 end
 
 function editor_validate(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("editor_validate called on a released object")
     return KwxFFI.wxPropertyGridInterface_EditorValidate(obj.ptr) != 0
 end
 
 function collapse(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("collapse called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_Collapse(obj.ptr, id_ptr) != 0
 end
 
 function collapse_all(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("collapse_all called on a released object")
     return KwxFFI.wxPropertyGridInterface_CollapseAll(obj.ptr) != 0
 end
 
 function expand(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("expand called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_Expand(obj.ptr, id_ptr) != 0
 end
 
 function expand_all(obj::wxPropertyGrid, expand::Bool)
+    obj.ptr == C_NULL && error("expand_all called on a released object")
     return KwxFFI.wxPropertyGridInterface_ExpandAll(obj.ptr, Cint(expand)) != 0
 end
 
 function disable_property(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("disable_property called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_DisableProperty(obj.ptr, id_ptr) != 0
 end
 
 function enable_property(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, enable::Bool)
+    obj.ptr == C_NULL && error("enable_property called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_EnableProperty(obj.ptr, id_ptr, Cint(enable)) != 0
 end
 
 function hide_property(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, hide::Bool, flags::Integer)
+    obj.ptr == C_NULL && error("hide_property called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_HideProperty(obj.ptr, id_ptr, Cint(hide), Cint(flags)) != 0
 end
 
 function limit_property_editing!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, limit::Bool)
+    obj.ptr == C_NULL && error("limit_property_editing! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_LimitPropertyEditing(obj.ptr, id_ptr, Cint(limit))
     nothing
 end
 
 function refresh_grid!(obj::wxPropertyGrid, state::Union{wxPropertyGridPageState, Nothing})
+    obj.ptr == C_NULL && error("refresh_grid! called on a released object")
     state_ptr = isnothing(state) ? C_NULL : state.ptr
     KwxFFI.wxPropertyGridInterface_RefreshGrid(obj.ptr, state_ptr)
     nothing
 end
 
 function refresh_property!(obj::wxPropertyGrid, property::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("refresh_property! called on a released object")
     property_ptr = isnothing(property) ? C_NULL : property.ptr
     KwxFFI.wxPropertyGridInterface_RefreshProperty(obj.ptr, property_ptr)
     nothing
 end
 
 function get_property_value(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValue(obj.ptr, id_ptr))
+    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValue(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_string(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value_as_string called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return _wx_take_wxstring(KwxFFI.wxPropertyGridInterface_GetPropertyValueAsString(obj.ptr, id_ptr))
 end
 
 function get_property_value_as_long(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value_as_long called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return Int(KwxFFI.wxPropertyGridInterface_GetPropertyValueAsLong(obj.ptr, id_ptr))
 end
 
 function get_property_value_as_int(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value_as_int called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return Int(KwxFFI.wxPropertyGridInterface_GetPropertyValueAsInt(obj.ptr, id_ptr))
 end
 
 function get_property_value_as_bool(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value_as_bool called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_GetPropertyValueAsBool(obj.ptr, id_ptr) != 0
 end
 
 function get_property_value_as_double(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value_as_double called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return Float64(KwxFFI.wxPropertyGridInterface_GetPropertyValueAsDouble(obj.ptr, id_ptr))
 end
 
 function set_property_value!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("set_property_value! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyValue(obj.ptr, id_ptr, value_ptr)
@@ -261,6 +305,7 @@ function set_property_value!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, No
 end
 
 function set_property_value_string!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, value::AbstractString)
+    obj.ptr == C_NULL && error("set_property_value_string! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     value_ws = wxString(value)
     try
@@ -272,36 +317,42 @@ function set_property_value_string!(obj::wxPropertyGrid, id::Union{wxPGPropertyB
 end
 
 function set_property_value_long!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, value::Integer)
+    obj.ptr == C_NULL && error("set_property_value_long! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyValueLong(obj.ptr, id_ptr, Clong(value))
     nothing
 end
 
 function set_property_value_int!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, value::Integer)
+    obj.ptr == C_NULL && error("set_property_value_int! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyValueInt(obj.ptr, id_ptr, Cint(value))
     nothing
 end
 
 function set_property_value_double!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, value::Float64)
+    obj.ptr == C_NULL && error("set_property_value_double! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyValueDouble(obj.ptr, id_ptr, Cdouble(value))
     nothing
 end
 
 function set_property_value_bool!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, value::Bool)
+    obj.ptr == C_NULL && error("set_property_value_bool! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyValueBool(obj.ptr, id_ptr, Cint(value))
     nothing
 end
 
 function set_property_value_unspecified!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("set_property_value_unspecified! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyValueUnspecified(obj.ptr, id_ptr)
     nothing
 end
 
 function set_property_label!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, label::AbstractString)
+    obj.ptr == C_NULL && error("set_property_label! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     label_ws = wxString(label)
     try
@@ -313,6 +364,7 @@ function set_property_label!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, No
 end
 
 function set_property_name!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, name::AbstractString)
+    obj.ptr == C_NULL && error("set_property_name! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     name_ws = wxString(name)
     try
@@ -324,6 +376,7 @@ function set_property_name!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Not
 end
 
 function set_property_help_string!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, text::AbstractString)
+    obj.ptr == C_NULL && error("set_property_help_string! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     text_ws = wxString(text)
     try
@@ -335,12 +388,14 @@ function set_property_help_string!(obj::wxPropertyGrid, id::Union{wxPGPropertyBa
 end
 
 function set_property_read_only!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, read_only::Bool, flags::Integer)
+    obj.ptr == C_NULL && error("set_property_read_only! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyReadOnly(obj.ptr, id_ptr, Cint(read_only), Cint(flags))
     nothing
 end
 
 function set_property_editor!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, editor::Union{wxPGEditorBase, Nothing})
+    obj.ptr == C_NULL && error("set_property_editor! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     editor_ptr = isnothing(editor) ? C_NULL : editor.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyEditor(obj.ptr, id_ptr, editor_ptr)
@@ -348,6 +403,7 @@ function set_property_editor!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, N
 end
 
 function set_property_editor_by_name!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, name::AbstractString)
+    obj.ptr == C_NULL && error("set_property_editor_by_name! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     name_ws = wxString(name)
     try
@@ -359,6 +415,7 @@ function set_property_editor_by_name!(obj::wxPropertyGrid, id::Union{wxPGPropert
 end
 
 function set_property_image!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, bitmap::Union{wxBitmapBundle, Nothing})
+    obj.ptr == C_NULL && error("set_property_image! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyImage(obj.ptr, id_ptr, bitmap_ptr)
@@ -366,6 +423,7 @@ function set_property_image!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, No
 end
 
 function set_property_cell!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, column::Integer, text::AbstractString, bitmap::Union{wxBitmapBundle, Nothing}, fg_col::Union{wxColour, Nothing}, bg_col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_property_cell! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     text_ws = wxString(text)
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
@@ -380,53 +438,64 @@ function set_property_cell!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Not
 end
 
 function is_property_category(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("is_property_category called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_IsPropertyCategory(obj.ptr, id_ptr) != 0
 end
 
 function is_property_enabled(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("is_property_enabled called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_IsPropertyEnabled(obj.ptr, id_ptr) != 0
 end
 
 function is_property_expanded(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("is_property_expanded called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_IsPropertyExpanded(obj.ptr, id_ptr) != 0
 end
 
 function is_property_modified(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("is_property_modified called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_IsPropertyModified(obj.ptr, id_ptr) != 0
 end
 
 function is_property_selected(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("is_property_selected called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_IsPropertySelected(obj.ptr, id_ptr) != 0
 end
 
 function is_property_shown(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("is_property_shown called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_IsPropertyShown(obj.ptr, id_ptr) != 0
 end
 
 function is_property_value_unspecified(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("is_property_value_unspecified called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_IsPropertyValueUnspecified(obj.ptr, id_ptr) != 0
 end
 
 function set_column_proportion(obj::wxPropertyGrid, column::Integer, proportion::Integer)
+    obj.ptr == C_NULL && error("set_column_proportion called on a released object")
     return KwxFFI.wxPropertyGridInterface_SetColumnProportion(obj.ptr, Cuint(column), Cint(proportion)) != 0
 end
 
 function get_column_proportion(obj::wxPropertyGrid, column::Integer)
+    obj.ptr == C_NULL && error("get_column_proportion called on a released object")
     return Int(KwxFFI.wxPropertyGridInterface_GetColumnProportion(obj.ptr, Cuint(column)))
 end
 
 function save_editable_state(obj::wxPropertyGrid, included_states::Integer)
+    obj.ptr == C_NULL && error("save_editable_state called on a released object")
     return _wx_take_wxstring(KwxFFI.wxPropertyGridInterface_SaveEditableState(obj.ptr, Cint(included_states)))
 end
 
 function restore_editable_state(obj::wxPropertyGrid, src::AbstractString, restore_states::Integer)
+    obj.ptr == C_NULL && error("restore_editable_state called on a released object")
     src_ws = wxString(src)
     _result = try
         KwxFFI.wxPropertyGridInterface_RestoreEditableState(obj.ptr, src_ws.ptr, Cint(restore_states)) != 0
@@ -436,40 +505,49 @@ function restore_editable_state(obj::wxPropertyGrid, src::AbstractString, restor
     return _result
 end
 
+if isdefined(Base, :sort!)
 function Base.sort!(obj::wxPropertyGrid, flags::Integer)
+    obj.ptr == C_NULL && error("Base.sort! called on a released object")
     KwxFFI.wxPropertyGridInterface_Sort(obj.ptr, Cint(flags))
     nothing
 end
 
+end
+
 function sort_children!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("sort_children! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_SortChildren(obj.ptr, id_ptr, Cint(flags))
     nothing
 end
 
 function begin_add_children!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("begin_add_children! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_BeginAddChildren(obj.ptr, id_ptr)
     nothing
 end
 
 function end_add_children!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("end_add_children! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_EndAddChildren(obj.ptr, id_ptr)
     nothing
 end
 
 function change_property_value(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, value::Union{wxVariant, Nothing})
+    obj.ptr == C_NULL && error("change_property_value called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     value_ptr = isnothing(value) ? C_NULL : value.ptr
     return KwxFFI.wxPropertyGridInterface_ChangePropertyValue(obj.ptr, id_ptr, value_ptr) != 0
 end
 
 function get_property_attribute(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, attrName::AbstractString)
+    obj.ptr == C_NULL && error("get_property_attribute called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     attrName_ws = wxString(attrName)
     _result = try
-        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyAttribute(obj.ptr, id_ptr, attrName_ws.ptr))
+        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyAttribute(obj.ptr, id_ptr, attrName_ws.ptr); owned = true)
     finally
         Base.delete!(attrName_ws)
     end
@@ -477,6 +555,7 @@ function get_property_attribute(obj::wxPropertyGrid, id::Union{wxPGPropertyBase,
 end
 
 function set_property_attribute!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, attrName::AbstractString, value::Union{wxVariant, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("set_property_attribute! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     attrName_ws = wxString(attrName)
     value_ptr = isnothing(value) ? C_NULL : value.ptr
@@ -489,22 +568,26 @@ function set_property_attribute!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase
 end
 
 function get_property_client_data(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_client_data called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_GetPropertyClientData(obj.ptr, id_ptr)
 end
 
 function set_property_client_data!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, clientData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_property_client_data! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyClientData(obj.ptr, id_ptr, clientData)
     nothing
 end
 
 function get_property_validator(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_validator called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return _wx_wrap(wxValidator, KwxFFI.wxPropertyGridInterface_GetPropertyValidator(obj.ptr, id_ptr))
 end
 
 function set_property_validator!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, validator::Union{wxValidatorBase, Nothing})
+    obj.ptr == C_NULL && error("set_property_validator! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     validator_ptr = isnothing(validator) ? C_NULL : validator.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyValidator(obj.ptr, id_ptr, validator_ptr)
@@ -512,10 +595,11 @@ function set_property_validator!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase
 end
 
 function get_property_values(obj::wxPropertyGrid, listname::AbstractString, baseparent::Union{wxPGPropertyBase, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("get_property_values called on a released object")
     listname_ws = wxString(listname)
     baseparent_ptr = isnothing(baseparent) ? C_NULL : baseparent.ptr
     _result = try
-        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValues(obj.ptr, listname_ws.ptr, baseparent_ptr, Cint(flags)))
+        _wx_wrap(wxVariant, KwxFFI.wxPropertyGridInterface_GetPropertyValues(obj.ptr, listname_ws.ptr, baseparent_ptr, Cint(flags)); owned = true)
     finally
         Base.delete!(listname_ws)
     end
@@ -523,6 +607,7 @@ function get_property_values(obj::wxPropertyGrid, listname::AbstractString, base
 end
 
 function set_property_values!(obj::wxPropertyGrid, list::Union{wxVariant, Nothing}, baseparent::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("set_property_values! called on a released object")
     list_ptr = isnothing(list) ? C_NULL : list.ptr
     baseparent_ptr = isnothing(baseparent) ? C_NULL : baseparent.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyValues(obj.ptr, list_ptr, baseparent_ptr)
@@ -530,6 +615,7 @@ function set_property_values!(obj::wxPropertyGrid, list::Union{wxVariant, Nothin
 end
 
 function set_property_background_colour!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, colour::Union{wxColour, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("set_property_background_colour! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyBackgroundColour(obj.ptr, id_ptr, colour_ptr, Cint(flags))
@@ -537,6 +623,7 @@ function set_property_background_colour!(obj::wxPropertyGrid, id::Union{wxPGProp
 end
 
 function set_property_text_colour!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, colour::Union{wxColour, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("set_property_text_colour! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyTextColour(obj.ptr, id_ptr, colour_ptr, Cint(flags))
@@ -544,61 +631,102 @@ function set_property_text_colour!(obj::wxPropertyGrid, id::Union{wxPGPropertyBa
 end
 
 function set_property_colours_to_default!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, flags::Integer)
+    obj.ptr == C_NULL && error("set_property_colours_to_default! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGridInterface_SetPropertyColoursToDefault(obj.ptr, id_ptr, Cint(flags))
     nothing
 end
 
 function get_property_background_colour(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_background_colour called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyBackgroundColour(obj.ptr, id_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyBackgroundColour(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_text_colour(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_text_colour called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyTextColour(obj.ptr, id_ptr))
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGridInterface_GetPropertyTextColour(obj.ptr, id_ptr); owned = true)
 end
 
 function set_property_max_length(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, maxLen::Integer)
+    obj.ptr == C_NULL && error("set_property_max_length called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_SetPropertyMaxLength(obj.ptr, id_ptr, Cint(maxLen)) != 0
 end
 
 function set_validation_failure_behavior!(obj::wxPropertyGrid, flags::Integer)
+    obj.ptr == C_NULL && error("set_validation_failure_behavior! called on a released object")
     KwxFFI.wxPropertyGridInterface_SetValidationFailureBehavior(obj.ptr, Cint(flags))
     nothing
 end
 
 function get_property_value_as_u_long(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value_as_u_long called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGridInterface_GetPropertyValueAsULong(obj.ptr, id_ptr)
 end
 
 function get_property_value_as_long_long(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value_as_long_long called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return Int64(KwxFFI.wxPropertyGridInterface_GetPropertyValueAsLongLong(obj.ptr, id_ptr))
 end
 
 function get_property_value_as_array_string(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value_as_array_string called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxArrayString, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayString(obj.ptr, id_ptr))
+    return _wx_wrap(wxArrayString, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayString(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_array_int(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value_as_array_int called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxArrayInt, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayInt(obj.ptr, id_ptr))
+    return _wx_wrap(wxArrayInt, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsArrayInt(obj.ptr, id_ptr); owned = true)
 end
 
 function get_property_value_as_date_time(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_value_as_date_time called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
-    return _wx_wrap(wxDateTime, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsDateTime(obj.ptr, id_ptr))
+    return _wx_wrap(wxDateTime, KwxFFI.wxPropertyGridInterface_GetPropertyValueAsDateTime(obj.ptr, id_ptr); owned = true)
+end
+
+function get_property_by_name_sub(obj::wxPropertyGrid, name::AbstractString, subname::AbstractString)
+    obj.ptr == C_NULL && error("get_property_by_name_sub called on a released object")
+    name_ws = wxString(name)
+    subname_ws = wxString(subname)
+    _result = try
+        _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyByNameSub(obj.ptr, name_ws.ptr, subname_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+        Base.delete!(subname_ws)
+    end
+    return _result
+end
+
+function get_property_by_name_a(obj::wxPropertyGrid, name::AbstractString)
+    obj.ptr == C_NULL && error("get_property_by_name_a called on a released object")
+    name_ws = wxString(name)
+    _result = try
+        _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGridInterface_GetPropertyByNameA(obj.ptr, name_ws.ptr))
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function get_v_iterator(obj::wxPropertyGrid, flags::Integer)
+    obj.ptr == C_NULL && error("get_v_iterator called on a released object")
+    return _wx_wrap(wxPGVIterator, KwxFFI.wxPropertyGridInterface_GetVIterator(obj.ptr, Cint(flags)); owned = true)
 end
 
 function get_column_count(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_column_count called on a released object")
     return Int(KwxFFI.wxPropertyGrid_GetColumnCount(obj.ptr))
 end
 
 function get_good_editor_dialog_position(obj::wxPropertyGrid, p::Ptr{Cvoid}, sz::Union{wxSize, Nothing})
+    obj.ptr == C_NULL && error("get_good_editor_dialog_position called on a released object")
     sz_ptr = isnothing(sz) ? C_NULL : sz.ptr
     return _wx_wrap(wxPoint, KwxFFI.wxPropertyGrid_GetGoodEditorDialogPosition(obj.ptr, p, sz_ptr); owned = true)
 end
@@ -608,360 +736,527 @@ function wxPropertyGrid_RegisterEditorClass(editor::Ptr{Cvoid}, noDefCheck::Bool
 end
 
 function get_row_height(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_row_height called on a released object")
     return Int(KwxFFI.wxPropertyGrid_GetRowHeight(obj.ptr))
 end
 
 function get_font_height(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_font_height called on a released object")
     return Int(KwxFFI.wxPropertyGrid_GetFontHeight(obj.ptr))
 end
 
 function get_margin_width(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_margin_width called on a released object")
     return Int(KwxFFI.wxPropertyGrid_GetMarginWidth(obj.ptr))
 end
 
 function get_vertical_spacing(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_vertical_spacing called on a released object")
     return Int(KwxFFI.wxPropertyGrid_GetVerticalSpacing(obj.ptr))
 end
 
 function get_spacing_y(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_spacing_y called on a released object")
     return Int(KwxFFI.wxPropertyGrid_GetSpacingY(obj.ptr))
 end
 
 function get_panel(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_panel called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxPropertyGrid_GetPanel(obj.ptr))
 end
 
 function get_grid(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_grid called on a released object")
     return _wx_wrap(wxPropertyGrid, KwxFFI.wxPropertyGrid_GetGrid(obj.ptr))
 end
 
 function get_root(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_root called on a released object")
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGrid_GetRoot(obj.ptr))
 end
 
 function get_last_item(obj::wxPropertyGrid, flags::Integer)
+    obj.ptr == C_NULL && error("get_last_item called on a released object")
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGrid_GetLastItem(obj.ptr, Cint(flags)))
 end
 
 function get_selected_property(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_selected_property called on a released object")
     return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGrid_GetSelectedProperty(obj.ptr))
 end
 
 function get_editor_text_ctrl(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_editor_text_ctrl called on a released object")
     return _wx_wrap(wxTextCtrl, KwxFFI.wxPropertyGrid_GetEditorTextCtrl(obj.ptr))
 end
 
 function get_editor_control(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_editor_control called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxPropertyGrid_GetEditorControl(obj.ptr))
 end
 
 function get_editor_control_secondary(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_editor_control_secondary called on a released object")
     return _wx_ref(wxWindow, KwxFFI.wxPropertyGrid_GetEditorControlSecondary(obj.ptr))
 end
 
 function get_label_editor(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_label_editor called on a released object")
     return _wx_wrap(wxTextCtrl, KwxFFI.wxPropertyGrid_GetLabelEditor(obj.ptr))
 end
 
 function get_validation_info(obj::wxPropertyGrid)
-    return _wx_wrap(wxPGValidationInfo, KwxFFI.wxPropertyGrid_GetValidationInfo(obj.ptr))
+    obj.ptr == C_NULL && error("get_validation_info called on a released object")
+    return _wx_wrap(wxPGValidationInfo, KwxFFI.wxPropertyGrid_GetValidationInfo(obj.ptr); owned = true)
 end
 
 function get_image_size(obj::wxPropertyGrid, property::Union{wxPGPropertyBase, Nothing}, item::Integer)
+    obj.ptr == C_NULL && error("get_image_size called on a released object")
     property_ptr = isnothing(property) ? C_NULL : property.ptr
     return _wx_wrap(wxSize, KwxFFI.wxPropertyGrid_GetImageSize(obj.ptr, property_ptr, Cint(item)); owned = true)
 end
 
 function get_image_rect(obj::wxPropertyGrid, property::Union{wxPGPropertyBase, Nothing}, item::Integer)
+    obj.ptr == C_NULL && error("get_image_rect called on a released object")
     property_ptr = isnothing(property) ? C_NULL : property.ptr
     return _wx_wrap(wxRect, KwxFFI.wxPropertyGrid_GetImageRect(obj.ptr, property_ptr, Cint(item)); owned = true)
 end
 
 function get_property_rect(obj::wxPropertyGrid, first::Union{wxPGPropertyBase, Nothing}, last::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("get_property_rect called on a released object")
     first_ptr = isnothing(first) ? C_NULL : first.ptr
     last_ptr = isnothing(last) ? C_NULL : last.ptr
     return _wx_wrap(wxRect, KwxFFI.wxPropertyGrid_GetPropertyRect(obj.ptr, first_ptr, last_ptr); owned = true)
 end
 
 function fit_columns(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("fit_columns called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxPropertyGrid_FitColumns(obj.ptr); owned = true)
 end
 
 function get_caption_font(obj::wxPropertyGrid)
-    return _wx_wrap(wxFont, KwxFFI.wxPropertyGrid_GetCaptionFont(obj.ptr))
+    obj.ptr == C_NULL && error("get_caption_font called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxPropertyGrid_GetCaptionFont(obj.ptr); owned = true)
 end
 
 function get_caption_background_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCaptionBackgroundColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_caption_background_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCaptionBackgroundColour(obj.ptr); owned = true)
 end
 
 function get_caption_foreground_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCaptionForegroundColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_caption_foreground_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCaptionForegroundColour(obj.ptr); owned = true)
 end
 
 function get_cell_background_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellBackgroundColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_cell_background_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellBackgroundColour(obj.ptr); owned = true)
 end
 
 function get_cell_disabled_text_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellDisabledTextColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_cell_disabled_text_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellDisabledTextColour(obj.ptr); owned = true)
 end
 
 function get_cell_text_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellTextColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_cell_text_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetCellTextColour(obj.ptr); owned = true)
 end
 
 function get_empty_space_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetEmptySpaceColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_empty_space_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetEmptySpaceColour(obj.ptr); owned = true)
 end
 
 function get_line_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetLineColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_line_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetLineColour(obj.ptr); owned = true)
 end
 
 function get_margin_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetMarginColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_margin_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetMarginColour(obj.ptr); owned = true)
 end
 
 function get_selection_background_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetSelectionBackgroundColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_selection_background_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetSelectionBackgroundColour(obj.ptr); owned = true)
 end
 
 function get_selection_foreground_colour(obj::wxPropertyGrid)
-    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetSelectionForegroundColour(obj.ptr))
+    obj.ptr == C_NULL && error("get_selection_foreground_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxPropertyGrid_GetSelectionForegroundColour(obj.ptr); owned = true)
 end
 
 function set_caption_background_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_caption_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGrid_SetCaptionBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_caption_text_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_caption_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGrid_SetCaptionTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_cell_background_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_cell_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGrid_SetCellBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_cell_disabled_text_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_cell_disabled_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGrid_SetCellDisabledTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_cell_text_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_cell_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGrid_SetCellTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_empty_space_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_empty_space_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGrid_SetEmptySpaceColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_line_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_line_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGrid_SetLineColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_margin_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_margin_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGrid_SetMarginColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_selection_background_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_selection_background_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGrid_SetSelectionBackgroundColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function set_selection_text_colour!(obj::wxPropertyGrid, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_selection_text_colour! called on a released object")
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxPropertyGrid_SetSelectionTextColour(obj.ptr, colour_ptr)
     nothing
 end
 
 function get_property_default_cell(obj::wxPropertyGrid)
-    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetPropertyDefaultCell(obj.ptr))
+    obj.ptr == C_NULL && error("get_property_default_cell called on a released object")
+    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetPropertyDefaultCell(obj.ptr); owned = true)
 end
 
 function get_category_default_cell(obj::wxPropertyGrid)
-    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetCategoryDefaultCell(obj.ptr))
+    obj.ptr == C_NULL && error("get_category_default_cell called on a released object")
+    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetCategoryDefaultCell(obj.ptr); owned = true)
 end
 
 function get_unspecified_value_appearance(obj::wxPropertyGrid)
-    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetUnspecifiedValueAppearance(obj.ptr))
+    obj.ptr == C_NULL && error("get_unspecified_value_appearance called on a released object")
+    return _wx_wrap(wxPGCell, KwxFFI.wxPropertyGrid_GetUnspecifiedValueAppearance(obj.ptr); owned = true)
 end
 
 function set_unspecified_value_appearance!(obj::wxPropertyGrid, cell::Union{wxPGCellBase, Nothing})
+    obj.ptr == C_NULL && error("set_unspecified_value_appearance! called on a released object")
     cell_ptr = isnothing(cell) ? C_NULL : cell.ptr
     KwxFFI.wxPropertyGrid_SetUnspecifiedValueAppearance(obj.ptr, cell_ptr)
     nothing
 end
 
 function set_column_count!(obj::wxPropertyGrid, column_count::Integer)
+    obj.ptr == C_NULL && error("set_column_count! called on a released object")
     KwxFFI.wxPropertyGrid_SetColumnCount(obj.ptr, Cint(column_count))
     nothing
 end
 
 function set_splitter_position!(obj::wxPropertyGrid, position::Integer, column::Integer)
+    obj.ptr == C_NULL && error("set_splitter_position! called on a released object")
     KwxFFI.wxPropertyGrid_SetSplitterPosition(obj.ptr, Cint(position), Cint(column))
     nothing
 end
 
 function get_splitter_position(obj::wxPropertyGrid, splitter_index::Integer)
+    obj.ptr == C_NULL && error("get_splitter_position called on a released object")
     return Int(KwxFFI.wxPropertyGrid_GetSplitterPosition(obj.ptr, Cuint(splitter_index)))
 end
 
 function set_splitter_left!(obj::wxPropertyGrid, private_children_too::Bool)
+    obj.ptr == C_NULL && error("set_splitter_left! called on a released object")
     KwxFFI.wxPropertyGrid_SetSplitterLeft(obj.ptr, Cint(private_children_too))
     nothing
 end
 
 function set_virtual_width!(obj::wxPropertyGrid, width::Integer)
+    obj.ptr == C_NULL && error("set_virtual_width! called on a released object")
     KwxFFI.wxPropertyGrid_SetVirtualWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function has_virtual_width(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("has_virtual_width called on a released object")
     return KwxFFI.wxPropertyGrid_HasVirtualWidth(obj.ptr) != 0
 end
 
 function center_splitter!(obj::wxPropertyGrid, enable_auto_resizing::Bool)
+    obj.ptr == C_NULL && error("center_splitter! called on a released object")
     KwxFFI.wxPropertyGrid_CenterSplitter(obj.ptr, Cint(enable_auto_resizing))
     nothing
 end
 
 function reset_column_sizes!(obj::wxPropertyGrid, enable_auto_resizing::Bool)
+    obj.ptr == C_NULL && error("reset_column_sizes! called on a released object")
     KwxFFI.wxPropertyGrid_ResetColumnSizes(obj.ptr, Cint(enable_auto_resizing))
     nothing
 end
 
 function reset_colours!(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("reset_colours! called on a released object")
     KwxFFI.wxPropertyGrid_ResetColours(obj.ptr)
     nothing
 end
 
 function make_column_editable!(obj::wxPropertyGrid, column::Integer, editable::Bool)
+    obj.ptr == C_NULL && error("make_column_editable! called on a released object")
     KwxFFI.wxPropertyGrid_MakeColumnEditable(obj.ptr, Cuint(column), Cint(editable))
     nothing
 end
 
 function set_vertical_spacing!(obj::wxPropertyGrid, spacing::Integer)
+    obj.ptr == C_NULL && error("set_vertical_spacing! called on a released object")
     KwxFFI.wxPropertyGrid_SetVerticalSpacing(obj.ptr, Cint(spacing))
     nothing
 end
 
 function select_property(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing}, focus::Bool)
+    obj.ptr == C_NULL && error("select_property called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGrid_SelectProperty(obj.ptr, id_ptr, Cint(focus)) != 0
 end
 
 function add_to_selection(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("add_to_selection called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGrid_AddToSelection(obj.ptr, id_ptr) != 0
 end
 
 function remove_from_selection(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("remove_from_selection called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGrid_RemoveFromSelection(obj.ptr, id_ptr) != 0
 end
 
 function ensure_visible(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("ensure_visible called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     return KwxFFI.wxPropertyGrid_EnsureVisible(obj.ptr, id_ptr) != 0
 end
 
 function enable_categories(obj::wxPropertyGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_categories called on a released object")
     return KwxFFI.wxPropertyGrid_EnableCategories(obj.ptr, Cint(enable)) != 0
 end
 
 function commit_changes_from_editor(obj::wxPropertyGrid, flags::Integer)
+    obj.ptr == C_NULL && error("commit_changes_from_editor called on a released object")
     return KwxFFI.wxPropertyGrid_CommitChangesFromEditor(obj.ptr, Cint(flags)) != 0
 end
 
 function begin_label_edit!(obj::wxPropertyGrid, column::Integer)
+    obj.ptr == C_NULL && error("begin_label_edit! called on a released object")
     KwxFFI.wxPropertyGrid_BeginLabelEdit(obj.ptr, Cuint(column))
     nothing
 end
 
 function end_label_edit!(obj::wxPropertyGrid, commit::Bool)
+    obj.ptr == C_NULL && error("end_label_edit! called on a released object")
     KwxFFI.wxPropertyGrid_EndLabelEdit(obj.ptr, Cint(commit))
     nothing
 end
 
 function is_any_modified(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("is_any_modified called on a released object")
     return KwxFFI.wxPropertyGrid_IsAnyModified(obj.ptr) != 0
 end
 
 function is_editor_focused(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("is_editor_focused called on a released object")
     return KwxFFI.wxPropertyGrid_IsEditorFocused(obj.ptr) != 0
 end
 
 function is_editors_value_modified(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("is_editors_value_modified called on a released object")
     return KwxFFI.wxPropertyGrid_IsEditorsValueModified(obj.ptr) != 0
 end
 
 function editors_value_was_modified!(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("editors_value_was_modified! called on a released object")
     KwxFFI.wxPropertyGrid_EditorsValueWasModified(obj.ptr)
     nothing
 end
 
 function editors_value_was_not_modified!(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("editors_value_was_not_modified! called on a released object")
     KwxFFI.wxPropertyGrid_EditorsValueWasNotModified(obj.ptr)
     nothing
 end
 
 function refresh_editor!(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("refresh_editor! called on a released object")
     KwxFFI.wxPropertyGrid_RefreshEditor(obj.ptr)
     nothing
 end
 
 function unfocus_editor(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("unfocus_editor called on a released object")
     return KwxFFI.wxPropertyGrid_UnfocusEditor(obj.ptr) != 0
 end
 
 function set_current_category!(obj::wxPropertyGrid, id::Union{wxPGPropertyBase, Nothing})
+    obj.ptr == C_NULL && error("set_current_category! called on a released object")
     id_ptr = isnothing(id) ? C_NULL : id.ptr
     KwxFFI.wxPropertyGrid_SetCurrentCategory(obj.ptr, id_ptr)
     nothing
 end
 
 function dedicate_key!(obj::wxPropertyGrid, keycode::Integer)
+    obj.ptr == C_NULL && error("dedicate_key! called on a released object")
     KwxFFI.wxPropertyGrid_DedicateKey(obj.ptr, Cint(keycode))
     nothing
 end
 
 function add_action_trigger!(obj::wxPropertyGrid, action::Integer, keycode::Integer, modifiers::Integer)
+    obj.ptr == C_NULL && error("add_action_trigger! called on a released object")
     KwxFFI.wxPropertyGrid_AddActionTrigger(obj.ptr, Cint(action), Cint(keycode), Cint(modifiers))
     nothing
 end
 
 function clear_action_triggers!(obj::wxPropertyGrid, action::Integer)
+    obj.ptr == C_NULL && error("clear_action_triggers! called on a released object")
     KwxFFI.wxPropertyGrid_ClearActionTriggers(obj.ptr, Cint(action))
     nothing
 end
 
 function set_font(obj::wxPropertyGrid, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     return KwxFFI.wxPropertyGrid_SetFont(obj.ptr, font_ptr) != 0
 end
 
+function wxPropertyGrid_AutoGetTranslation(enable::Bool)
+    KwxFFI.wxPropertyGrid_AutoGetTranslation(Cint(enable))
+    nothing
+end
+
+function wxPropertyGrid_ExpandEscapeSequences(dest::AbstractString, source::AbstractString)
+    dest_ws = wxString(dest)
+    source_ws = wxString(source)
+    _result = try
+        _wx_take_wxstring(KwxFFI.wxPropertyGrid_ExpandEscapeSequences(dest_ws.ptr, source_ws.ptr))
+    finally
+        Base.delete!(dest_ws)
+        Base.delete!(source_ws)
+    end
+    return _result
+end
+
+function wxPropertyGrid_IsSmallScreen()
+    return KwxFFI.wxPropertyGrid_IsSmallScreen() != 0
+end
+
+function enable_system_theme!(obj::wxPropertyGrid, enable::Bool)
+    obj.ptr == C_NULL && error("enable_system_theme! called on a released object")
+    KwxFFI.wxPropertyGrid_EnableSystemTheme(obj.ptr, Cint(enable))
+    nothing
+end
+
+function is_system_theme_disabled(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("is_system_theme_disabled called on a released object")
+    return KwxFFI.wxPropertyGrid_IsSystemThemeDisabled(obj.ptr) != 0
+end
+
+function get_common_value_count(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_common_value_count called on a released object")
+    return KwxFFI.wxPropertyGrid_GetCommonValueCount(obj.ptr)
+end
+
+function get_common_value_label(obj::wxPropertyGrid, index::Integer)
+    obj.ptr == C_NULL && error("get_common_value_label called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxPropertyGrid_GetCommonValueLabel(obj.ptr, Cuint(index)))
+end
+
+function get_item_at_y(obj::wxPropertyGrid, y::Integer)
+    obj.ptr == C_NULL && error("get_item_at_y called on a released object")
+    return _wx_wrap(wxPGProperty, KwxFFI.wxPropertyGrid_GetItemAtY(obj.ptr, Cint(y)))
+end
+
+function get_primary_editor(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_primary_editor called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxPropertyGrid_GetPrimaryEditor(obj.ptr))
+end
+
+function get_unspecified_common_value(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_unspecified_common_value called on a released object")
+    return Int(KwxFFI.wxPropertyGrid_GetUnspecifiedCommonValue(obj.ptr))
+end
+
+function set_unspecified_common_value!(obj::wxPropertyGrid, index::Integer)
+    obj.ptr == C_NULL && error("set_unspecified_common_value! called on a released object")
+    KwxFFI.wxPropertyGrid_SetUnspecifiedCommonValue(obj.ptr, Cint(index))
+    nothing
+end
+
+function set_cur_control_bold_font!(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("set_cur_control_bold_font! called on a released object")
+    KwxFFI.wxPropertyGrid_SetCurControlBoldFont(obj.ptr)
+    nothing
+end
+
+function setup_text_ctrl_value!(obj::wxPropertyGrid, text::AbstractString)
+    obj.ptr == C_NULL && error("setup_text_ctrl_value! called on a released object")
+    text_ws = wxString(text)
+    try
+        KwxFFI.wxPropertyGrid_SetupTextCtrlValue(obj.ptr, text_ws.ptr)
+    finally
+        Base.delete!(text_ws)
+    end
+    nothing
+end
+
+function was_value_changed_in_event(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("was_value_changed_in_event called on a released object")
+    return KwxFFI.wxPropertyGrid_WasValueChangedInEvent(obj.ptr) != 0
+end
+
+function get_status_bar(obj::wxPropertyGrid)
+    obj.ptr == C_NULL && error("get_status_bar called on a released object")
+    return _wx_wrap(wxStatusBar, KwxFFI.wxPropertyGrid_GetStatusBar(obj.ptr))
+end
+
 function get_uncommitted_property_value(obj::wxPropertyGrid)
-    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGrid_GetUncommittedPropertyValue(obj.ptr))
+    obj.ptr == C_NULL && error("get_uncommitted_property_value called on a released object")
+    return _wx_wrap(wxVariant, KwxFFI.wxPropertyGrid_GetUncommittedPropertyValue(obj.ptr); owned = true)
 end
 
 function disable_property(obj::wxPropertyGrid, propName::AbstractString)
+    obj.ptr == C_NULL && error("disable_property called on a released object")
     propName_ws = wxString(propName)
     _result = try
         KwxFFI.wxPropertyGrid_DisableProperty(obj.ptr, propName_ws.ptr) != 0

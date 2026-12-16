@@ -5,15 +5,17 @@ function wxInputSink(input::Union{wxInputStreamBase, Nothing}, evtHandler::Union
     evtHandler_ptr = isnothing(evtHandler) ? C_NULL : evtHandler.ptr
     ptr = KwxFFI.wxInputSink_Create(input_ptr, evtHandler_ptr, Cint(bufferLen))
     ptr == C_NULL && error("Failed to create wxInputSink")
-    obj = wxInputSink(ptr)
+    obj = _wx_attach_finalizer(wxInputSink(ptr), true)
     return obj
 end
 
 function get_id(obj::wxInputSink)
+    obj.ptr == C_NULL && error("get_id called on a released object")
     return Int(KwxFFI.wxInputSink_GetId(obj.ptr))
 end
 
 function start!(obj::wxInputSink)
+    obj.ptr == C_NULL && error("start! called on a released object")
     KwxFFI.wxInputSink_Start(obj.ptr)
     nothing
 end

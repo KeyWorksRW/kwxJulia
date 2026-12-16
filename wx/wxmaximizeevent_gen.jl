@@ -3,13 +3,17 @@
 function wxMaximizeEvent(winid::Integer)
     ptr = KwxFFI.wxMaximizeEvent_Create(Cint(winid))
     ptr == C_NULL && error("Failed to create wxMaximizeEvent")
-    obj = wxMaximizeEvent(ptr)
+    obj = _wx_attach_finalizer(wxMaximizeEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMaximizeEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMaximizeEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

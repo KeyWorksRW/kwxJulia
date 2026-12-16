@@ -4,23 +4,50 @@ function wxTextOutputStream(outputStream::Union{wxOutputStreamBase, Nothing}, mo
     outputStream_ptr = isnothing(outputStream) ? C_NULL : outputStream.ptr
     ptr = KwxFFI.wxTextOutputStream_Create(outputStream_ptr, Cint(mode))
     ptr == C_NULL && error("Failed to create wxTextOutputStream")
-    obj = wxTextOutputStream(ptr)
+    obj = _wx_attach_finalizer(wxTextOutputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTextOutputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTextOutputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function write_string!(obj::wxTextOutputStream, txt::AbstractString)
+    obj.ptr == C_NULL && error("write_string! called on a released object")
     txt_ws = wxString(txt)
     try
         KwxFFI.wxTextOutputStream_WriteString(obj.ptr, txt_ws.ptr)
     finally
         Base.delete!(txt_ws)
     end
+    nothing
+end
+
+function flush!(obj::wxTextOutputStream)
+    obj.ptr == C_NULL && error("flush! called on a released object")
+    KwxFFI.wxTextOutputStream_Flush(obj.ptr)
+    nothing
+end
+
+function get_mode(obj::wxTextOutputStream)
+    obj.ptr == C_NULL && error("get_mode called on a released object")
+    return Int(KwxFFI.wxTextOutputStream_GetMode(obj.ptr))
+end
+
+function get_output_stream(obj::wxTextOutputStream)
+    obj.ptr == C_NULL && error("get_output_stream called on a released object")
+    return _wx_wrap(wxOutputStream, KwxFFI.wxTextOutputStream_GetOutputStream(obj.ptr))
+end
+
+function write_double!(obj::wxTextOutputStream, value::Float64)
+    obj.ptr == C_NULL && error("write_double! called on a released object")
+    KwxFFI.wxTextOutputStream_WriteDouble(obj.ptr, Cdouble(value))
     nothing
 end
 

@@ -10,29 +10,37 @@ function wxXmlAttribute(name::AbstractString, value::AbstractString)
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxXmlAttribute")
-    obj = wxXmlAttribute(ptr)
+    obj = _wx_attach_finalizer(wxXmlAttribute(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxXmlAttribute)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxXmlAttribute_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_name(obj::wxXmlAttribute)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxXmlAttribute_GetName(obj.ptr))
 end
 
 function get_value(obj::wxXmlAttribute)
+    obj.ptr == C_NULL && error("get_value called on a released object")
     return _wx_take_wxstring(KwxFFI.wxXmlAttribute_GetValue(obj.ptr))
 end
 
 function get_next(obj::wxXmlAttribute)
+    obj.ptr == C_NULL && error("get_next called on a released object")
     return _wx_wrap(wxXmlAttribute, KwxFFI.wxXmlAttribute_GetNext(obj.ptr))
 end
 
 function set_name!(obj::wxXmlAttribute, name::AbstractString)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxXmlAttribute_SetName(obj.ptr, name_ws.ptr)
@@ -43,6 +51,7 @@ function set_name!(obj::wxXmlAttribute, name::AbstractString)
 end
 
 function set_value!(obj::wxXmlAttribute, value::AbstractString)
+    obj.ptr == C_NULL && error("set_value! called on a released object")
     value_ws = wxString(value)
     try
         KwxFFI.wxXmlAttribute_SetValue(obj.ptr, value_ws.ptr)
@@ -53,6 +62,7 @@ function set_value!(obj::wxXmlAttribute, value::AbstractString)
 end
 
 function set_next!(obj::wxXmlAttribute, next_attribute::Union{wxXmlAttribute, Nothing})
+    obj.ptr == C_NULL && error("set_next! called on a released object")
     next_attribute_ptr = isnothing(next_attribute) ? C_NULL : next_attribute.ptr
     KwxFFI.wxXmlAttribute_SetNext(obj.ptr, next_attribute_ptr)
     nothing

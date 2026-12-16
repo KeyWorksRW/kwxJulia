@@ -4,17 +4,19 @@ function wxAddRemoveCtrl(parent::Union{wxWindow, Nothing}, id::Integer, x::Integ
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxAddRemoveCtrl_Create(parent_ptr, Cint(id), Cint(x), Cint(y), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxAddRemoveCtrl")
-    obj = wxAddRemoveCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxAddRemoveCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function set_adaptor!(obj::wxAddRemoveCtrl, adaptor::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_adaptor! called on a released object")
     KwxFFI.wxAddRemoveCtrl_SetAdaptor(obj.ptr, adaptor)
     nothing
 end
 
 function set_buttons_tool_tips!(obj::wxAddRemoveCtrl, addtip::AbstractString, removetip::AbstractString)
+    obj.ptr == C_NULL && error("set_buttons_tool_tips! called on a released object")
     addtip_ws = wxString(addtip)
     removetip_ws = wxString(removetip)
     try
@@ -26,9 +28,13 @@ function set_buttons_tool_tips!(obj::wxAddRemoveCtrl, addtip::AbstractString, re
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxAddRemoveCtrl)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxAddRemoveCtrl_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

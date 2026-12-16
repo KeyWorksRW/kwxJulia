@@ -4,210 +4,251 @@ function wxGraphicsContext(dc::Union{wxDCBase, Nothing})
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxGraphicsContext_CreateFromUnknownDC(dc_ptr)
     ptr == C_NULL && error("Failed to create wxGraphicsContext")
-    obj = wxGraphicsContext(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsContext(ptr), true)
     return obj
 end
 
 function wxGraphicsContext_Create(dc::Ptr{Cvoid})
     ptr = KwxFFI.wxGraphicsContext_Create(dc)
     ptr == C_NULL && error("Failed to create wxGraphicsContext")
-    obj = wxGraphicsContext(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsContext(ptr), true)
     return obj
 end
 
 function wxGraphicsContext_CreateFromMemory(dc::Ptr{Cvoid})
     ptr = KwxFFI.wxGraphicsContext_CreateFromMemory(dc)
     ptr == C_NULL && error("Failed to create wxGraphicsContext")
-    obj = wxGraphicsContext(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsContext(ptr), true)
     return obj
 end
 
 function wxGraphicsContext_CreateFromNative(context::Ptr{Cvoid})
     ptr = KwxFFI.wxGraphicsContext_CreateFromNative(context)
     ptr == C_NULL && error("Failed to create wxGraphicsContext")
-    obj = wxGraphicsContext(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsContext(ptr), true)
     return obj
 end
 
 function wxGraphicsContext_CreateFromNativeWindow(window::Ptr{Cvoid})
     ptr = KwxFFI.wxGraphicsContext_CreateFromNativeWindow(window)
     ptr == C_NULL && error("Failed to create wxGraphicsContext")
-    obj = wxGraphicsContext(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsContext(ptr), true)
     return obj
 end
 
 function wxGraphicsContext_CreateFromPrinter(dc::Ptr{Cvoid})
     ptr = KwxFFI.wxGraphicsContext_CreateFromPrinter(dc)
     ptr == C_NULL && error("Failed to create wxGraphicsContext")
-    obj = wxGraphicsContext(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsContext(ptr), true)
     return obj
 end
 
 function wxGraphicsContext_CreateFromWindow(window::Ptr{Cvoid})
     ptr = KwxFFI.wxGraphicsContext_CreateFromWindow(window)
     ptr == C_NULL && error("Failed to create wxGraphicsContext")
-    obj = wxGraphicsContext(ptr)
+    obj = _wx_attach_finalizer(wxGraphicsContext(ptr), true)
     return obj
 end
 
 function clip!(obj::wxGraphicsContextBase, region::Union{wxRegion, Nothing})
+    obj.ptr == C_NULL && error("clip! called on a released object")
     region_ptr = isnothing(region) ? C_NULL : region.ptr
     KwxFFI.wxGraphicsContext_Clip(obj.ptr, region_ptr)
     nothing
 end
 
 function begin_layer!(obj::wxGraphicsContextBase, opacity::Float64)
+    obj.ptr == C_NULL && error("begin_layer! called on a released object")
     KwxFFI.wxGraphicsContext_BeginLayer(obj.ptr, Cdouble(opacity))
     nothing
 end
 
 function create_bitmap(obj::wxGraphicsContextBase, bitmap::Union{wxBitmapBase, Nothing})
+    obj.ptr == C_NULL && error("create_bitmap called on a released object")
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
-    return KwxFFI.wxGraphicsContext_CreateBitmap(obj.ptr, bitmap_ptr)
+    return _wx_wrap(wxGraphicsBitmap, KwxFFI.wxGraphicsContext_CreateBitmap(obj.ptr, bitmap_ptr); owned = true)
 end
 
 function create_bitmap_from_image(obj::wxGraphicsContextBase, image::Union{wxImage, Nothing})
+    obj.ptr == C_NULL && error("create_bitmap_from_image called on a released object")
     image_ptr = isnothing(image) ? C_NULL : image.ptr
-    return KwxFFI.wxGraphicsContext_CreateBitmapFromImage(obj.ptr, image_ptr)
+    return _wx_wrap(wxGraphicsBitmap, KwxFFI.wxGraphicsContext_CreateBitmapFromImage(obj.ptr, image_ptr); owned = true)
 end
 
 function create_font(obj::wxGraphicsContextBase, font::Union{wxFont, Nothing}, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("create_font called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     col_ptr = isnothing(col) ? C_NULL : col.ptr
-    return _wx_wrap(wxGraphicsFont, KwxFFI.wxGraphicsContext_CreateFont(obj.ptr, font_ptr, col_ptr))
+    return _wx_wrap(wxGraphicsFont, KwxFFI.wxGraphicsContext_CreateFont(obj.ptr, font_ptr, col_ptr); owned = true)
 end
 
 function create_linear_gradient_brush(obj::wxGraphicsContextBase, x1::Float64, y1::Float64, x2::Float64, y2::Float64, c1::Union{wxColour, Nothing}, c2::Union{wxColour, Nothing}, matrix::Union{wxGraphicsMatrix, Nothing})
+    obj.ptr == C_NULL && error("create_linear_gradient_brush called on a released object")
     c1_ptr = isnothing(c1) ? C_NULL : c1.ptr
     c2_ptr = isnothing(c2) ? C_NULL : c2.ptr
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
-    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateLinearGradientBrush(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2), c1_ptr, c2_ptr, matrix_ptr))
+    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateLinearGradientBrush(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2), c1_ptr, c2_ptr, matrix_ptr); owned = true)
 end
 
 function create_pen(obj::wxGraphicsContextBase, pen::Union{wxPen, Nothing})
+    obj.ptr == C_NULL && error("create_pen called on a released object")
     pen_ptr = isnothing(pen) ? C_NULL : pen.ptr
-    return _wx_wrap(wxGraphicsPen, KwxFFI.wxGraphicsContext_CreatePen(obj.ptr, pen_ptr))
+    return _wx_wrap(wxGraphicsPen, KwxFFI.wxGraphicsContext_CreatePen(obj.ptr, pen_ptr); owned = true)
 end
 
 function create_pen_from_info(obj::wxGraphicsContextBase, info::Union{wxGraphicsPenInfo, Nothing})
+    obj.ptr == C_NULL && error("create_pen_from_info called on a released object")
     info_ptr = isnothing(info) ? C_NULL : info.ptr
-    return _wx_wrap(wxGraphicsPen, KwxFFI.wxGraphicsContext_CreatePenFromInfo(obj.ptr, info_ptr))
+    return _wx_wrap(wxGraphicsPen, KwxFFI.wxGraphicsContext_CreatePenFromInfo(obj.ptr, info_ptr); owned = true)
 end
 
 function create_linear_gradient_brush_from_stops(obj::wxGraphicsContextBase, x1::Float64, y1::Float64, x2::Float64, y2::Float64, stops::Union{wxGraphicsGradientStops, Nothing}, matrix::Union{wxGraphicsMatrix, Nothing})
+    obj.ptr == C_NULL && error("create_linear_gradient_brush_from_stops called on a released object")
     stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
-    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateLinearGradientBrushFromStops(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2), stops_ptr, matrix_ptr))
+    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateLinearGradientBrushFromStops(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2), stops_ptr, matrix_ptr); owned = true)
 end
 
 function create_radial_gradient_brush_from_stops(obj::wxGraphicsContextBase, startX::Float64, startY::Float64, endX::Float64, endY::Float64, radius::Float64, stops::Union{wxGraphicsGradientStops, Nothing}, matrix::Union{wxGraphicsMatrix, Nothing})
+    obj.ptr == C_NULL && error("create_radial_gradient_brush_from_stops called on a released object")
     stops_ptr = isnothing(stops) ? C_NULL : stops.ptr
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
-    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateRadialGradientBrushFromStops(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), stops_ptr, matrix_ptr))
+    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateRadialGradientBrushFromStops(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), stops_ptr, matrix_ptr); owned = true)
 end
 
 function create_radial_gradient_brush(obj::wxGraphicsContextBase, startX::Float64, startY::Float64, endX::Float64, endY::Float64, radius::Float64, oColor::Union{wxColour, Nothing}, cColor::Union{wxColour, Nothing}, matrix::Union{wxGraphicsMatrix, Nothing})
+    obj.ptr == C_NULL && error("create_radial_gradient_brush called on a released object")
     oColor_ptr = isnothing(oColor) ? C_NULL : oColor.ptr
     cColor_ptr = isnothing(cColor) ? C_NULL : cColor.ptr
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
-    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateRadialGradientBrush(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), oColor_ptr, cColor_ptr, matrix_ptr))
+    return _wx_wrap(wxGraphicsBrush, KwxFFI.wxGraphicsContext_CreateRadialGradientBrush(obj.ptr, Cdouble(startX), Cdouble(startY), Cdouble(endX), Cdouble(endY), Cdouble(radius), oColor_ptr, cColor_ptr, matrix_ptr); owned = true)
 end
 
-function create_sub_bitmap(obj::wxGraphicsContextBase, bitmap::Ptr{Cvoid}, x::Float64, y::Float64, w::Float64, h::Float64)
-    return KwxFFI.wxGraphicsContext_CreateSubBitmap(obj.ptr, bitmap, Cdouble(x), Cdouble(y), Cdouble(w), Cdouble(h))
+function create_sub_bitmap(obj::wxGraphicsContextBase, bitmap::Union{wxGraphicsBitmap, Nothing}, x::Float64, y::Float64, w::Float64, h::Float64)
+    obj.ptr == C_NULL && error("create_sub_bitmap called on a released object")
+    bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
+    return _wx_wrap(wxGraphicsBitmap, KwxFFI.wxGraphicsContext_CreateSubBitmap(obj.ptr, bitmap_ptr, Cdouble(x), Cdouble(y), Cdouble(w), Cdouble(h)); owned = true)
 end
 
 function end_layer!(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("end_layer! called on a released object")
     KwxFFI.wxGraphicsContext_EndLayer(obj.ptr)
     nothing
 end
 
 function from_dip(obj::wxGraphicsContextBase, sz::Union{wxSize, Nothing})
+    obj.ptr == C_NULL && error("from_dip called on a released object")
     sz_ptr = isnothing(sz) ? C_NULL : sz.ptr
     return _wx_wrap(wxSize, KwxFFI.wxGraphicsContext_FromDIP(obj.ptr, sz_ptr); owned = true)
 end
 
+function from_dip_int(obj::wxGraphicsContextBase, value::Integer)
+    obj.ptr == C_NULL && error("from_dip_int called on a released object")
+    return Int(KwxFFI.wxGraphicsContext_FromDIPInt(obj.ptr, Cint(value)))
+end
+
 function set_antialias_mode(obj::wxGraphicsContextBase, antialias::Integer)
+    obj.ptr == C_NULL && error("set_antialias_mode called on a released object")
     return KwxFFI.wxGraphicsContext_SetAntialiasMode(obj.ptr, Cint(antialias)) != 0
 end
 
 function set_composition_mode(obj::wxGraphicsContextBase, op::Integer)
+    obj.ptr == C_NULL && error("set_composition_mode called on a released object")
     return KwxFFI.wxGraphicsContext_SetCompositionMode(obj.ptr, Cint(op)) != 0
 end
 
 function clip_by_rectangle!(obj::wxGraphicsContextBase, x::Float64, y::Float64, width::Float64, height::Float64)
+    obj.ptr == C_NULL && error("clip_by_rectangle! called on a released object")
     KwxFFI.wxGraphicsContext_ClipByRectangle(obj.ptr, Cdouble(x), Cdouble(y), Cdouble(width), Cdouble(height))
     nothing
 end
 
 function concat_transform!(obj::wxGraphicsContextBase, matrix::Union{wxGraphicsMatrix, Nothing})
+    obj.ptr == C_NULL && error("concat_transform! called on a released object")
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
     KwxFFI.wxGraphicsContext_ConcatTransform(obj.ptr, matrix_ptr)
     nothing
 end
 
 function create_default_matrix(obj::wxGraphicsContextBase)
-    return _wx_wrap(wxGraphicsMatrix, KwxFFI.wxGraphicsContext_CreateDefaultMatrix(obj.ptr))
+    obj.ptr == C_NULL && error("create_default_matrix called on a released object")
+    return _wx_wrap(wxGraphicsMatrix, KwxFFI.wxGraphicsContext_CreateDefaultMatrix(obj.ptr); owned = true)
 end
 
 function create_matrix(obj::wxGraphicsContextBase, a::Float64, b::Float64, c::Float64, d::Float64, tx::Float64, ty::Float64)
-    return _wx_wrap(wxGraphicsMatrix, KwxFFI.wxGraphicsContext_CreateMatrix(obj.ptr, Cdouble(a), Cdouble(b), Cdouble(c), Cdouble(d), Cdouble(tx), Cdouble(ty)))
+    obj.ptr == C_NULL && error("create_matrix called on a released object")
+    return _wx_wrap(wxGraphicsMatrix, KwxFFI.wxGraphicsContext_CreateMatrix(obj.ptr, Cdouble(a), Cdouble(b), Cdouble(c), Cdouble(d), Cdouble(tx), Cdouble(ty)); owned = true)
 end
 
 function create_path(obj::wxGraphicsContextBase)
-    return _wx_wrap(wxGraphicsPath, KwxFFI.wxGraphicsContext_CreatePath(obj.ptr))
+    obj.ptr == C_NULL && error("create_path called on a released object")
+    return _wx_wrap(wxGraphicsPath, KwxFFI.wxGraphicsContext_CreatePath(obj.ptr); owned = true)
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxGraphicsContext_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function draw_bitmap!(obj::wxGraphicsContextBase, bmp::Union{wxBitmapBase, Nothing}, x::Float64, y::Float64, width::Float64, height::Float64)
+    obj.ptr == C_NULL && error("draw_bitmap! called on a released object")
     bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
     KwxFFI.wxGraphicsContext_DrawBitmap(obj.ptr, bmp_ptr, Cdouble(x), Cdouble(y), Cdouble(width), Cdouble(height))
     nothing
 end
 
-function draw_graphics_bitmap!(obj::wxGraphicsContextBase, bmp::Ptr{Cvoid}, x::Float64, y::Float64, width::Float64, height::Float64)
-    KwxFFI.wxGraphicsContext_DrawGraphicsBitmap(obj.ptr, bmp, Cdouble(x), Cdouble(y), Cdouble(width), Cdouble(height))
+function draw_graphics_bitmap!(obj::wxGraphicsContextBase, bmp::Union{wxGraphicsBitmap, Nothing}, x::Float64, y::Float64, width::Float64, height::Float64)
+    obj.ptr == C_NULL && error("draw_graphics_bitmap! called on a released object")
+    bmp_ptr = isnothing(bmp) ? C_NULL : bmp.ptr
+    KwxFFI.wxGraphicsContext_DrawGraphicsBitmap(obj.ptr, bmp_ptr, Cdouble(x), Cdouble(y), Cdouble(width), Cdouble(height))
     nothing
 end
 
 function draw_ellipse!(obj::wxGraphicsContextBase, x::Float64, y::Float64, width::Float64, height::Float64)
+    obj.ptr == C_NULL && error("draw_ellipse! called on a released object")
     KwxFFI.wxGraphicsContext_DrawEllipse(obj.ptr, Cdouble(x), Cdouble(y), Cdouble(width), Cdouble(height))
     nothing
 end
 
 function draw_icon!(obj::wxGraphicsContextBase, icon::Union{wxIcon, Nothing}, x::Float64, y::Float64, width::Float64, height::Float64)
+    obj.ptr == C_NULL && error("draw_icon! called on a released object")
     icon_ptr = isnothing(icon) ? C_NULL : icon.ptr
     KwxFFI.wxGraphicsContext_DrawIcon(obj.ptr, icon_ptr, Cdouble(x), Cdouble(y), Cdouble(width), Cdouble(height))
     nothing
 end
 
 function draw_lines!(obj::wxGraphicsContextBase, count::Integer, x::Ptr{Cvoid}, y::Ptr{Cvoid}, fillStyle::Integer)
+    obj.ptr == C_NULL && error("draw_lines! called on a released object")
     KwxFFI.wxGraphicsContext_DrawLines(obj.ptr, Csize_t(count), x, y, Cint(fillStyle))
     nothing
 end
 
 function draw_path!(obj::wxGraphicsContextBase, path::Union{wxGraphicsPath, Nothing}, fillStyle::Integer)
+    obj.ptr == C_NULL && error("draw_path! called on a released object")
     path_ptr = isnothing(path) ? C_NULL : path.ptr
     KwxFFI.wxGraphicsContext_DrawPath(obj.ptr, path_ptr, Cint(fillStyle))
     nothing
 end
 
 function draw_rectangle!(obj::wxGraphicsContextBase, x::Float64, y::Float64, width::Float64, height::Float64)
+    obj.ptr == C_NULL && error("draw_rectangle! called on a released object")
     KwxFFI.wxGraphicsContext_DrawRectangle(obj.ptr, Cdouble(x), Cdouble(y), Cdouble(width), Cdouble(height))
     nothing
 end
 
 function draw_rounded_rectangle!(obj::wxGraphicsContextBase, x::Float64, y::Float64, width::Float64, height::Float64, radius::Float64)
+    obj.ptr == C_NULL && error("draw_rounded_rectangle! called on a released object")
     KwxFFI.wxGraphicsContext_DrawRoundedRectangle(obj.ptr, Cdouble(x), Cdouble(y), Cdouble(width), Cdouble(height), Cdouble(radius))
     nothing
 end
 
 function draw_text!(obj::wxGraphicsContextBase, str::AbstractString, x::Float64, y::Float64)
+    obj.ptr == C_NULL && error("draw_text! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxGraphicsContext_DrawText(obj.ptr, str_ws.ptr, Cdouble(x), Cdouble(y))
@@ -218,6 +259,7 @@ function draw_text!(obj::wxGraphicsContextBase, str::AbstractString, x::Float64,
 end
 
 function draw_text_with_angle!(obj::wxGraphicsContextBase, str::AbstractString, x::Float64, y::Float64, angle::Float64)
+    obj.ptr == C_NULL && error("draw_text_with_angle! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxGraphicsContext_DrawTextWithAngle(obj.ptr, str_ws.ptr, Cdouble(x), Cdouble(y), Cdouble(angle))
@@ -228,16 +270,19 @@ function draw_text_with_angle!(obj::wxGraphicsContextBase, str::AbstractString, 
 end
 
 function fill_path!(obj::wxGraphicsContextBase, path::Union{wxGraphicsPath, Nothing}, fillStyle::Integer)
+    obj.ptr == C_NULL && error("fill_path! called on a released object")
     path_ptr = isnothing(path) ? C_NULL : path.ptr
     KwxFFI.wxGraphicsContext_FillPath(obj.ptr, path_ptr, Cint(fillStyle))
     nothing
 end
 
 function get_native_context(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("get_native_context called on a released object")
     return KwxFFI.wxGraphicsContext_GetNativeContext(obj.ptr)
 end
 
 function get_partial_text_extents!(obj::wxGraphicsContextBase, text::AbstractString, widths::Ptr{Cvoid}, count::Integer)
+    obj.ptr == C_NULL && error("get_partial_text_extents! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxGraphicsContext_GetPartialTextExtents(obj.ptr, text_ws.ptr, widths, Csize_t(count))
@@ -248,6 +293,7 @@ function get_partial_text_extents!(obj::wxGraphicsContextBase, text::AbstractStr
 end
 
 function get_text_extent!(obj::wxGraphicsContextBase, text::AbstractString, width::Ref{Cdouble}, height::Ref{Cdouble}, descent::Ref{Cdouble}, externalLeading::Ref{Cdouble})
+    obj.ptr == C_NULL && error("get_text_extent! called on a released object")
     text_ws = wxString(text)
     try
         GC.@preserve width height descent externalLeading KwxFFI.wxGraphicsContext_GetTextExtent(obj.ptr, text_ws.ptr, Base.unsafe_convert(Ptr{Cdouble}, width), Base.unsafe_convert(Ptr{Cdouble}, height), Base.unsafe_convert(Ptr{Cdouble}, descent), Base.unsafe_convert(Ptr{Cdouble}, externalLeading))
@@ -258,37 +304,44 @@ function get_text_extent!(obj::wxGraphicsContextBase, text::AbstractString, widt
 end
 
 function pop_state!(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("pop_state! called on a released object")
     KwxFFI.wxGraphicsContext_PopState(obj.ptr)
     nothing
 end
 
 function push_state!(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("push_state! called on a released object")
     KwxFFI.wxGraphicsContext_PushState(obj.ptr)
     nothing
 end
 
 function reset_clip!(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("reset_clip! called on a released object")
     KwxFFI.wxGraphicsContext_ResetClip(obj.ptr)
     nothing
 end
 
 function rotate!(obj::wxGraphicsContextBase, angle::Float64)
+    obj.ptr == C_NULL && error("rotate! called on a released object")
     KwxFFI.wxGraphicsContext_Rotate(obj.ptr, Cdouble(angle))
     nothing
 end
 
 function scale!(obj::wxGraphicsContextBase, xScale::Float64, yScale::Float64)
+    obj.ptr == C_NULL && error("scale! called on a released object")
     KwxFFI.wxGraphicsContext_Scale(obj.ptr, Cdouble(xScale), Cdouble(yScale))
     nothing
 end
 
 function set_brush!(obj::wxGraphicsContextBase, brush::Union{wxBrush, Nothing})
+    obj.ptr == C_NULL && error("set_brush! called on a released object")
     brush_ptr = isnothing(brush) ? C_NULL : brush.ptr
     KwxFFI.wxGraphicsContext_SetBrush(obj.ptr, brush_ptr)
     nothing
 end
 
 function set_font!(obj::wxGraphicsContextBase, font::Union{wxFont, Nothing}, colour::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     colour_ptr = isnothing(colour) ? C_NULL : colour.ptr
     KwxFFI.wxGraphicsContext_SetFont(obj.ptr, font_ptr, colour_ptr)
@@ -296,46 +349,54 @@ function set_font!(obj::wxGraphicsContextBase, font::Union{wxFont, Nothing}, col
 end
 
 function set_graphics_brush!(obj::wxGraphicsContextBase, brush::Union{wxGraphicsBrush, Nothing})
+    obj.ptr == C_NULL && error("set_graphics_brush! called on a released object")
     brush_ptr = isnothing(brush) ? C_NULL : brush.ptr
     KwxFFI.wxGraphicsContext_SetGraphicsBrush(obj.ptr, brush_ptr)
     nothing
 end
 
 function set_graphics_font!(obj::wxGraphicsContextBase, font::Union{wxGraphicsFont, Nothing})
+    obj.ptr == C_NULL && error("set_graphics_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxGraphicsContext_SetGraphicsFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_graphics_pen!(obj::wxGraphicsContextBase, pen::Union{wxGraphicsPen, Nothing})
+    obj.ptr == C_NULL && error("set_graphics_pen! called on a released object")
     pen_ptr = isnothing(pen) ? C_NULL : pen.ptr
     KwxFFI.wxGraphicsContext_SetGraphicsPen(obj.ptr, pen_ptr)
     nothing
 end
 
 function set_pen!(obj::wxGraphicsContextBase, pen::Union{wxPen, Nothing})
+    obj.ptr == C_NULL && error("set_pen! called on a released object")
     pen_ptr = isnothing(pen) ? C_NULL : pen.ptr
     KwxFFI.wxGraphicsContext_SetPen(obj.ptr, pen_ptr)
     nothing
 end
 
 function set_transform!(obj::wxGraphicsContextBase, matrix::Union{wxGraphicsMatrix, Nothing})
+    obj.ptr == C_NULL && error("set_transform! called on a released object")
     matrix_ptr = isnothing(matrix) ? C_NULL : matrix.ptr
     KwxFFI.wxGraphicsContext_SetTransform(obj.ptr, matrix_ptr)
     nothing
 end
 
 function stroke_line!(obj::wxGraphicsContextBase, x1::Float64, y1::Float64, x2::Float64, y2::Float64)
+    obj.ptr == C_NULL && error("stroke_line! called on a released object")
     KwxFFI.wxGraphicsContext_StrokeLine(obj.ptr, Cdouble(x1), Cdouble(y1), Cdouble(x2), Cdouble(y2))
     nothing
 end
 
 function stroke_lines!(obj::wxGraphicsContextBase, count::Integer, x::Ptr{Cvoid}, y::Ptr{Cvoid}, fillStyle::Integer)
+    obj.ptr == C_NULL && error("stroke_lines! called on a released object")
     KwxFFI.wxGraphicsContext_StrokeLines(obj.ptr, Csize_t(count), x, y, Cint(fillStyle))
     nothing
 end
 
 function stroke_lines_start_and_end!(obj::wxGraphicsContextBase, count::Integer, beginPoints::Union{wxPoint2DDouble, Nothing}, endPoints::Union{wxPoint2DDouble, Nothing})
+    obj.ptr == C_NULL && error("stroke_lines_start_and_end! called on a released object")
     beginPoints_ptr = isnothing(beginPoints) ? C_NULL : beginPoints.ptr
     endPoints_ptr = isnothing(endPoints) ? C_NULL : endPoints.ptr
     KwxFFI.wxGraphicsContext_StrokeLinesStartAndEnd(obj.ptr, Csize_t(count), beginPoints_ptr, endPoints_ptr)
@@ -343,13 +404,102 @@ function stroke_lines_start_and_end!(obj::wxGraphicsContextBase, count::Integer,
 end
 
 function stroke_path!(obj::wxGraphicsContextBase, path::Union{wxGraphicsPath, Nothing})
+    obj.ptr == C_NULL && error("stroke_path! called on a released object")
     path_ptr = isnothing(path) ? C_NULL : path.ptr
     KwxFFI.wxGraphicsContext_StrokePath(obj.ptr, path_ptr)
     nothing
 end
 
 function translate!(obj::wxGraphicsContextBase, dx::Float64, dy::Float64)
+    obj.ptr == C_NULL && error("translate! called on a released object")
     KwxFFI.wxGraphicsContext_Translate(obj.ptr, Cdouble(dx), Cdouble(dy))
     nothing
+end
+
+function disable_offset!(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("disable_offset! called on a released object")
+    KwxFFI.wxGraphicsContext_DisableOffset(obj.ptr)
+    nothing
+end
+
+function enable_offset!(obj::wxGraphicsContextBase, enable::Bool)
+    obj.ptr == C_NULL && error("enable_offset! called on a released object")
+    KwxFFI.wxGraphicsContext_EnableOffset(obj.ptr, Cint(enable))
+    nothing
+end
+
+function offset_enabled(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("offset_enabled called on a released object")
+    return KwxFFI.wxGraphicsContext_OffsetEnabled(obj.ptr) != 0
+end
+
+function should_offset(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("should_offset called on a released object")
+    return KwxFFI.wxGraphicsContext_ShouldOffset(obj.ptr) != 0
+end
+
+function get_content_scale_factor(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("get_content_scale_factor called on a released object")
+    return Float64(KwxFFI.wxGraphicsContext_GetContentScaleFactor(obj.ptr))
+end
+
+function set_content_scale_factor!(obj::wxGraphicsContextBase, factor::Float64)
+    obj.ptr == C_NULL && error("set_content_scale_factor! called on a released object")
+    KwxFFI.wxGraphicsContext_SetContentScaleFactor(obj.ptr, Cdouble(factor))
+    nothing
+end
+
+function get_window(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("get_window called on a released object")
+    return _wx_ref(wxWindow, KwxFFI.wxGraphicsContext_GetWindow(obj.ptr))
+end
+
+function to_dip(obj::wxGraphicsContextBase, value::Integer)
+    obj.ptr == C_NULL && error("to_dip called on a released object")
+    return Int(KwxFFI.wxGraphicsContext_ToDIP(obj.ptr, Cint(value)))
+end
+
+function end_doc!(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("end_doc! called on a released object")
+    KwxFFI.wxGraphicsContext_EndDoc(obj.ptr)
+    nothing
+end
+
+function end_page!(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("end_page! called on a released object")
+    KwxFFI.wxGraphicsContext_EndPage(obj.ptr)
+    nothing
+end
+
+function flush!(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("flush! called on a released object")
+    KwxFFI.wxGraphicsContext_Flush(obj.ptr)
+    nothing
+end
+
+function get_antialias_mode(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("get_antialias_mode called on a released object")
+    return Int(KwxFFI.wxGraphicsContext_GetAntialiasMode(obj.ptr))
+end
+
+function get_composition_mode(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("get_composition_mode called on a released object")
+    return Int(KwxFFI.wxGraphicsContext_GetCompositionMode(obj.ptr))
+end
+
+function get_interpolation_quality(obj::wxGraphicsContextBase)
+    obj.ptr == C_NULL && error("get_interpolation_quality called on a released object")
+    return Int(KwxFFI.wxGraphicsContext_GetInterpolationQuality(obj.ptr))
+end
+
+function start_doc(obj::wxGraphicsContextBase, message::AbstractString)
+    obj.ptr == C_NULL && error("start_doc called on a released object")
+    message_ws = wxString(message)
+    _result = try
+        KwxFFI.wxGraphicsContext_StartDoc(obj.ptr, message_ws.ptr) != 0
+    finally
+        Base.delete!(message_ws)
+    end
+    return _result
 end
 

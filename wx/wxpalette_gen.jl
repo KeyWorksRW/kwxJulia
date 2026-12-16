@@ -3,43 +3,57 @@
 function wxPalette()
     ptr = KwxFFI.wxPalette_CreateDefault()
     ptr == C_NULL && error("Failed to create wxPalette")
-    obj = wxPalette(ptr)
+    obj = _wx_attach_finalizer(wxPalette(ptr), true)
     return obj
 end
 
 function wxPalette(count::Integer, red::Ptr{Cvoid}, green::Ptr{Cvoid}, blue::Ptr{Cvoid})
     ptr = KwxFFI.wxPalette_CreateRGB(Cint(count), red, green, blue)
     ptr == C_NULL && error("Failed to create wxPalette")
-    obj = wxPalette(ptr)
+    obj = _wx_attach_finalizer(wxPalette(ptr), true)
     return obj
 end
 
 function assign!(obj::wxPalette, palette::Union{wxPalette, Nothing})
+    obj.ptr == C_NULL && error("assign! called on a released object")
     palette_ptr = isnothing(palette) ? C_NULL : palette.ptr
     KwxFFI.wxPalette_Assign(obj.ptr, palette_ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxPalette)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxPalette_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_pixel(obj::wxPalette, red::Integer, green::Integer, blue::Integer)
+    obj.ptr == C_NULL && error("get_pixel called on a released object")
     return Int(KwxFFI.wxPalette_GetPixel(obj.ptr, Cuchar(red), Cuchar(green), Cuchar(blue)))
 end
 
 function get_rgb(obj::wxPalette, pixel::Integer, red::Ptr{Cvoid}, green::Ptr{Cvoid}, blue::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("get_rgb called on a released object")
     return KwxFFI.wxPalette_GetRGB(obj.ptr, Cint(pixel), red, green, blue) != 0
 end
 
 function is_equal(obj::wxPalette, palette::Union{wxPalette, Nothing})
+    obj.ptr == C_NULL && error("is_equal called on a released object")
     palette_ptr = isnothing(palette) ? C_NULL : palette.ptr
     return KwxFFI.wxPalette_IsEqual(obj.ptr, palette_ptr) != 0
 end
 
 function is_ok(obj::wxPalette)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxPalette_IsOk(obj.ptr) != 0
+end
+
+function get_colours_count(obj::wxPalette)
+    obj.ptr == C_NULL && error("get_colours_count called on a released object")
+    return Int(KwxFFI.wxPalette_GetColoursCount(obj.ptr))
 end
 

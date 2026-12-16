@@ -3,11 +3,31 @@
 function wxCmdLineParser()
     ptr = KwxFFI.wxCmdLineParser_Create()
     ptr == C_NULL && error("Failed to create wxCmdLineParser")
-    obj = wxCmdLineParser(ptr)
+    obj = _wx_attach_finalizer(wxCmdLineParser(ptr), true)
+    return obj
+end
+
+function wxCmdLineParser(argc::Integer, argv::Ptr{Cvoid})
+    ptr = KwxFFI.wxCmdLineParser_CreateFromArgv(Cint(argc), argv)
+    ptr == C_NULL && error("Failed to create wxCmdLineParser")
+    obj = _wx_attach_finalizer(wxCmdLineParser(ptr), true)
+    return obj
+end
+
+function wxCmdLineParser(cmdline::AbstractString)
+    cmdline_ws = wxString(cmdline)
+    ptr = try
+        KwxFFI.wxCmdLineParser_CreateFromString(cmdline_ws.ptr)
+    finally
+        Base.delete!(cmdline_ws)
+    end
+    ptr == C_NULL && error("Failed to create wxCmdLineParser")
+    obj = _wx_attach_finalizer(wxCmdLineParser(ptr), true)
     return obj
 end
 
 function add_long_option!(obj::wxCmdLineParser, lng::AbstractString, desc::AbstractString, type_::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("add_long_option! called on a released object")
     lng_ws = wxString(lng)
     desc_ws = wxString(desc)
     try
@@ -20,6 +40,7 @@ function add_long_option!(obj::wxCmdLineParser, lng::AbstractString, desc::Abstr
 end
 
 function add_usage_text!(obj::wxCmdLineParser, text::AbstractString)
+    obj.ptr == C_NULL && error("add_usage_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxCmdLineParser_AddUsageText(obj.ptr, text_ws.ptr)
@@ -30,6 +51,7 @@ function add_usage_text!(obj::wxCmdLineParser, text::AbstractString)
 end
 
 function found_switch(obj::wxCmdLineParser, name::AbstractString)
+    obj.ptr == C_NULL && error("found_switch called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.wxCmdLineParser_FoundSwitch(obj.ptr, name_ws.ptr))
@@ -40,27 +62,35 @@ function found_switch(obj::wxCmdLineParser, name::AbstractString)
 end
 
 function usage!(obj::wxCmdLineParser)
+    obj.ptr == C_NULL && error("usage! called on a released object")
     KwxFFI.wxCmdLineParser_Usage(obj.ptr)
     nothing
 end
 
 function get_usage_string(obj::wxCmdLineParser)
+    obj.ptr == C_NULL && error("get_usage_string called on a released object")
     return _wx_take_wxstring(KwxFFI.wxCmdLineParser_GetUsageString(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCmdLineParser)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCmdLineParser_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_desc!(obj::wxCmdLineParser, desc::Union{kwxCmdLineDesc, Nothing})
+    obj.ptr == C_NULL && error("set_desc! called on a released object")
     desc_ptr = isnothing(desc) ? C_NULL : desc.ptr
     KwxFFI.wxCmdLineParser_SetDesc(obj.ptr, desc_ptr)
     nothing
 end
 
 function add_switch!(obj::wxCmdLineParser, name::AbstractString, long_name::AbstractString, description::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("add_switch! called on a released object")
     name_ws = wxString(name)
     long_name_ws = wxString(long_name)
     description_ws = wxString(description)
@@ -75,6 +105,7 @@ function add_switch!(obj::wxCmdLineParser, name::AbstractString, long_name::Abst
 end
 
 function add_option!(obj::wxCmdLineParser, name::AbstractString, long_name::AbstractString, description::AbstractString, type_::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("add_option! called on a released object")
     name_ws = wxString(name)
     long_name_ws = wxString(long_name)
     description_ws = wxString(description)
@@ -89,6 +120,7 @@ function add_option!(obj::wxCmdLineParser, name::AbstractString, long_name::Abst
 end
 
 function add_param!(obj::wxCmdLineParser, description::AbstractString, type_::Integer, flags::Integer)
+    obj.ptr == C_NULL && error("add_param! called on a released object")
     description_ws = wxString(description)
     try
         KwxFFI.wxCmdLineParser_AddParam(obj.ptr, description_ws.ptr, Cint(type_), Cint(flags))
@@ -98,11 +130,16 @@ function add_param!(obj::wxCmdLineParser, description::AbstractString, type_::In
     nothing
 end
 
+if isdefined(Base, :parse)
 function Base.parse(obj::wxCmdLineParser, argc::Integer, argv::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("Base.parse called on a released object")
     return Int(KwxFFI.wxCmdLineParser_Parse(obj.ptr, Cint(argc), argv))
 end
 
+end
+
 function parse_string(obj::wxCmdLineParser, command_line::AbstractString)
+    obj.ptr == C_NULL && error("parse_string called on a released object")
     command_line_ws = wxString(command_line)
     _result = try
         Int(KwxFFI.wxCmdLineParser_ParseString(obj.ptr, command_line_ws.ptr))
@@ -113,10 +150,12 @@ function parse_string(obj::wxCmdLineParser, command_line::AbstractString)
 end
 
 function parse_args(obj::wxCmdLineParser, argc::Integer, argv::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("parse_args called on a released object")
     return Int(KwxFFI.wxCmdLineParser_ParseArgs(obj.ptr, Cint(argc), argv))
 end
 
 function parse_string_args(obj::wxCmdLineParser, command_line::AbstractString)
+    obj.ptr == C_NULL && error("parse_string_args called on a released object")
     command_line_ws = wxString(command_line)
     _result = try
         Int(KwxFFI.wxCmdLineParser_ParseStringArgs(obj.ptr, command_line_ws.ptr))
@@ -127,10 +166,12 @@ function parse_string_args(obj::wxCmdLineParser, command_line::AbstractString)
 end
 
 function parse_argv(obj::wxCmdLineParser, argc::Integer, argv::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("parse_argv called on a released object")
     return Int(KwxFFI.wxCmdLineParser_ParseArgv(obj.ptr, Cint(argc), argv))
 end
 
 function found(obj::wxCmdLineParser, name::AbstractString)
+    obj.ptr == C_NULL && error("found called on a released object")
     name_ws = wxString(name)
     _result = try
         KwxFFI.wxCmdLineParser_Found(obj.ptr, name_ws.ptr) != 0
@@ -141,14 +182,17 @@ function found(obj::wxCmdLineParser, name::AbstractString)
 end
 
 function get_param_count(obj::wxCmdLineParser)
+    obj.ptr == C_NULL && error("get_param_count called on a released object")
     return Int(KwxFFI.wxCmdLineParser_GetParamCount(obj.ptr))
 end
 
 function get_param(obj::wxCmdLineParser, index::Integer)
+    obj.ptr == C_NULL && error("get_param called on a released object")
     return _wx_take_wxstring(KwxFFI.wxCmdLineParser_GetParam(obj.ptr, Cint(index)))
 end
 
 function get_option_value(obj::wxCmdLineParser, name::AbstractString)
+    obj.ptr == C_NULL && error("get_option_value called on a released object")
     name_ws = wxString(name)
     _result = try
         _wx_take_wxstring(KwxFFI.wxCmdLineParser_GetOptionValue(obj.ptr, name_ws.ptr))
@@ -159,6 +203,7 @@ function get_option_value(obj::wxCmdLineParser, name::AbstractString)
 end
 
 function get_option_long(obj::wxCmdLineParser, name::AbstractString, default_value::Integer)
+    obj.ptr == C_NULL && error("get_option_long called on a released object")
     name_ws = wxString(name)
     _result = try
         Int(KwxFFI.wxCmdLineParser_GetOptionLong(obj.ptr, name_ws.ptr, Clong(default_value)))
@@ -166,5 +211,126 @@ function get_option_long(obj::wxCmdLineParser, name::AbstractString, default_val
         Base.delete!(name_ws)
     end
     return _result
+end
+
+function add_long_switch!(obj::wxCmdLineParser, long_name::AbstractString, desc::AbstractString, flags::Integer)
+    obj.ptr == C_NULL && error("add_long_switch! called on a released object")
+    long_name_ws = wxString(long_name)
+    desc_ws = wxString(desc)
+    try
+        KwxFFI.wxCmdLineParser_AddLongSwitch(obj.ptr, long_name_ws.ptr, desc_ws.ptr, Cint(flags))
+    finally
+        Base.delete!(long_name_ws)
+        Base.delete!(desc_ws)
+    end
+    nothing
+end
+
+function are_long_options_enabled(obj::wxCmdLineParser)
+    obj.ptr == C_NULL && error("are_long_options_enabled called on a released object")
+    return KwxFFI.wxCmdLineParser_AreLongOptionsEnabled(obj.ptr) != 0
+end
+
+function disable_long_options!(obj::wxCmdLineParser)
+    obj.ptr == C_NULL && error("disable_long_options! called on a released object")
+    KwxFFI.wxCmdLineParser_DisableLongOptions(obj.ptr)
+    nothing
+end
+
+function enable_long_options!(obj::wxCmdLineParser, enable::Bool)
+    obj.ptr == C_NULL && error("enable_long_options! called on a released object")
+    KwxFFI.wxCmdLineParser_EnableLongOptions(obj.ptr, Cint(enable))
+    nothing
+end
+
+function found_double(obj::wxCmdLineParser, name::AbstractString, value::Ref{Cdouble})
+    obj.ptr == C_NULL && error("found_double called on a released object")
+    name_ws = wxString(name)
+    _result = try
+        GC.@preserve value KwxFFI.wxCmdLineParser_FoundDouble(obj.ptr, name_ws.ptr, Base.unsafe_convert(Ptr{Cdouble}, value)) != 0
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function found_long(obj::wxCmdLineParser, name::AbstractString, value::Ref{Clong})
+    obj.ptr == C_NULL && error("found_long called on a released object")
+    name_ws = wxString(name)
+    _result = try
+        GC.@preserve value KwxFFI.wxCmdLineParser_FoundLong(obj.ptr, name_ws.ptr, Base.unsafe_convert(Ptr{Clong}, value)) != 0
+    finally
+        Base.delete!(name_ws)
+    end
+    return _result
+end
+
+function found_str(obj::wxCmdLineParser, name::AbstractString, value::AbstractString)
+    obj.ptr == C_NULL && error("found_str called on a released object")
+    name_ws = wxString(name)
+    value_ws = wxString(value)
+    _result = try
+        KwxFFI.wxCmdLineParser_FoundStr(obj.ptr, name_ws.ptr, value_ws.ptr) != 0
+    finally
+        Base.delete!(name_ws)
+        Base.delete!(value_ws)
+    end
+    return _result
+end
+
+function reset!(obj::wxCmdLineParser)
+    obj.ptr == C_NULL && error("reset! called on a released object")
+    KwxFFI.wxCmdLineParser_Reset(obj.ptr)
+    nothing
+end
+
+function set_cmd_line!(obj::wxCmdLineParser, cmdline::AbstractString)
+    obj.ptr == C_NULL && error("set_cmd_line! called on a released object")
+    cmdline_ws = wxString(cmdline)
+    try
+        KwxFFI.wxCmdLineParser_SetCmdLine(obj.ptr, cmdline_ws.ptr)
+    finally
+        Base.delete!(cmdline_ws)
+    end
+    nothing
+end
+
+function set_cmd_line_argv!(obj::wxCmdLineParser, argc::Integer, argv::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_cmd_line_argv! called on a released object")
+    KwxFFI.wxCmdLineParser_SetCmdLineArgv(obj.ptr, Cint(argc), argv)
+    nothing
+end
+
+function set_logo!(obj::wxCmdLineParser, logo::AbstractString)
+    obj.ptr == C_NULL && error("set_logo! called on a released object")
+    logo_ws = wxString(logo)
+    try
+        KwxFFI.wxCmdLineParser_SetLogo(obj.ptr, logo_ws.ptr)
+    finally
+        Base.delete!(logo_ws)
+    end
+    nothing
+end
+
+function set_switch_chars!(obj::wxCmdLineParser, switch_chars::AbstractString)
+    obj.ptr == C_NULL && error("set_switch_chars! called on a released object")
+    switch_chars_ws = wxString(switch_chars)
+    try
+        KwxFFI.wxCmdLineParser_SetSwitchChars(obj.ptr, switch_chars_ws.ptr)
+    finally
+        Base.delete!(switch_chars_ws)
+    end
+    nothing
+end
+
+function set_usage_synopsis!(obj::wxCmdLineParser, synopsis::AbstractString)
+    obj.ptr == C_NULL && error("set_usage_synopsis! called on a released object")
+    synopsis_ws = wxString(synopsis)
+    try
+        KwxFFI.wxCmdLineParser_SetUsageSynopsis(obj.ptr, synopsis_ws.ptr)
+    finally
+        Base.delete!(synopsis_ws)
+    end
+    nothing
 end
 

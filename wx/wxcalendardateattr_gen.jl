@@ -3,14 +3,14 @@
 function wxCalendarDateAttr(textColour::Ptr{Cvoid}, backColour::Ptr{Cvoid}, borderColour::Ptr{Cvoid}, font::Ptr{Cvoid}, border::Integer)
     ptr = KwxFFI.wxCalendarDateAttr_Create(textColour, backColour, borderColour, font, Cint(border))
     ptr == C_NULL && error("Failed to create wxCalendarDateAttr")
-    obj = wxCalendarDateAttr(ptr)
+    obj = _wx_attach_finalizer(wxCalendarDateAttr(ptr), true)
     return obj
 end
 
 function wxCalendarDateAttr()
     ptr = KwxFFI.wxCalendarDateAttr_CreateDefault()
     ptr == C_NULL && error("Failed to create wxCalendarDateAttr")
-    obj = wxCalendarDateAttr(ptr)
+    obj = _wx_attach_finalizer(wxCalendarDateAttr(ptr), true)
     return obj
 end
 
@@ -18,99 +18,124 @@ function wxCalendarDateAttr(border::Integer, colBorder::Union{wxColour, Nothing}
     colBorder_ptr = isnothing(colBorder) ? C_NULL : colBorder.ptr
     ptr = KwxFFI.wxCalendarDateAttr_CreateBorder(Cint(border), colBorder_ptr)
     ptr == C_NULL && error("Failed to create wxCalendarDateAttr")
-    obj = wxCalendarDateAttr(ptr)
+    obj = _wx_attach_finalizer(wxCalendarDateAttr(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCalendarDateAttr)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCalendarDateAttr_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_background_colour!(obj::wxCalendarDateAttr, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_background_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxCalendarDateAttr_GetBackgroundColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_border(obj::wxCalendarDateAttr)
+    obj.ptr == C_NULL && error("get_border called on a released object")
     return Int(KwxFFI.wxCalendarDateAttr_GetBorder(obj.ptr))
 end
 
 function get_border_colour!(obj::wxCalendarDateAttr, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_border_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxCalendarDateAttr_GetBorderColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_font!(obj::wxCalendarDateAttr, ref::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("get_font! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxCalendarDateAttr_GetFont(obj.ptr, ref_ptr)
     nothing
 end
 
 function get_text_colour!(obj::wxCalendarDateAttr, ref::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("get_text_colour! called on a released object")
     ref_ptr = isnothing(ref) ? C_NULL : ref.ptr
     KwxFFI.wxCalendarDateAttr_GetTextColour(obj.ptr, ref_ptr)
     nothing
 end
 
 function has_background_colour(obj::wxCalendarDateAttr)
+    obj.ptr == C_NULL && error("has_background_colour called on a released object")
     return KwxFFI.wxCalendarDateAttr_HasBackgroundColour(obj.ptr) != 0
 end
 
 function has_border(obj::wxCalendarDateAttr)
+    obj.ptr == C_NULL && error("has_border called on a released object")
     return KwxFFI.wxCalendarDateAttr_HasBorder(obj.ptr) != 0
 end
 
 function has_border_colour(obj::wxCalendarDateAttr)
+    obj.ptr == C_NULL && error("has_border_colour called on a released object")
     return KwxFFI.wxCalendarDateAttr_HasBorderColour(obj.ptr) != 0
 end
 
 function has_font(obj::wxCalendarDateAttr)
+    obj.ptr == C_NULL && error("has_font called on a released object")
     return KwxFFI.wxCalendarDateAttr_HasFont(obj.ptr) != 0
 end
 
 function has_text_colour(obj::wxCalendarDateAttr)
+    obj.ptr == C_NULL && error("has_text_colour called on a released object")
     return KwxFFI.wxCalendarDateAttr_HasTextColour(obj.ptr) != 0
 end
 
 function is_holiday(obj::wxCalendarDateAttr)
+    obj.ptr == C_NULL && error("is_holiday called on a released object")
     return KwxFFI.wxCalendarDateAttr_IsHoliday(obj.ptr) != 0
 end
 
 function set_background_colour!(obj::wxCalendarDateAttr, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_background_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxCalendarDateAttr_SetBackgroundColour(obj.ptr, col_ptr)
     nothing
 end
 
 function set_border!(obj::wxCalendarDateAttr, border::Integer)
+    obj.ptr == C_NULL && error("set_border! called on a released object")
     KwxFFI.wxCalendarDateAttr_SetBorder(obj.ptr, Cint(border))
     nothing
 end
 
 function set_border_colour!(obj::wxCalendarDateAttr, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_border_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxCalendarDateAttr_SetBorderColour(obj.ptr, col_ptr)
     nothing
 end
 
 function set_font!(obj::wxCalendarDateAttr, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxCalendarDateAttr_SetFont(obj.ptr, font_ptr)
     nothing
 end
 
 function set_holiday!(obj::wxCalendarDateAttr, holiday::Integer)
+    obj.ptr == C_NULL && error("set_holiday! called on a released object")
     KwxFFI.wxCalendarDateAttr_SetHoliday(obj.ptr, Cint(holiday))
     nothing
 end
 
 function set_text_colour!(obj::wxCalendarDateAttr, col::Union{wxColour, Nothing})
+    obj.ptr == C_NULL && error("set_text_colour! called on a released object")
     col_ptr = isnothing(col) ? C_NULL : col.ptr
     KwxFFI.wxCalendarDateAttr_SetTextColour(obj.ptr, col_ptr)
     nothing
+end
+
+function wxCalendarDateAttr_GetMark()
+    return _wx_wrap(wxCalendarDateAttr, KwxFFI.wxCalendarDateAttr_GetMark())
 end
 

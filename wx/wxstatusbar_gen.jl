@@ -4,47 +4,56 @@ function wxStatusBar(parent::Union{wxWindow, Nothing}, id::Integer, left::Intege
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxStatusBar_Create(parent_ptr, Cint(id), Cint(left), Cint(top), Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxStatusBar")
-    obj = wxStatusBar(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxStatusBar(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_borders(obj::wxStatusBar)
+    obj.ptr == C_NULL && error("get_borders called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxStatusBar_GetBorders(obj.ptr); owned = true)
 end
 
 function add_field_control(obj::wxStatusBar, n::Integer, win::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("add_field_control called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return KwxFFI.wxStatusBar_AddFieldControl(obj.ptr, Cint(n), win_ptr) != 0
 end
 
 function get_border_x(obj::wxStatusBar)
+    obj.ptr == C_NULL && error("get_border_x called on a released object")
     return Int(KwxFFI.wxStatusBar_GetBorderX(obj.ptr))
 end
 
 function get_border_y(obj::wxStatusBar)
+    obj.ptr == C_NULL && error("get_border_y called on a released object")
     return Int(KwxFFI.wxStatusBar_GetBorderY(obj.ptr))
 end
 
 function get_fields_count(obj::wxStatusBar)
+    obj.ptr == C_NULL && error("get_fields_count called on a released object")
     return Int(KwxFFI.wxStatusBar_GetFieldsCount(obj.ptr))
 end
 
 function get_status_text(obj::wxStatusBar, number::Integer)
+    obj.ptr == C_NULL && error("get_status_text called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStatusBar_GetStatusText(obj.ptr, Cint(number)))
 end
 
 function set_fields_count!(obj::wxStatusBar, number::Integer, widths::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_fields_count! called on a released object")
     KwxFFI.wxStatusBar_SetFieldsCount(obj.ptr, Cint(number), widths)
     nothing
 end
 
 function set_min_height!(obj::wxStatusBar, height::Integer)
+    obj.ptr == C_NULL && error("set_min_height! called on a released object")
     KwxFFI.wxStatusBar_SetMinHeight(obj.ptr, Cint(height))
     nothing
 end
 
 function set_status_text!(obj::wxStatusBar, text::AbstractString, number::Integer)
+    obj.ptr == C_NULL && error("set_status_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxStatusBar_SetStatusText(obj.ptr, text_ws.ptr, Cint(number))
@@ -55,20 +64,24 @@ function set_status_text!(obj::wxStatusBar, text::AbstractString, number::Intege
 end
 
 function set_status_widths!(obj::wxStatusBar, count::Integer, widths::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_status_widths! called on a released object")
     KwxFFI.wxStatusBar_SetStatusWidths(obj.ptr, Cint(count), widths)
     nothing
 end
 
 function get_field_rect(obj::wxStatusBar, i::Integer, x::Ref{Int32}, y::Ref{Int32}, w::Ref{Int32}, h::Ref{Int32})
+    obj.ptr == C_NULL && error("get_field_rect called on a released object")
     return GC.@preserve x y w h KwxFFI.wxStatusBar_GetFieldRect(obj.ptr, Cint(i), Base.unsafe_convert(Ptr{Int32}, x), Base.unsafe_convert(Ptr{Int32}, y), Base.unsafe_convert(Ptr{Int32}, w), Base.unsafe_convert(Ptr{Int32}, h)) != 0
 end
 
 function set_status_styles!(obj::wxStatusBar, n::Integer, styles::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_status_styles! called on a released object")
     KwxFFI.wxStatusBar_SetStatusStyles(obj.ptr, Cint(n), styles)
     nothing
 end
 
 function push_status_text!(obj::wxStatusBar, text::AbstractString, field::Integer)
+    obj.ptr == C_NULL && error("push_status_text! called on a released object")
     text_ws = wxString(text)
     try
         KwxFFI.wxStatusBar_PushStatusText(obj.ptr, text_ws.ptr, Cint(field))
@@ -79,15 +92,18 @@ function push_status_text!(obj::wxStatusBar, text::AbstractString, field::Intege
 end
 
 function pop_status_text!(obj::wxStatusBar, field::Integer)
+    obj.ptr == C_NULL && error("pop_status_text! called on a released object")
     KwxFFI.wxStatusBar_PopStatusText(obj.ptr, Cint(field))
     nothing
 end
 
 function get_status_width(obj::wxStatusBar, n::Integer)
+    obj.ptr == C_NULL && error("get_status_width called on a released object")
     return Int(KwxFFI.wxStatusBar_GetStatusWidth(obj.ptr, Cint(n)))
 end
 
 function get_status_style(obj::wxStatusBar, n::Integer)
+    obj.ptr == C_NULL && error("get_status_style called on a released object")
     return Int(KwxFFI.wxStatusBar_GetStatusStyle(obj.ptr, Cint(n)))
 end
 

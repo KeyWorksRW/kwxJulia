@@ -3,39 +3,49 @@
 function wxHeaderCtrlEvent(command_type::Integer, win_id::Integer)
     ptr = KwxFFI.wxHeaderCtrlEvent_Create(Cint(command_type), Cint(win_id))
     ptr == C_NULL && error("Failed to create wxHeaderCtrlEvent")
-    obj = wxHeaderCtrlEvent(ptr)
+    obj = _wx_attach_finalizer(wxHeaderCtrlEvent(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHeaderCtrlEvent)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHeaderCtrlEvent_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_column(obj::wxHeaderCtrlEvent)
+    obj.ptr == C_NULL && error("get_column called on a released object")
     return Int(KwxFFI.wxHeaderCtrlEvent_GetColumn(obj.ptr))
 end
 
 function set_column!(obj::wxHeaderCtrlEvent, column::Integer)
+    obj.ptr == C_NULL && error("set_column! called on a released object")
     KwxFFI.wxHeaderCtrlEvent_SetColumn(obj.ptr, Cint(column))
     nothing
 end
 
 function get_width(obj::wxHeaderCtrlEvent)
+    obj.ptr == C_NULL && error("get_width called on a released object")
     return Int(KwxFFI.wxHeaderCtrlEvent_GetWidth(obj.ptr))
 end
 
 function set_width!(obj::wxHeaderCtrlEvent, width::Integer)
+    obj.ptr == C_NULL && error("set_width! called on a released object")
     KwxFFI.wxHeaderCtrlEvent_SetWidth(obj.ptr, Cint(width))
     nothing
 end
 
 function get_new_order(obj::wxHeaderCtrlEvent)
+    obj.ptr == C_NULL && error("get_new_order called on a released object")
     return Int(KwxFFI.wxHeaderCtrlEvent_GetNewOrder(obj.ptr))
 end
 
 function set_new_order!(obj::wxHeaderCtrlEvent, order::Integer)
+    obj.ptr == C_NULL && error("set_new_order! called on a released object")
     KwxFFI.wxHeaderCtrlEvent_SetNewOrder(obj.ptr, Cint(order))
     nothing
 end

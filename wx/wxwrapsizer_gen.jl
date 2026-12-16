@@ -3,20 +3,23 @@
 function wxWrapSizer(orient::Integer, flags::Integer)
     ptr = KwxFFI.wxWrapSizer_Create(Cint(orient), Cint(flags))
     ptr == C_NULL && error("Failed to create wxWrapSizer")
-    obj = wxWrapSizer(ptr)
+    obj = _wx_attach_finalizer(wxWrapSizer(ptr), false)
     return obj
 end
 
 function get_orientation(obj::wxWrapSizer)
+    obj.ptr == C_NULL && error("get_orientation called on a released object")
     return Int(KwxFFI.wxWrapSizer_GetOrientation(obj.ptr))
 end
 
 function set_orientation!(obj::wxWrapSizer, orient::Integer)
+    obj.ptr == C_NULL && error("set_orientation! called on a released object")
     KwxFFI.wxWrapSizer_SetOrientation(obj.ptr, Cint(orient))
     nothing
 end
 
 function inform_first_direction(obj::wxWrapSizer, direction::Integer, size::Integer, availableOtherDir::Integer)
+    obj.ptr == C_NULL && error("inform_first_direction called on a released object")
     return KwxFFI.wxWrapSizer_InformFirstDirection(obj.ptr, Cint(direction), Cint(size), Cint(availableOtherDir)) != 0
 end
 

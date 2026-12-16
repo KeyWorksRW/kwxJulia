@@ -9,17 +9,22 @@ function wxHtmlEasyPrinting(name::AbstractString, parentWindow::Union{wxWindow, 
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxHtmlEasyPrinting")
-    obj = wxHtmlEasyPrinting(ptr)
+    obj = _wx_attach_finalizer(wxHtmlEasyPrinting(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxHtmlEasyPrinting)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxHtmlEasyPrinting_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function preview_file(obj::wxHtmlEasyPrinting, htmlfile::AbstractString)
+    obj.ptr == C_NULL && error("preview_file called on a released object")
     htmlfile_ws = wxString(htmlfile)
     _result = try
         KwxFFI.wxHtmlEasyPrinting_PreviewFile(obj.ptr, htmlfile_ws.ptr) != 0
@@ -30,6 +35,7 @@ function preview_file(obj::wxHtmlEasyPrinting, htmlfile::AbstractString)
 end
 
 function preview_text(obj::wxHtmlEasyPrinting, htmltext::AbstractString, basepath::AbstractString)
+    obj.ptr == C_NULL && error("preview_text called on a released object")
     htmltext_ws = wxString(htmltext)
     basepath_ws = wxString(basepath)
     _result = try
@@ -42,6 +48,7 @@ function preview_text(obj::wxHtmlEasyPrinting, htmltext::AbstractString, basepat
 end
 
 function print_file(obj::wxHtmlEasyPrinting, htmlfile::AbstractString)
+    obj.ptr == C_NULL && error("print_file called on a released object")
     htmlfile_ws = wxString(htmlfile)
     _result = try
         KwxFFI.wxHtmlEasyPrinting_PrintFile(obj.ptr, htmlfile_ws.ptr) != 0
@@ -52,6 +59,7 @@ function print_file(obj::wxHtmlEasyPrinting, htmlfile::AbstractString)
 end
 
 function print_text(obj::wxHtmlEasyPrinting, htmltext::AbstractString, basepath::AbstractString)
+    obj.ptr == C_NULL && error("print_text called on a released object")
     htmltext_ws = wxString(htmltext)
     basepath_ws = wxString(basepath)
     _result = try
@@ -64,11 +72,13 @@ function print_text(obj::wxHtmlEasyPrinting, htmltext::AbstractString, basepath:
 end
 
 function page_setup!(obj::wxHtmlEasyPrinting)
+    obj.ptr == C_NULL && error("page_setup! called on a released object")
     KwxFFI.wxHtmlEasyPrinting_PageSetup(obj.ptr)
     nothing
 end
 
 function set_header!(obj::wxHtmlEasyPrinting, header::AbstractString, pg::Integer)
+    obj.ptr == C_NULL && error("set_header! called on a released object")
     header_ws = wxString(header)
     try
         KwxFFI.wxHtmlEasyPrinting_SetHeader(obj.ptr, header_ws.ptr, Cint(pg))
@@ -79,6 +89,7 @@ function set_header!(obj::wxHtmlEasyPrinting, header::AbstractString, pg::Intege
 end
 
 function set_footer!(obj::wxHtmlEasyPrinting, footer::AbstractString, pg::Integer)
+    obj.ptr == C_NULL && error("set_footer! called on a released object")
     footer_ws = wxString(footer)
     try
         KwxFFI.wxHtmlEasyPrinting_SetFooter(obj.ptr, footer_ws.ptr, Cint(pg))
@@ -89,6 +100,7 @@ function set_footer!(obj::wxHtmlEasyPrinting, footer::AbstractString, pg::Intege
 end
 
 function set_fonts!(obj::wxHtmlEasyPrinting, normal_face::AbstractString, fixed_face::AbstractString, sizes::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_fonts! called on a released object")
     normal_face_ws = wxString(normal_face)
     fixed_face_ws = wxString(fixed_face)
     try
@@ -101,6 +113,7 @@ function set_fonts!(obj::wxHtmlEasyPrinting, normal_face::AbstractString, fixed_
 end
 
 function set_standard_fonts!(obj::wxHtmlEasyPrinting, size::Integer, normal_face::AbstractString, fixed_face::AbstractString)
+    obj.ptr == C_NULL && error("set_standard_fonts! called on a released object")
     normal_face_ws = wxString(normal_face)
     fixed_face_ws = wxString(fixed_face)
     try
@@ -113,28 +126,34 @@ function set_standard_fonts!(obj::wxHtmlEasyPrinting, size::Integer, normal_face
 end
 
 function get_print_data(obj::wxHtmlEasyPrinting)
+    obj.ptr == C_NULL && error("get_print_data called on a released object")
     return KwxFFI.wxHtmlEasyPrinting_GetPrintData(obj.ptr)
 end
 
 function get_page_setup_data(obj::wxHtmlEasyPrinting)
+    obj.ptr == C_NULL && error("get_page_setup_data called on a released object")
     return KwxFFI.wxHtmlEasyPrinting_GetPageSetupData(obj.ptr)
 end
 
 function get_parent_window(obj::wxHtmlEasyPrinting)
+    obj.ptr == C_NULL && error("get_parent_window called on a released object")
     return KwxFFI.wxHtmlEasyPrinting_GetParentWindow(obj.ptr)
 end
 
 function set_parent_window!(obj::wxHtmlEasyPrinting, window::Union{wxWindow, Nothing})
+    obj.ptr == C_NULL && error("set_parent_window! called on a released object")
     window_ptr = isnothing(window) ? C_NULL : window.ptr
     KwxFFI.wxHtmlEasyPrinting_SetParentWindow(obj.ptr, window_ptr)
     nothing
 end
 
 function get_name(obj::wxHtmlEasyPrinting)
+    obj.ptr == C_NULL && error("get_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxHtmlEasyPrinting_GetName(obj.ptr))
 end
 
 function set_name!(obj::wxHtmlEasyPrinting, name::AbstractString)
+    obj.ptr == C_NULL && error("set_name! called on a released object")
     name_ws = wxString(name)
     try
         KwxFFI.wxHtmlEasyPrinting_SetName(obj.ptr, name_ws.ptr)
@@ -145,6 +164,7 @@ function set_name!(obj::wxHtmlEasyPrinting, name::AbstractString)
 end
 
 function set_prompt_mode!(obj::wxHtmlEasyPrinting, promptMode::Integer)
+    obj.ptr == C_NULL && error("set_prompt_mode! called on a released object")
     KwxFFI.wxHtmlEasyPrinting_SetPromptMode(obj.ptr, Cint(promptMode))
     nothing
 end

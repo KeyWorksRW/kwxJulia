@@ -3,22 +3,34 @@
 function wxLogBuffer()
     ptr = KwxFFI.wxLogBuffer_Create()
     ptr == C_NULL && error("Failed to create wxLogBuffer")
-    obj = wxLogBuffer(ptr)
+    obj = _wx_attach_finalizer(wxLogBuffer(ptr), true)
     return obj
 end
 
 function get_buffer(obj::wxLogBuffer)
+    obj.ptr == C_NULL && error("get_buffer called on a released object")
     return _wx_take_wxstring(KwxFFI.wxLogBuffer_GetBuffer(obj.ptr))
 end
 
 function flush!(obj::wxLogBuffer)
+    obj.ptr == C_NULL && error("flush! called on a released object")
     KwxFFI.wxLogBuffer_Flush(obj.ptr)
     nothing
 end
 
+function clear!(obj::wxLogBuffer)
+    obj.ptr == C_NULL && error("clear! called on a released object")
+    KwxFFI.wxLogBuffer_Clear(obj.ptr)
+    nothing
+end
+
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxLogBuffer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxLogBuffer_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

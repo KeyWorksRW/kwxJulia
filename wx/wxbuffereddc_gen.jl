@@ -4,7 +4,7 @@ function wxBufferedDC(dc::Union{wxDCBase, Nothing}, width::Integer, height::Inte
     dc_ptr = isnothing(dc) ? C_NULL : dc.ptr
     ptr = KwxFFI.wxBufferedDC_CreateByDCAndSize(dc_ptr, Cint(width), Cint(height), Cint(style))
     ptr == C_NULL && error("Failed to create wxBufferedDC")
-    obj = wxBufferedDC(ptr)
+    obj = _wx_attach_finalizer(wxBufferedDC(ptr), true)
     return obj
 end
 
@@ -13,13 +13,17 @@ function wxBufferedDC(dc::Union{wxDCBase, Nothing}, bitmap::Union{wxBitmapBase, 
     bitmap_ptr = isnothing(bitmap) ? C_NULL : bitmap.ptr
     ptr = KwxFFI.wxBufferedDC_CreateByDCAndBitmap(dc_ptr, bitmap_ptr, Cint(style))
     ptr == C_NULL && error("Failed to create wxBufferedDC")
-    obj = wxBufferedDC(ptr)
+    obj = _wx_attach_finalizer(wxBufferedDC(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxBufferedDCBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxBufferedDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

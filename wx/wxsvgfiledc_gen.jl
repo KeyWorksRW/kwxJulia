@@ -8,7 +8,7 @@ function wxSVGFileDC(fileName::AbstractString)
         Base.delete!(fileName_ws)
     end
     ptr == C_NULL && error("Failed to create wxSVGFileDC")
-    obj = wxSVGFileDC(ptr)
+    obj = _wx_attach_finalizer(wxSVGFileDC(ptr), true)
     return obj
 end
 
@@ -20,7 +20,7 @@ function wxSVGFileDC(fileName::AbstractString, width::Integer, height::Integer)
         Base.delete!(fileName_ws)
     end
     ptr == C_NULL && error("Failed to create wxSVGFileDC")
-    obj = wxSVGFileDC(ptr)
+    obj = _wx_attach_finalizer(wxSVGFileDC(ptr), true)
     return obj
 end
 
@@ -32,7 +32,7 @@ function wxSVGFileDC(fileName::AbstractString, width::Integer, height::Integer, 
         Base.delete!(fileName_ws)
     end
     ptr == C_NULL && error("Failed to create wxSVGFileDC")
-    obj = wxSVGFileDC(ptr)
+    obj = _wx_attach_finalizer(wxSVGFileDC(ptr), true)
     return obj
 end
 
@@ -46,7 +46,7 @@ function wxSVGFileDC(fileName::AbstractString, title::AbstractString)
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxSVGFileDC")
-    obj = wxSVGFileDC(ptr)
+    obj = _wx_attach_finalizer(wxSVGFileDC(ptr), true)
     return obj
 end
 
@@ -60,7 +60,7 @@ function wxSVGFileDC(fileName::AbstractString, width::Integer, height::Integer, 
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxSVGFileDC")
-    obj = wxSVGFileDC(ptr)
+    obj = _wx_attach_finalizer(wxSVGFileDC(ptr), true)
     return obj
 end
 
@@ -74,14 +74,14 @@ function wxSVGFileDC(fileName::AbstractString, width::Integer, height::Integer, 
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxSVGFileDC")
-    obj = wxSVGFileDC(ptr)
+    obj = _wx_attach_finalizer(wxSVGFileDC(ptr), true)
     return obj
 end
 
 function wxSVGFileDC(width::Integer, height::Integer)
     ptr = KwxFFI.wxSVGFileDC_CreateFromSize(Cint(width), Cint(height))
     ptr == C_NULL && error("Failed to create wxSVGFileDC")
-    obj = wxSVGFileDC(ptr)
+    obj = _wx_attach_finalizer(wxSVGFileDC(ptr), true)
     return obj
 end
 
@@ -95,7 +95,7 @@ function wxSVGFileDC(width::Integer, height::Integer, fileName::AbstractString, 
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxSVGFileDC")
-    obj = wxSVGFileDC(ptr)
+    obj = _wx_attach_finalizer(wxSVGFileDC(ptr), true)
     return obj
 end
 
@@ -109,11 +109,12 @@ function wxSVGFileDC(width::Integer, height::Integer, fileName::AbstractString, 
         Base.delete!(title_ws)
     end
     ptr == C_NULL && error("Failed to create wxSVGFileDC")
-    obj = wxSVGFileDC(ptr)
+    obj = _wx_attach_finalizer(wxSVGFileDC(ptr), true)
     return obj
 end
 
 function begin_accessible_group!(obj::wxSVGFileDC, attributes::Union{wxSVGAttributes, Nothing}, title::AbstractString, desc::AbstractString)
+    obj.ptr == C_NULL && error("begin_accessible_group! called on a released object")
     attributes_ptr = isnothing(attributes) ? C_NULL : attributes.ptr
     title_ws = wxString(title)
     desc_ws = wxString(desc)
@@ -127,41 +128,52 @@ function begin_accessible_group!(obj::wxSVGFileDC, attributes::Union{wxSVGAttrib
 end
 
 function end_accessible_group!(obj::wxSVGFileDC)
+    obj.ptr == C_NULL && error("end_accessible_group! called on a released object")
     KwxFFI.wxSVGFileDC_EndAccessibleGroup(obj.ptr)
     nothing
 end
 
 function begin_layer!(obj::wxSVGFileDC, opacity::Float64)
+    obj.ptr == C_NULL && error("begin_layer! called on a released object")
     KwxFFI.wxSVGFileDC_BeginLayer(obj.ptr, Cdouble(opacity))
     nothing
 end
 
 function end_layer!(obj::wxSVGFileDC)
+    obj.ptr == C_NULL && error("end_layer! called on a released object")
     KwxFFI.wxSVGFileDC_EndLayer(obj.ptr)
     nothing
 end
 
 function save(obj::wxSVGFileDC)
+    obj.ptr == C_NULL && error("save called on a released object")
     return KwxFFI.wxSVGFileDC_Save(obj.ptr) != 0
 end
 
 function get_svg_document(obj::wxSVGFileDC)
+    obj.ptr == C_NULL && error("get_svg_document called on a released object")
     return _wx_take_wxstring(KwxFFI.wxSVGFileDC_GetSVGDocument(obj.ptr))
 end
 
 function set_shape_rendering_mode!(obj::wxSVGFileDC, mode::Integer)
+    obj.ptr == C_NULL && error("set_shape_rendering_mode! called on a released object")
     KwxFFI.wxSVGFileDC_SetShapeRenderingMode(obj.ptr, Cint(mode))
     nothing
 end
 
 function set_bitmap_handler!(obj::wxSVGFileDC, handler::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_bitmap_handler! called on a released object")
     KwxFFI.wxSVGFileDC_SetBitmapHandler(obj.ptr, handler)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxSVGFileDC)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxSVGFileDC_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

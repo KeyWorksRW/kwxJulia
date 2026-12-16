@@ -3,17 +3,22 @@
 function wxFTP()
     ptr = KwxFFI.wxFTP_Create()
     ptr == C_NULL && error("Failed to create wxFTP")
-    obj = wxFTP(ptr)
+    obj = _wx_attach_finalizer(wxFTP(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxFTP)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxFTP_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function connect(obj::wxFTP, host::AbstractString)
+    obj.ptr == C_NULL && error("connect called on a released object")
     host_ws = wxString(host)
     _result = try
         KwxFFI.wxFTP_Connect(obj.ptr, host_ws.ptr) != 0
@@ -24,6 +29,7 @@ function connect(obj::wxFTP, host::AbstractString)
 end
 
 function connect_port(obj::wxFTP, host::AbstractString, port::Integer)
+    obj.ptr == C_NULL && error("connect_port called on a released object")
     host_ws = wxString(host)
     _result = try
         KwxFFI.wxFTP_ConnectPort(obj.ptr, host_ws.ptr, Cint(port)) != 0
@@ -34,40 +40,52 @@ function connect_port(obj::wxFTP, host::AbstractString, port::Integer)
 end
 
 function connect_addr(obj::wxFTP, address::Union{wxSockAddressBase, Nothing}, wait::Bool)
+    obj.ptr == C_NULL && error("connect_addr called on a released object")
     address_ptr = isnothing(address) ? C_NULL : address.ptr
     return KwxFFI.wxFTP_ConnectAddr(obj.ptr, address_ptr, Cint(wait)) != 0
 end
 
+if isdefined(Base, :close)
 function Base.close(obj::wxFTP)
+    obj.ptr == C_NULL && error("Base.close called on a released object")
     return KwxFFI.wxFTP_Close(obj.ptr) != 0
 end
 
+end
+
 function set_passive!(obj::wxFTP, passive::Bool)
+    obj.ptr == C_NULL && error("set_passive! called on a released object")
     KwxFFI.wxFTP_SetPassive(obj.ptr, Cint(passive))
     nothing
 end
 
 function set_binary(obj::wxFTP)
+    obj.ptr == C_NULL && error("set_binary called on a released object")
     return KwxFFI.wxFTP_SetBinary(obj.ptr) != 0
 end
 
 function set_ascii(obj::wxFTP)
+    obj.ptr == C_NULL && error("set_ascii called on a released object")
     return KwxFFI.wxFTP_SetAscii(obj.ptr) != 0
 end
 
 function set_transfer_mode(obj::wxFTP, mode::Integer)
+    obj.ptr == C_NULL && error("set_transfer_mode called on a released object")
     return KwxFFI.wxFTP_SetTransferMode(obj.ptr, Cint(mode)) != 0
 end
 
 function get_content_type(obj::wxFTP)
+    obj.ptr == C_NULL && error("get_content_type called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFTP_GetContentType(obj.ptr))
 end
 
 function get_last_result(obj::wxFTP)
+    obj.ptr == C_NULL && error("get_last_result called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFTP_GetLastResult(obj.ptr))
 end
 
 function send_command(obj::wxFTP, command::AbstractString)
+    obj.ptr == C_NULL && error("send_command called on a released object")
     command_ws = wxString(command)
     _result = try
         Int(KwxFFI.wxFTP_SendCommand(obj.ptr, command_ws.ptr))
@@ -78,6 +96,7 @@ function send_command(obj::wxFTP, command::AbstractString)
 end
 
 function check_command(obj::wxFTP, command::AbstractString, expected_result::Integer)
+    obj.ptr == C_NULL && error("check_command called on a released object")
     command_ws = wxString(command)
     _result = try
         KwxFFI.wxFTP_CheckCommand(obj.ptr, command_ws.ptr, Cint(expected_result)) != 0
@@ -88,6 +107,7 @@ function check_command(obj::wxFTP, command::AbstractString, expected_result::Int
 end
 
 function ch_dir(obj::wxFTP, directory::AbstractString)
+    obj.ptr == C_NULL && error("ch_dir called on a released object")
     directory_ws = wxString(directory)
     _result = try
         KwxFFI.wxFTP_ChDir(obj.ptr, directory_ws.ptr) != 0
@@ -98,6 +118,7 @@ function ch_dir(obj::wxFTP, directory::AbstractString)
 end
 
 function mk_dir(obj::wxFTP, directory::AbstractString)
+    obj.ptr == C_NULL && error("mk_dir called on a released object")
     directory_ws = wxString(directory)
     _result = try
         KwxFFI.wxFTP_MkDir(obj.ptr, directory_ws.ptr) != 0
@@ -108,6 +129,7 @@ function mk_dir(obj::wxFTP, directory::AbstractString)
 end
 
 function rm_dir(obj::wxFTP, directory::AbstractString)
+    obj.ptr == C_NULL && error("rm_dir called on a released object")
     directory_ws = wxString(directory)
     _result = try
         KwxFFI.wxFTP_RmDir(obj.ptr, directory_ws.ptr) != 0
@@ -117,11 +139,17 @@ function rm_dir(obj::wxFTP, directory::AbstractString)
     return _result
 end
 
+if isdefined(Base, :pwd)
 function Base.pwd(obj::wxFTP)
+    obj.ptr == C_NULL && error("Base.pwd called on a released object")
     return _wx_take_wxstring(KwxFFI.wxFTP_Pwd(obj.ptr))
 end
 
+end
+
+if isdefined(Base, :rename)
 function Base.rename(obj::wxFTP, source::AbstractString, destination::AbstractString)
+    obj.ptr == C_NULL && error("Base.rename called on a released object")
     source_ws = wxString(source)
     destination_ws = wxString(destination)
     _result = try
@@ -133,7 +161,10 @@ function Base.rename(obj::wxFTP, source::AbstractString, destination::AbstractSt
     return _result
 end
 
+end
+
 function rm_file(obj::wxFTP, path::AbstractString)
+    obj.ptr == C_NULL && error("rm_file called on a released object")
     path_ws = wxString(path)
     _result = try
         KwxFFI.wxFTP_RmFile(obj.ptr, path_ws.ptr) != 0
@@ -144,6 +175,7 @@ function rm_file(obj::wxFTP, path::AbstractString)
 end
 
 function get_file_size(obj::wxFTP, file_name::AbstractString)
+    obj.ptr == C_NULL && error("get_file_size called on a released object")
     file_name_ws = wxString(file_name)
     _result = try
         Int(KwxFFI.wxFTP_GetFileSize(obj.ptr, file_name_ws.ptr))
@@ -154,6 +186,7 @@ function get_file_size(obj::wxFTP, file_name::AbstractString)
 end
 
 function file_exists(obj::wxFTP, file_name::AbstractString)
+    obj.ptr == C_NULL && error("file_exists called on a released object")
     file_name_ws = wxString(file_name)
     _result = try
         KwxFFI.wxFTP_FileExists(obj.ptr, file_name_ws.ptr) != 0
@@ -164,10 +197,12 @@ function file_exists(obj::wxFTP, file_name::AbstractString)
 end
 
 function abort(obj::wxFTP)
+    obj.ptr == C_NULL && error("abort called on a released object")
     return KwxFFI.wxFTP_Abort(obj.ptr) != 0
 end
 
 function get_input_stream(obj::wxFTP, path::AbstractString)
+    obj.ptr == C_NULL && error("get_input_stream called on a released object")
     path_ws = wxString(path)
     _result = try
         _wx_wrap(wxInputStream, KwxFFI.wxFTP_GetInputStream(obj.ptr, path_ws.ptr))
@@ -178,6 +213,7 @@ function get_input_stream(obj::wxFTP, path::AbstractString)
 end
 
 function get_output_stream(obj::wxFTP, path::AbstractString)
+    obj.ptr == C_NULL && error("get_output_stream called on a released object")
     path_ws = wxString(path)
     _result = try
         _wx_wrap(wxOutputStream, KwxFFI.wxFTP_GetOutputStream(obj.ptr, path_ws.ptr))
@@ -187,7 +223,8 @@ function get_output_stream(obj::wxFTP, path::AbstractString)
     return _result
 end
 
-function get_list(obj::wxFTP, files::Union{wxArrayString, Nothing}, wildcard::AbstractString, details::Bool)
+function get_list(obj::wxFTP, files::Union{wxArrayStringBase, Nothing}, wildcard::AbstractString, details::Bool)
+    obj.ptr == C_NULL && error("get_list called on a released object")
     files_ptr = isnothing(files) ? C_NULL : files.ptr
     wildcard_ws = wxString(wildcard)
     _result = try

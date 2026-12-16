@@ -8,32 +8,43 @@ function wxRichTextListStyleDefinition(name::AbstractString)
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxRichTextListStyleDefinition")
-    obj = wxRichTextListStyleDefinition(ptr)
+    obj = _wx_attach_finalizer(wxRichTextListStyleDefinition(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxRichTextListStyleDefinition)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxRichTextListStyleDefinition_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :copy!)
 function Base.copy!(obj::wxRichTextListStyleDefinition, def::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("Base.copy! called on a released object")
     KwxFFI.wxRichTextListStyleDefinition_Copy(obj.ptr, def)
     nothing
 end
 
+end
+
 function set_level_attributes!(obj::wxRichTextListStyleDefinition, level::Integer, attr::Union{wxRichTextAttr, Nothing})
+    obj.ptr == C_NULL && error("set_level_attributes! called on a released object")
     attr_ptr = isnothing(attr) ? C_NULL : attr.ptr
     KwxFFI.wxRichTextListStyleDefinition_SetLevelAttributes(obj.ptr, Cint(level), attr_ptr)
     nothing
 end
 
 function get_level_attributes(obj::wxRichTextListStyleDefinition, level::Integer)
+    obj.ptr == C_NULL && error("get_level_attributes called on a released object")
     return _wx_wrap(wxRichTextAttr, KwxFFI.wxRichTextListStyleDefinition_GetLevelAttributes(obj.ptr, Cint(level)))
 end
 
 function set_attributes!(obj::wxRichTextListStyleDefinition, level::Integer, leftIndent::Integer, leftSubIndent::Integer, bulletStyle::Integer, bulletSymbol::AbstractString)
+    obj.ptr == C_NULL && error("set_attributes! called on a released object")
     bulletSymbol_ws = wxString(bulletSymbol)
     try
         KwxFFI.wxRichTextListStyleDefinition_SetAttributes(obj.ptr, Cint(level), Cint(leftIndent), Cint(leftSubIndent), Cint(bulletStyle), bulletSymbol_ws.ptr)
@@ -44,30 +55,36 @@ function set_attributes!(obj::wxRichTextListStyleDefinition, level::Integer, lef
 end
 
 function find_level_for_indent(obj::wxRichTextListStyleDefinition, indent::Integer)
+    obj.ptr == C_NULL && error("find_level_for_indent called on a released object")
     return Int(KwxFFI.wxRichTextListStyleDefinition_FindLevelForIndent(obj.ptr, Cint(indent)))
 end
 
 function combine_with_paragraph_style(obj::wxRichTextListStyleDefinition, indent::Integer, paraStyle::Union{wxRichTextAttr, Nothing}, styleSheet::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("combine_with_paragraph_style called on a released object")
     paraStyle_ptr = isnothing(paraStyle) ? C_NULL : paraStyle.ptr
     styleSheet_ptr = isnothing(styleSheet) ? C_NULL : styleSheet.ptr
     return _wx_wrap(wxRichTextAttr, KwxFFI.wxRichTextListStyleDefinition_CombineWithParagraphStyle(obj.ptr, Cint(indent), paraStyle_ptr, styleSheet_ptr); owned = true)
 end
 
 function get_combined_style(obj::wxRichTextListStyleDefinition, indent::Integer, styleSheet::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("get_combined_style called on a released object")
     styleSheet_ptr = isnothing(styleSheet) ? C_NULL : styleSheet.ptr
     return _wx_wrap(wxRichTextAttr, KwxFFI.wxRichTextListStyleDefinition_GetCombinedStyle(obj.ptr, Cint(indent), styleSheet_ptr); owned = true)
 end
 
 function get_combined_style_for_level(obj::wxRichTextListStyleDefinition, level::Integer, styleSheet::Union{wxRichTextStyleSheet, Nothing})
+    obj.ptr == C_NULL && error("get_combined_style_for_level called on a released object")
     styleSheet_ptr = isnothing(styleSheet) ? C_NULL : styleSheet.ptr
     return _wx_wrap(wxRichTextAttr, KwxFFI.wxRichTextListStyleDefinition_GetCombinedStyleForLevel(obj.ptr, Cint(level), styleSheet_ptr); owned = true)
 end
 
 function get_level_count(obj::wxRichTextListStyleDefinition)
+    obj.ptr == C_NULL && error("get_level_count called on a released object")
     return Int(KwxFFI.wxRichTextListStyleDefinition_GetLevelCount(obj.ptr))
 end
 
 function is_numbered(obj::wxRichTextListStyleDefinition, level::Integer)
+    obj.ptr == C_NULL && error("is_numbered called on a released object")
     return KwxFFI.wxRichTextListStyleDefinition_IsNumbered(obj.ptr, Cint(level)) != 0
 end
 

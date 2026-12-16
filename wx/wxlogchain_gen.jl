@@ -4,35 +4,44 @@ function wxLogChain(logger::Union{wxLogBase, Nothing})
     logger_ptr = isnothing(logger) ? C_NULL : logger.ptr
     ptr = KwxFFI.wxLogChain_Create(logger_ptr)
     ptr == C_NULL && error("Failed to create wxLogChain")
-    obj = wxLogChain(ptr)
+    obj = _wx_attach_finalizer(wxLogChain(ptr), true)
     return obj
 end
 
 function detach_old_log!(obj::wxLogChainBase)
+    obj.ptr == C_NULL && error("detach_old_log! called on a released object")
     KwxFFI.wxLogChain_DetachOldLog(obj.ptr)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxLogChainBase)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxLogChain_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_old_log(obj::wxLogChainBase)
+    obj.ptr == C_NULL && error("get_old_log called on a released object")
     return _wx_wrap(wxLog, KwxFFI.wxLogChain_GetOldLog(obj.ptr))
 end
 
 function is_passing_messages(obj::wxLogChainBase)
+    obj.ptr == C_NULL && error("is_passing_messages called on a released object")
     return KwxFFI.wxLogChain_IsPassingMessages(obj.ptr) != 0
 end
 
 function pass_messages!(obj::wxLogChainBase, bDoPass::Bool)
+    obj.ptr == C_NULL && error("pass_messages! called on a released object")
     KwxFFI.wxLogChain_PassMessages(obj.ptr, Cint(bDoPass))
     nothing
 end
 
 function set_log!(obj::wxLogChainBase, logger::Union{wxLogBase, Nothing})
+    obj.ptr == C_NULL && error("set_log! called on a released object")
     logger_ptr = isnothing(logger) ? C_NULL : logger.ptr
     KwxFFI.wxLogChain_SetLog(obj.ptr, logger_ptr)
     nothing

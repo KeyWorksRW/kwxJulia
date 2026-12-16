@@ -3,17 +3,22 @@
 function wxExecuteEnv()
     ptr = KwxFFI.wxExecuteEnv_Create()
     ptr == C_NULL && error("Failed to create wxExecuteEnv")
-    obj = wxExecuteEnv(ptr)
+    obj = _wx_attach_finalizer(wxExecuteEnv(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxExecuteEnv)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxExecuteEnv_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function set_cwd!(obj::wxExecuteEnv, cwd::AbstractString)
+    obj.ptr == C_NULL && error("set_cwd! called on a released object")
     cwd_ws = wxString(cwd)
     try
         KwxFFI.wxExecuteEnv_SetCwd(obj.ptr, cwd_ws.ptr)
@@ -24,10 +29,12 @@ function set_cwd!(obj::wxExecuteEnv, cwd::AbstractString)
 end
 
 function get_cwd(obj::wxExecuteEnv)
+    obj.ptr == C_NULL && error("get_cwd called on a released object")
     return _wx_take_wxstring(KwxFFI.wxExecuteEnv_GetCwd(obj.ptr))
 end
 
 function add_env!(obj::wxExecuteEnv, name::AbstractString, value::AbstractString)
+    obj.ptr == C_NULL && error("add_env! called on a released object")
     name_ws = wxString(name)
     value_ws = wxString(value)
     try

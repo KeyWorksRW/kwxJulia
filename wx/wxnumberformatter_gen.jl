@@ -74,3 +74,23 @@ function wxNumberFormatter_ToStringLongLong(value::Int64, style::Integer)
     return _wx_take_cstring(KwxFFI.wxNumberFormatter_ToStringLongLong(Clonglong(value), Cint(style)))
 end
 
+function wxNumberFormatter_FromStringLongLong(s::AbstractString, value::Ref{Clonglong})
+    s_ws = wxString(s)
+    _result = try
+        GC.@preserve value KwxFFI.wxNumberFormatter_FromStringLongLong(s_ws.ptr, Base.unsafe_convert(Ptr{Clonglong}, value)) != 0
+    finally
+        Base.delete!(s_ws)
+    end
+    return _result
+end
+
+function wxNumberFormatter_FromStringULongLong(s::AbstractString, value::Ref{Clonglong})
+    s_ws = wxString(s)
+    _result = try
+        GC.@preserve value KwxFFI.wxNumberFormatter_FromStringULongLong(s_ws.ptr, Base.unsafe_convert(Ptr{Clonglong}, value)) != 0
+    finally
+        Base.delete!(s_ws)
+    end
+    return _result
+end
+

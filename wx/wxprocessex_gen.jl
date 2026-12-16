@@ -4,17 +4,19 @@ function wxProcessEx(parent::Union{wxEvtHandler, Nothing}, id::Integer, flags::I
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     ptr = KwxFFI.wxProcessEx_Create(parent_ptr, Cint(id), Cint(flags))
     ptr == C_NULL && error("Failed to create wxProcessEx")
-    obj = wxProcessEx(ptr)
+    obj = _wx_attach_finalizer(wxProcessEx(ptr), true)
     return obj
 end
 
 function connect!(obj::wxProcessEx, closure::Union{wxClosure, Nothing})
+    obj.ptr == C_NULL && error("connect! called on a released object")
     closure_ptr = isnothing(closure) ? C_NULL : closure.ptr
     KwxFFI.wxProcessEx_Connect(obj.ptr, closure_ptr)
     nothing
 end
 
 function get_closure(obj::wxProcessEx)
+    obj.ptr == C_NULL && error("get_closure called on a released object")
     return _wx_wrap(wxClosure, KwxFFI.wxProcessEx_GetClosure(obj.ptr))
 end
 

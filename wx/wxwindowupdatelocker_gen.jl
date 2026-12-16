@@ -4,13 +4,17 @@ function wxWindowUpdateLocker(win::Union{wxWindow, Nothing})
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.wxWindowUpdateLocker_Create(win_ptr)
     ptr == C_NULL && error("Failed to create wxWindowUpdateLocker")
-    obj = wxWindowUpdateLocker(ptr)
+    obj = _wx_attach_finalizer(wxWindowUpdateLocker(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxWindowUpdateLocker)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxWindowUpdateLocker_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
+end
+
 end
 

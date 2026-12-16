@@ -3,7 +3,7 @@
 function wxStringClientData()
     ptr = KwxFFI.wxStringClientData_Create()
     ptr == C_NULL && error("Failed to create wxStringClientData")
-    obj = wxStringClientData(ptr)
+    obj = _wx_attach_finalizer(wxStringClientData(ptr), true)
     return obj
 end
 
@@ -15,21 +15,27 @@ function wxStringClientData(data::AbstractString)
         Base.delete!(data_ws)
     end
     ptr == C_NULL && error("Failed to create wxStringClientData")
-    obj = wxStringClientData(ptr)
+    obj = _wx_attach_finalizer(wxStringClientData(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxStringClientData)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxStringClientData_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_data(obj::wxStringClientData)
+    obj.ptr == C_NULL && error("get_data called on a released object")
     return _wx_take_wxstring(KwxFFI.wxStringClientData_GetData(obj.ptr))
 end
 
 function set_data!(obj::wxStringClientData, data::AbstractString)
+    obj.ptr == C_NULL && error("set_data! called on a released object")
     data_ws = wxString(data)
     try
         KwxFFI.wxStringClientData_SetData(obj.ptr, data_ws.ptr)

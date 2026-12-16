@@ -5,7 +5,8 @@ if !@isdefined(wxObject)
     abstract type wxEvtHandler <: wxObject end
     abstract type wxWindow <: wxEvtHandler end
     abstract type wxControl <: wxWindow end
-    abstract type wxTopLevelWindow <: wxWindow end
+    abstract type wxNonOwnedWindow <: wxWindow end
+    abstract type wxTopLevelWindow <: wxNonOwnedWindow end
     abstract type wxSizer <: wxObject end
     abstract type wxEvent <: wxObject end
     wxEvent(ptr::Ptr{Cvoid}) = wxEventRef(ptr)
@@ -33,6 +34,14 @@ end
 
 if !@isdefined(wxControlRef)
     mutable struct wxControlRef <: wxControl
+        ptr::Ptr{Cvoid}
+        children::Vector{Any}
+        closures::Vector{Any}
+    end
+end
+
+if !@isdefined(wxNonOwnedWindowRef)
+    mutable struct wxNonOwnedWindowRef <: wxNonOwnedWindow
         ptr::Ptr{Cvoid}
         children::Vector{Any}
         closures::Vector{Any}
@@ -80,6 +89,11 @@ if !@isdefined(_wx_ref)
         return wxControlRef(ptr, Any[], Any[])
     end
 
+    function _wx_ref(::Type{wxNonOwnedWindow}, ptr::Ptr{Cvoid})
+        ptr == C_NULL && return nothing
+        return wxNonOwnedWindowRef(ptr, Any[], Any[])
+    end
+
     function _wx_ref(::Type{wxTopLevelWindow}, ptr::Ptr{Cvoid})
         ptr == C_NULL && return nothing
         return wxTopLevelWindowRef(ptr, Any[], Any[])
@@ -97,14 +111,32 @@ if !@isdefined(_wx_ref)
 
 end
 
+if !@isdefined(wxAccessibleBase)
+    abstract type wxAccessibleBase <: wxObject end
+end
+if !@isdefined(wxAnimationCtrlBaseBase)
+    abstract type wxAnimationCtrlBaseBase <: wxControl end
+end
+if !@isdefined(wxAnyButtonBaseBaseBase)
+    abstract type wxAnyButtonBaseBaseBase <: wxControl end
+end
+if !@isdefined(wxAnyButtonBaseBase)
+    abstract type wxAnyButtonBaseBase <: wxAnyButtonBaseBaseBase end
+end
 if !@isdefined(wxAppBase)
     abstract type wxAppBase <: wxEvtHandler end
 end
-if !@isdefined(wxAppConsoleBase)
-    abstract type wxAppConsoleBase <: wxObject end
+if !@isdefined(wxAppConsoleBaseBaseBase)
+    abstract type wxAppConsoleBaseBaseBase <: wxEvtHandler end
 end
-if !@isdefined(wxAppTraitsBase)
-    abstract type wxAppTraitsBase <: wxObject end
+if !@isdefined(wxAppConsoleBaseBase)
+    abstract type wxAppConsoleBaseBase <: wxAppConsoleBaseBaseBase end
+end
+if !@isdefined(wxAppTraitsBaseBaseBase)
+    abstract type wxAppTraitsBaseBaseBase <: wxObject end
+end
+if !@isdefined(wxAppTraitsBaseBase)
+    abstract type wxAppTraitsBaseBase <: wxAppTraitsBaseBaseBase end
 end
 if !@isdefined(wxArchiveEntryBase)
     abstract type wxArchiveEntryBase <: wxObject end
@@ -130,8 +162,20 @@ end
 if !@isdefined(wxArchiveOutputStreamBase)
     abstract type wxArchiveOutputStreamBase <: wxFilterOutputStreamBase end
 end
+if !@isdefined(wxArrayBase)
+    abstract type wxArrayBase <: wxObject end
+end
+if !@isdefined(wxArrayStringBase)
+    abstract type wxArrayStringBase <: wxArrayBase end
+end
 if !@isdefined(wxArtProviderBase)
     abstract type wxArtProviderBase <: wxObject end
+end
+if !@isdefined(wxAuiDeserializerBase)
+    abstract type wxAuiDeserializerBase <: wxObject end
+end
+if !@isdefined(wxAuiDockCoordsBase)
+    abstract type wxAuiDockCoordsBase <: wxObject end
 end
 if !@isdefined(wxFrameBase)
     abstract type wxFrameBase <: wxTopLevelWindow end
@@ -148,17 +192,29 @@ end
 if !@isdefined(wxAuiNotebookBase)
     abstract type wxAuiNotebookBase <: wxBookCtrlBaseBase end
 end
+if !@isdefined(wxAuiSerializerBase)
+    abstract type wxAuiSerializerBase <: wxObject end
+end
 if !@isdefined(wxAuiTabArtBase)
     abstract type wxAuiTabArtBase <: wxObject end
 end
 if !@isdefined(wxAuiToolBarArtBase)
     abstract type wxAuiToolBarArtBase <: wxObject end
 end
+if !@isdefined(wxScrolledCanvasBase)
+    abstract type wxScrolledCanvasBase <: wxWindow end
+end
+if !@isdefined(wxBackstageItemListBase)
+    abstract type wxBackstageItemListBase <: wxScrolledCanvasBase end
+end
+if !@isdefined(wxGDIObjectBase)
+    abstract type wxGDIObjectBase <: wxObject end
+end
 if !@isdefined(wxBitmapBase)
-    abstract type wxBitmapBase <: wxObject end
+    abstract type wxBitmapBase <: wxGDIObjectBase end
 end
 if !@isdefined(wxButtonBase)
-    abstract type wxButtonBase <: wxControl end
+    abstract type wxButtonBase <: wxAnyButtonBaseBase end
 end
 if !@isdefined(wxBitmapButtonBase)
     abstract type wxBitmapButtonBase <: wxButtonBase end
@@ -196,6 +252,12 @@ end
 if !@isdefined(wxChoiceBase)
     abstract type wxChoiceBase <: wxControl end
 end
+if !@isdefined(wxClientBaseBaseBase)
+    abstract type wxClientBaseBaseBase <: wxObject end
+end
+if !@isdefined(wxClientBaseBase)
+    abstract type wxClientBaseBase <: wxClientBaseBaseBase end
+end
 if !@isdefined(wxClientDataBase)
     abstract type wxClientDataBase <: wxObject end
 end
@@ -208,11 +270,17 @@ end
 if !@isdefined(wxComboCtrlBase)
     abstract type wxComboCtrlBase <: wxControl end
 end
+if !@isdefined(wxCommandBase)
+    abstract type wxCommandBase <: wxObject end
+end
 if !@isdefined(wxConfigBaseBase)
     abstract type wxConfigBaseBase <: wxObject end
 end
+if !@isdefined(wxConnectionBaseBaseBase)
+    abstract type wxConnectionBaseBaseBase <: wxObject end
+end
 if !@isdefined(wxConnectionBaseBase)
-    abstract type wxConnectionBaseBase <: wxObject end
+    abstract type wxConnectionBaseBase <: wxConnectionBaseBaseBase end
 end
 if !@isdefined(wxDataObjectBase)
     abstract type wxDataObjectBase <: wxObject end
@@ -265,32 +333,65 @@ end
 if !@isdefined(wxPGPropertyBase)
     abstract type wxPGPropertyBase <: wxObject end
 end
+if !@isdefined(wxEditorDialogPropertyBase)
+    abstract type wxEditorDialogPropertyBase <: wxPGPropertyBase end
+end
 if !@isdefined(wxEnumPropertyBase)
     abstract type wxEnumPropertyBase <: wxPGPropertyBase end
 end
+if !@isdefined(wxFileDialogCustomControlBase)
+    abstract type wxFileDialogCustomControlBase <: wxEvtHandler end
+end
+if !@isdefined(wxFileDropTargetBase)
+    abstract type wxFileDropTargetBase <: wxDropTargetBase end
+end
 if !@isdefined(wxFilePropertyBase)
-    abstract type wxFilePropertyBase <: wxPGPropertyBase end
+    abstract type wxFilePropertyBase <: wxEditorDialogPropertyBase end
 end
 if !@isdefined(wxFileSystemHandlerBase)
     abstract type wxFileSystemHandlerBase <: wxObject end
 end
+if !@isdefined(wxFileSystemWatcherBaseBase)
+    abstract type wxFileSystemWatcherBaseBase <: wxEvtHandler end
+end
 if !@isdefined(wxFilterClassFactoryBaseBase)
     abstract type wxFilterClassFactoryBaseBase <: wxObject end
+end
+if !@isdefined(wxGridSizerBase)
+    abstract type wxGridSizerBase <: wxSizer end
+end
+if !@isdefined(wxFlexGridSizerBase)
+    abstract type wxFlexGridSizerBase <: wxGridSizerBase end
+end
+if !@isdefined(wxGUIAppTraitsBaseBase)
+    abstract type wxGUIAppTraitsBaseBase <: wxAppTraitsBaseBase end
 end
 if !@isdefined(wxGestureEventBase)
     abstract type wxGestureEventBase <: wxEvent end
 end
+if !@isdefined(wxGraphicsObjectBase)
+    abstract type wxGraphicsObjectBase <: wxObject end
+end
 if !@isdefined(wxGraphicsContextBase)
-    abstract type wxGraphicsContextBase <: wxObject end
+    abstract type wxGraphicsContextBase <: wxGraphicsObjectBase end
+end
+if !@isdefined(wxGridCellWorkerBase)
+    abstract type wxGridCellWorkerBase <: wxObject end
 end
 if !@isdefined(wxGridCellEditorBase)
-    abstract type wxGridCellEditorBase <: wxObject end
+    abstract type wxGridCellEditorBase <: wxGridCellWorkerBase end
+end
+if !@isdefined(wxGridCellActivatableEditorBase)
+    abstract type wxGridCellActivatableEditorBase <: wxGridCellEditorBase end
+end
+if !@isdefined(wxGridCellAttrProviderBase)
+    abstract type wxGridCellAttrProviderBase <: wxClientDataContainerBase end
 end
 if !@isdefined(wxGridCellChoiceEditorBase)
     abstract type wxGridCellChoiceEditorBase <: wxGridCellEditorBase end
 end
 if !@isdefined(wxGridCellRendererBase)
-    abstract type wxGridCellRendererBase <: wxObject end
+    abstract type wxGridCellRendererBase <: wxGridCellWorkerBase end
 end
 if !@isdefined(wxGridCellStringRendererBase)
     abstract type wxGridCellStringRendererBase <: wxGridCellRendererBase end
@@ -301,8 +402,11 @@ end
 if !@isdefined(wxGridCellTextEditorBase)
     abstract type wxGridCellTextEditorBase <: wxGridCellEditorBase end
 end
-if !@isdefined(wxGridSizerBase)
-    abstract type wxGridSizerBase <: wxSizer end
+if !@isdefined(wxGridHeaderLabelsRendererBase)
+    abstract type wxGridHeaderLabelsRendererBase <: wxObject end
+end
+if !@isdefined(wxGridColumnHeaderRendererBase)
+    abstract type wxGridColumnHeaderRendererBase <: wxGridHeaderLabelsRendererBase end
 end
 if !@isdefined(wxGridTableBaseBase)
     abstract type wxGridTableBaseBase <: wxObject end
@@ -319,14 +423,11 @@ end
 if !@isdefined(wxHtmlCellBase)
     abstract type wxHtmlCellBase <: wxObject end
 end
-if !@isdefined(wxPanelBase)
-    abstract type wxPanelBase <: wxWindow end
-end
-if !@isdefined(wxVScrolledWindowBase)
-    abstract type wxVScrolledWindowBase <: wxPanelBase end
+if !@isdefined(wxVScrolledCanvasBase)
+    abstract type wxVScrolledCanvasBase <: wxWindow end
 end
 if !@isdefined(wxVListBoxBase)
-    abstract type wxVListBoxBase <: wxVScrolledWindowBase end
+    abstract type wxVListBoxBase <: wxVScrolledCanvasBase end
 end
 if !@isdefined(wxHtmlListBoxBase)
     abstract type wxHtmlListBoxBase <: wxVListBoxBase end
@@ -337,11 +438,23 @@ end
 if !@isdefined(wxHtmlTagHandlerBase)
     abstract type wxHtmlTagHandlerBase <: wxObject end
 end
+if !@isdefined(wxModuleBase)
+    abstract type wxModuleBase <: wxObject end
+end
 if !@isdefined(wxHtmlTagsModuleBase)
-    abstract type wxHtmlTagsModuleBase <: wxObject end
+    abstract type wxHtmlTagsModuleBase <: wxModuleBase end
+end
+if !@isdefined(wxSockAddressBase)
+    abstract type wxSockAddressBase <: wxObject end
+end
+if !@isdefined(wxIPaddressBase)
+    abstract type wxIPaddressBase <: wxSockAddressBase end
 end
 if !@isdefined(wxImageHandlerBase)
     abstract type wxImageHandlerBase <: wxObject end
+end
+if !@isdefined(wxKeyEventBase)
+    abstract type wxKeyEventBase <: wxEvent end
 end
 if !@isdefined(wxListCtrlBase)
     abstract type wxListCtrlBase <: wxControl end
@@ -364,8 +477,8 @@ end
 if !@isdefined(wxMDIParentFrameBase)
     abstract type wxMDIParentFrameBase <: wxFrameBase end
 end
-if !@isdefined(wxMessageDialogBase)
-    abstract type wxMessageDialogBase <: wxDialogBase end
+if !@isdefined(wxMessageDialogBaseBase)
+    abstract type wxMessageDialogBaseBase <: wxDialogBase end
 end
 if !@isdefined(wxModalDialogHookBase)
     abstract type wxModalDialogHookBase <: wxObject end
@@ -373,8 +486,8 @@ end
 if !@isdefined(wxNativeWindowBase)
     abstract type wxNativeWindowBase <: wxWindow end
 end
-if !@isdefined(wxNotificationMessageBase)
-    abstract type wxNotificationMessageBase <: wxEvtHandler end
+if !@isdefined(wxNotificationMessageBaseBase)
+    abstract type wxNotificationMessageBaseBase <: wxEvtHandler end
 end
 if !@isdefined(wxOwnerDrawnComboBoxBase)
     abstract type wxOwnerDrawnComboBoxBase <: wxComboCtrlBase end
@@ -385,11 +498,23 @@ end
 if !@isdefined(wxPGEditorBase)
     abstract type wxPGEditorBase <: wxObject end
 end
+if !@isdefined(wxPGTextCtrlEditorBase)
+    abstract type wxPGTextCtrlEditorBase <: wxPGEditorBase end
+end
+if !@isdefined(wxPageSetupDialogBaseBase)
+    abstract type wxPageSetupDialogBaseBase <: wxDialogBase end
+end
+if !@isdefined(wxPanelBase)
+    abstract type wxPanelBase <: wxWindow end
+end
+if !@isdefined(wxPersistentObjectBase)
+    abstract type wxPersistentObjectBase <: wxObject end
+end
 if !@isdefined(wxPickerBaseBase)
     abstract type wxPickerBaseBase <: wxControl end
 end
 if !@isdefined(wxPopupWindowBase)
-    abstract type wxPopupWindowBase <: wxWindow end
+    abstract type wxPopupWindowBase <: wxNonOwnedWindow end
 end
 if !@isdefined(wxPopupTransientWindowBase)
     abstract type wxPopupTransientWindowBase <: wxPopupWindowBase end
@@ -427,8 +552,14 @@ end
 if !@isdefined(wxRendererNativeBase)
     abstract type wxRendererNativeBase <: wxObject end
 end
+if !@isdefined(wxRibbonArtProviderBase)
+    abstract type wxRibbonArtProviderBase <: wxObject end
+end
 if !@isdefined(wxRibbonControlBase)
     abstract type wxRibbonControlBase <: wxControl end
+end
+if !@isdefined(wxRibbonMSWArtProviderBase)
+    abstract type wxRibbonMSWArtProviderBase <: wxRibbonArtProviderBase end
 end
 if !@isdefined(wxRichTextObjectBase)
     abstract type wxRichTextObjectBase <: wxObject end
@@ -472,20 +603,38 @@ end
 if !@isdefined(wxScrolledWindowBase)
     abstract type wxScrolledWindowBase <: wxPanelBase end
 end
+if !@isdefined(wxServerBaseBaseBase)
+    abstract type wxServerBaseBaseBase <: wxObject end
+end
+if !@isdefined(wxServerBaseBase)
+    abstract type wxServerBaseBase <: wxServerBaseBaseBase end
+end
 if !@isdefined(wxSimpleHelpProviderBase)
     abstract type wxSimpleHelpProviderBase <: wxHelpProviderBase end
 end
 if !@isdefined(wxSizerItemBase)
     abstract type wxSizerItemBase <: wxObject end
 end
-if !@isdefined(wxSockAddressBase)
-    abstract type wxSockAddressBase <: wxObject end
+if !@isdefined(wxStaticTextBaseBase)
+    abstract type wxStaticTextBaseBase <: wxControl end
+end
+if !@isdefined(wxStyledTextCtrlBase)
+    abstract type wxStyledTextCtrlBase <: wxControl end
+end
+if !@isdefined(wxSystemColourPropertyBase)
+    abstract type wxSystemColourPropertyBase <: wxEnumPropertyBase end
+end
+if !@isdefined(wxSystemThemedControlBaseBase)
+    abstract type wxSystemThemedControlBaseBase <: wxObject end
 end
 if !@isdefined(wxTextAttrBase)
     abstract type wxTextAttrBase <: wxObject end
 end
 if !@isdefined(wxTextCompleterSimpleBase)
     abstract type wxTextCompleterSimpleBase <: wxObject end
+end
+if !@isdefined(wxTextDropTargetBase)
+    abstract type wxTextDropTargetBase <: wxDropTargetBase end
 end
 if !@isdefined(wxTextEntryDialogBase)
     abstract type wxTextEntryDialogBase <: wxDialogBase end
@@ -500,10 +649,25 @@ if !@isdefined(wxTimerBaseBase)
     abstract type wxTimerBaseBase <: wxEvtHandler end
 end
 if !@isdefined(wxToggleButtonBase)
-    abstract type wxToggleButtonBase <: wxControl end
+    abstract type wxToggleButtonBase <: wxAnyButtonBaseBase end
 end
 if !@isdefined(wxToolBarBaseBase)
     abstract type wxToolBarBaseBase <: wxControl end
+end
+if !@isdefined(wxTreeCtrlBaseBase)
+    abstract type wxTreeCtrlBaseBase <: wxSystemThemedControlBaseBase end
+end
+if !@isdefined(wxTreeLayoutBase)
+    abstract type wxTreeLayoutBase <: wxObject end
+end
+if !@isdefined(wxTreeListItemComparatorBase)
+    abstract type wxTreeListItemComparatorBase <: wxObject end
+end
+if !@isdefined(wxURIBase)
+    abstract type wxURIBase <: wxObject end
+end
+if !@isdefined(wxVListBoxComboPopupBase)
+    abstract type wxVListBoxComboPopupBase <: wxVListBoxBase end
 end
 if !@isdefined(wxVarHScrollHelperBase)
     abstract type wxVarHScrollHelperBase <: wxObject end
@@ -517,6 +681,12 @@ end
 if !@isdefined(wxViewBase)
     abstract type wxViewBase <: wxEvtHandler end
 end
+if !@isdefined(wxWebViewBase)
+    abstract type wxWebViewBase <: wxControl end
+end
+if !@isdefined(wxWebViewHandlerBase)
+    abstract type wxWebViewHandlerBase <: wxObject end
+end
 if !@isdefined(wxWindowDCBase)
     abstract type wxWindowDCBase <: wxDCBase end
 end
@@ -525,6 +695,9 @@ if !@isdefined(wxWizardPageBase)
 end
 if !@isdefined(wxWizardPageSimpleBase)
     abstract type wxWizardPageSimpleBase <: wxWizardPageBase end
+end
+if !@isdefined(wxXmlResourceHandlerBase)
+    abstract type wxXmlResourceHandlerBase <: wxObject end
 end
 
 if !@isdefined(_wx_wrap)

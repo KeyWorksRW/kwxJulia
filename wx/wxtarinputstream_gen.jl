@@ -4,29 +4,37 @@ function wxTarInputStream(stream::Union{wxInputStreamBase, Nothing})
     stream_ptr = isnothing(stream) ? C_NULL : stream.ptr
     ptr = KwxFFI.wxTarInputStream_Create(stream_ptr)
     ptr == C_NULL && error("Failed to create wxTarInputStream")
-    obj = wxTarInputStream(ptr)
+    obj = _wx_attach_finalizer(wxTarInputStream(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxTarInputStream)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxTarInputStream_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_next_entry(obj::wxTarInputStream)
+    obj.ptr == C_NULL && error("get_next_entry called on a released object")
     return _wx_wrap(wxTarEntry, KwxFFI.wxTarInputStream_GetNextEntry(obj.ptr); owned = true)
 end
 
 function open_entry(obj::wxTarInputStream, entry::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("open_entry called on a released object")
     return KwxFFI.wxTarInputStream_OpenEntry(obj.ptr, entry) != 0
 end
 
 function close_entry(obj::wxTarInputStream)
+    obj.ptr == C_NULL && error("close_entry called on a released object")
     return KwxFFI.wxTarInputStream_CloseEntry(obj.ptr) != 0
 end
 
 function get_length(obj::wxTarInputStream)
+    obj.ptr == C_NULL && error("get_length called on a released object")
     return Int64(KwxFFI.wxTarInputStream_GetLength(obj.ptr))
 end
 

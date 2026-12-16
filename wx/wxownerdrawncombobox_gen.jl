@@ -9,38 +9,241 @@ function wxOwnerDrawnComboBox(parent::Union{wxWindow, Nothing}, id::Integer, val
         Base.delete!(value_ws)
     end
     ptr == C_NULL && error("Failed to create wxOwnerDrawnComboBox")
-    obj = wxOwnerDrawnComboBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxOwnerDrawnComboBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
-function wxOwnerDrawnComboBox(parent::Union{wxWindow, Nothing}, id::Integer, value::AbstractString, x::Integer, y::Integer, width::Integer, height::Integer, count::Integer, choices::AbstractString, style::Integer)
+function wxOwnerDrawnComboBox(parent::Union{wxWindow, Nothing}, id::Integer, value::AbstractString, x::Integer, y::Integer, width::Integer, height::Integer, count::Integer, choices::Ptr{Cvoid}, style::Integer)
     parent_ptr = isnothing(parent) ? C_NULL : parent.ptr
     value_ws = wxString(value)
-    choices_ws = wxString(choices)
     ptr = try
-        KwxFFI.wxOwnerDrawnComboBox_CreateWithChoices(parent_ptr, Cint(id), value_ws.ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(count), choices_ws.ptr, Clong(style))
+        KwxFFI.wxOwnerDrawnComboBox_CreateWithChoices(parent_ptr, Cint(id), value_ws.ptr, Cint(x), Cint(y), Cint(width), Cint(height), Cint(count), choices, Clong(style))
     finally
         Base.delete!(value_ws)
-        Base.delete!(choices_ws)
     end
     ptr == C_NULL && error("Failed to create wxOwnerDrawnComboBox")
-    obj = wxOwnerDrawnComboBox(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxOwnerDrawnComboBox(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
+end
+
+function append_string!(obj::wxOwnerDrawnComboBoxBase, item::AbstractString)
+    obj.ptr == C_NULL && error("append_string! called on a released object")
+    item_ws = wxString(item)
+    try
+        KwxFFI.wxItemContainer_AppendString(obj.ptr, item_ws.ptr)
+    finally
+        Base.delete!(item_ws)
+    end
+    nothing
+end
+
+function set_client_object!(obj::wxOwnerDrawnComboBoxBase, n::Integer, clientData::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("set_client_object! called on a released object")
+    clientData_ptr = isnothing(clientData) ? C_NULL : clientData.ptr
+    KwxFFI.wxItemContainer_SetClientObject(obj.ptr, Cuint(n), clientData_ptr)
+    nothing
+end
+
+function get_client_object(obj::wxOwnerDrawnComboBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("get_client_object called on a released object")
+    return _wx_wrap(wxClientData, KwxFFI.wxItemContainer_GetClientObject(obj.ptr, Cuint(n)))
+end
+
+function detach_client_object(obj::wxOwnerDrawnComboBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("detach_client_object called on a released object")
+    return _wx_wrap(wxClientData, KwxFFI.wxItemContainer_DetachClientObject(obj.ptr, Cuint(n)))
+end
+
+function get_client_data_type(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("get_client_data_type called on a released object")
+    return Int(KwxFFI.wxItemContainer_GetClientDataType(obj.ptr))
+end
+
+function has_client_object_data(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("has_client_object_data called on a released object")
+    return KwxFFI.wxItemContainer_HasClientObjectData(obj.ptr) != 0
+end
+
+function has_client_untyped_data(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("has_client_untyped_data called on a released object")
+    return KwxFFI.wxItemContainer_HasClientUntypedData(obj.ptr) != 0
+end
+
+function get_strings(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("get_strings called on a released object")
+    return _wx_wrap(wxArrayString, KwxFFI.wxItemContainer_GetStrings(obj.ptr); owned = true)
+end
+
+function get_count(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("get_count called on a released object")
+    return KwxFFI.wxItemContainer_GetCount(obj.ptr)
+end
+
+function is_empty(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("is_empty called on a released object")
+    return KwxFFI.wxItemContainer_IsEmpty(obj.ptr) != 0
+end
+
+function get_string(obj::wxOwnerDrawnComboBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("get_string called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxItemContainer_GetString(obj.ptr, Cuint(n)))
+end
+
+function set_string!(obj::wxOwnerDrawnComboBoxBase, n::Integer, s::AbstractString)
+    obj.ptr == C_NULL && error("set_string! called on a released object")
+    s_ws = wxString(s)
+    try
+        KwxFFI.wxItemContainer_SetString(obj.ptr, Cuint(n), s_ws.ptr)
+    finally
+        Base.delete!(s_ws)
+    end
+    nothing
+end
+
+function find_string(obj::wxOwnerDrawnComboBoxBase, s::AbstractString, caseSensitive::Bool)
+    obj.ptr == C_NULL && error("find_string called on a released object")
+    s_ws = wxString(s)
+    _result = try
+        Int(KwxFFI.wxItemContainer_FindString(obj.ptr, s_ws.ptr, Cint(caseSensitive)))
+    finally
+        Base.delete!(s_ws)
+    end
+    return _result
+end
+
+function set_selection!(obj::wxOwnerDrawnComboBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("set_selection! called on a released object")
+    KwxFFI.wxItemContainer_SetSelection(obj.ptr, Cint(n))
+    nothing
+end
+
+function get_selection(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("get_selection called on a released object")
+    return Int(KwxFFI.wxItemContainer_GetSelection(obj.ptr))
+end
+
+function set_string_selection(obj::wxOwnerDrawnComboBoxBase, s::AbstractString)
+    obj.ptr == C_NULL && error("set_string_selection called on a released object")
+    s_ws = wxString(s)
+    _result = try
+        KwxFFI.wxItemContainer_SetStringSelection(obj.ptr, s_ws.ptr) != 0
+    finally
+        Base.delete!(s_ws)
+    end
+    return _result
+end
+
+function get_string_selection(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("get_string_selection called on a released object")
+    return _wx_take_wxstring(KwxFFI.wxItemContainer_GetStringSelection(obj.ptr))
+end
+
+function select!(obj::wxOwnerDrawnComboBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("select! called on a released object")
+    KwxFFI.wxItemContainer_Select(obj.ptr, Cint(n))
+    nothing
 end
 
 function append(obj::wxOwnerDrawnComboBoxBase, item::AbstractString)
+    obj.ptr == C_NULL && error("append called on a released object")
     item_ws = wxString(item)
     _result = try
-        Int(KwxFFI.wxOwnerDrawnComboBox_Append(obj.ptr, item_ws.ptr))
+        Int(KwxFFI.wxItemContainer_Append(obj.ptr, item_ws.ptr))
     finally
         Base.delete!(item_ws)
     end
     return _result
 end
 
+function append_items(obj::wxOwnerDrawnComboBoxBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_items called on a released object")
+    return Int(KwxFFI.wxItemContainer_AppendItems(obj.ptr, Cint(count), items))
+end
+
+function append_items_with_data(obj::wxOwnerDrawnComboBoxBase, count::Integer, items::Ptr{Cvoid}, data::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_items_with_data called on a released object")
+    return Int(KwxFFI.wxItemContainer_AppendItemsWithData(obj.ptr, Cint(count), items, data))
+end
+
+function append_items_with_client_object(obj::wxOwnerDrawnComboBoxBase, count::Integer, items::Ptr{Cvoid}, clientObjects::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_items_with_client_object called on a released object")
+    return Int(KwxFFI.wxItemContainer_AppendItemsWithClientObject(obj.ptr, Cint(count), items, clientObjects))
+end
+
+function insert(obj::wxOwnerDrawnComboBoxBase, item::AbstractString, pos::Integer)
+    obj.ptr == C_NULL && error("insert called on a released object")
+    item_ws = wxString(item)
+    _result = try
+        Int(KwxFFI.wxItemContainer_Insert(obj.ptr, item_ws.ptr, Cuint(pos)))
+    finally
+        Base.delete!(item_ws)
+    end
+    return _result
+end
+
+function insert_items(obj::wxOwnerDrawnComboBoxBase, count::Integer, items::Ptr{Cvoid}, pos::Integer)
+    obj.ptr == C_NULL && error("insert_items called on a released object")
+    return Int(KwxFFI.wxItemContainer_InsertItems(obj.ptr, Cint(count), items, Cuint(pos)))
+end
+
+function insert_strings!(obj::wxOwnerDrawnComboBoxBase, count::Integer, items::Ptr{Cvoid}, pos::Integer)
+    obj.ptr == C_NULL && error("insert_strings! called on a released object")
+    KwxFFI.wxItemContainer_InsertStrings(obj.ptr, Cint(count), items, Cuint(pos))
+    nothing
+end
+
+function set!(obj::wxOwnerDrawnComboBoxBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set! called on a released object")
+    KwxFFI.wxItemContainer_Set(obj.ptr, Cint(count), items)
+    nothing
+end
+
+function set_strings!(obj::wxOwnerDrawnComboBoxBase, count::Integer, items::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_strings! called on a released object")
+    KwxFFI.wxItemContainer_SetStrings(obj.ptr, Cint(count), items)
+    nothing
+end
+
+function clear!(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("clear! called on a released object")
+    KwxFFI.wxItemContainer_Clear(obj.ptr)
+    nothing
+end
+
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxOwnerDrawnComboBoxBase, pos::Integer)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxItemContainer_Delete(obj.ptr, Cuint(pos))
+    nothing
+end
+
+end
+
+function is_sorted(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("is_sorted called on a released object")
+    return KwxFFI.wxItemContainer_IsSorted(obj.ptr) != 0
+end
+
+function set_client_data!(obj::wxOwnerDrawnComboBoxBase, n::Integer, clientData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_client_data! called on a released object")
+    KwxFFI.wxItemContainer_SetClientData(obj.ptr, Cuint(n), clientData)
+    nothing
+end
+
+function get_client_data(obj::wxOwnerDrawnComboBoxBase, n::Integer)
+    obj.ptr == C_NULL && error("get_client_data called on a released object")
+    return KwxFFI.wxItemContainer_GetClientData(obj.ptr, Cuint(n))
+end
+
+function has_client_data(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("has_client_data called on a released object")
+    return KwxFFI.wxItemContainer_HasClientData(obj.ptr) != 0
+end
+
 function append_with_client_data(obj::wxOwnerDrawnComboBoxBase, item::AbstractString, clientData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("append_with_client_data called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxOwnerDrawnComboBox_AppendWithClientData(obj.ptr, item_ws.ptr, clientData))
@@ -50,50 +253,12 @@ function append_with_client_data(obj::wxOwnerDrawnComboBoxBase, item::AbstractSt
     return _result
 end
 
-function clear!(obj::wxOwnerDrawnComboBoxBase)
-    KwxFFI.wxOwnerDrawnComboBox_Clear(obj.ptr)
-    nothing
-end
-
-function Base.delete!(obj::wxOwnerDrawnComboBoxBase, index::Integer)
-    KwxFFI.wxOwnerDrawnComboBox_Delete(obj.ptr, Cuint(index))
-    nothing
-end
-
-function find_string(obj::wxOwnerDrawnComboBoxBase, str::AbstractString, caseSensitive::Bool)
-    str_ws = wxString(str)
-    _result = try
-        Int(KwxFFI.wxOwnerDrawnComboBox_FindString(obj.ptr, str_ws.ptr, Cint(caseSensitive)))
-    finally
-        Base.delete!(str_ws)
-    end
-    return _result
-end
-
-function get_client_data(obj::wxOwnerDrawnComboBoxBase, index::Integer)
-    return _wx_wrap(wxClientData, KwxFFI.wxOwnerDrawnComboBox_GetClientData(obj.ptr, Cuint(index)))
-end
-
-function get_count(obj::wxOwnerDrawnComboBoxBase)
-    return KwxFFI.wxOwnerDrawnComboBox_GetCount(obj.ptr)
-end
-
-function get_selection(obj::wxOwnerDrawnComboBoxBase)
-    return Int(KwxFFI.wxOwnerDrawnComboBox_GetSelection(obj.ptr))
-end
-
-function get_string(obj::wxOwnerDrawnComboBoxBase, index::Integer)
-    return _wx_take_wxstring(KwxFFI.wxOwnerDrawnComboBox_GetString(obj.ptr, Cuint(index)))
-end
-
-function get_string_selection(obj::wxOwnerDrawnComboBoxBase)
-    return _wx_take_wxstring(KwxFFI.wxOwnerDrawnComboBox_GetStringSelection(obj.ptr))
-end
-
-function insert(obj::wxOwnerDrawnComboBoxBase, item::AbstractString, pos::Integer)
+function append_with_client_object(obj::wxOwnerDrawnComboBoxBase, item::AbstractString, clientObject::Union{wxClientDataBase, Nothing})
+    obj.ptr == C_NULL && error("append_with_client_object called on a released object")
     item_ws = wxString(item)
+    clientObject_ptr = isnothing(clientObject) ? C_NULL : clientObject.ptr
     _result = try
-        Int(KwxFFI.wxOwnerDrawnComboBox_Insert(obj.ptr, item_ws.ptr, Cuint(pos)))
+        Int(KwxFFI.wxOwnerDrawnComboBox_AppendWithClientObject(obj.ptr, item_ws.ptr, clientObject_ptr))
     finally
         Base.delete!(item_ws)
     end
@@ -101,6 +266,7 @@ function insert(obj::wxOwnerDrawnComboBoxBase, item::AbstractString, pos::Intege
 end
 
 function insert_with_client_data(obj::wxOwnerDrawnComboBoxBase, item::AbstractString, pos::Integer, clientData::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("insert_with_client_data called on a released object")
     item_ws = wxString(item)
     _result = try
         Int(KwxFFI.wxOwnerDrawnComboBox_InsertWithClientData(obj.ptr, item_ws.ptr, Cuint(pos), clientData))
@@ -111,34 +277,17 @@ function insert_with_client_data(obj::wxOwnerDrawnComboBoxBase, item::AbstractSt
 end
 
 function is_list_empty(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("is_list_empty called on a released object")
     return KwxFFI.wxOwnerDrawnComboBox_IsListEmpty(obj.ptr) != 0
 end
 
 function is_text_empty(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("is_text_empty called on a released object")
     return KwxFFI.wxOwnerDrawnComboBox_IsTextEmpty(obj.ptr) != 0
 end
 
-function set_client_data!(obj::wxOwnerDrawnComboBoxBase, index::Integer, data::Ptr{Cvoid})
-    KwxFFI.wxOwnerDrawnComboBox_SetClientData(obj.ptr, Cuint(index), data)
-    nothing
-end
-
-function set_selection!(obj::wxOwnerDrawnComboBoxBase, index::Integer)
-    KwxFFI.wxOwnerDrawnComboBox_SetSelection(obj.ptr, Cint(index))
-    nothing
-end
-
-function set_string!(obj::wxOwnerDrawnComboBoxBase, index::Integer, str::AbstractString)
-    str_ws = wxString(str)
-    try
-        KwxFFI.wxOwnerDrawnComboBox_SetString(obj.ptr, Cuint(index), str_ws.ptr)
-    finally
-        Base.delete!(str_ws)
-    end
-    nothing
-end
-
 function set_string_selection!(obj::wxOwnerDrawnComboBoxBase, str::AbstractString)
+    obj.ptr == C_NULL && error("set_string_selection! called on a released object")
     str_ws = wxString(str)
     try
         KwxFFI.wxOwnerDrawnComboBox_SetStringSelection(obj.ptr, str_ws.ptr)
@@ -146,5 +295,21 @@ function set_string_selection!(obj::wxOwnerDrawnComboBoxBase, str::AbstractStrin
         Base.delete!(str_ws)
     end
     nothing
+end
+
+function set_popup_control!(obj::wxOwnerDrawnComboBoxBase, popup::Ptr{Cvoid})
+    obj.ptr == C_NULL && error("set_popup_control! called on a released object")
+    KwxFFI.wxOwnerDrawnComboBox_SetPopupControl(obj.ptr, popup)
+    nothing
+end
+
+function get_widest_item(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("get_widest_item called on a released object")
+    return Int(KwxFFI.wxOwnerDrawnComboBox_GetWidestItem(obj.ptr))
+end
+
+function get_widest_item_width(obj::wxOwnerDrawnComboBoxBase)
+    obj.ptr == C_NULL && error("get_widest_item_width called on a released object")
+    return Int(KwxFFI.wxOwnerDrawnComboBox_GetWidestItemWidth(obj.ptr))
 end
 

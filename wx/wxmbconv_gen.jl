@@ -3,25 +3,32 @@
 function wxMBConv(options::Integer)
     ptr = KwxFFI.wxMBConvUTF8_Create(Cint(options))
     ptr == C_NULL && error("Failed to create wxMBConv")
-    obj = wxMBConv(ptr)
+    obj = _wx_attach_finalizer(wxMBConv(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMBConv)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMBConv_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_max_char_len(obj::wxMBConv)
+    obj.ptr == C_NULL && error("get_max_char_len called on a released object")
     return Int(KwxFFI.wxMBConv_GetMaxCharLen(obj.ptr))
 end
 
 function mb2wc(obj::wxMBConv, output::Ptr{Cvoid}, input::AbstractString, output_size::Integer)
+    obj.ptr == C_NULL && error("mb2wc called on a released object")
     return Int(GC.@preserve input KwxFFI.wxMBConv_MB2WC(obj.ptr, output, Base.unsafe_convert(Cstring, input), Cint(output_size)))
 end
 
 function wc2mb(obj::wxMBConv, output::AbstractVector{UInt8}, input::Ptr{Cvoid}, output_size::Integer)
+    obj.ptr == C_NULL && error("wc2mb called on a released object")
     return Int(GC.@preserve output KwxFFI.wxMBConv_WC2MB(obj.ptr, Base.unsafe_convert(Ptr{UInt8}, output), input, Cint(output_size)))
 end
 

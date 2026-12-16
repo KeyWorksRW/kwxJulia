@@ -5,7 +5,7 @@ function wxGLContext(win::Union{wxGLCanvas, Nothing}, other::Union{wxGLContext, 
     other_ptr = isnothing(other) ? C_NULL : other.ptr
     ptr = KwxFFI.wxGLContext_Create(win_ptr, other_ptr)
     ptr == C_NULL && error("Failed to create wxGLContext")
-    obj = wxGLContext(ptr)
+    obj = _wx_attach_finalizer(wxGLContext(ptr), true)
     return obj
 end
 
@@ -13,12 +13,44 @@ function wxGLContext(win::Union{wxGLCanvas, Nothing})
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     ptr = KwxFFI.wxGLContext_CreateFromNull(win_ptr)
     ptr == C_NULL && error("Failed to create wxGLContext")
-    obj = wxGLContext(ptr)
+    obj = _wx_attach_finalizer(wxGLContext(ptr), true)
     return obj
 end
 
 function set_current(obj::wxGLContext, win::Union{wxGLCanvas, Nothing})
+    obj.ptr == C_NULL && error("set_current called on a released object")
     win_ptr = isnothing(win) ? C_NULL : win.ptr
     return KwxFFI.wxGLContext_SetCurrent(obj.ptr, win_ptr) != 0
+end
+
+function is_ok(obj::wxGLContext)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
+    return KwxFFI.wxGLContext_IsOK(obj.ptr) != 0
+end
+
+if isdefined(Base, :delete!)
+function Base.delete!(obj::wxGLContext)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
+    KwxFFI.wxGLContext_Delete(obj.ptr)
+    obj.ptr = C_NULL
+    nothing
+end
+
+end
+
+function get_glrc(obj::wxGLContext)
+    obj.ptr == C_NULL && error("get_glrc called on a released object")
+    return KwxFFI.wxGLContext_GetGLRC(obj.ptr)
+end
+
+function un_share!(obj::wxGLContext)
+    obj.ptr == C_NULL && error("un_share! called on a released object")
+    KwxFFI.wxGLContext_UnShare(obj.ptr)
+    nothing
+end
+
+function wxGLContext_ClearCurrent()
+    KwxFFI.wxGLContext_ClearCurrent()
+    nothing
 end
 

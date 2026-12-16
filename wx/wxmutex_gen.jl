@@ -3,33 +3,48 @@
 function wxMutex()
     ptr = KwxFFI.wxMutex_Create()
     ptr == C_NULL && error("Failed to create wxMutex")
-    obj = wxMutex(ptr)
+    obj = _wx_attach_finalizer(wxMutex(ptr), true)
     return obj
 end
 
 function is_ok(obj::wxMutex)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxMutex_IsOk(obj.ptr) != 0
 end
 
 function lock_timeout(obj::wxMutex, milliseconds::Integer)
+    obj.ptr == C_NULL && error("lock_timeout called on a released object")
     return Int(KwxFFI.wxMutex_LockTimeout(obj.ptr, Cint(milliseconds)))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMutex)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMutex_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
+if isdefined(Base, :lock)
 function Base.lock(obj::wxMutex)
+    obj.ptr == C_NULL && error("Base.lock called on a released object")
     return Int(KwxFFI.wxMutex_Lock(obj.ptr))
 end
 
+end
+
 function try_lock(obj::wxMutex)
+    obj.ptr == C_NULL && error("try_lock called on a released object")
     return Int(KwxFFI.wxMutex_TryLock(obj.ptr))
 end
 
+if isdefined(Base, :unlock)
 function Base.unlock(obj::wxMutex)
+    obj.ptr == C_NULL && error("Base.unlock called on a released object")
     return Int(KwxFFI.wxMutex_Unlock(obj.ptr))
+end
+
 end
 

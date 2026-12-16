@@ -3,19 +3,24 @@
 function wxDataViewToggleRenderer()
     ptr = KwxFFI.wxDataViewToggleRenderer_CreateDefault()
     ptr == C_NULL && error("Failed to create wxDataViewToggleRenderer")
-    obj = wxDataViewToggleRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewToggleRenderer(ptr), true)
     return obj
 end
 
 function wxDataViewToggleRenderer(variantType::AbstractString, mode::Integer, align::Integer)
     ptr = GC.@preserve variantType KwxFFI.wxDataViewToggleRenderer_Create(Base.unsafe_convert(Cstring, variantType), Cint(mode), Cint(align))
     ptr == C_NULL && error("Failed to create wxDataViewToggleRenderer")
-    obj = wxDataViewToggleRenderer(ptr)
+    obj = _wx_attach_finalizer(wxDataViewToggleRenderer(ptr), true)
     return obj
 end
 
 function show_as_radio!(obj::wxDataViewToggleRenderer, radio::Bool)
+    obj.ptr == C_NULL && error("show_as_radio! called on a released object")
     KwxFFI.wxDataViewToggleRenderer_ShowAsRadio(obj.ptr, Cint(radio))
     nothing
+end
+
+function wxDataViewToggleRenderer_GetDefaultType()
+    return _wx_take_cstring(KwxFFI.wxDataViewToggleRenderer_GetDefaultType())
 end
 

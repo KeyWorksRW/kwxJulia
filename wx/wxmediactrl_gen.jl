@@ -12,45 +12,60 @@ function wxMediaCtrl(parent::Ptr{Cvoid}, id::Integer, fileName::AbstractString, 
         Base.delete!(name_ws)
     end
     ptr == C_NULL && error("Failed to create wxMediaCtrl")
-    obj = wxMediaCtrl(ptr)
+    obj = _wx_attach_finalizer(wxMediaCtrl(ptr, Any[], Any[]), false)
     return obj
 end
 
 function get_download_progress(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("get_download_progress called on a released object")
     return Int(KwxFFI.wxMediaCtrl_GetDownloadProgress(obj.ptr))
 end
 
 function get_download_total(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("get_download_total called on a released object")
     return Int(KwxFFI.wxMediaCtrl_GetDownloadTotal(obj.ptr))
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxMediaCtrl_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function get_best_size(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("get_best_size called on a released object")
     return _wx_wrap(wxSize, KwxFFI.wxMediaCtrl_GetBestSize(obj.ptr); owned = true)
 end
 
 function get_playback_rate(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("get_playback_rate called on a released object")
     return Float64(KwxFFI.wxMediaCtrl_GetPlaybackRate(obj.ptr))
 end
 
 function get_state(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("get_state called on a released object")
     return Int(KwxFFI.wxMediaCtrl_GetState(obj.ptr))
 end
 
 function get_volume(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("get_volume called on a released object")
     return Float64(KwxFFI.wxMediaCtrl_GetVolume(obj.ptr))
 end
 
+if isdefined(Base, :length)
 function Base.length(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("Base.length called on a released object")
     return Int64(KwxFFI.wxMediaCtrl_Length(obj.ptr))
 end
 
+end
+
 function load(obj::wxMediaCtrl, fileName::AbstractString)
+    obj.ptr == C_NULL && error("load called on a released object")
     fileName_ws = wxString(fileName)
     _result = try
         KwxFFI.wxMediaCtrl_Load(obj.ptr, fileName_ws.ptr) != 0
@@ -61,6 +76,7 @@ function load(obj::wxMediaCtrl, fileName::AbstractString)
 end
 
 function load_uri(obj::wxMediaCtrl, uri::AbstractString)
+    obj.ptr == C_NULL && error("load_uri called on a released object")
     uri_ws = wxString(uri)
     _result = try
         KwxFFI.wxMediaCtrl_LoadURI(obj.ptr, uri_ws.ptr) != 0
@@ -71,6 +87,7 @@ function load_uri(obj::wxMediaCtrl, uri::AbstractString)
 end
 
 function load_uri_with_proxy(obj::wxMediaCtrl, uri::AbstractString, proxy::AbstractString)
+    obj.ptr == C_NULL && error("load_uri_with_proxy called on a released object")
     uri_ws = wxString(uri)
     proxy_ws = wxString(proxy)
     _result = try
@@ -82,35 +99,49 @@ function load_uri_with_proxy(obj::wxMediaCtrl, uri::AbstractString, proxy::Abstr
     return _result
 end
 
+if isdefined(Base, :pause)
 function Base.pause(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("Base.pause called on a released object")
     return KwxFFI.wxMediaCtrl_Pause(obj.ptr) != 0
 end
 
+end
+
 function play(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("play called on a released object")
     return KwxFFI.wxMediaCtrl_Play(obj.ptr) != 0
 end
 
+if isdefined(Base, :seek)
 function Base.seek(obj::wxMediaCtrl, offsetWhere::Int64, mode::Integer)
+    obj.ptr == C_NULL && error("Base.seek called on a released object")
     return Int64(KwxFFI.wxMediaCtrl_Seek(obj.ptr, Clonglong(offsetWhere), Cint(mode)))
 end
 
+end
+
 function set_playback_rate(obj::wxMediaCtrl, dRate::Float64)
+    obj.ptr == C_NULL && error("set_playback_rate called on a released object")
     return KwxFFI.wxMediaCtrl_SetPlaybackRate(obj.ptr, Cdouble(dRate)) != 0
 end
 
 function set_volume(obj::wxMediaCtrl, dVolume::Float64)
+    obj.ptr == C_NULL && error("set_volume called on a released object")
     return KwxFFI.wxMediaCtrl_SetVolume(obj.ptr, Cdouble(dVolume)) != 0
 end
 
 function show_player_controls(obj::wxMediaCtrl, flags::Integer)
+    obj.ptr == C_NULL && error("show_player_controls called on a released object")
     return KwxFFI.wxMediaCtrl_ShowPlayerControls(obj.ptr, Cint(flags)) != 0
 end
 
 function stop(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("stop called on a released object")
     return KwxFFI.wxMediaCtrl_Stop(obj.ptr) != 0
 end
 
 function tell(obj::wxMediaCtrl)
+    obj.ptr == C_NULL && error("tell called on a released object")
     return Int64(KwxFFI.wxMediaCtrl_Tell(obj.ptr))
 end
 

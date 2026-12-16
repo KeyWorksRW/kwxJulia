@@ -8,31 +8,49 @@ function wxIconLocation(file_name::AbstractString, index::Integer)
         Base.delete!(file_name_ws)
     end
     ptr == C_NULL && error("Failed to create wxIconLocation")
-    obj = wxIconLocation(ptr)
+    obj = _wx_attach_finalizer(wxIconLocation(ptr), true)
     return obj
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxIconLocation)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxIconLocation_Delete(obj.ptr)
     obj.ptr = C_NULL
     nothing
 end
 
+end
+
 function is_ok(obj::wxIconLocation)
+    obj.ptr == C_NULL && error("is_ok called on a released object")
     return KwxFFI.wxIconLocation_IsOk(obj.ptr) != 0
 end
 
 function get_file_name(obj::wxIconLocation)
+    obj.ptr == C_NULL && error("get_file_name called on a released object")
     return _wx_take_wxstring(KwxFFI.wxIconLocation_GetFileName(obj.ptr))
 end
 
 function set_file_name!(obj::wxIconLocation, file_name::AbstractString)
+    obj.ptr == C_NULL && error("set_file_name! called on a released object")
     file_name_ws = wxString(file_name)
     try
         KwxFFI.wxIconLocation_SetFileName(obj.ptr, file_name_ws.ptr)
     finally
         Base.delete!(file_name_ws)
     end
+    nothing
+end
+
+function get_index(obj::wxIconLocation)
+    obj.ptr == C_NULL && error("get_index called on a released object")
+    return Int(KwxFFI.wxIconLocation_GetIndex(obj.ptr))
+end
+
+function set_index!(obj::wxIconLocation, index::Integer)
+    obj.ptr == C_NULL && error("set_index! called on a released object")
+    KwxFFI.wxIconLocation_SetIndex(obj.ptr, Cint(index))
     nothing
 end
 

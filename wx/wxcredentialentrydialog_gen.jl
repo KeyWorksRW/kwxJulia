@@ -15,20 +15,23 @@ function wxCredentialEntryDialog(parent::Union{wxWindow, Nothing}, message::Abst
         Base.delete!(password_ws)
     end
     ptr == C_NULL && error("Failed to create wxCredentialEntryDialog")
-    obj = wxCredentialEntryDialog(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxCredentialEntryDialog(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
 function get_password(obj::wxCredentialEntryDialog)
+    obj.ptr == C_NULL && error("get_password called on a released object")
     return _wx_take_wxstring(KwxFFI.wxCredentialEntryDialog_GetPassword(obj.ptr))
 end
 
 function get_user(obj::wxCredentialEntryDialog)
+    obj.ptr == C_NULL && error("get_user called on a released object")
     return _wx_take_wxstring(KwxFFI.wxCredentialEntryDialog_GetUser(obj.ptr))
 end
 
 function set_password!(obj::wxCredentialEntryDialog, password::AbstractString)
+    obj.ptr == C_NULL && error("set_password! called on a released object")
     password_ws = wxString(password)
     try
         KwxFFI.wxCredentialEntryDialog_SetPassword(obj.ptr, password_ws.ptr)
@@ -39,6 +42,7 @@ function set_password!(obj::wxCredentialEntryDialog, password::AbstractString)
 end
 
 function set_user!(obj::wxCredentialEntryDialog, user::AbstractString)
+    obj.ptr == C_NULL && error("set_user! called on a released object")
     user_ws = wxString(user)
     try
         KwxFFI.wxCredentialEntryDialog_SetUser(obj.ptr, user_ws.ptr)
@@ -48,9 +52,25 @@ function set_user!(obj::wxCredentialEntryDialog, user::AbstractString)
     nothing
 end
 
+if isdefined(Base, :delete!)
 function Base.delete!(obj::wxCredentialEntryDialog)
+    obj.ptr == C_NULL && error("Base.delete! called on a released object")
     KwxFFI.wxCredentialEntryDialog_Delete(obj.ptr)
     obj.ptr = C_NULL
+    nothing
+end
+
+end
+
+function get_credentials!(obj::wxCredentialEntryDialog, user_out::AbstractString, password_out::Union{wxSecretValue, Nothing})
+    obj.ptr == C_NULL && error("get_credentials! called on a released object")
+    user_out_ws = wxString(user_out)
+    password_out_ptr = isnothing(password_out) ? C_NULL : password_out.ptr
+    try
+        KwxFFI.wxCredentialEntryDialog_GetCredentials(obj.ptr, user_out_ws.ptr, password_out_ptr)
+    finally
+        Base.delete!(user_out_ws)
+    end
     nothing
 end
 

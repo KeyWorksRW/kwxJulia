@@ -5,26 +5,63 @@ function wxFontPickerCtrl(parent::Union{wxWindow, Nothing}, id::Integer, initial
     initial_ptr = isnothing(initial) ? C_NULL : initial.ptr
     ptr = KwxFFI.wxFontPickerCtrl_Create(parent_ptr, Cint(id), initial_ptr, Cint(x), Cint(y), Cint(width), Cint(height), Clong(style))
     ptr == C_NULL && error("Failed to create wxFontPickerCtrl")
-    obj = wxFontPickerCtrl(ptr, Any[], Any[])
+    obj = _wx_attach_finalizer(wxFontPickerCtrl(ptr, Any[], Any[]), false)
     isnothing(parent) || push!(parent.children, obj)
     return obj
 end
 
+function set_focus_ignoring_children!(obj::wxFontPickerCtrl)
+    obj.ptr == C_NULL && error("set_focus_ignoring_children! called on a released object")
+    KwxFFI.wxFontPickerCtrl_SetFocusIgnoringChildren(obj.ptr)
+    nothing
+end
+
+function get_selected_colour(obj::wxFontPickerCtrl)
+    obj.ptr == C_NULL && error("get_selected_colour called on a released object")
+    return _wx_wrap(wxColour, KwxFFI.wxFontPickerCtrl_GetSelectedColour(obj.ptr); owned = true)
+end
+
+function get_min_point_size(obj::wxFontPickerCtrl)
+    obj.ptr == C_NULL && error("get_min_point_size called on a released object")
+    return KwxFFI.wxFontPickerCtrl_GetMinPointSize(obj.ptr)
+end
+
+function set_min_point_size!(obj::wxFontPickerCtrl, min::Integer)
+    obj.ptr == C_NULL && error("set_min_point_size! called on a released object")
+    KwxFFI.wxFontPickerCtrl_SetMinPointSize(obj.ptr, Cuint(min))
+    nothing
+end
+
+function string2font(obj::wxFontPickerCtrl, font::AbstractString)
+    obj.ptr == C_NULL && error("string2font called on a released object")
+    font_ws = wxString(font)
+    _result = try
+        _wx_wrap(wxFont, KwxFFI.wxFontPickerCtrl_String2Font(obj.ptr, font_ws.ptr); owned = true)
+    finally
+        Base.delete!(font_ws)
+    end
+    return _result
+end
+
 function get_selected_font(obj::wxFontPickerCtrl)
-    return _wx_wrap(wxFont, KwxFFI.wxFontPickerCtrl_GetSelectedFont(obj.ptr))
+    obj.ptr == C_NULL && error("get_selected_font called on a released object")
+    return _wx_wrap(wxFont, KwxFFI.wxFontPickerCtrl_GetSelectedFont(obj.ptr); owned = true)
 end
 
 function set_selected_font!(obj::wxFontPickerCtrl, font::Union{wxFont, Nothing})
+    obj.ptr == C_NULL && error("set_selected_font! called on a released object")
     font_ptr = isnothing(font) ? C_NULL : font.ptr
     KwxFFI.wxFontPickerCtrl_SetSelectedFont(obj.ptr, font_ptr)
     nothing
 end
 
 function get_max_point_size(obj::wxFontPickerCtrl)
+    obj.ptr == C_NULL && error("get_max_point_size called on a released object")
     return Int(KwxFFI.wxFontPickerCtrl_GetMaxPointSize(obj.ptr))
 end
 
 function set_max_point_size!(obj::wxFontPickerCtrl, maxSize::Integer)
+    obj.ptr == C_NULL && error("set_max_point_size! called on a released object")
     KwxFFI.wxFontPickerCtrl_SetMaxPointSize(obj.ptr, Cint(maxSize))
     nothing
 end
