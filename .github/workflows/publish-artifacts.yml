@@ -1,0 +1,247 @@
+name: Publish Artifacts
+
+# Weekly build of kwxJuliaFFI (the native library behind the WxWidgets Julia
+# package) published as a Julia artifact, using the same rolling-prerelease
+# pattern as kwxFFI's publish-binaries.yml:
+#
+#   * `kwxjulia-win-clang-latest`  - rolling prerelease, title/notes/asset are
+#     replaced in place on every run.
+#   * `kwxjulia-win-clang-<ver>`   - immutable plain git tag (no release, no
+#     asset) marking the commit a given build number was published from.
+#
+# Artifacts.toml in the repository is rewritten with the new asset's sha256 and
+# git-tree-sha1 and pushed to main, so `Pkg.add`/`using WxWidgets` installs the
+# matching DLL for the platform.
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-kwxjulia-artifacts
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: kwxJuliaFFI (win-clang)
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    env:
+      CI: true
+      LANE: win-clang
+      ASSET: kwxjulia-win-clang-Release.tar.gz
+    steps:
+      - name: Checkout kwxJulia
+        uses: actions/checkout@v7
+        with:
+          path: kwxJulia
+
+      - name: Checkout kwxFFI (sibling sources, headers, kwxgen)
+        uses: actions/checkout@v7
+        with:
+          repository: KeyWorksRW/kwxFFI
+          path: kwxFFI
+
+      - name: Setup CMake 4.2+
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: '~4.2.0'
+          ninjaVersion: 'latest'
+
+      - name: Setup MSYS2 toolchain (clang64)
+        shell: pwsh
+        run: |
+          $msys_bash = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $msys_bash)) {
+            choco install msys2 --params="/InstallDir:C:\msys64" -y --no-progress
+          }
+          if (-not (Test-Path $msys_bash)) {
+            throw "MSYS2 is not installed at C:\msys64."
+          }
+          & $msys_bash -lc "pacman -Sy --noconfirm --needed mingw-w64-clang-x86_64-toolchain"
+          if ($LASTEXITCODE -ne 0) { throw "pacman failed (exit $LASTEXITCODE)." }
+          "C:\msys64\clang64\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Setup Julia
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.13.3'
+
+      - name: Download prebuilt kwxFFI bundle
+        working-directory: kwxJulia
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bundleDir = "${{ runner.temp }}/kwxffi-prebuilt/bundle"
+          New-Item -ItemType Directory -Force -Path $bundleDir | Out-Null
+          gh release download kwxffi-win-clang-latest --repo KeyWorksRW/kwxFFI --pattern 'kwxffi-win-clang-Release.tar.xz' --dir "${{ runner.temp }}/kwxffi-prebuilt" --clobber
+          if ($LASTEXITCODE -ne 0) { throw "gh release download failed (exit $LASTEXITCODE)." }
+          $tar = Join-Path $env:SystemRoot 'System32\tar.exe'
+          & $tar -x -f "${{ runner.temp }}/kwxffi-prebuilt/kwxffi-win-clang-Release.tar.xz" -C $bundleDir
+          if ($LASTEXITCODE -ne 0) { throw "tar.exe extraction failed (exit $LASTEXITCODE)." }
+
+      - name: Configure
+        working-directory: kwxJulia
+        shell: pwsh
+        env:
+          KWXFFI_PREBUILT_BUNDLE: ${{ runner.temp }}/kwxffi-prebuilt/bundle
+        run: |
+          if (-not (Test-Path "$env:KWXFFI_PREBUILT_BUNDLE/kwx-prebuilt-targets.cmake")) {
+            throw "Prebuilt bundle was not extracted to $env:KWXFFI_PREBUILT_BUNDLE."
+          }
+          & cmake --preset ninja-clang "-DKWXFFI_USE_PREBUILT=$env:KWXFFI_PREBUILT_BUNDLE"
+          if ($LASTEXITCODE -ne 0) { throw "cmake configure failed (exit $LASTEXITCODE)." }
+
+      - name: Build library and bindings (Release)
+        working-directory: kwxJulia
+        run: cmake --build build --config Release
+
+      - name: Read kwxJuliaFFI version
+        id: version
+        working-directory: kwxJulia
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $cache = Get-Content -Path "build/CMakeCache.txt" -Raw
+          $match = [regex]::Match($cache, 'CMAKE_PROJECT_VERSION:STATIC=(\d+\.\d+\.\d+\.\d+)')
+          if (-not $match.Success) { throw "CMAKE_PROJECT_VERSION missing from build/CMakeCache.txt" }
+          $version = $match.Groups[1].Value
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          Write-Host "kwxJuliaFFI version: $version"
+
+      - name: Stage artifact payload (DLL + runtime dependency)
+        working-directory: kwxJulia
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = "${{ runner.temp }}/artifact-stage"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          $dll = "bin/Release/kwxJuliaFFI.dll"
+          if (-not (Test-Path $dll)) { throw "Build did not produce $dll." }
+          Copy-Item $dll "$stage/kwxJuliaFFI.dll"
+          # kwxJuliaFFI.dll imports libc++.dll; ship it next to the DLL so the
+          # package loads on machines without MSYS2 clang64 on PATH.
+          $libcxx = 'C:\msys64\clang64\bin\libc++.dll'
+          if (-not (Test-Path $libcxx)) { throw "MSYS2 libc++.dll not found at $libcxx." }
+          Copy-Item $libcxx "$stage/libc++.dll"
+          Get-ChildItem $stage | ForEach-Object { Write-Host "$($_.Name) $($_.Length) bytes" }
+
+      - name: Pack Julia artifact
+        id: pack
+        working-directory: kwxJulia
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & julia --startup-file=no .github/scripts/artifacts.jl pack `
+            "${{ runner.temp }}/artifact-stage" `
+            "${{ runner.temp }}/artifact-stage.tar.gz" `
+            $env:GITHUB_OUTPUT
+          if ($LASTEXITCODE -ne 0) { throw "artifacts.jl pack failed (exit $LASTEXITCODE)." }
+          Copy-Item "${{ runner.temp }}/artifact-stage.tar.gz" "$env:ASSET"
+
+      - name: Compose release notes
+        working-directory: kwxJulia
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lines = @(
+            "version=${{ steps.version.outputs.version }}",
+            "commit=${{ github.sha }}",
+            "git-tree-sha1=${{ steps.pack.outputs.tree_sha1 }}",
+            "sha256=${{ steps.pack.outputs.sha256 }}",
+            "size=${{ steps.pack.outputs.size }}",
+            "platform=windows x86_64"
+          )
+          $lines | Set-Content -Path release-notes.txt -Encoding utf8
+          $lines | ForEach-Object { Write-Host $_ }
+
+      - name: Publish rolling prerelease and immutable tag
+        if: github.ref == 'refs/heads/main'
+        working-directory: kwxJulia
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $lane = "${{ env.LANE }}"
+          $asset = "${{ env.ASSET }}"
+          $version = "${{ steps.version.outputs.version }}"
+          $rolling = "kwxjulia-$lane-latest"
+          $immutable = "kwxjulia-$lane-$version"
+
+          function Test-ReleaseExists([string]$tag) {
+            $prev = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+              gh release view $tag *> $null
+              return ($LASTEXITCODE -eq 0)
+            } finally {
+              $ErrorActionPreference = $prev
+            }
+          }
+
+          # Rolling prerelease (matches kwxFFI's publish-binaries.yml: every
+          # published release is a prerelease, so nothing appears as "Latest").
+          $rollingTitle = "kwxJulia prebuilt $lane $version (latest)"
+          if (Test-ReleaseExists $rolling) {
+            gh release edit $rolling --title $rollingTitle --notes-file release-notes.txt --prerelease
+            if ($LASTEXITCODE -ne 0) { throw "gh release edit failed for $rolling" }
+            gh release upload $rolling $asset --clobber
+            if ($LASTEXITCODE -ne 0) { throw "gh release upload failed for $rolling" }
+          } else {
+            gh release create $rolling --title $rollingTitle --notes-file release-notes.txt --prerelease $asset
+            if ($LASTEXITCODE -ne 0) { throw "gh release create failed for $rolling" }
+          }
+
+          # Immutable marker is a plain git tag, not a release: no asset, no
+          # download entry. Skip if the tag already exists on the remote.
+          $existingTag = git ls-remote --tags origin "refs/tags/$immutable"
+          if ($LASTEXITCODE -ne 0) { throw "git ls-remote failed while checking $immutable" }
+          if ($existingTag) {
+            Write-Host "::notice::Tag $immutable already exists; leaving it untouched."
+          } else {
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag $immutable ${{ github.sha }}
+            if ($LASTEXITCODE -ne 0) { throw "git tag failed for $immutable" }
+            git push origin "refs/tags/$immutable"
+            if ($LASTEXITCODE -ne 0) { throw "git push failed for $immutable" }
+          }
+
+      - name: Update Artifacts.toml
+        if: github.ref == 'refs/heads/main'
+        working-directory: kwxJulia
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://github.com/KeyWorksRW/kwxJulia/releases/download/kwxjulia-${LANE}-latest/${ASSET}"
+          julia --startup-file=no .github/scripts/artifacts.jl bind \
+            Artifacts.toml "$url" "${{ steps.pack.outputs.tree_sha1 }}" \
+            "${{ steps.pack.outputs.sha256 }}" windows x86_64
+
+      - name: Commit Artifacts.toml
+        if: github.ref == 'refs/heads/main'
+        working-directory: kwxJulia
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          git add Artifacts.toml
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "::notice::Artifacts.toml is unchanged; nothing to commit."
+            exit 0
+          }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Artifacts.toml for kwxJuliaFFI ${{ steps.version.outputs.version }}"
+          if ($LASTEXITCODE -ne 0) { throw "git commit failed" }
+          git push origin HEAD:refs/heads/main
+          if ($LASTEXITCODE -ne 0) { throw "git push failed; Artifacts.toml was not updated on main" }

@@ -2,6 +2,7 @@
 module WxWidgets
 
 using Libdl
+using Artifacts
 
 # ---------------------------------------------------------------- generated FFI
 # Raw ccall layer.  Every generated file below references `KwxFFI`, so this
@@ -41,13 +42,30 @@ export wx_connect!, wx_disconnect!
 # wx/wx_idiomatic_gen.jl and is the authoritative public surface.
 
 """
-Module initialization - adds kwxFFI DLL directory to the library search path.
-Called automatically when the module is first loaded.
+Module initialization - adds the kwxJuliaFFI DLL directory to the library
+search path. Called automatically when the module is first loaded.
+
+A locally built DLL (`bin/Release/kwxJuliaFFI.dll`) takes precedence so
+source checkouts work without a published artifact; otherwise the artifact
+recorded in `Artifacts.toml` (installed by `Pkg`) is used.
 """
+const _ARTIFACTS_TOML = normpath(joinpath(@__DIR__, "..", "Artifacts.toml"))
+const _LIBFILE = Sys.iswindows() ? "kwxJuliaFFI.dll" : "libkwxJuliaFFI." * Libdl.dlext
+
 function __init__()
-    # Add kwxFFI DLL directory to Julia's library search path
-    dlldir = joinpath(@__DIR__, "..", "bin", "Release")
-    if isdir(dlldir) && !(dlldir in Libdl.DL_LOAD_PATH)
+    dlldir = normpath(joinpath(@__DIR__, "..", "bin", "Release"))
+    if !isfile(joinpath(dlldir, _LIBFILE)) && isfile(_ARTIFACTS_TOML)
+        h = artifact_hash("kwxJuliaFFI", _ARTIFACTS_TOML)
+        if h !== nothing && artifact_exists(h)
+            dlldir = artifact_path(h)
+        end
+    end
+    if !isfile(joinpath(dlldir, _LIBFILE))
+        error("WxWidgets: $_LIBFILE was not found in $dlldir. " *
+              "Build the native library (it lands in bin/Release) or install " *
+              "the published artifact for this platform.")
+    end
+    if !(dlldir in Libdl.DL_LOAD_PATH)
         pushfirst!(Libdl.DL_LOAD_PATH, dlldir)
     end
 end

@@ -84,26 +84,56 @@ Types use the `wx` lowercase prefix (matching C++ wxWidgets) rather than Julia's
 ## Requirements
 
 - **Julia** 1.10 or later
-- **kwxFFI** shared library (`kwxffi.dll` / `libkwxffi.so` / `libkwxffi.dylib`) from [KeyWorksRW/kwxFFI](https://github.com/KeyWorksRW/kwxFFI)
+- The **kwxJuliaFFI** shared library, either
+  - built locally into `bin/Release/kwxJuliaFFI.dll` (takes precedence), or
+  - installed automatically as a Julia artifact from `Artifacts.toml` when the package is added with `Pkg`.
 
-### Building kwxFFI
+### Installing the package
 
-Building kwxFFI requires:
-
-- A C/C++ toolchain with **C++17** support (MSVC, GCC, or Clang)
-- **CMake** 3.20 or later
-- **Ninja** build system
-
-Configure and build:
-
-```sh
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-ninja -C build
+```julia
+using Pkg
+Pkg.add(url = "https://github.com/KeyWorksRW/kwxJulia")
 ```
 
-A release build will be placed in `bin/Release/` relative to the kwxJulia package root. This path is added to `Libdl.DL_LOAD_PATH` automatically at module init.
+`Pkg` installs the generated `wx/` bindings and downloads the matching
+`kwxJuliaFFI` artifact for your platform (Windows x86_64 today). No compiler,
+CMake, or wxWidgets download is needed on the user's machine.
 
-> **Note:** Once GitHub Actions CI is in place, pre-built binaries will be available as release assets — eliminating the need to build kwxFFI from source.
+### Building the native library from source
+
+Building kwxJuliaFFI requires:
+
+- A C/C++ toolchain with **C++23** support (MSVC or MSYS2 clang64 on Windows)
+- **CMake** 4.2 (3.30 minimum)
+- **Ninja** build system
+- A sibling checkout of [KeyWorksRW/kwxFFI](https://github.com/KeyWorksRW/kwxFFI) at `../kwxFFI`
+
+Configure and build (Windows defaults to the prebuilt kwxFFI + wxWidgets bundle):
+
+```sh
+cmake --preset ninja-clang
+cmake --build build --config Release
+```
+
+A release build is placed in `bin/Release/kwxJuliaFFI.dll`. This path is checked
+first at module init, so a local build works without a published artifact.
+
+### Weekly artifact publishing
+
+`.github/workflows/publish-artifacts.yml` runs every Monday (and on demand): it
+builds the library from the current `kwxFFI` checkout, packs `kwxJuliaFFI.dll`
+with its `libc++.dll` runtime dependency, and publishes it the same way kwxFFI
+does its prebuilt bundle:
+
+- `kwxjulia-win-clang-latest` — rolling **prerelease**, title/notes/asset replaced
+  in place on every run;
+- `kwxjulia-win-clang-<version>` — immutable plain git tag marking the source
+  commit of that build.
+
+It then rewrites `Artifacts.toml` (`git-tree-sha1` + asset `sha256`) and pushes
+it to `main`. Because the rolling asset is replaced in place, `Artifacts.toml`
+only ever matches the newest upload — a `Pkg` download that coincides with a
+publish can fail integrity verification until the next fetch.
 
 ## License
 
