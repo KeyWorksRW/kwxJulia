@@ -1,0 +1,8 @@
+[[kwxJuliaFFI]]
+arch = "x86_64"
+git-tree-sha1 = "b115a09881595e8ab794599fc0081b153ea1b5e2"
+os = "windows"
+
+    [[kwxJuliaFFI.download]]
+    sha256 = "ba98e484e025bc74f83cb66d18588fb7906a135d1d159aacbedbd43b306db554"
+    url = "https://github.com/KeyWorksRW/kwxJulia/releases/download/kwxjulia-win-clang-latest/kwxjulia-win-clang-Release.tar.gz"
